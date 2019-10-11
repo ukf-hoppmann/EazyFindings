@@ -5,13 +5,14 @@
  */
 package de.hoppmann;
 
-import de.hoppmann.gui.controller.mainView.MainViewController;
+import de.hoppmann.databases.configDB.ConfigDB;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintStream;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -75,16 +76,27 @@ public class EazyFindings extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 	
-	Parent root = FXMLLoader.load(getClass().getResource("/fxml/mainView/MainView.fxml"));
-	
-	Scene scene = new Scene(root);
-	
-	stage.setTitle("EazyFindings");
-	stage.setScene(scene);
-	stage.show();
+        ConfigDB config = new ConfigDB();
+        config.setData();
+        
+        
+        
+		Parent root = FXMLLoader.load(getClass().getResource("/fxml/mainView/MainView.fxml"));
+		
+		Scene scene = new Scene(root);
+		
+		stage.setTitle("EazyFindings");
+		stage.setScene(scene);
+		stage.show();
 	
     }
 
+    
+    
+    
+    
+    
+    
     /**
      * @param args the command line arguments
      */
