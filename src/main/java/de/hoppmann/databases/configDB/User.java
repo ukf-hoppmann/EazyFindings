@@ -1,9 +1,13 @@
 package de.hoppmann.databases.configDB;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Table;
+
+import com.sun.istack.NotNull;
 
 /*
  * 
@@ -16,14 +20,23 @@ import javax.persistence.Id;
 
 
 @Entity
+@Table(name = "user")
 public class User {
 
 	
 //	private int idCol;
 	@Id
 	@GeneratedValue(strategy=GenerationType.AUTO)
-	private int idCol;
-	private String userNameCol;
+	private int id;
+	
+	@Column(name = "userName", unique = true)
+	@NotNull
+	private String userName;
+	
+	
+	
+	
+	// selected columns 
 	private String geneCol;
 	private String mafAllCol;
 	private String mafNfeCol;
@@ -42,19 +55,40 @@ public class User {
 	
 	
 	
+	// other settings
+	private String lastUsedFile;
+	private String zygocityPrefix;
+	private String inputFileDelimiter = "\t";
 	
 	
-	public int getIdCol() {
-		return idCol;
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	public int getId() {
+		return id;
 	}
-	public void setIdCol(int idCol) {
-		this.idCol = idCol;
+	public void setId(int id) {
+		this.id = id;
 	}
-	public String getUserNameCol() {
-		return userNameCol;
+	public String getUserName() {
+		return userName;
 	}
-	public void setUserNameCol(String userNameCol) {
-		this.userNameCol = userNameCol;
+	public void setUserName(String userName) {
+		this.userName = userName;
 	}
 	public String getGeneCol() {
 		return geneCol;
@@ -140,31 +174,24 @@ public class User {
 	public void setPredScoreCol(String predScoreCol) {
 		this.predScoreCol = predScoreCol;
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-		
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+	public String getLastUsedFile() {
+		return lastUsedFile;
+	}
+	public void setLastUsedFile(String lastUsedFile) {
+		this.lastUsedFile = lastUsedFile;
+	}
+	public String getZygocityPrefix() {
+		return zygocityPrefix;
+	}
+	public void setZygocityPrefix(String zygocityPrefix) {
+		this.zygocityPrefix = zygocityPrefix;
+	}
+	public String getInputFileDelimiter() {
+		return inputFileDelimiter;
+	}
+	public void setInputFileDelimiter(String inputFileDelimiter) {
+		this.inputFileDelimiter = inputFileDelimiter;
+	}
 	
 	
 	

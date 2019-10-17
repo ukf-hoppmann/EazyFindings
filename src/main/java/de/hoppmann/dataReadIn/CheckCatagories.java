@@ -10,7 +10,7 @@ package de.hoppmann.dataReadIn;
  *
  * @author hoppmann
  */
-public class checkCatagories {
+public class CheckCatagories {
 
 
     

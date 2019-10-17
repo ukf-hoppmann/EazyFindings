@@ -5,7 +5,6 @@
  */
 package de.hoppmann;
 
-import de.hoppmann.databases.configDB.ConfigDB;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintStream;
@@ -13,6 +12,8 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+import de.hoppmann.databases.configDB.ConfigDB;
+import de.hoppmann.gui.controller.mainView.MainViewController;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -66,29 +67,30 @@ public class EazyFindings extends Application {
     
     
     
-    
-    
-    
-    
-    
-    
-    
     @Override
     public void start(Stage stage) throws Exception {
 	
-        ConfigDB config = new ConfigDB();
-        config.setData();
+//        ConfigDB config = ConfigDB.getInstance();
+//        config.getData("Anselm");
+//        System.out.println(config.getUser().getUserName());
+////        config.getNameList();
+//        
+//        Platform.exit();
+      
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/MainView.fxml")); 
+        Parent root = fxmlLoader.load();
+
+        Scene scene = new Scene(root);
+        stage.setTitle("EazyFindings");
+        stage.setScene(scene);
         
         
+        MainViewController mainViewController = fxmlLoader.getController();
+        mainViewController.perpareUserNameCBox(null);
         
-		Parent root = FXMLLoader.load(getClass().getResource("/fxml/mainView/MainView.fxml"));
-		
-		Scene scene = new Scene(root);
-		
-		stage.setTitle("EazyFindings");
-		stage.setScene(scene);
-		stage.show();
+        stage.show();
 	
+        
     }
 
     

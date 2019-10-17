@@ -18,7 +18,8 @@ import java.util.List;
 public class TableData {
 
     
-    private Boolean store = false;
+   
+	private Boolean stored = false;
     private LinkedList<String> inputLine;
     private String catagory;
     private String catagoryEvidence;
@@ -29,6 +30,12 @@ public class TableData {
         this.inputLine = inputLine;
     }
 
+    
+    
+    
+    
+    
+    
     
     
     
@@ -48,19 +55,27 @@ public class TableData {
     }
     
     
-    
-    
-    
-    
-    
-    public Boolean getStore() {
-        return store;
+    public String getEntry(int i) {
+    	return this.inputLine.get(i);
     }
+    
+    
+    
+    
+    
+    
+    
+    
+    public Boolean isStored() {
+		return stored;
+	}
 
-    public void setStore(Boolean store) {
-        this.store = store;
-    }
 
+	public void setStored(Boolean store) {
+		this.stored = store;
+	}
+
+    
     public LinkedList<String> getInputLine() {
         return inputLine;
     }

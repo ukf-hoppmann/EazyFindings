@@ -5,32 +5,75 @@
  */
 package de.hoppmann.gui.controller.mainView;
 
-import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+
+import de.hoppmann.dataReadIn.OpenFile;
+import de.hoppmann.databases.configDB.ConfigDB;
+import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
+import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.application.Platform;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
-/**
+/**	
  * FXML Controller class
  *
  * @author hoppmann
+ * 
+ * 
+ * 
+ * 
  */
 public class MainViewController implements Initializable {
 
+	
     @FXML Button closeButton;
+    @FXML ComboBox<String> userCBox = new ComboBox<String>();
+    @FXML SettingMainViewController settingMainViewController;
+    
+    
+    
+    
+    
+    
+    @FXML
+    private void testButtonAction (ActionEvent event) {
+    	
+    	Alert alert = new Alert(AlertType.INFORMATION);
+    	alert.setHeaderText("Nothing to test!");
+    	alert.showAndWait();
+    	
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     
     
     
@@ -50,13 +93,18 @@ public class MainViewController implements Initializable {
             stage.setTitle("Settings");
             stage.setScene(new Scene(root));
             
-            SettingMainViewController settingController = fXMLLoader.getController();
+            settingMainViewController = fXMLLoader.getController();
+            settingMainViewController.inject(this);
+            settingMainViewController.init();
+            
             
             
             stage.showAndWait();
         } catch (IOException ex) {
             Logger.getLogger(MainViewController.class.getName()).log(Level.SEVERE, null, ex);
         }
+        
+        
         
         
         
@@ -82,14 +130,43 @@ public class MainViewController implements Initializable {
         
         FileChooser chooser = new FileChooser();
         chooser.setTitle("Choose file to open");
-        File file = chooser.showOpenDialog(new Stage());
+        
+        // open previous directory if available
+        String lastUsedDir = ConfigDB.getInstance().getUser().getLastUsedFile();
+        System.out.println();
+        
+
+        // choose last used directory
+        if (lastUsedDir != null ) {
+        	if (new File(lastUsedDir).exists()) {
+        		chooser.setInitialDirectory(new File(lastUsedDir));
+        	}
+        }
+        
+        
+        File fileIn = chooser.showOpenDialog(new Stage());
 	
 	
-	if (file != null) {
-	    
-	}
+        
+        // save in configDB
+		if (fileIn != null) {
+			
+			// remember folder
+			ConfigDB.getInstance().getUser().setLastUsedFile(fileIn.getAbsoluteFile().getParent());
+			ConfigDB.getInstance().saveFilePath();
+			
+			OpenFile open = new OpenFile(fileIn, new InputRepository());
+			
+			
+			
+			
+		}
         
     }
+    
+    
+    
+    
     
     
     
@@ -109,12 +186,37 @@ public class MainViewController implements Initializable {
     
     
     
+    
+    public void perpareUserNameCBox(String userName) {
+    	userCBox.getItems().setAll(ConfigDB.getInstance().getNameList());
+    	if (userName != null) {
+    		userCBox.getSelectionModel().select(userName);
+    	} else {
+    		userCBox.getSelectionModel().selectFirst();
+    	}
+    	
+    }
+    
+    
+    
+    
+    
+    
+    
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-	// TODO
+    	
+    	userCBox.valueProperty().addListener(new ChangeListener<String>() {
+    		@Override
+    		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+    			ConfigDB.getInstance().getData(newValue);
+    		}
+		});
+    
+    	
     }    
     
 }

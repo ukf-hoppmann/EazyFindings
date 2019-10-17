@@ -1,7 +1,7 @@
 de\hoppmann\gui\controller\settingsView\SettingMainViewController.class
-de\hoppmann\databases\configDB\ConfigDbData.class
 de\hoppmann\dataReadIn\openFile.class
 de\hoppmann\gui\controller\editorView\HtmlEditorViewController.class
+de\hoppmann\databases\configDB\User.class
 de\hoppmann\gui\modelsAndData\TableData.class
 de\hoppmann\gui\controller\mainView\DataTableTabViewController.class
 de\hoppmann\gui\controller\filterView\FilterMainViewController.class
