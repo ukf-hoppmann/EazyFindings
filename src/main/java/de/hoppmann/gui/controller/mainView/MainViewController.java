@@ -12,10 +12,12 @@ import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import de.hoppmann.dataReadIn.CreateTable;
 import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.databases.configDB.ConfigDB;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
+import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -25,10 +27,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.TableView;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
@@ -44,37 +46,11 @@ import javafx.stage.Stage;
 public class MainViewController implements Initializable {
 
 	
-    @FXML Button closeButton;
-    @FXML ComboBox<String> userCBox = new ComboBox<String>();
-    @FXML SettingMainViewController settingMainViewController;
-    
-    
-    
-    
-    
-    
-    @FXML
-    private void testButtonAction (ActionEvent event) {
-    	
-    	Alert alert = new Alert(AlertType.INFORMATION);
-    	alert.setHeaderText("Nothing to test!");
-    	alert.showAndWait();
-    	
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    @FXML private Button closeButton;
+    @FXML private ComboBox<String> userCBox = new ComboBox<String>();
+    @FXML private SettingMainViewController settingMainViewController;
+    @FXML private AnchorPane dataTableTabView;
+    @FXML private DataTableTabViewController dataTableTabViewController;
     
     
     
@@ -133,7 +109,6 @@ public class MainViewController implements Initializable {
         
         // open previous directory if available
         String lastUsedDir = ConfigDB.getInstance().getUser().getLastUsedFile();
-        System.out.println();
         
 
         // choose last used directory
@@ -155,13 +130,30 @@ public class MainViewController implements Initializable {
 			ConfigDB.getInstance().getUser().setLastUsedFile(fileIn.getAbsoluteFile().getParent());
 			ConfigDB.getInstance().saveFilePath();
 			
-			OpenFile open = new OpenFile(fileIn, new InputRepository());
+			InputRepository inputRepo = new InputRepository();
 			
+			new OpenFile(fileIn, inputRepo);
 			
-			
+			createTable(inputRepo, dataTableTabViewController.getInputTableView());
 			
 		}
         
+    }
+    
+    
+    
+    
+    
+    
+    
+    private void createTable(InputRepository inputRepo, TableView<TableData> inputTableView) {
+    
+    	if (inputRepo != null) {
+    		CreateTable createTable = new CreateTable(inputTableView);
+    		createTable.prepareTable();
+    		createTable.fillTable(inputRepo);
+    	}
+    	
     }
     
     

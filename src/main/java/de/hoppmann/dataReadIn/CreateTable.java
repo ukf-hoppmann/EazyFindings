@@ -8,16 +8,24 @@ package de.hoppmann.dataReadIn;
 
 import java.util.List;
 
+import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
+import javafx.collections.ObservableList;
+import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableColumn.CellDataFeatures;
+import javafx.scene.control.TablePosition;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.CheckBoxTableCell;
+import javafx.scene.input.Clipboard;
+import javafx.scene.input.ClipboardContent;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
 import javafx.util.Callback;
 
 /**
@@ -44,51 +52,67 @@ public class CreateTable {
 	
 	
 	public void prepareTable () {
-		
 		tableView.getColumns().clear();
 		tableView.getColumns().add(prepareStoreCol());
+		tableView.getColumns().add(preparePathoColumn());
+		
+		
+		
+		// make entries copyable
+		tableView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+        tableView.setEditable(true);
+		
+		
+        
+        final KeyCodeCombination keyCodeCopy = new KeyCodeCombination(KeyCode.C, KeyCodeCombination.CONTROL_ANY);
+        tableView.setOnKeyPressed(event -> {
+        	if (keyCodeCopy.match(event)) {
+        		copySelectionToClipboard(tableView);
+        	}
+        });
+        
+        
+        
 		
 		
 	}
 	
 	
 	
-	
-	
-	/////////////////////////////////////////////////////////////////
-	/*
-	 * 
-	 * TRY IF A COLUMN ENTRY IS NUMERIC IF SO CREATE COLUMN AS NUMERIC
-	 * IF NOT CREATE STRING COLUMN
-	 * 
-	 * ELSE 
-	 * 
-	 * IN SETTING COLUMN SELECTION PREPARE TO SELECT COLUMNS THAT SHOULD BE READ AS NUMERIC 
-	 * 
-	 * 
-	 */
-	////////////////////////////////////////////////////////////////
-	
-	
-	
-	
-	
-	private void fillHeader(List<String> header) {
+	private void copySelectionToClipboard (TableView<TableData> table) {
 		
-		// add header from imput file
-		for (int i = 0; i < header.size(); i++) {
+		
+		ObservableList<TablePosition> posList = table.getSelectionModel().getSelectedCells();
+		StringBuilder clipboardString = new StringBuilder();
+		int oldRow = -1;
+		
+		
+		for (TablePosition p : posList) {
+			int row = p.getRow();
+			int col = p.getRow();
+			
+			Object cell  = table.getColumns().get(col).getCellData(row);
 			
 			
-			final int finalIdx = i;
+			if (cell == null)
+				cell = "";
 			
-			// create table column and load header
-			TableColumn<TableData, String> column = new TableColumn<TableData, String>(header.get(i));
-			column.setPrefWidth(60);
-			column.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getEntry(finalIdx)));
 			
-			// add column to table
-			tableView.getColumns().add(column);
+			if (oldRow == row)
+				clipboardString.append('\t');
+			else if (oldRow != -1)
+				clipboardString.append('\n');
+			
+			clipboardString.append(cell);
+			
+			oldRow = row;
 		}
+		
+		
+		final ClipboardContent clipboardContent = new ClipboardContent();
+		clipboardContent.putString(clipboardString.toString());
+		Clipboard.getSystemClipboard().setContent(clipboardContent);
+		
 	}
 	
 	
@@ -98,6 +122,32 @@ public class CreateTable {
 	
 	
 	
+	
+	
+	
+	
+	
+	private TableColumn<TableData, String> preparePathoColumn () {
+		
+		
+		TableColumn<TableData,String> pathoCol = new TableColumn<TableData, String>("Patho");
+		
+		
+		
+		
+		return pathoCol;
+		
+		
+		
+		
+		
+	}
+	
+	
+	
+	
+	
+
 	
 	
 	
@@ -148,5 +198,59 @@ public class CreateTable {
 
     
 
+	
+	
+	
+	public void fillTable (InputRepository inputRepo) {
+		fillHeader(inputRepo.getHeader());
+		fillLines(inputRepo.getRowData());
+	}
+	
+	
+	
+	
+	
+	
+	
+	private void fillHeader(List<String> header) {
+		
+		// add header from imput file
+		for (int i = 0; i < header.size(); i++) {
+			
+			
+			final int finalIdx = i;
+			
+			// create table column and load header
+			TableColumn<TableData, String> column = new TableColumn<TableData, String>(header.get(i));
+			column.setPrefWidth(60);
+			column.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getEntry(finalIdx)));
+			
+			// add column to table
+			tableView.getColumns().add(column);
+		}
+	}
+	
+	
+	
+	
+	
+	
+	private void fillLines (List<TableData> lines) {
+		
+		tableView.getItems().clear();
+		lines.forEach(curLine -> {
+			tableView.getItems().add(curLine);
+		});
+		
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
 
 }

@@ -78,7 +78,7 @@ public class ConfigDB {
 	
 	
 	
-	public void removeUser(int id) {
+	public void removeUser(long id) {
 		
 		SessionFactory sf = configuration.buildSessionFactory(registry);
 		Session session = sf.openSession();

@@ -7,6 +7,8 @@ package de.hoppmann.gui.controller.mainView;
 
 import de.hoppmann.gui.controller.browseView.BrowseViewController;
 import de.hoppmann.gui.controller.filterView.FilterMainViewController;
+import de.hoppmann.gui.modelsAndData.TableData;
+
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -19,6 +21,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 
 /**
@@ -28,7 +31,7 @@ import javafx.stage.Stage;
  */
 public class DataTableTabViewController implements Initializable {
     
-    
+	@FXML private TableView<TableData> inputTableView = new TableView<TableData>();
     
     
     
@@ -146,11 +149,26 @@ public class DataTableTabViewController implements Initializable {
         public boolean isStore() {
             return store;
         }
-        
-        
-        
-        
     }
+
+
+
+
+
+
+
+
+	public TableView<TableData> getInputTableView() {
+		return inputTableView;
+	}
+
+	public void setInputTableView(TableView<TableData> inputTableView) {
+		this.inputTableView = inputTableView;
+	}
+    
+    
+    
+    
     
     
     
