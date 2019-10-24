@@ -14,7 +14,7 @@ import java.util.logging.Logger;
 
 import de.hoppmann.dataReadIn.CreateTable;
 import de.hoppmann.dataReadIn.OpenFile;
-import de.hoppmann.databases.configDB.ConfigDB;
+import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
@@ -52,6 +52,7 @@ public class MainViewController implements Initializable {
     @FXML private AnchorPane dataTableTabView;
     @FXML private DataTableTabViewController dataTableTabViewController;
     
+    private InputRepository inputRepo = new InputRepository();
     
     
     
@@ -71,7 +72,7 @@ public class MainViewController implements Initializable {
             
             settingMainViewController = fXMLLoader.getController();
             settingMainViewController.inject(this);
-            settingMainViewController.init();
+            settingMainViewController.init(inputRepo);
             
             
             
@@ -130,7 +131,7 @@ public class MainViewController implements Initializable {
 			ConfigDB.getInstance().getUser().setLastUsedFile(fileIn.getAbsoluteFile().getParent());
 			ConfigDB.getInstance().saveFilePath();
 			
-			InputRepository inputRepo = new InputRepository();
+			inputRepo = new InputRepository();
 			
 			new OpenFile(fileIn, inputRepo);
 			
@@ -195,11 +196,32 @@ public class MainViewController implements Initializable {
     
     
     
+    
+    
+    
+    public InputRepository getInputRepo() {
+		return inputRepo;
+	}    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+    	
+    	dataTableTabViewController.inject(this);
+    	
+    	
     	
     	userCBox.valueProperty().addListener(new ChangeListener<String>() {
     		@Override
@@ -209,6 +231,16 @@ public class MainViewController implements Initializable {
 		});
     
     	
-    }    
+    }
+
+
+
+
+
+
+
+
+
+	
     
 }

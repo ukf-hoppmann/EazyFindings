@@ -5,12 +5,13 @@
  */
 package de.hoppmann.gui.controller.mainView;
 
-import de.hoppmann.gui.controller.editorView.HtmlEditorViewController;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+
+import de.hoppmann.gui.controller.editorView.HtmlEditorViewController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -27,7 +28,7 @@ import javafx.stage.Stage;
 public class PanelTabViewController implements Initializable {
 
     
-    
+	
     
     
     

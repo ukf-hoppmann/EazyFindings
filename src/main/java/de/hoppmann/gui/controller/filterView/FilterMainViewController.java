@@ -7,6 +7,9 @@ package de.hoppmann.gui.controller.filterView;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+
+import de.hoppmann.filter.ApplyFilter;
+import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -20,8 +23,13 @@ import javafx.stage.Stage;
  */
 public class FilterMainViewController implements Initializable {
 
-    @FXML Button closeButton;
+    @FXML private Button okButton;
+    @FXML private BasicFilterTabViewController basicFilterTabViewController;
     
+    
+    
+    private InputRepository inputRepo;
+    private InputRepository filterdRepo;
     
     
     
@@ -35,17 +43,38 @@ public class FilterMainViewController implements Initializable {
     
     @FXML
     private void okButtonAction (ActionEvent event) {
-        closeButtonAction(new ActionEvent());
+        
+    	new ApplyFilter().filter(this, inputRepo);
+    	
+    	Stage stage = (Stage) okButton.getScene().getWindow();
+    	stage.close();
+        
+        
     }
     
     
-    @FXML
-    private void closeButtonAction (ActionEvent event) {
-        Stage stage = (Stage) closeButton.getScene().getWindow();
-        stage.close();
+    
+    
+    
+    
+    
+    @FXML 
+    private void clearButtonAction (ActionEvent event) {
+    	
+    	System.out.println("TODO");
+    	
     }
     
     
+    
+    
+    
+    
+    
+    
+    public void init(InputRepository inputRepo) {
+    	this.inputRepo = inputRepo;
+    }
     
     
     
@@ -57,7 +86,20 @@ public class FilterMainViewController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
+    	
+    }
+
+
+    
+    
+    
+    
+    
+	/**
+	 * @return the filterdRepo
+	 */
+	public InputRepository getFilterdRepo() {
+		return filterdRepo;
+	}    
     
 }

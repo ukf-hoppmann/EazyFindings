@@ -19,7 +19,7 @@ public class TableData {
 
     
    
-	private Boolean stored = false;
+	private Boolean isSelected = false;
     private LinkedList<String> inputLine;
     private String catagory;
     private String catagoryEvidence;
@@ -66,13 +66,13 @@ public class TableData {
     
     
     
-    public Boolean isStored() {
-		return stored;
+    public Boolean isSelected() {
+		return isSelected;
 	}
 
 
-	public void setStored(Boolean store) {
-		this.stored = store;
+	public void setSelected(Boolean isSelected) {
+		this.isSelected = isSelected;
 	}
 
     

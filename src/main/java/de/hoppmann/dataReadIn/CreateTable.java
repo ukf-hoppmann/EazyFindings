@@ -163,13 +163,13 @@ public class CreateTable {
 			@Override
 			public ObservableValue<Boolean> call(CellDataFeatures<TableData, Boolean> param) {
 				TableData tableData = param.getValue();
-				SimpleBooleanProperty boolProp = new SimpleBooleanProperty(tableData.isStored());
+				SimpleBooleanProperty boolProp = new SimpleBooleanProperty(tableData.isSelected());
 				
 				// add listener to check if box is marked
 				boolProp.addListener(new ChangeListener<Boolean>() {
 					@Override
 					public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-						tableData.setStored(newValue);
+						tableData.setSelected(newValue);
 					}
 				});
 				

@@ -16,7 +16,7 @@
           </Tab>
           <Tab text="Columns">
                <content>
-                  <fx:include source="ColumnSelectionView.fxml" />
+                  <fx:include fx:id="columnSelectionView" source="ColumnSelectionView.fxml" />
                </content>
           </Tab>
         </tabs>

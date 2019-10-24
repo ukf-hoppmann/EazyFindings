@@ -11,8 +11,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ResourceBundle;
 
-import de.hoppmann.databases.configDB.ConfigDB;
-import de.hoppmann.databases.configDB.User;
+import de.hoppmann.databases.configDB.config.ConfigDB;
+import de.hoppmann.databases.configDB.config.User;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;

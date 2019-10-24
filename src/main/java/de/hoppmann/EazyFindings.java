@@ -12,7 +12,6 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-import de.hoppmann.databases.configDB.ConfigDB;
 import de.hoppmann.gui.controller.mainView.MainViewController;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -70,10 +69,9 @@ public class EazyFindings extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 	
-//        ConfigDB config = ConfigDB.getInstance();
-//        config.getData("Anselm");
-//        System.out.println(config.getUser().getUserName());
-////        config.getNameList();
+//    	PanelDB panelDB = new PanelDB();
+////    	panelDB.saveDisease();
+//    	panelDB.getData();
 //        
 //        Platform.exit();
       

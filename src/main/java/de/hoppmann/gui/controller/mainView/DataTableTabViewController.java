@@ -5,15 +5,14 @@
  */
 package de.hoppmann.gui.controller.mainView;
 
-import de.hoppmann.gui.controller.browseView.BrowseViewController;
-import de.hoppmann.gui.controller.filterView.FilterMainViewController;
-import de.hoppmann.gui.modelsAndData.TableData;
-
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+
+import de.hoppmann.gui.controller.filterView.FilterMainViewController;
+import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -32,6 +31,7 @@ import javafx.stage.Stage;
 public class DataTableTabViewController implements Initializable {
     
 	@FXML private TableView<TableData> inputTableView = new TableView<TableData>();
+	private MainViewController mainViewController;
     
     
     
@@ -84,6 +84,7 @@ public class DataTableTabViewController implements Initializable {
             stage.setScene(new Scene(root));
             
             FilterMainViewController filterMainViewController = fXMLLoader.getController();
+            filterMainViewController.init(mainViewController.getInputRepo());
             
             stage.showAndWait();
         } catch (IOException ex) {
@@ -112,7 +113,7 @@ public class DataTableTabViewController implements Initializable {
             stage.setTitle("Open genen in browser");
             stage.setScene(new Scene(root));
             
-            BrowseViewController browseViewController = fXMLLoader.getController();
+//            BrowseViewController browseViewController = fXMLLoader.getController();
             
             stage.showAndWait();
             
@@ -120,6 +121,27 @@ public class DataTableTabViewController implements Initializable {
             Logger.getLogger(DataTableTabViewController.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    public void inject (MainViewController mainViewController) {
+    	this.mainViewController = mainViewController;
+    }
+    
+    
+    
+    
+    
+    
+    
+    
     
     
     
@@ -142,21 +164,6 @@ public class DataTableTabViewController implements Initializable {
     
     
     
-    private class dataClass  {
-        
-        boolean store = true;
-
-        public boolean isStore() {
-            return store;
-        }
-    }
-
-
-
-
-
-
-
 
 	public TableView<TableData> getInputTableView() {
 		return inputTableView;

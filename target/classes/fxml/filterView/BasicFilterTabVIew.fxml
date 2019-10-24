@@ -9,52 +9,47 @@
 
 <AnchorPane id="AnchorPane" prefHeight="244.0" prefWidth="406.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.filterView.BasicFilterTabViewController">
    <children>
-      <CheckBox layoutX="29.0" layoutY="47.0" mnemonicParsing="false" prefHeight="25.0" text="Dominant" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="40.0" />
+      <CheckBox fx:id="domCheckBox" layoutX="29.0" layoutY="47.0" mnemonicParsing="false" prefHeight="25.0" text="Dominant" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="40.0" />
       <Label layoutX="29.0" layoutY="14.0" prefHeight="25.0" prefWidth="90.0" text="MOI settings" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0">
          <font>
             <Font name="Arial Bold" size="12.0" />
          </font>
       </Label>
-      <CheckBox layoutX="40.0" layoutY="102.0" mnemonicParsing="false" prefHeight="25.0" text="Recessive" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="70.0" />
-      <CheckBox layoutX="40.0" layoutY="154.0" mnemonicParsing="false" prefHeight="25.0" text="Comp Het" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="100.0" />
+      <CheckBox fx:id="recCheckBox" layoutX="40.0" layoutY="102.0" mnemonicParsing="false" prefHeight="25.0" text="Recessive" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="70.0" />
+      <CheckBox fx:id="compHetCheckBox" layoutX="40.0" layoutY="154.0" mnemonicParsing="false" prefHeight="25.0" text="Comp Het" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="100.0" />
       <Label layoutX="120.0" layoutY="10.0" prefHeight="25.0" prefWidth="90.0" text="Impact" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="10.0">
          <font>
             <Font name="Arial Bold" size="12.0" />
          </font>
       </Label>
-      <CheckBox layoutX="120.0" layoutY="40.0" mnemonicParsing="false" prefHeight="25.0" text="High" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="40.0" />
-      <CheckBox layoutX="120.0" layoutY="70.0" mnemonicParsing="false" prefHeight="25.0" text="Medium" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="70.0" />
+      <CheckBox fx:id="highCheckBox" layoutX="120.0" layoutY="40.0" mnemonicParsing="false" prefHeight="25.0" text="High" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="40.0" />
+      <CheckBox fx:id="medCheckBox" layoutX="120.0" layoutY="70.0" mnemonicParsing="false" prefHeight="25.0" text="Medium" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="70.0" />
       <Label layoutX="110.0" layoutY="100.0" prefHeight="25.0" prefWidth="31.0" text="MAF" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="100.0">
          <font>
             <Font name="Arial Bold" size="12.0" />
          </font>
       </Label>
-      <TextField layoutX="110.0" layoutY="128.0" prefHeight="25.0" prefWidth="31.0" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="120.0" />
-      <ComboBox layoutX="20.0" layoutY="164.0" prefWidth="150.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="170.0" />
-      <Label layoutX="13.0" layoutY="128.0" prefHeight="25.0" prefWidth="90.0" text="Disease" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="140.0">
+      <TextField fx:id="mafField" layoutX="110.0" layoutY="128.0" prefHeight="25.0" prefWidth="31.0" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="120.0" />
+      <ComboBox fx:id="diseaseCBox" layoutX="20.0" layoutY="164.0" prefWidth="150.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="170.0" />
+      <Label layoutX="13.0" layoutY="128.0" prefHeight="25.0" prefWidth="90.0" text="Disease" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="150.0">
          <font>
             <Font name="Arial Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox layoutX="266.0" layoutY="40.0" prefWidth="150.0" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="40.0" />
-      <ComboBox layoutX="260.0" layoutY="75.0" prefWidth="150.0" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="70.0" />
-      <CheckBox layoutX="250.0" layoutY="10.0" mnemonicParsing="false" prefHeight="25.0" text="Trio" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="10.0">
-         <font>
-            <Font name="System Bold" size="12.0" />
-         </font>
-      </CheckBox>
-      <Label layoutX="196.0" layoutY="140.0" prefHeight="25.0" prefWidth="90.0" text="Panel" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="140.0">
+      <ComboBox fx:id="indexCBox" layoutX="266.0" layoutY="40.0" prefWidth="150.0" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="40.0" />
+      <ComboBox fx:id="paternalCBox" layoutX="260.0" layoutY="75.0" prefWidth="150.0" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="70.0" />
+      <Label layoutX="196.0" layoutY="140.0" prefHeight="25.0" prefWidth="90.0" text="Panel" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="150.0">
          <font>
             <Font name="Arial Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox layoutX="207.0" layoutY="170.0" prefWidth="150.0" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="170.0" />
-      <Label layoutX="260.0" layoutY="10.0" prefHeight="25.0" prefWidth="75.0" text="Pat IDs" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="10.0">
+      <ComboBox fx:id="panelCBox" layoutX="207.0" layoutY="170.0" prefWidth="150.0" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="170.0" />
+      <Label layoutX="260.0" layoutY="10.0" prefHeight="25.0" prefWidth="44.0" text="Pat IDs" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="10.0">
          <font>
             <Font name="Arial Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox layoutX="260.0" layoutY="113.0" prefWidth="150.0" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="100.0" />
+      <ComboBox fx:id="maternalCBox" layoutX="260.0" layoutY="113.0" prefWidth="150.0" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="100.0" />
       <Label layoutX="228.0" layoutY="40.0" prefHeight="25.0" prefWidth="50.0" text="Index" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="40.0">
          <font>
             <Font name="Arial Bold" size="12.0" />
@@ -70,18 +65,23 @@
             <Font name="Arial Bold" size="12.0" />
          </font>
       </Label>
-      <CheckBox layoutX="293.0" layoutY="10.0" mnemonicParsing="false" prefHeight="25.0" text="DeNovo">
+      <CheckBox fx:id="deNovoCheckBox" layoutX="293.0" layoutY="10.0" mnemonicParsing="false" prefHeight="25.0" text="DeNovo" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="10.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </CheckBox>
-      <CheckBox layoutX="191.0" layoutY="124.0" mnemonicParsing="false" text="from Pat" />
-      <CheckBox layoutX="273.0" layoutY="124.0" mnemonicParsing="false" text="from Mat" />
-      <Label layoutX="14.0" layoutY="204.0" prefHeight="25.0" prefWidth="35.0" text="Gene" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="200.0">
+      <CheckBox fx:id="paternalInheritancePatternCheckBox" layoutX="191.0" layoutY="124.0" mnemonicParsing="false" text="Paternal inher" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="130.0" />
+      <CheckBox fx:id="maternalInheritancePatternCheckBox" layoutX="296.0" layoutY="130.0" mnemonicParsing="false" text="Maternal inher" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="130.0" />
+      <Label layoutX="14.0" layoutY="204.0" prefHeight="25.0" prefWidth="35.0" text="Gene" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="205.0">
          <font>
             <Font name="Arial Bold" size="12.0" />
          </font>
       </Label>
-      <TextField layoutX="55.0" layoutY="202.0" prefHeight="25.0" prefWidth="110.0" AnchorPane.leftAnchor="55.0" AnchorPane.topAnchor="205.0" />
+      <TextField fx:id="geneTextField" layoutX="55.0" layoutY="202.0" prefHeight="25.0" prefWidth="110.0" AnchorPane.leftAnchor="55.0" AnchorPane.topAnchor="205.0" />
+      <CheckBox fx:id="trioCheckBox" layoutX="244.0" layoutY="14.0" mnemonicParsing="false" prefHeight="25.0" text="Trio" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="10.0">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </CheckBox>
    </children>
 </AnchorPane>

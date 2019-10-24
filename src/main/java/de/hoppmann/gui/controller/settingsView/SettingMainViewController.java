@@ -11,8 +11,9 @@ import java.util.ResourceBundle;
 
 import org.hibernate.exception.ConstraintViolationException;
 
-import de.hoppmann.databases.configDB.ConfigDB;
+import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.gui.controller.mainView.MainViewController;
+import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -29,10 +30,11 @@ import javafx.stage.Stage;
  */
 public class SettingMainViewController implements Initializable {
 
-	@FXML ConfigViewController configViewController;
-	@FXML MainViewController mainViewController;
-    @FXML Button cancelButton;
-    @FXML ComboBox<String> userNameCBox = new ComboBox<>();
+	@FXML private ConfigViewController configViewController;
+	@FXML private ColumnSelectionViewController columnSelectionViewController;
+	@FXML private MainViewController mainViewController;
+    @FXML private Button cancelButton;
+    @FXML private ComboBox<String> userNameCBox = new ComboBox<>();
    
     
     
@@ -49,8 +51,10 @@ public class SettingMainViewController implements Initializable {
     
     @FXML
     private void okButtonAction (ActionEvent event){
-        cancelButtonAction(new ActionEvent());
+    	configViewController.storeSettings();
+    	columnSelectionViewController.storeSettings();
         mainViewController.perpareUserNameCBox(ConfigDB.getInstance().getUser().getUserName());
+        cancelButtonAction(new ActionEvent());
     }
     
     
@@ -82,6 +86,7 @@ public class SettingMainViewController implements Initializable {
     	try {
 		
     		configViewController.storeSettings();
+    		columnSelectionViewController.storeSettings();
         	ConfigDB.getInstance().saveData();
         	configViewController.updateNameList();
         	mainViewController.perpareUserNameCBox(ConfigDB.getInstance().getUser().getUserName());
@@ -107,8 +112,9 @@ public class SettingMainViewController implements Initializable {
     
     
     
-    public void init() {
+    public void init(InputRepository inputRepo) {
     	configViewController.init();
+    	columnSelectionViewController.init(inputRepo);
     	
     }
     
