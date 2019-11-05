@@ -153,6 +153,9 @@
             <scope>test</scope>
         </dependency>
  
+ 
+ 
+ 
         <!-- Hibernate Core -->
         <!-- https://mvnrepository.com/artifact/org.hibernate/hibernate-core -->
         <dependency>
@@ -164,6 +167,17 @@
 
 
 		<!-- MySQL connection -->
+         
+         
+         <!-- https://mvnrepository.com/artifact/mysql/mysql-connector-java -->
+<!-- 		<dependency> -->
+<!-- 		    <groupId>mysql</groupId> -->
+<!-- 		    <artifactId>mysql-connector-java</artifactId> -->
+<!-- 		    <version>8.0.18</version> -->
+<!-- 		</dependency> -->
+         
+         
+
          
 <!--        <dependency> -->
 <!--             <groupId>mysql</groupId> -->
@@ -188,20 +202,41 @@
         </dependency>
         
         
+        
                         
         <!-- SQLite dialect -->
-        <dependency>
-            <groupId>com.enigmabridge</groupId>
-            <artifactId>hibernate4-sqlite-dialect</artifactId>
-            <version>0.1.2</version>
-        </dependency>
+<!--         <dependency> -->
+<!--             <groupId>com.enigmabridge</groupId> -->
+<!--             <artifactId>hibernate4-sqlite-dialect</artifactId> -->
+<!--             <version>0.1.2</version> -->
+<!--         </dependency> -->
  
+ 
+		 <!-- https://mvnrepository.com/artifact/com.github.gwenn/sqlite-dialect -->
+		<dependency>
+		    <groupId>com.github.gwenn</groupId>
+		    <artifactId>sqlite-dialect</artifactId>
+		    <version>0.1.0</version>
+		</dependency>
 
-        <dependency>
-            <groupId>com.github.gwenn</groupId>
-            <artifactId>sqlite-dialect</artifactId>
-            <version>master</version>
-        </dependency>
+<!--         <dependency> -->
+<!--             <groupId>com.github.gwenn</groupId> -->
+<!--             <artifactId>sqlite-dialect</artifactId> -->
+<!--             <version>master</version> -->
+<!--         </dependency> -->
+        
+        
+        <!-- https://mvnrepository.com/artifact/com.zsoltfabok/sqlite-dialect -->
+<!-- 		<dependency> -->
+<!-- 		    <groupId>com.zsoltfabok</groupId> -->
+<!-- 		    <artifactId>sqlite-dialect</artifactId> -->
+<!-- 		    <version>1.0</version> -->
+<!-- 		</dependency> -->
+        
+        
+        
+        
+        
 
 
         <!-- https://mvnrepository.com/artifact/org.controlsfx/controlsfx (autocomplete in comboboxes) -->

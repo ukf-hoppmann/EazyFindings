@@ -50,9 +50,30 @@ public class BasicFilterTabViewController implements Initializable {
 	@FXML private TextField geneTextField;
 	 
 	
-	private FilterSettings filterSettings = FilterSettings.getInstance();
+	private FilterSettings settings = FilterSettings.getInstance();
 	
 	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	protected void init() {
+		
+		
+		
+		
+		
+	}
 	
 	
 	
@@ -70,11 +91,11 @@ public class BasicFilterTabViewController implements Initializable {
     	//////// prepare event listener for all control panels ////////
     	
     	// Dominant filter
-    	domCheckBox.setSelected(filterSettings.isDominant());
+    	domCheckBox.setSelected(settings.isDominant());
     	domCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			filterSettings.setDominant(newValue);
+    			settings.setDominant(newValue);
     		}
 		});
     	
@@ -82,11 +103,11 @@ public class BasicFilterTabViewController implements Initializable {
     	
     	
     	// Recessive filter
-    	recCheckBox.setSelected(filterSettings.isRecessive());
+    	recCheckBox.setSelected(settings.isRecessive());
     	recCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			filterSettings.setRecessive(newValue);
+    			settings.setRecessive(newValue);
     		}
 		});
     	
@@ -97,7 +118,7 @@ public class BasicFilterTabViewController implements Initializable {
     	compHetCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			filterSettings.setCompHet(newValue);
+    			settings.setCompHet(newValue);
     		}
 		});
     	
@@ -108,7 +129,7 @@ public class BasicFilterTabViewController implements Initializable {
     	trioCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			filterSettings.setTrio(newValue);
+    			settings.setTrio(newValue);
     		}
 		});
     
@@ -119,7 +140,7 @@ public class BasicFilterTabViewController implements Initializable {
     	deNovoCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			filterSettings.setDeNovo(newValue);
+    			settings.setDeNovo(newValue);
     		}
 		});
     	
@@ -130,7 +151,7 @@ public class BasicFilterTabViewController implements Initializable {
     	paternalInheritancePatternCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			filterSettings.setPaternalInheritance(newValue);
+    			settings.setPaternalInheritance(newValue);
     		}
 		});
     	
@@ -141,7 +162,7 @@ public class BasicFilterTabViewController implements Initializable {
     	maternalInheritancePatternCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			filterSettings.setMaternalInheritance(newValue);
+    			settings.setMaternalInheritance(newValue);
     		}
 		});
     	
@@ -152,7 +173,7 @@ public class BasicFilterTabViewController implements Initializable {
     	indexCBox.valueProperty().addListener(new ChangeListener<String>() {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			filterSettings.setIndexIdCol(newValue);
+    			settings.setIndexIdCol(newValue);
     		}
 		});
 
@@ -163,7 +184,7 @@ public class BasicFilterTabViewController implements Initializable {
     	paternalCBox.valueProperty().addListener(new ChangeListener<String>() {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			filterSettings.setPaternalIdCol(newValue);
+    			settings.setPaternalIdCol(newValue);
     		}
 		});
     	
@@ -174,7 +195,7 @@ public class BasicFilterTabViewController implements Initializable {
     	maternalCBox.valueProperty().addListener(new ChangeListener<String>() {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			filterSettings.setMaternalIdCol(newValue);
+    			settings.setMaternalIdCol(newValue);
     		}
 		});
     	
@@ -185,7 +206,7 @@ public class BasicFilterTabViewController implements Initializable {
     	diseaseCBox.valueProperty().addListener(new ChangeListener<String>() {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			filterSettings.setDisease(newValue);
+    			settings.setDisease(newValue);
     		}
 		});
     	
@@ -195,7 +216,7 @@ public class BasicFilterTabViewController implements Initializable {
     	panelCBox.valueProperty().addListener(new ChangeListener<String>() {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			filterSettings.setPanel(newValue);
+    			settings.setPanel(newValue);
     		}
 		});
     	
@@ -206,7 +227,7 @@ public class BasicFilterTabViewController implements Initializable {
     	mafField.textProperty().addListener(new ChangeListener<String>() {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			filterSettings.setMafThreshold(newValue);
+    			settings.setMafThreshold(newValue);
     		}
 		});
     	

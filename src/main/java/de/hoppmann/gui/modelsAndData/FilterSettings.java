@@ -52,6 +52,13 @@ public class FilterSettings {
 
 
 
+	
+	
+	
+	
+	
+	
+	
 
 	/**
 	 * @return the dominant

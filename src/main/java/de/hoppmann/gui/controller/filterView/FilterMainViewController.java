@@ -9,6 +9,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import de.hoppmann.filter.ApplyFilter;
+import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -44,7 +45,7 @@ public class FilterMainViewController implements Initializable {
     @FXML
     private void okButtonAction (ActionEvent event) {
         
-    	new ApplyFilter().filter(this, inputRepo);
+    	new ApplyFilter().filter(inputRepo);
     	
     	Stage stage = (Stage) okButton.getScene().getWindow();
     	stage.close();
@@ -72,8 +73,10 @@ public class FilterMainViewController implements Initializable {
     
     
     
+    
     public void init(InputRepository inputRepo) {
     	this.inputRepo = inputRepo;
+    	basicFilterTabViewController.init();
     }
     
     

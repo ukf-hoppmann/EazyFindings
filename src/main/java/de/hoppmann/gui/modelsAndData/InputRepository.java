@@ -4,7 +4,10 @@
 package de.hoppmann.gui.modelsAndData;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author hoppmann
@@ -15,13 +18,23 @@ public class InputRepository {
 	
 	
 	
-	private List<String> header = new ArrayList<String>();
+	private List<String> header = new LinkedList<String>();
 	private List<TableData> rowData = new ArrayList<TableData>();
+	private Map<String, Integer> headerMap = new HashMap<String, Integer>();
 	
 	
 	
 	
-	
+	private void createHeaderMap () {
+		if (header != null && header.size() > 0) {
+			
+			for (int i = 0; i < header.size(); i++) {
+
+				headerMap.put(header.get(i), i);
+				
+			}
+		}
+	}
 	
 	
 	
@@ -29,15 +42,24 @@ public class InputRepository {
 	public List<String> getHeader() {
 		return header;
 	}
+	
 	public void setHeader(List<String> header) {
 		this.header = header;
 	}
+	
 	public List<TableData> getRowData() {
 		return rowData;
 	}
+
 	public void setRowData(List<TableData> rowData) {
 		this.rowData = rowData;
 	}
+
+	public Map<String, Integer> getHeaderMap() {
+		createHeaderMap();
+		return headerMap;
+	}
+
 	
 	
 	
