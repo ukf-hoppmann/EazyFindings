@@ -6,10 +6,11 @@
 package de.hoppmann.gui.controller.settingsView;
 
 import java.net.URL;
-import java.util.Arrays;
-import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
 import java.util.ResourceBundle;
+import java.util.TreeMap;
 
 import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.databases.configDB.config.User;
@@ -33,7 +34,7 @@ public class ConfigViewController implements Initializable {
 	@FXML private ComboBox<String> delimiterCBox;
 
 	// delimiter choices
-	List<String> delimChoices = new LinkedList<String>(Arrays.asList("Tab", "Comma", "Space", "Semicolon", "Colon"));
+	private Map<String, String> delimChoices = new TreeMap<String, String>();
 	
 	
 	
@@ -94,17 +95,19 @@ public class ConfigViewController implements Initializable {
 		
 		
 		user.setZygocityPrefix(zygotPrefixField.getText());
-		user.setInputFileDelimiter(delimiterCBox.getValue());
 		user.setUserName(userNameCBox.getValue());
 		
+		// check delimiter choice
+		if (delimChoices.containsKey(delimiterCBox.getValue())) {
+			user.setInputFileDelimiter(delimChoices.get(delimiterCBox.getValue()));
+		} else {
+			user.setInputFileDelimiter(delimiterCBox.getValue());
+		}
 	}
 	
 	
 	
 
-	
-	
-	
 	
 	
 	
@@ -120,9 +123,19 @@ public class ConfigViewController implements Initializable {
 			zygotPrefixField.setText(user.getZygocityPrefix());
 
 			delimiterCBox.getItems().clear();
-			delimiterCBox.getItems().addAll(delimChoices);
-			delimiterCBox.getSelectionModel().select(user.getInputFileDelimiter());
+			delimiterCBox.getItems().addAll(delimChoices.keySet());
 
+			if (user.getInputFileDelimiter() != null) {
+
+				// check the values for corresponding keys and if available set as chosen
+				for (Entry<String, String> entry : delimChoices.entrySet()) {
+					if (entry.getValue().equals(user.getInputFileDelimiter())) {
+						delimiterCBox.getSelectionModel().select(entry.getKey());
+					}
+				}
+			} else {
+				delimiterCBox.getSelectionModel().select(null);;
+			}
 		}
 	}
 	
@@ -238,8 +251,17 @@ public class ConfigViewController implements Initializable {
 	@Override
 	public void initialize(URL url, ResourceBundle rb) {
 
-//		zygotPrefix.setText("gt_types.");
-
+		
+		// prepare map with default deliminators
+		delimChoices.put("Tab", "\t");
+		delimChoices.put("Comma", ",");
+		delimChoices.put("Space", " ");
+		delimChoices.put("Semicolon", ";");
+		delimChoices.put("Colon", ":");
+		
+				
+				
+		
 		userNameCBox.valueProperty().addListener(new ChangeListener<String>() {
                     @Override
                     public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
@@ -253,7 +275,6 @@ public class ConfigViewController implements Initializable {
 		
 		
 		delimiterCBox.setEditable(true);
-		
 	}
 	
 	

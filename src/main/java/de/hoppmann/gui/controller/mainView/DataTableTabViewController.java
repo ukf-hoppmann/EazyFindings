@@ -11,7 +11,9 @@ import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import de.hoppmann.dataReadIn.CreateTable;
 import de.hoppmann.gui.controller.filterView.FilterMainViewController;
+import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -52,10 +54,10 @@ public class DataTableTabViewController implements Initializable {
                 + "-> Pred15Dec by min 2 total Predictions\n"
                 + "-> ACMG (When annotated externally)";
         
+        
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Information about classification");
         alert.setContentText(text);
-        
         alert.showAndWait();
         
     }
@@ -84,9 +86,9 @@ public class DataTableTabViewController implements Initializable {
             stage.setScene(new Scene(root));
             
             FilterMainViewController filterMainViewController = fXMLLoader.getController();
-            filterMainViewController.init(mainViewController.getInputRepo());
+            filterMainViewController.init(mainViewController.getInputRepo(), this);
             
-            stage.showAndWait();
+            stage.show();
         } catch (IOException ex) {
             Logger.getLogger(DataTableTabViewController.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -127,6 +129,14 @@ public class DataTableTabViewController implements Initializable {
     
     
     
+    
+    
+    public void refreshTable (InputRepository inputRepo) {
+    	if (inputRepo != null) {
+    		CreateTable createTable = new CreateTable(inputTableView, inputRepo);
+    		createTable.fillInputTable();
+    	}
+    }
     
     
     

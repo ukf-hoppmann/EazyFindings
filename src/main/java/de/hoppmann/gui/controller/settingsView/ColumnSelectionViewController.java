@@ -10,8 +10,6 @@ import java.util.ResourceBundle;
 
 import org.controlsfx.control.textfield.TextFields;
 
-import com.sun.javafx.scene.control.behavior.TextBinding;
-
 import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.databases.configDB.config.User;
 import de.hoppmann.gui.modelsAndData.InputRepository;
@@ -119,8 +117,11 @@ public class ColumnSelectionViewController implements Initializable {
 	
 	public void init (InputRepository inputRepo) {
 		
-		ObservableList<String> header = FXCollections.observableArrayList(inputRepo.getHeader());
+		ObservableList<String> header = FXCollections.observableArrayList();
+		if (inputRepo != null) {header = FXCollections.observableArrayList(inputRepo.getHeader());}
 		User user = ConfigDB.getInstance().getUser();
+		
+		
 		
 		
 		

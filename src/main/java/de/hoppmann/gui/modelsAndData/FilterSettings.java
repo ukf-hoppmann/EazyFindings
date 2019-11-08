@@ -5,6 +5,9 @@ package de.hoppmann.gui.modelsAndData;
 
 import java.util.List;
 
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+
 /**
  * @author hoppmann
  *
@@ -12,7 +15,10 @@ import java.util.List;
 public class FilterSettings {
 
 	
+	private static FilterSettings instance;
 	
+	
+	// basic filter class
 	private boolean dominant = false;
 	private boolean recessive = false;
 	private boolean compHet = false;
@@ -32,12 +38,33 @@ public class FilterSettings {
 	private String disease;
 	private String panel;
 	
-	private String mafThreshold;
+	private Double mafThreshold;
 	private List<String> lookUpGenes;
 	
 	
 	
-	private static FilterSettings instance;
+	// custom filter class
+	private String customCol1;
+	private String customCol2;
+	private String customCol3;
+	private String customCol4;
+	
+	private String filterType1;
+	private String filterType2;
+	private String filterType3;
+	private String filterType4;
+	
+	private String filterValue1;
+	private String filterValue2;
+	private String filterValue3;
+	private String filterValue4;
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	
@@ -339,11 +366,24 @@ public class FilterSettings {
 
 
 
+	/**
+	 * @return the mafThreshold
+	 */
+	public String getMafThresholdAsString() {
+		
+		if (mafThreshold != null) {
+			return String.valueOf(mafThreshold);
+		} else {
+			return "";
+		}
+	}
+	
+	
 
 	/**
 	 * @return the mafThreshold
 	 */
-	public String getMafThreshold() {
+	public Double getMafThreshold() {
 		return mafThreshold;
 	}
 
@@ -353,11 +393,34 @@ public class FilterSettings {
 	/**
 	 * @param mafThreshold the mafThreshold to set
 	 */
-	public void setMafThreshold(String mafThreshold) {
-		this.mafThreshold = mafThreshold;
+	public void setMafThresholdAsString(String mafThreshold) {
+		
+		if ( mafThreshold != null && !mafThreshold.isEmpty()) {
+			try {
+				this.mafThreshold = Double.valueOf(mafThreshold);
+			} catch (NumberFormatException e) {
+				this.mafThreshold = null;
+				
+				Alert alert = new Alert(AlertType.WARNING);
+				alert.setTitle("Warning");
+				alert.setHeaderText(null);
+				alert.setContentText("MAF is not set correctly");
+				alert.show();
+			}
+		} else {
+			this.mafThreshold = null;
+		}
 	}
 
 
+	/**
+	 * @param mafThreshold the mafThreshold to set
+	 */
+	public void setMafThreshold(Double mafThreshold) {
+		this.mafThreshold = mafThreshold;
+	}
+	
+	
 
 
 	/**
@@ -368,27 +431,267 @@ public class FilterSettings {
 	}
 
 
+	
+	/**
+	 * @return the lookUpGenes as String
+	 */
+	public String getLookUpGenesAsString() {
+		
+		if (lookUpGenes != null) {
+			return String.join(";", lookUpGenes);
+		} else {
+			return "";
+		}
+	}
+	
+	
 
 
 	/**
 	 * @param lookUpGenes the lookUpGenes to set
 	 */
 	public void setLookUpGenes(List<String> lookUpGenes) {
+		if (lookUpGenes != null) {
+			lookUpGenes.replaceAll(String::toUpperCase);
+		}
 		this.lookUpGenes = lookUpGenes;
 	}
 
 
 
 
+
+
+
+
+
+	
+	
+	
+	
+	//////// custom filter settings
+
+
 	/**
-	 * @param instance the instance to set
+	 * @return the filterType1
 	 */
-	public static void setInstance(FilterSettings instance) {
-		FilterSettings.instance = instance;
+	public String getFilterType1() {
+		return filterType1;
 	}
+
+
+
+	/**
+	 * @param filterType1 the filterType1 to set
+	 */
+	public void setFilterType1(String filterType1) {
+		this.filterType1 = filterType1;
+	}
+
+
+	/**
+	 * @return the filterType2
+	 */
+	public String getFilterType2() {
+		return filterType2;
+	}
+
+
+
+	/**
+	 * @param filterType2 the filterType2 to set
+	 */
+	public void setFilterType2(String filterType2) {
+		this.filterType2 = filterType2;
+	}
+
+
+	/**
+	 * @return the filterType3
+	 */
+	public String getFilterType3() {
+		return filterType3;
+	}
+
+
+
+	/**
+	 * @param filterType3 the filterType3 to set
+	 */
+	public void setFilterType3(String filterType3) {
+		this.filterType3 = filterType3;
+	}
+
+
+	/**
+	 * @return the filterType4
+	 */
+	public String getFilterType4() {
+		return filterType4;
+	}
+
+
+	/**
+	 * @param filterType4 the filterType4 to set
+	 */
+	public void setFilterType4(String filterType4) {
+		this.filterType4 = filterType4;
+	}
+
+
+
+	/**
+	 * @return the filterValue1
+	 */
+	public String getFilterValue1() {
+		return filterValue1;
+	}
+
+
+
+	/**
+	 * @param filterValue1 the filterValue1 to set
+	 */
+	public void setFilterValue1(String filterValue1) {
+		this.filterValue1 = filterValue1;
+	}
+
+
 	
-	
-	
+	/**
+	 * @return the filterValue2
+	 */
+	public String getFilterValue2() {
+		return filterValue2;
+	}
+
+
+
+	/**
+	 * @param filterValue2 the filterValue2 to set
+	 */
+	public void setFilterValue2(String filterValue2) {
+		this.filterValue2 = filterValue2;
+	}
+
+
+
+	/**
+	 * @return the filterValue3
+	 */
+	public String getFilterValue3() {
+		return filterValue3;
+	}
+
+
+	/**
+	 * @param filterValue3 the filterValue3 to set
+	 */
+	public void setFilterValue3(String filterValue3) {
+		this.filterValue3 = filterValue3;
+	}
+
+
+
+	/**
+	 * @return the filterValue4
+	 */
+	public String getFilterValue4() {
+		return filterValue4;
+	}
+
+
+
+	/**
+	 * @param filterValue4 the filterValue4 to set
+	 */
+	public void setFilterValue4(String filterValue4) {
+		this.filterValue4 = filterValue4;
+	}
+
+
+
+
+
+
+	/**
+	 * @return the customCol1
+	 */
+	public String getCustomCol1() {
+		return customCol1;
+	}
+
+
+
+
+	/**
+	 * @param customCol1 the customCol1 to set
+	 */
+	public void setCustomCol1(String customCol1) {
+		this.customCol1 = customCol1;
+	}
+
+
+
+
+
+	/**
+	 * @return the customCol2
+	 */
+	public String getCustomCol2() {
+		return customCol2;
+	}
+
+
+
+
+
+	/**
+	 * @param customCol2 the customCol2 to set
+	 */
+	public void setCustomCol2(String customCol2) {
+		this.customCol2 = customCol2;
+	}
+
+
+
+	/**
+	 * @return the customCol3
+	 */
+	public String getCustomCol3() {
+		return customCol3;
+	}
+
+
+
+	/**
+	 * @param customCol3 the customCol3 to set
+	 */
+	public void setCustomCol3(String customCol3) {
+		this.customCol3 = customCol3;
+	}
+
+
+
+	/**
+	 * @return the customCol4
+	 */
+	public String getCustomCol4() {
+		return customCol4;
+	}
+
+
+
+
+	/**
+	 * @param customCol4 the customCol4 to set
+	 */
+	public void setCustomCol4(String customCol4) {
+		this.customCol4 = customCol4;
+	}
+
+
+
 	
 	
 	

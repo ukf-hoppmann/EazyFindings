@@ -7,6 +7,22 @@ package de.hoppmann.filter;
  * @author hoppmann
  *
  */
-public class TrioFilter {
+public class CustomFilter {
 
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 }

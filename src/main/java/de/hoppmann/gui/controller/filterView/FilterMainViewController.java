@@ -8,8 +8,9 @@ package de.hoppmann.gui.controller.filterView;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import de.hoppmann.filter.ApplyFilter;
-import de.hoppmann.gui.modelsAndData.FilterSettings;
+import de.hoppmann.dataReadIn.CreateTable;
+import de.hoppmann.filter.Filter;
+import de.hoppmann.gui.controller.mainView.DataTableTabViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -24,17 +25,13 @@ import javafx.stage.Stage;
  */
 public class FilterMainViewController implements Initializable {
 
-    @FXML private Button okButton;
+    @FXML private Button closeButton;
     @FXML private BasicFilterTabViewController basicFilterTabViewController;
-    
+    @FXML private CustomFilterTabViewController customFilterTabViewController;
+    private DataTableTabViewController dataTableTabViewController;
     
     
     private InputRepository inputRepo;
-    private InputRepository filterdRepo;
-    
-    
-    
-    
     
     
     
@@ -43,14 +40,23 @@ public class FilterMainViewController implements Initializable {
     
     
     @FXML
-    private void okButtonAction (ActionEvent event) {
-        
-    	new ApplyFilter().filter(inputRepo);
+    private void closeButtonAction (ActionEvent event) {
     	
-    	Stage stage = (Stage) okButton.getScene().getWindow();
+    	Stage stage = (Stage) closeButton.getScene().getWindow();
     	stage.close();
+    }
+    
+    
+    
+    @FXML
+    private void applyButtonAction (ActionEvent event) {
         
-        
+    	new Filter().apply(inputRepo);
+    	
+    	CreateTable createTable = new CreateTable(dataTableTabViewController.getInputTableView(), inputRepo);
+    	createTable.fillInputTable();
+
+    	
     }
     
     
@@ -62,8 +68,8 @@ public class FilterMainViewController implements Initializable {
     @FXML 
     private void clearButtonAction (ActionEvent event) {
     	
-    	System.out.println("TODO");
-    	
+    	basicFilterTabViewController.clearAllFields();
+
     }
     
     
@@ -74,9 +80,12 @@ public class FilterMainViewController implements Initializable {
     
     
     
-    public void init(InputRepository inputRepo) {
+    public void init(InputRepository inputRepo, DataTableTabViewController dataTableTabViewController) {
     	this.inputRepo = inputRepo;
-    	basicFilterTabViewController.init();
+    	this.dataTableTabViewController = dataTableTabViewController;
+    	basicFilterTabViewController.loadStoredSettings();
+    	basicFilterTabViewController.loadZygocityBoxes(inputRepo);
+    	customFilterTabViewController.fillBoxes(inputRepo);
     }
     
     
@@ -92,17 +101,5 @@ public class FilterMainViewController implements Initializable {
     	
     }
 
-
-    
-    
-    
-    
-    
-	/**
-	 * @return the filterdRepo
-	 */
-	public InputRepository getFilterdRepo() {
-		return filterdRepo;
-	}    
     
 }

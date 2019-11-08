@@ -29,6 +29,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.FileChooser;
@@ -51,8 +53,15 @@ public class MainViewController implements Initializable {
     @FXML private SettingMainViewController settingMainViewController;
     @FXML private AnchorPane dataTableTabView;
     @FXML private DataTableTabViewController dataTableTabViewController;
+    @FXML private AnchorPane storedFindingsTabView;
+    @FXML private StoredFindingsTabViewController storedFindingsTabViewController;
+    @FXML private TabPane tabPane;
+    @FXML private Tab findingsTab;
+    @FXML private Tab dataTab;
     
-    private InputRepository inputRepo = new InputRepository();
+    private InputRepository inputRepo;
+    
+    
     
     
     
@@ -134,28 +143,11 @@ public class MainViewController implements Initializable {
 			inputRepo = new InputRepository();
 			
 			new OpenFile(fileIn, inputRepo);
-			
-			createTable(inputRepo, dataTableTabViewController.getInputTableView());
-			
+			dataTableTabViewController.refreshTable(inputRepo);
 		}
         
     }
     
-    
-    
-    
-    
-    
-    
-    private void createTable(InputRepository inputRepo, TableView<TableData> inputTableView) {
-    
-    	if (inputRepo != null) {
-    		CreateTable createTable = new CreateTable(inputTableView);
-    		createTable.prepareTable();
-    		createTable.fillTable(inputRepo);
-    	}
-    	
-    }
     
     
     
@@ -230,6 +222,25 @@ public class MainViewController implements Initializable {
     		}
 		});
     
+    	
+    	
+    	
+    	
+    	
+    	tabPane.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Tab>() {
+    		@Override
+    		public void changed(ObservableValue<? extends Tab> observable, Tab oldValue, Tab newValue) {
+    			if (newValue != null) {
+    				if (newValue == findingsTab) {
+    					storedFindingsTabViewController.init(inputRepo);
+    				} else if (newValue == dataTab) {
+    					dataTableTabViewController.refreshTable(inputRepo);
+    				}
+    			}
+    		}
+		});
+    	
+    	
     	
     }
 

@@ -35,6 +35,7 @@ import javafx.util.Callback;
 public class CreateTable {
 
 	private TableView<TableData> tableView;
+	private InputRepository inputRepo;
 
 
 	
@@ -42,8 +43,14 @@ public class CreateTable {
 	
 	
 	
-	public CreateTable(TableView<TableData> tableView) {
+	public CreateTable(TableView<TableData> tableView, InputRepository inputRepo) {
 		this.tableView = tableView;
+		this.inputRepo = inputRepo;
+		
+		prepareTable();
+		fillHeader();
+//		fillTable(inputRepo);
+		
 	}
 
 	
@@ -51,7 +58,7 @@ public class CreateTable {
 	
 	
 	
-	public void prepareTable () {
+	private void prepareTable () {
 		tableView.getColumns().clear();
 		tableView.getColumns().add(prepareStoreCol());
 		tableView.getColumns().add(preparePathoColumn());
@@ -201,10 +208,13 @@ public class CreateTable {
 	
 	
 	
-	public void fillTable (InputRepository inputRepo) {
-		fillHeader(inputRepo.getHeader());
-		fillLines(inputRepo.getRowData());
-	}
+//	private void fillTable (InputRepository inputRepo) {
+//		
+//		if (inputRepo != null) {
+//			fillHeader(inputRepo.getHeader());
+//			fillInputTable(inputRepo.getRowData());
+//		}
+//	}
 	
 	
 	
@@ -212,7 +222,14 @@ public class CreateTable {
 	
 	
 	
-	private void fillHeader(List<String> header) {
+	private void fillHeader() {
+		
+		if (inputRepo == null) {
+			return;
+		}
+		
+		List <String> header = inputRepo.getHeader();
+		
 		
 		// add header from imput file
 		for (int i = 0; i < header.size(); i++) {
@@ -235,16 +252,31 @@ public class CreateTable {
 	
 	
 	
-	private void fillLines (List<TableData> lines) {
+	public void fillInputTable () {
+		
+		List<TableData> lines = inputRepo.getRowData();
 		
 		tableView.getItems().clear();
 		lines.forEach(curLine -> {
-			tableView.getItems().add(curLine);
+			if(curLine.isKeep()) {
+				tableView.getItems().add(curLine);
+			}
 		});
 		
 	}
 	
 	
+	
+	public void fillFindingsTable() {
+		List<TableData> lines = inputRepo.getRowData();
+		
+		tableView.getItems().clear();
+		lines.forEach(curLine -> {
+			if (curLine.isSelected()) {
+				tableView.getItems().add(curLine);
+			}
+		});
+	}
 	
 	
 	

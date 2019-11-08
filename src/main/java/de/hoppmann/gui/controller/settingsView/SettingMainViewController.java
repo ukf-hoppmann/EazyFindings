@@ -6,10 +6,7 @@
 package de.hoppmann.gui.controller.settingsView;
 
 import java.net.URL;
-import java.sql.SQLException;
 import java.util.ResourceBundle;
-
-import org.hibernate.exception.ConstraintViolationException;
 
 import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.gui.controller.mainView.MainViewController;
@@ -18,9 +15,11 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 import javafx.stage.Stage;
 
 /**
@@ -35,6 +34,9 @@ public class SettingMainViewController implements Initializable {
 	@FXML private MainViewController mainViewController;
     @FXML private Button cancelButton;
     @FXML private ComboBox<String> userNameCBox = new ComboBox<>();
+    @FXML private TabPane tabPane;
+    @FXML private Tab configTab;
+    @FXML private Tab columnsTab;
    
     
     
@@ -51,9 +53,8 @@ public class SettingMainViewController implements Initializable {
     
     @FXML
     private void okButtonAction (ActionEvent event){
-    	configViewController.storeSettings();
-    	columnSelectionViewController.storeSettings();
-        mainViewController.perpareUserNameCBox(ConfigDB.getInstance().getUser().getUserName());
+    	
+    	storeSettings(false);
         cancelButtonAction(new ActionEvent());
     }
     
@@ -83,28 +84,41 @@ public class SettingMainViewController implements Initializable {
     
     @FXML
     private void saveButtonAction (ActionEvent event) {
-    	try {
-		
-    		configViewController.storeSettings();
-    		columnSelectionViewController.storeSettings();
-        	ConfigDB.getInstance().saveData();
-        	configViewController.updateNameList();
-        	mainViewController.perpareUserNameCBox(ConfigDB.getInstance().getUser().getUserName());
-    		
-		} catch (Exception e) {
-			Alert alert = new Alert(AlertType.WARNING);
-			alert.setTitle("WARNING");
-			alert.setHeaderText(null);
-			alert.setContentText("Name " + ConfigDB.getInstance().getUser().getUserName() + " allready exists!" );
-			alert.showAndWait();
-		}
     	
+    	storeSettings(true);
     	
     }
     
     
     
     
+    
+    
+    private void storeSettings (Boolean percist) {
+    	
+    	if (tabPane.getSelectionModel().getSelectedItem() == configTab) {
+    		configViewController.storeSettings();
+    	} else if (tabPane.getSelectionModel().getSelectedItem() == columnsTab) {
+    		columnSelectionViewController.storeSettings();
+    	}
+    	
+		
+		if (percist) {
+			try {
+				ConfigDB.getInstance().saveData();
+	        	configViewController.updateNameList();
+			} catch (Exception e) {
+				Alert alert = new Alert(AlertType.WARNING);
+				alert.setTitle("WARNING");
+				alert.setHeaderText(null);
+				alert.setContentText("Name " + ConfigDB.getInstance().getUser().getUserName() + " allready exists!" );
+				alert.showAndWait();
+			}
+		}
+		
+		mainViewController.perpareUserNameCBox(ConfigDB.getInstance().getUser().getUserName());
+		
+    }
     
     
     
@@ -139,15 +153,6 @@ public class SettingMainViewController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-    	
-    	
-    	
-    	
-    	
-    	
-    	
-    	
-    	
     	
     }    
     

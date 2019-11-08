@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.LinkedList;
 
+import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.scene.control.Alert;
@@ -62,12 +63,17 @@ public class OpenFile {
 			boolean isHeader = true;
 			while ((line = br.readLine()) != null) {
 				
+				String delim = "\t";
+				if (ConfigDB.getInstance().getUser().getInputFileDelimiter() != null) {
+					delim = ConfigDB.getInstance().getUser().getInputFileDelimiter();
+				}
+				
 				
 				if (isHeader) {
-					inputRepo.getHeader().addAll(new LinkedList<String>(Arrays.asList(line.split("\t"))));
+					inputRepo.getHeader().addAll(new LinkedList<String>(Arrays.asList(line.split(delim))));
 					isHeader = false;
 				} else {
-					inputRepo.getRowData().add(new TableData(new LinkedList<String>(Arrays.asList(line.split(("\t"))))));
+					inputRepo.getRowData().add(new TableData(new LinkedList<String>(Arrays.asList(line.split((delim))))));
 				}
 				
 				

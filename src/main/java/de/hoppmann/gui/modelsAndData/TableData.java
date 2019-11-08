@@ -23,7 +23,7 @@ public class TableData {
     private LinkedList<String> inputLine;
     private String catagory;
     private String catagoryEvidence;
-    private Boolean keep = false;
+    private Boolean keep = true;
 
     
     
@@ -102,14 +102,24 @@ public class TableData {
     }
 
 
-	public Boolean getKeep() {
+
+	/**
+	 * @return the keep
+	 */
+	public Boolean isKeep() {
 		return keep;
 	}
 
 
+
+	/**
+	 * @param keep the keep to set
+	 */
 	public void setKeep(Boolean keep) {
 		this.keep = keep;
 	}
+
+
 
 
 
