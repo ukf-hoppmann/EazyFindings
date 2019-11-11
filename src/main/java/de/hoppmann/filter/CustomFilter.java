@@ -6,6 +6,8 @@ package de.hoppmann.filter;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 
 /**
  * @author hoppmann
@@ -81,8 +83,8 @@ public class CustomFilter {
 
 
 
-	
-	
+
+
 
 	private Integer getColIndex (String colName) {
 
@@ -117,11 +119,11 @@ public class CustomFilter {
 			stringValue = Double.valueOf(numericString);
 		} catch (Exception e) {
 			if (wasWarned == false) {
-				//				Alert alert = new Alert(AlertType.WARNING);
-				//				alert.setTitle("ERROR");
-				//				alert.setHeaderText(null);
-				//				alert.setContentText(warningText);
-				//				alert.showAndWait();
+				Alert alert = new Alert(AlertType.WARNING);
+				alert.setTitle("ERROR");
+				alert.setHeaderText(null);
+				alert.setContentText(warningText);
+				alert.showAndWait();
 			}
 			return null;
 		}
@@ -132,9 +134,9 @@ public class CustomFilter {
 
 
 
-	
-	
-	
+
+
+
 
 	private void applyStringFilter (String filterType, String colName, String filterValue) {
 
@@ -163,10 +165,10 @@ public class CustomFilter {
 
 
 
-	
-	
-	
-	
+
+
+
+
 	private void filterContains (String colEntry, String filterValue, TableData curRow) {
 
 		if (!colEntry.toLowerCase().contains(filterValue.toLowerCase())) {
@@ -187,12 +189,12 @@ public class CustomFilter {
 
 	}
 
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
 
 
 
@@ -255,7 +257,7 @@ public class CustomFilter {
 
 
 
-	
+
 	private void filterLess (Double colValueAsDouble , Double filterValueAsDouble, TableData curRow) {
 
 
@@ -301,7 +303,7 @@ public class CustomFilter {
 
 
 
-	
+
 
 
 
