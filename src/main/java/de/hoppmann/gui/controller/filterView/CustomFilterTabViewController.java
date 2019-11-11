@@ -15,7 +15,6 @@ import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
-import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -70,18 +69,40 @@ public class CustomFilterTabViewController implements Initializable {
     
     
     
+    
+    private void prepareValueField (TextField textField, String selection) {
+    	if (selection != null) {
+    		textField.setText(selection);
+    	}
+    }
 
+    
+    
+    
+    private void prepareFilterType (ChoiceBox<String> choiceBox, String selection) {
+
+    	if (selection != null) {
+    		if (settings.getFilterTypeChoiceList().contains(selection)) {
+    			choiceBox.getSelectionModel().select(selection);
+    		}
+    	}
+    	
+    	
+    }
+    
     
     
     
     
     protected void fillBoxes(InputRepository input) {
     	
-    	ObservableList<String> choiceList = FXCollections.observableArrayList("greater", "greater equal", "less", "less equal", "contains", "matches");
+    	ObservableList<String> choiceList = settings.getFilterTypeChoiceList();
     	filterTypeChoiceBox1.setItems(choiceList);
         filterTypeChoiceBox2.setItems(choiceList);
         filterTypeChoiceBox3.setItems(choiceList);
         filterTypeChoiceBox4.setItems(choiceList);
+        
+        
         
         prepareBox(colCBox1, input.getHeader(), settings.getCustomCol1());
         prepareBox(colCBox2, input.getHeader(), settings.getCustomCol2());
@@ -89,8 +110,28 @@ public class CustomFilterTabViewController implements Initializable {
         prepareBox(colCBox3, input.getHeader(), settings.getCustomCol4());
         
         
+        prepareFilterType(filterTypeChoiceBox1, settings.getFilterType1());
+        prepareFilterType(filterTypeChoiceBox2, settings.getFilterType2());
+        prepareFilterType(filterTypeChoiceBox3, settings.getFilterType3());
+        prepareFilterType(filterTypeChoiceBox4, settings.getFilterType4());
+        
+        
+        prepareValueField(valueField1, settings.getFilterValue1());
+        prepareValueField(valueField2, settings.getFilterValue2());
+        prepareValueField(valueField3, settings.getFilterValue3());
+        prepareValueField(valueField4, settings.getFilterValue4());
+
         
     }
+    
+    
+    
+    
+    
+    
+    
+    
+    
     
     
     

@@ -56,7 +56,8 @@ public class User {
 	
 	
 	// other settings
-	private String lastUsedFile;
+	private String lastUsedFilePath;
+	private String lastSavedFilePath;
 	private String zygocityPrefix;
 	private String inputFileDelimiter = "\t";
 	
@@ -174,11 +175,11 @@ public class User {
 	public void setPredScoreCol(String predScoreCol) {
 		this.predScoreCol = predScoreCol;
 	}
-	public String getLastUsedFile() {
-		return lastUsedFile;
+	public String getLastUsedFilePath() {
+		return lastUsedFilePath;
 	}
-	public void setLastUsedFile(String lastUsedFile) {
-		this.lastUsedFile = lastUsedFile;
+	public void setLastUsedFilePath(String lastUsedFile) {
+		this.lastUsedFilePath = lastUsedFile;
 	}
 	public String getZygocityPrefix() {
 		return zygocityPrefix;
@@ -191,6 +192,12 @@ public class User {
 	}
 	public void setInputFileDelimiter(String inputFileDelimiter) {
 		this.inputFileDelimiter = inputFileDelimiter;
+	}
+	public String getLastSavedFilePath() {
+		return lastSavedFilePath;
+	}
+	public void setLastSavedFilePath(String lastSavedFilePath) {
+		this.lastSavedFilePath = lastSavedFilePath;
 	}
 	
 	

@@ -5,6 +5,8 @@ package de.hoppmann.gui.modelsAndData;
 
 import java.util.List;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 
@@ -61,7 +63,7 @@ public class FilterSettings {
 	
 	
 	
-	
+	private ObservableList<String> filterTypeChoiceList = FXCollections.observableArrayList("greater", "greater equal", "less", "less equal", "contains", "matches");
 	
 	
 	
@@ -688,6 +690,19 @@ public class FilterSettings {
 	 */
 	public void setCustomCol4(String customCol4) {
 		this.customCol4 = customCol4;
+	}
+
+
+
+
+
+
+
+	/**
+	 * @return the filterTypeChoiceList
+	 */
+	public ObservableList<String> getFilterTypeChoiceList() {
+		return filterTypeChoiceList;
 	}
 
 

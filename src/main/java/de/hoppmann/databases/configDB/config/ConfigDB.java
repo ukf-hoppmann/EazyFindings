@@ -59,20 +59,43 @@ public class ConfigDB {
 	
 	
 	
-	public void saveFilePath() {
+	
+	
+	
+	public void persistFileInPath() {
 		
 		SessionFactory sf = configuration.buildSessionFactory(registry);
 		Session session = sf.openSession();
 		session.beginTransaction();
 		
-		Query q = session.createQuery("update User set lastUsedFile = :newPath where id = :id");
-		q.setParameter("newPath", user.getLastUsedFile());
+		Query q = session.createQuery("update User set lastUsedFilePath = :newPath where id = :id");
+		q.setParameter("newPath", user.getLastUsedFilePath());
 		q.setParameter("id", user.getId());
 		q.executeUpdate();
 		
 		session.close();
 		
 	}
+	
+	
+	
+
+
+	public void persistFileOutPath () {
+		
+		SessionFactory sf = configuration.buildSessionFactory(registry);
+		Session session = sf.openSession();
+		session.beginTransaction();
+		
+		Query q = session.createQuery("update User set lastSavedFilePath = :newPath where id = :id");
+		q.setParameter("newPath", user.getLastSavedFilePath());
+		q.setParameter("id", user.getId());
+		q.executeUpdate();
+		
+		session.close();
+		
+	}
+	
 	
 	
 	
@@ -102,7 +125,6 @@ public class ConfigDB {
 
 		SessionFactory sf = configuration.buildSessionFactory(registry);
 		Session session = sf.openSession();
-
 		session.beginTransaction();
 		session.saveOrUpdate(user);
 
@@ -126,7 +148,6 @@ public class ConfigDB {
 		
         SessionFactory sf = configuration.buildSessionFactory(registry);
         Session session = sf.openSession();
-        
         session.beginTransaction();
 
         Query q = session.createQuery("from User where userName = :name");

@@ -3,11 +3,189 @@
  */
 package de.hoppmann.filter;
 
+import de.hoppmann.gui.modelsAndData.FilterSettings;
+import de.hoppmann.gui.modelsAndData.InputRepository;
+import de.hoppmann.gui.modelsAndData.TableData;
+
 /**
  * @author hoppmann
  *
  */
 public class CustomFilter {
+
+
+	private FilterSettings settings = FilterSettings.getInstance();
+	private InputRepository input;
+
+
+
+
+
+
+
+
+
+	protected void apply(InputRepository input) {
+		this.input = input;
+
+		customFilter1();
+		customFilter2();
+		customFilter3();
+		customFilter4();
+
+	}
+
+
+
+	private void filterByType (String filterType, String colName, String filterValue) {
+
+
+		switch (filterType) {
+
+		case  "greater":
+
+			applyNuericFilter(filterType, colName, filterValue);
+			break;
+
+
+		case "greater equal":
+			applyNuericFilter(filterType, colName, filterValue);
+			break;
+
+
+
+		case "less":
+			applyNuericFilter(filterType, colName, filterValue);
+			break;
+
+
+
+		case "less equal":
+			applyNuericFilter(filterType, colName, filterValue);
+			break;
+
+
+
+		case "contains":
+			applyStringFilter(filterType, colName, filterValue);
+			break;
+
+
+
+		case "matches":
+			applyStringFilter(filterType, colName, filterValue);
+			break;
+		}
+
+	}
+
+
+
+	
+	
+
+	private Integer getColIndex (String colName) {
+
+		if (colName == null || input == null) {
+			return null;
+		}
+
+
+		Integer i = input.getHeaderMap().get(colName);
+
+		if (i != null) {
+			return i;
+		} else {
+			return null;
+		}
+
+	}
+
+
+
+
+
+
+
+
+
+	private Double stringToDouble (String numericString, boolean wasWarned, String warningText) {
+
+		Double stringValue;
+
+		try {
+			stringValue = Double.valueOf(numericString);
+		} catch (Exception e) {
+			if (wasWarned == false) {
+				//				Alert alert = new Alert(AlertType.WARNING);
+				//				alert.setTitle("ERROR");
+				//				alert.setHeaderText(null);
+				//				alert.setContentText(warningText);
+				//				alert.showAndWait();
+			}
+			return null;
+		}
+
+		return stringValue;
+	}
+
+
+
+
+	
+	
+	
+
+	private void applyStringFilter (String filterType, String colName, String filterValue) {
+
+
+		Integer colIndex = getColIndex(colName);
+
+		if (colIndex == null) {
+			return;
+		}
+
+		for (TableData curRow : input.getRowData()) {
+			String colEntry = curRow.getEntry(colIndex); 
+
+
+			switch (filterType) {
+			case "contains":
+				filterContains(colEntry, filterValue, curRow);
+				break;
+
+			case "matches":
+				filterMatches(colEntry, filterValue, curRow);
+				break;
+			}
+		}
+	}
+
+
+
+	
+	
+	
+	
+	private void filterContains (String colEntry, String filterValue, TableData curRow) {
+
+		if (!colEntry.toLowerCase().contains(filterValue.toLowerCase())) {
+			curRow.setKeep(false);
+		}
+
+	}
+
+
+
+
+
+	private void filterMatches (String colEntry, String filterValue, TableData curRow) {
+
+		if (!colEntry.equalsIgnoreCase(filterValue)) {
+			curRow.setKeep(false);
+		}
+
+	}
 
 	
 	
@@ -15,14 +193,195 @@ public class CustomFilter {
 	
 	
 	
+
+
+
+	private void applyNuericFilter(String filterType, String colName, String filterValue) {
+
+		Integer colIndex = getColIndex(colName);
+
+		Double filterValueAsDouble = stringToDouble(filterValue, false, "Non numeric values chosen for numeric operation in filter value field");
+
+		if (filterValueAsDouble == null || colIndex == null) {
+			return;
+		}
+
+		boolean wasWarned = false;
+		for (TableData curRow : input.getRowData()) {
+
+
+			Double colValueAsDouble = stringToDouble(curRow.getEntry(colIndex), wasWarned, "Entries in table contain non numeric data. Filter is not applyable for all entries");
+
+			if (colValueAsDouble == null) {
+				wasWarned = true;
+				continue;
+			}
+
+
+			// check for different numerical filter and apply correct one
+			switch (filterType) {
+
+			case  "greater":
+
+				filterGreater(colValueAsDouble, filterValueAsDouble, curRow);
+				break;
+
+
+			case "greater equal":
+				filterGreaterEqual(colValueAsDouble, filterValueAsDouble, curRow);
+				break;
+
+
+
+			case "less":
+				filterLess(colValueAsDouble, filterValueAsDouble, curRow);
+				break;
+
+
+
+			case "less equal":
+				filterLessEqual(colValueAsDouble, filterValueAsDouble, curRow);
+				break;
+
+			}
+		}
+
+	}
+
+
+
+
+
+
+
+
 	
+	private void filterLess (Double colValueAsDouble , Double filterValueAsDouble, TableData curRow) {
+
+
+		if (!(colValueAsDouble < filterValueAsDouble)) {
+			curRow.setKeep(false);
+		}
+	}
+
+
+
+
+	private void filterLessEqual (Double colValueAsDouble , Double filterValueAsDouble, TableData curRow) {
+
+		if (!(colValueAsDouble <= filterValueAsDouble)) {
+			curRow.setKeep(false);
+		}
+	}
+
+
+
+
+
+	private void filterGreater (Double colValueAsDouble , Double filterValueAsDouble, TableData curRow) {
+
+		if (!(colValueAsDouble > filterValueAsDouble)) {
+			curRow.setKeep(false);
+		}
+	}
+
+
+
+
+	private void filterGreaterEqual (Double colValueAsDouble , Double filterValueAsDouble, TableData curRow) {
+
+		if (!(colValueAsDouble >= filterValueAsDouble)) {
+			curRow.setKeep(false);
+		}
+	}
+
+
+
+
+
+
+
 	
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
+
+
+
+
+
+
+	public void customFilter1() {
+
+		if (settings.getFilterType1() == null || settings.getCustomCol1() == null || settings.getFilterValue1() == null) {
+			return;
+		}
+
+		String filterType = settings.getFilterType1();
+		filterByType(filterType, settings.getCustomCol1(), settings.getFilterValue1());
+
+	}
+
+
+
+
+
+	public void customFilter2 () {
+
+		if (settings.getFilterType2() == null || settings.getCustomCol2() == null || settings.getFilterValue2() == null) {
+			return;
+		}
+
+		String filterType = settings.getFilterType2();
+		filterByType(filterType, settings.getCustomCol2(), settings.getFilterValue2());
+
+	}
+
+
+
+
+	public void customFilter3 () {
+
+		if (settings.getFilterType3() == null || settings.getCustomCol3() == null || settings.getFilterValue3() == null) {
+			return;
+		}
+
+		String filterType = settings.getFilterType3();
+		filterByType(filterType, settings.getCustomCol3(), settings.getFilterValue3());
+
+	}
+
+
+
+
+
+	public void customFilter4 () {
+
+		if (settings.getFilterType4() == null || settings.getCustomCol4() == null || settings.getFilterValue4() == null) {
+			return;
+		}
+
+		String filterType = settings.getFilterType4();
+		filterByType(filterType, settings.getCustomCol4(), settings.getFilterValue4());
+
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

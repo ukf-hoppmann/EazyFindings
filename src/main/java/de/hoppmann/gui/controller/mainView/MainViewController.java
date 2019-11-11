@@ -12,12 +12,10 @@ import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import de.hoppmann.dataReadIn.CreateTable;
 import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -31,7 +29,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
-import javafx.scene.control.TableView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
@@ -118,7 +115,7 @@ public class MainViewController implements Initializable {
         chooser.setTitle("Choose file to open");
         
         // open previous directory if available
-        String lastUsedDir = ConfigDB.getInstance().getUser().getLastUsedFile();
+        String lastUsedDir = ConfigDB.getInstance().getUser().getLastUsedFilePath();
         
 
         // choose last used directory
@@ -137,8 +134,8 @@ public class MainViewController implements Initializable {
 		if (fileIn != null) {
 			
 			// remember folder
-			ConfigDB.getInstance().getUser().setLastUsedFile(fileIn.getAbsoluteFile().getParent());
-			ConfigDB.getInstance().saveFilePath();
+			ConfigDB.getInstance().getUser().setLastUsedFilePath(fileIn.getAbsoluteFile().getParent());
+			ConfigDB.getInstance().persistFileInPath();
 			
 			inputRepo = new InputRepository();
 			

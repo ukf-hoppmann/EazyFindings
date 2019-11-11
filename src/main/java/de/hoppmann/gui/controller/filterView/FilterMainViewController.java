@@ -51,7 +51,7 @@ public class FilterMainViewController implements Initializable {
     @FXML
     private void applyButtonAction (ActionEvent event) {
         
-    	new Filter().apply(inputRepo);
+    	new Filter().applyFilter(inputRepo);;
     	
     	CreateTable createTable = new CreateTable(dataTableTabViewController.getInputTableView(), inputRepo);
     	createTable.fillInputTable();

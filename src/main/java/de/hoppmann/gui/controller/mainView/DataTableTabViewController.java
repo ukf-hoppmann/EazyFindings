@@ -33,7 +33,9 @@ import javafx.stage.Stage;
 public class DataTableTabViewController implements Initializable {
     
 	@FXML private TableView<TableData> inputTableView = new TableView<TableData>();
+	
 	private MainViewController mainViewController;
+	
     
     
     
@@ -182,8 +184,11 @@ public class DataTableTabViewController implements Initializable {
 	public void setInputTableView(TableView<TableData> inputTableView) {
 		this.inputTableView = inputTableView;
 	}
+
+
     
-    
+	
+	
     
     
     

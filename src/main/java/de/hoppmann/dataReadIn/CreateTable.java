@@ -49,7 +49,8 @@ public class CreateTable {
 		
 		prepareTable();
 		fillHeader();
-//		fillTable(inputRepo);
+		
+		
 		
 	}
 
@@ -207,21 +208,6 @@ public class CreateTable {
 
 	
 	
-	
-//	private void fillTable (InputRepository inputRepo) {
-//		
-//		if (inputRepo != null) {
-//			fillHeader(inputRepo.getHeader());
-//			fillInputTable(inputRepo.getRowData());
-//		}
-//	}
-	
-	
-	
-	
-	
-	
-	
 	private void fillHeader() {
 		
 		if (inputRepo == null) {
@@ -257,6 +243,7 @@ public class CreateTable {
 		List<TableData> lines = inputRepo.getRowData();
 		
 		tableView.getItems().clear();
+//		
 		lines.forEach(curLine -> {
 			if(curLine.isKeep()) {
 				tableView.getItems().add(curLine);
@@ -269,13 +256,16 @@ public class CreateTable {
 	
 	public void fillFindingsTable() {
 		List<TableData> lines = inputRepo.getRowData();
-		
+
 		tableView.getItems().clear();
 		lines.forEach(curLine -> {
 			if (curLine.isSelected()) {
 				tableView.getItems().add(curLine);
 			}
 		});
+		
+		
+		
 	}
 	
 	
