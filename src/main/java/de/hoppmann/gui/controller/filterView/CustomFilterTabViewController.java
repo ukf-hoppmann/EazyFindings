@@ -103,7 +103,10 @@ public class CustomFilterTabViewController implements Initializable {
         filterTypeChoiceBox4.setItems(choiceList);
         
         
-        
+
+        if (input == null) {
+        	return;
+        }
         prepareBox(colCBox1, input.getHeader(), settings.getCustomCol1());
         prepareBox(colCBox2, input.getHeader(), settings.getCustomCol2());
         prepareBox(colCBox3, input.getHeader(), settings.getCustomCol3());

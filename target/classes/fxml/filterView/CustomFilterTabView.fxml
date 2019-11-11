@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="206.0" prefWidth="375.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.filterView.CustomFilterTabViewController">
+<AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="206.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.filterView.CustomFilterTabViewController">
    <children>
       <Label layoutX="14.0" layoutY="25.0" prefHeight="25.0" prefWidth="60.0" text="Column" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0">
          <font>
@@ -25,16 +25,16 @@
          </font>
       </Label>
       <ComboBox fx:id="colCBox1" layoutX="10.0" layoutY="49.0" prefHeight="25.0" prefWidth="130.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="40.0" />
-      <ChoiceBox fx:id="filterTypeChoiceBox1" layoutX="155.0" layoutY="49.0" prefHeight="25.0" prefWidth="70.0" AnchorPane.leftAnchor="150.0" AnchorPane.topAnchor="40.0" />
-      <TextField fx:id="valueField1" layoutX="238.0" layoutY="40.0" prefHeight="25.0" prefWidth="130.0" AnchorPane.leftAnchor="230.0" AnchorPane.topAnchor="40.0" />
+      <ChoiceBox fx:id="filterTypeChoiceBox1" layoutX="155.0" layoutY="49.0" prefHeight="25.0" prefWidth="100.0" AnchorPane.leftAnchor="150.0" AnchorPane.topAnchor="40.0" />
+      <TextField fx:id="valueField1" layoutX="238.0" layoutY="40.0" prefHeight="25.0" prefWidth="130.0" AnchorPane.leftAnchor="260.0" AnchorPane.topAnchor="40.0" />
       <ComboBox fx:id="colCBox2" layoutX="10.0" layoutY="77.0" prefHeight="25.0" prefWidth="130.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="80.0" />
-      <ChoiceBox fx:id="filterTypeChoiceBox2" layoutX="150.0" layoutY="77.0" prefHeight="25.0" prefWidth="70.0" AnchorPane.leftAnchor="150.0" AnchorPane.topAnchor="80.0" />
-      <TextField fx:id="valueField2" layoutX="242.0" layoutY="77.0" prefHeight="25.0" prefWidth="130.0" AnchorPane.leftAnchor="230.0" AnchorPane.topAnchor="80.0" />
+      <ChoiceBox fx:id="filterTypeChoiceBox2" layoutX="150.0" layoutY="77.0" prefHeight="25.0" prefWidth="100.0" AnchorPane.leftAnchor="150.0" AnchorPane.topAnchor="80.0" />
+      <TextField fx:id="valueField2" layoutX="242.0" layoutY="77.0" prefHeight="25.0" prefWidth="130.0" AnchorPane.leftAnchor="260.0" AnchorPane.topAnchor="80.0" />
       <ComboBox fx:id="colCBox3" layoutX="15.0" layoutY="120.0" prefHeight="25.0" prefWidth="130.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="120.0" />
-      <ChoiceBox fx:id="filterTypeChoiceBox3" layoutX="160.0" layoutY="120.0" prefHeight="25.0" prefWidth="70.0" AnchorPane.leftAnchor="150.0" AnchorPane.topAnchor="120.0" />
-      <TextField fx:id="valueField3" layoutX="243.0" layoutY="111.0" prefHeight="25.0" prefWidth="130.0" AnchorPane.leftAnchor="230.0" AnchorPane.topAnchor="120.0" />
+      <ChoiceBox fx:id="filterTypeChoiceBox3" layoutX="160.0" layoutY="120.0" prefHeight="25.0" prefWidth="100.0" AnchorPane.leftAnchor="150.0" AnchorPane.topAnchor="120.0" />
+      <TextField fx:id="valueField3" layoutX="243.0" layoutY="111.0" prefHeight="25.0" prefWidth="130.0" AnchorPane.leftAnchor="260.0" AnchorPane.topAnchor="120.0" />
       <ComboBox fx:id="colCBox4" layoutX="15.0" layoutY="154.0" prefHeight="25.0" prefWidth="130.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="160.0" />
-      <ChoiceBox fx:id="filterTypeChoiceBox4" layoutX="160.0" layoutY="154.0" prefHeight="25.0" prefWidth="70.0" AnchorPane.leftAnchor="150.0" AnchorPane.topAnchor="160.0" />
-      <TextField fx:id="valueField4" layoutX="243.0" layoutY="145.0" prefHeight="25.0" prefWidth="130.0" AnchorPane.leftAnchor="230.0" AnchorPane.topAnchor="160.0" />
+      <ChoiceBox fx:id="filterTypeChoiceBox4" layoutX="160.0" layoutY="154.0" prefHeight="25.0" prefWidth="100.0" AnchorPane.leftAnchor="150.0" AnchorPane.topAnchor="160.0" />
+      <TextField fx:id="valueField4" layoutX="243.0" layoutY="145.0" prefHeight="25.0" prefWidth="130.0" AnchorPane.leftAnchor="260.0" AnchorPane.topAnchor="160.0" />
    </children>
 </AnchorPane>
