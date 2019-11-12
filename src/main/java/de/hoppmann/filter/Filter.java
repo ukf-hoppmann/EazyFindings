@@ -12,8 +12,8 @@ import de.hoppmann.gui.modelsAndData.TableData;
  */
 public class Filter {
 
-	InputRepository input;
-
+	private int numberOfVariantsLeft;
+	
 	
 	
 	public void applyFilter (InputRepository input) {
@@ -34,7 +34,36 @@ public class Filter {
 		new CustomFilter().apply(input);
 		
 		
+		numberOfVariantsLeft = 0;
+		for (TableData curRow : input.getRowData()) {
+			if (curRow.isKeep()) {
+				numberOfVariantsLeft++;
+			}
+		}
+		
+		
+		
 	}
+
+
+
+	/**
+	 * @return the numberOfVariantsLeft
+	 */
+	public int getNumberOfVariantsLeft() {
+		return numberOfVariantsLeft;
+	}
+
+
+
+	/**
+	 * @param numberOfVariantsLeft the numberOfVariantsLeft to set
+	 */
+	public void setNumberOfVariantsLeft(int numberOfVariantsLeft) {
+		this.numberOfVariantsLeft = numberOfVariantsLeft;
+	}
+	
+	
 	
 	
 	

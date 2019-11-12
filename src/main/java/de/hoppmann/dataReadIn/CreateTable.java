@@ -238,7 +238,7 @@ public class CreateTable {
 	
 	
 	
-	public void fillInputTable () {
+	public int fillInputTable () {
 		
 		List<TableData> lines = inputRepo.getRowData();
 		
@@ -250,11 +250,22 @@ public class CreateTable {
 			}
 		});
 		
+		int numberOfVariants = 0;
+		for (TableData curRow : inputRepo.getRowData()) {
+			if (curRow.isKeep()) {
+				numberOfVariants++;
+			}
+		}
+		
+		return numberOfVariants;
 	}
 	
 	
 	
-	public void fillFindingsTable() {
+	
+	
+	
+	public int fillFindingsTable() {
 		List<TableData> lines = inputRepo.getRowData();
 
 		tableView.getItems().clear();
@@ -264,7 +275,15 @@ public class CreateTable {
 			}
 		});
 		
+
+		int numberOfVariants = 0;
+		for (TableData curRow : inputRepo.getRowData()) {
+			if (curRow.isSelected()) {
+				numberOfVariants++;
+			}
+		}
 		
+		return numberOfVariants;
 		
 	}
 	

@@ -35,7 +35,7 @@ import javafx.stage.Stage;
 public class StoredFindingsTabViewController implements Initializable {
 
 	@FXML private TableView<TableData> findingsTable = new TableView<TableData>();
-	@FXML private Label numberOfVariantsLabel;
+	@FXML private Label varNumberLabel;
 	
 	private InputRepository findings;
 	
@@ -126,8 +126,11 @@ public class StoredFindingsTabViewController implements Initializable {
 		
 		if (findings != null) {
 			CreateTable createTable = new CreateTable(findingsTable, findings);
-			createTable.fillFindingsTable();
+			int numberOfVariants = createTable.fillFindingsTable();
+			varNumberLabel.setText(numberOfVariants + " Variants");
 		}
+		
+		
 	}
 	
 	

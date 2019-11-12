@@ -325,11 +325,13 @@ public class BasicFilter {
 					 *  DOM
 					 *  if Pat == 1 && Mat != 1
 					 *  if Pat != 1 && Mat ==1
+					 *  if Pat == 0/2 && Mat == 0/2
 					 */
 					
 					if (filterSettings.isDominant()) {
 						
-						if (!(paternalZygocity == 1 && (maternalZygocity == 0 || maternalZygocity == 2)) && !(maternalZygocity == 1 && (paternalZygocity == 0 || paternalZygocity == 2))) {
+						if (!(paternalZygocity == 1 && (maternalZygocity == 0 || maternalZygocity == 2)) && !(maternalZygocity == 1 && (paternalZygocity == 0 || paternalZygocity == 2) ) 
+								|| ! ((paternalZygocity == 0 || paternalZygocity == 2)  || (maternalZygocity == 0 || maternalZygocity == 2)) ) {
 							toKeep = false;
 						} 
 						

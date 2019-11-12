@@ -51,11 +51,13 @@ public class FilterMainViewController implements Initializable {
     @FXML
     private void applyButtonAction (ActionEvent event) {
         
-    	new Filter().applyFilter(inputRepo);;
+    	Filter filter = new Filter();
+    	filter.applyFilter(inputRepo);
+    	dataTableTabViewController.getVarNumberLabel().setText(filter.getNumberOfVariantsLeft() + " Variants");
     	
     	CreateTable createTable = new CreateTable(dataTableTabViewController.getInputTableView(), inputRepo);
-    	createTable.fillInputTable();
-
+    	int numberOfVariants = createTable.fillInputTable();
+    	dataTableTabViewController.getVarNumberLabel().setText(numberOfVariants + " Variants");
     	
     }
     
