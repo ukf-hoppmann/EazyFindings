@@ -16,7 +16,6 @@ import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -131,7 +130,7 @@ public class MainViewController implements Initializable {
 	
 	
         
-        // save in configDB
+        // save in configDB	
 		if (fileIn != null) {
 			
 			// remember folder

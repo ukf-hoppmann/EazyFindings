@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="1126.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8.0.171" fx:controller="de.hoppmann.gui.controller.browseView.DbnsfpViewController">
+   <children>
+      <TableView layoutX="63.0" layoutY="39.0" prefHeight="400.0" prefWidth="600.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <columns>
+          <TableColumn fx:id="geneName" prefWidth="75.0" text="Gene" />
+            <TableColumn fx:id="diseaseDescriptionCol" prefWidth="75.0" text="Disease" />
+            <TableColumn fx:id="functionDescriptionCol" prefWidth="75.0" text="Function" />
+            <TableColumn fx:id="gwasAssociationCol" prefWidth="75.0" text="GWAS Trait" />
+            <TableColumn fx:id="mousePhenotypeCol" prefWidth="75.0" text="Mouse Phenotype" />
+            <TableColumn fx:id="biologicalProcessCol" prefWidth="75.0" text="GO Process" />
+            <TableColumn fx:id="cellularComponentCol" prefWidth="75.0" text="GO Componenet" />
+            <TableColumn fx:id="molecularFunctionCol" prefWidth="75.0" text="GO Mol Function" />
+          <TableColumn fx:id="entrezGeneIdCol" prefWidth="75.0" text="Entrez ID" />
+            <TableColumn fx:id="ensemblGeneIdCol" prefWidth="75.0" text="Ensembl ID" />
+            <TableColumn fx:id="ccdsId" prefWidth="75.0" text="CCDS ID" />
+            <TableColumn fx:id="refSeqId" prefWidth="75.0" text="RefSeq ID" />
+            <TableColumn fx:id="ucscId" prefWidth="75.0" text="UCSC ID" />
+            <TableColumn fx:id="mimId" prefWidth="75.0" text="OMIM ID" />
+            <TableColumn fx:id="mouseGeneCol" prefWidth="75.0" text="Mouse Gene" />
+        </columns>
+      </TableView>
+   </children>
+</AnchorPane>

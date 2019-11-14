@@ -27,6 +27,7 @@ public class ConfigDB {
 	private User user = new User(); 
 	private Configuration configuration;
 	private ServiceRegistry registry;
+	private SessionFactory sf;
 	
 	
 	
@@ -48,8 +49,10 @@ public class ConfigDB {
 	
 	private ConfigDB() {
 		
-		configuration = new Configuration().configure("hibernate/configDB/hibernate.cfg.xml").addAnnotatedClass(User.class);
+		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
+				.addAnnotatedClass(User.class);
 		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
+		sf = configuration.buildSessionFactory(registry);
 		
 	}
 	
@@ -64,7 +67,6 @@ public class ConfigDB {
 	
 	public void persistFileInPath() {
 		
-		SessionFactory sf = configuration.buildSessionFactory(registry);
 		Session session = sf.openSession();
 		session.beginTransaction();
 		
@@ -83,7 +85,7 @@ public class ConfigDB {
 
 	public void persistFileOutPath () {
 		
-		SessionFactory sf = configuration.buildSessionFactory(registry);
+		
 		Session session = sf.openSession();
 		session.beginTransaction();
 		
@@ -105,7 +107,6 @@ public class ConfigDB {
 	
 	public void removeUser(long id) {
 		
-		SessionFactory sf = configuration.buildSessionFactory(registry);
 		Session session = sf.openSession();
 		session.beginTransaction();
 		
@@ -123,7 +124,6 @@ public class ConfigDB {
 	
 	public void saveData() {
 
-		SessionFactory sf = configuration.buildSessionFactory(registry);
 		Session session = sf.openSession();
 		session.beginTransaction();
 		session.saveOrUpdate(user);
@@ -146,7 +146,6 @@ public class ConfigDB {
 
 	public void getData(String userName) {
 		
-        SessionFactory sf = configuration.buildSessionFactory(registry);
         Session session = sf.openSession();
         session.beginTransaction();
 
@@ -170,7 +169,6 @@ public class ConfigDB {
 	
 	public List<String> getNameList () {
 		
-		SessionFactory sf = configuration.buildSessionFactory(registry);
 		Session session = sf.openSession();
 		
 		session.beginTransaction();
@@ -212,49 +210,6 @@ public class ConfigDB {
 	
 	
 
-//	public void setData () {
-//		
-//            User configData = new User();
-//            configData.setId(1);
-//            configData.setGeneCol("geneBluber");
-//            configData.setUserName("Anselm");
-//
-//            Configuration configure = new Configuration().configure("hibernate/configDB/hibernate.cfg.xml").addAnnotatedClass(User.class);
-//
-//            ServiceRegistry registry = new StandardServiceRegistryBuilder().applySettings(configure.getProperties()).build();
-//
-//            SessionFactory sf = configure.buildSessionFactory(registry);
-//            Session session = sf.openSession();
-//
-//            Transaction tx = session.beginTransaction();
-//
-//            session.saveOrUpdate(configData);
-//
-//            tx.commit();
-//		
-//		
-//	}
-    
-	
-	
-	
-	
-	
-	
-	
-	
-    
-    
-	
-	
-    
-    
-    
-    
-    
-    
-    
-    
     
     
     

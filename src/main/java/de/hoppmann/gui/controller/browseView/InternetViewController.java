@@ -7,20 +7,17 @@ package de.hoppmann.gui.controller.browseView;
 
 import java.net.URL;
 import java.util.ResourceBundle;
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
+import java.util.Set;
+
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
-import javafx.stage.Stage;
 
 /**
  * FXML Controller class
  *
  * @author hoppmann
  */
-public class BrowseViewController implements Initializable {
+public class InternetViewController implements Initializable {
 
-    @FXML Button closeButton;
     
     
     
@@ -36,11 +33,31 @@ public class BrowseViewController implements Initializable {
     
     
     
-    @FXML 
-    private void closeButtonAction (ActionEvent event) {
-        Stage stage = (Stage) closeButton.getScene().getWindow();
-        stage.close();
+    
+    private void getGeneInfos (Set<String> geneNameSet) {
+    	
+    	
+    	
+    	
+    	
     }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    public void init (Set<String> geneNameSet) {
+    	getGeneInfos(geneNameSet);
+    }
+    
+    
     
     
     

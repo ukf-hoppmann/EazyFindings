@@ -7,11 +7,16 @@ package de.hoppmann.gui.controller.mainView;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.HashSet;
 import java.util.ResourceBundle;
+import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import de.hoppmann.dataReadIn.CreateTable;
+import de.hoppmann.databases.configDB.config.ConfigDB;
+import de.hoppmann.databases.configDB.config.User;
+import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
 import de.hoppmann.gui.controller.filterView.FilterMainViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
@@ -112,16 +117,34 @@ public class DataTableTabViewController implements Initializable {
     @FXML
     private void browseButtonAction (ActionEvent event) {
         try {
-            FXMLLoader fXMLLoader = new FXMLLoader(getClass().getResource("/fxml/browseView/BrowseView.fxml"));
-            
-            Parent root = fXMLLoader.load();
-            Stage stage = new Stage();
-            stage.setTitle("Open genen in browser");
-            stage.setScene(new Scene(root));
-            
-//            BrowseViewController browseViewController = fXMLLoader.getController();
-            
+        	
+        	// get current selected line and the gene Names
+        	TableData selectedRow = inputTableView.getSelectionModel().getSelectedItem();
+        	User user = ConfigDB.getInstance().getUser();
+        	InputRepository input = mainViewController.getInputRepo();
+        	if (user.getGeneCol() == null || input == null || input.getHeaderMap().get(user.getGeneCol()) == null || selectedRow == null) {
+        		return;
+        	}
+        	
+        	int geneColIndex = input.getHeaderMap().get(user.getGeneCol());
+        	Set<String> geneNameSet = new HashSet<String>(selectedRow.getSplitEntry(geneColIndex, ","));
+
+
+        	
+        	
+        	// load browser view
+        	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/browseView/BrowseMainView.fxml"));
+        	
+        	Parent root = fxmlLoader.load();
+        	Stage stage = new Stage();
+        	stage.setTitle("Browse gene information");
+        	stage.setScene(new Scene(root));
+        	
+        	BrowseMainViewController browseMainViewController = fxmlLoader.getController();
+        	browseMainViewController.init(geneNameSet);
+        	
             stage.showAndWait();
+            
             
         } catch (IOException ex) {
             Logger.getLogger(DataTableTabViewController.class.getName()).log(Level.SEVERE, null, ex);
