@@ -12,6 +12,7 @@ import java.util.Set;
 
 import de.hoppmann.databases.geneInfoDB.DbNSFP;
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
+import de.hoppmann.databases.geneInfoDB.OMIM;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -43,7 +44,7 @@ public class DbnsfpViewController implements Initializable {
 	@FXML private TableColumn<DbNSFP, String> molecularFunctionCol;
 	@FXML private TableColumn<DbNSFP, String> mouseGeneCol;
 	@FXML private TableColumn<DbNSFP, String> mousePhenotypeCol;
-	
+
 
 
 
@@ -57,18 +58,23 @@ public class DbnsfpViewController implements Initializable {
 		return resultList;
 	}
 
+	
+	
+	
+	
 
 
 	public void fillTable (Set<String> geneNameSet) {
 
-
+		ObservableList<DbNSFP> resultList = FXCollections.observableArrayList();
 		for (String geneName : geneNameSet) {
-			ObservableList<DbNSFP> resultList = FXCollections.observableArrayList(getGeneInfos(geneName));
-			dbnsfpTable.setItems(resultList);
-
+			resultList.addAll(getGeneInfos(geneName));
 		}
-
+		dbnsfpTable.setItems(resultList);
 	}
+
+
+
 
 
 
@@ -80,22 +86,22 @@ public class DbnsfpViewController implements Initializable {
 	public void initialize(URL url, ResourceBundle rb) {
 
 		geneName.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("geneName"));
-		entrezGeneIdCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("Entrez_gene_id"));
-		ensemblGeneIdCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("Ensembl_gene"));
-		ccdsId.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("CCDS_id"));
-		refSeqId.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("Refseq_id"));
-		ucscId.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("ucsc_id"));
-		mimId.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("MIM_id"));
-		functionDescriptionCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("Function_description"));
-		diseaseDescriptionCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("Disease_description"));
-		gwasAssociationCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("Trais_association_GWAS"));
-		biologicalProcessCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("GO_biological_process"));
-		cellularComponentCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("GO_cellular_component"));
-		molecularFunctionCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("GO_molecular_function"));
-		mouseGeneCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("MGI_mouse_gene"));
-		mousePhenotypeCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("MGI_mouse_phenotype"));
+		entrezGeneIdCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("entrezGeneId"));
+		ensemblGeneIdCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("ensemblGene"));
+		ccdsId.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("ccdsId"));
+		refSeqId.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("refseqId"));
+		ucscId.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("ucscId"));
+		mimId.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("mimId"));
+		functionDescriptionCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("functionDescription"));
+		diseaseDescriptionCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("diseaseDescription"));
+		gwasAssociationCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("traitAssociationGwas"));
+		biologicalProcessCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("goBiologicalProcess"));
+		cellularComponentCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("goCellularComponent"));
+		molecularFunctionCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("goMolecularFunction"));
+		mouseGeneCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("mgiMouseGene"));
+		mousePhenotypeCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("mgiMousePhenotype"));
 
-	
+
 	}    
 
 }

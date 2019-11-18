@@ -9,6 +9,5 @@
     <property name="connection.url">jdbc:sqlite:databases/geneInfo.db</property>
     <property name="connection.username"/>
     <property name="connection.password"/>
-    <property name="hibernate.connection.foreign_keys">true</property>
   </session-factory>
 </hibernate-configuration>

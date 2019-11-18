@@ -67,7 +67,7 @@ public class BrowseMainViewController implements Initializable {
 	public void init(Set<String> geneNameSet) {
 		
 		internetViewController.init(geneNameSet);
-//		dbnsfpViewController.fillTable(geneNameSet);
+		dbnsfpViewController.fillTable(geneNameSet);
 		hgmdViewController.fillTable(geneNameSet);
 		omimViewController.fillTable(geneNameSet);
 		

@@ -51,15 +51,20 @@ public class OmimViewController implements Initializable {
 
 
 	public void fillTable (Set<String> geneNameSet) {
-
-
+		
+		ObservableList<OMIM> resultList = FXCollections.observableArrayList();
 		for (String geneName : geneNameSet) {
-			ObservableList<OMIM> resultList = FXCollections.observableArrayList(getGeneInfos(geneName));
-			omimTableView.setItems(resultList);
-
+			resultList.addAll(getGeneInfos(geneName));
 		}
-
+		omimTableView.setItems(resultList);
 	}
+	
+	
+	
+	
+	
+	
+	
 	
     /**
      * Initializes the controller class.
@@ -71,12 +76,12 @@ public class OmimViewController implements Initializable {
     	geneAliasCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("geneAlias"));
     	longGeneNameCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("longGeneName"));
     	phenotypesCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("phenotypes"));
-    	phenoMimIdCol.setCellValueFactory(new PropertyValueFactory<OMIM, Integer>("phenoMim_Id"));
+    	phenoMimIdCol.setCellValueFactory(new PropertyValueFactory<OMIM, Integer>("phenoMimId"));
     	arCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("AR"));
     	adCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("AD"));
     	xlrCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("XLR"));
     	xldCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("XLD"));
-    	mimIdCol.setCellValueFactory(new PropertyValueFactory<OMIM, Integer>("mim_id"));
+    	mimIdCol.setCellValueFactory(new PropertyValueFactory<OMIM, Integer>("mimId"));
     
     
     }    

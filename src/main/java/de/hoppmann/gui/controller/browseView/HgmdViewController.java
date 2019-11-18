@@ -51,16 +51,16 @@ public class HgmdViewController implements Initializable {
 	
 	
 	
-	public void fillTable (Set<String> geneNameSet) {
+public void fillTable (Set<String> geneNameSet) {
 		
-		
+		ObservableList<HGMD> resultList = FXCollections.observableArrayList();
 		for (String geneName : geneNameSet) {
-			ObservableList<HGMD> resultLIst = FXCollections.observableArrayList(getGeneInfos(geneName));
-			hgmdTableView.setItems(resultLIst);
-			
+			resultList.addAll(getGeneInfos(geneName));
+			System.out.println(getGeneInfos(geneName).size());
 		}
-		
+		hgmdTableView.setItems(resultList);
 	}
+	
 	
 	
 	
