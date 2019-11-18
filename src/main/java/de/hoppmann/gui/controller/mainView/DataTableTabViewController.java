@@ -16,7 +16,6 @@ import java.util.logging.Logger;
 import de.hoppmann.dataReadIn.CreateTable;
 import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.databases.configDB.config.User;
-import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
 import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
 import de.hoppmann.gui.controller.filterView.FilterMainViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
@@ -142,9 +141,9 @@ public class DataTableTabViewController implements Initializable {
         	stage.setScene(new Scene(root));
         	
         	BrowseMainViewController browseMainViewController = fxmlLoader.getController();
-        	browseMainViewController.init(geneNameSet);
+        	browseMainViewController.init(geneNameSet, input, selectedRow);
         	
-            stage.showAndWait();
+            stage.show();
             
             
         } catch (IOException ex) {

@@ -9,10 +9,14 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.Set;
 
+import de.hoppmann.gui.modelsAndData.InputRepository;
+import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Accordion;
 import javafx.scene.control.Button;
+import javafx.scene.control.TitledPane;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
@@ -33,6 +37,8 @@ public class BrowseMainViewController implements Initializable {
 	@FXML private HgmdViewController hgmdViewController;
 	@FXML private AnchorPane dbnsfpView;
 	@FXML private DbnsfpViewController dbnsfpViewController;
+	@FXML private Accordion accordion;
+	@FXML private TitledPane internetPane, omimPane, hgmdPane, dbnsfpPane;
 	
 	
 	
@@ -64,12 +70,14 @@ public class BrowseMainViewController implements Initializable {
 	
 	
 	
-	public void init(Set<String> geneNameSet) {
+	public void init(Set<String> geneNameSet, InputRepository input, TableData selectedRow) {
 		
-		internetViewController.init(geneNameSet);
+		internetViewController.init(geneNameSet, input, selectedRow);
 		dbnsfpViewController.fillTable(geneNameSet);
 		hgmdViewController.fillTable(geneNameSet);
 		omimViewController.fillTable(geneNameSet);
+		
+		accordion.setExpandedPane(internetPane);
 		
 	}
 	

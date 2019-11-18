@@ -43,12 +43,12 @@
          </font>
       </Label>
       <ComboBox fx:id="mafEasColCBox" layoutX="90.0" layoutY="200.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="160.0" />
-      <Label layoutX="14.0" layoutY="185.0" prefHeight="25.0" prefWidth="80.0" text="Zygocity" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="190.0">
+      <Label layoutX="14.0" layoutY="185.0" prefHeight="25.0" prefWidth="80.0" text="rsID" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="190.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox fx:id="zygocityColCBox" layoutX="104.0" layoutY="185.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="190.0" />
+      <ComboBox fx:id="rsIdColCBox" layoutX="104.0" layoutY="185.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="190.0" />
       <Label layoutX="287.0" layoutY="10.0" prefHeight="25.0" prefWidth="80.0" text="ClinVar" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="10.0">
          <font>
             <Font name="System Bold" size="12.0" />

@@ -33,7 +33,7 @@ public class ColumnSelectionViewController implements Initializable {
 	@FXML private ComboBox<String> mafAfrColCBox;
 	@FXML private ComboBox<String> mafSasColCBox;
 	@FXML private ComboBox<String> mafEasColCBox;
-	@FXML private ComboBox<String> zygocityColCBox;
+	@FXML private ComboBox<String> rsIdColCBox;
 	@FXML private ComboBox<String> clinVarColCBox;
 	@FXML private ComboBox<String> totSplicePredColCBox;
 	@FXML private ComboBox<String> splice15ColCBox;
@@ -63,7 +63,7 @@ public class ColumnSelectionViewController implements Initializable {
 		user.setMafAfrCol(mafAfrColCBox.getValue());
 		user.setMafSasCol(mafSasColCBox.getValue());
 		user.setMafEasCol(mafEasColCBox.getValue());
-		user.setZygocityCol(zygocityColCBox.getValue());
+		user.setRsIdCol(rsIdColCBox.getValue());
 		user.setClinVarCol(clinVarColCBox.getValue());
 		user.setTotSpliceCol(totSplicePredColCBox.getValue());
 		user.setSplice15Col(splice15ColCBox.getValue());
@@ -188,13 +188,13 @@ public class ColumnSelectionViewController implements Initializable {
 		
 		
 		
-		// zygocity
-		zygocityColCBox.setEditable(true);
-		zygocityColCBox.getItems().addAll(header);
-		if (checkStringList(header, user.getZygocityCol())) {
-			zygocityColCBox.getSelectionModel().select(user.getZygocityCol());
+		// rsID
+		rsIdColCBox.setEditable(true);
+		rsIdColCBox.getItems().addAll(header);
+		if (checkStringList(header, user.getRsIdCol())) {
+			rsIdColCBox.getSelectionModel().select(user.getRsIdCol());
 		}
-		TextFields.bindAutoCompletion(zygocityColCBox.getEditor(), header);
+		TextFields.bindAutoCompletion(rsIdColCBox.getEditor(), header);
 		
 		
 		

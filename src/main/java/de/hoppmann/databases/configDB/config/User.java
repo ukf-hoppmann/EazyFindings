@@ -43,7 +43,7 @@ public class User {
 	private String mafAfrCol;
 	private String mafSasCol;
 	private String mafEasCol;
-	private String zygocityCol;
+	private String rsIdCol;
 	private String clinVarCol;
 	private String splice15Col;
 	private String splice45Col;
@@ -127,12 +127,6 @@ public class User {
 	public void setMafEasCol(String mafEasCol) {
 		this.mafEasCol = mafEasCol;
 	}
-	public String getZygocityCol() {
-		return zygocityCol;
-	}
-	public void setZygocityCol(String zygocityCol) {
-		this.zygocityCol = zygocityCol;
-	}
 	public String getClinVarCol() {
 		return clinVarCol;
 	}
@@ -198,6 +192,12 @@ public class User {
 	}
 	public void setLastSavedFilePath(String lastSavedFilePath) {
 		this.lastSavedFilePath = lastSavedFilePath;
+	}
+	public String getRsIdCol() {
+		return rsIdCol;
+	}
+	public void setRsIdCol(String rsIdCol) {
+		this.rsIdCol = rsIdCol;
 	}
 	
 	
