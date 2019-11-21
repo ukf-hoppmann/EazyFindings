@@ -32,81 +32,81 @@ public class SettingMainViewController implements Initializable {
 	@FXML private ConfigViewController configViewController;
 	@FXML private ColumnSelectionViewController columnSelectionViewController;
 	@FXML private MainViewController mainViewController;
-    @FXML private Button cancelButton;
-    @FXML private ComboBox<String> userNameCBox = new ComboBox<>();
-    @FXML private TabPane tabPane;
-    @FXML private Tab configTab;
-    @FXML private Tab columnsTab;
-   
-    
-    
-    
-    
-    
-    
-    
-    
-   
-    
-    
-    
-    
-    @FXML
-    private void okButtonAction (ActionEvent event){
-    	
-    	storeSettings(false);
-        cancelButtonAction(new ActionEvent());
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    @FXML
-    private void cancelButtonAction (ActionEvent event) {
-        Stage stage = (Stage) cancelButton.getScene().getWindow();
-        stage.close();
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    @FXML
-    private void saveButtonAction (ActionEvent event) {
-    	
-    	storeSettings(true);
-    	
-    }
-    
-    
-    
-    
-    
-    
-    private void storeSettings (Boolean percist) {
-    	
-    	if (tabPane.getSelectionModel().getSelectedItem() == configTab) {
-    		configViewController.storeSettings();
-    	} else if (tabPane.getSelectionModel().getSelectedItem() == columnsTab) {
-    		columnSelectionViewController.storeSettings();
-    	}
-    	
+	@FXML private Button cancelButton;
+	@FXML private ComboBox<String> userNameCBox = new ComboBox<>();
+	@FXML private TabPane tabPane;
+	@FXML private Tab configTab;
+	@FXML private Tab columnsTab;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	@FXML
+	private void okButtonAction (ActionEvent event){
+
+		storeSettings(false);
+		cancelButtonAction(new ActionEvent());
+	}
+
+
+
+
+
+
+
+
+
+
+
+	@FXML
+	private void cancelButtonAction (ActionEvent event) {
+		mainViewController.perpareUserNameCBox(ConfigDB.getInstance().getUser().getUserName());
+		Stage stage = (Stage) cancelButton.getScene().getWindow();
+		stage.close();
+	}
+
+
+
+
+
+
+
+
+
+	@FXML
+	private void saveButtonAction (ActionEvent event) {
+		storeSettings(true);
+
+	}
+
+
+
+
+
+
+	private void storeSettings (Boolean percist) {
+
+		if (tabPane.getSelectionModel().getSelectedItem() == configTab) {
+			configViewController.storeSettings();
+		} else if (tabPane.getSelectionModel().getSelectedItem() == columnsTab) {
+			columnSelectionViewController.storeSettings();
+		}
+
 		
 		if (percist) {
 			try {
 				ConfigDB.getInstance().saveData();
-	        	configViewController.updateNameList();
+				configViewController.updateNameList();
 			} catch (Exception e) {
 				Alert alert = new Alert(AlertType.WARNING);
 				alert.setTitle("WARNING");
@@ -115,45 +115,45 @@ public class SettingMainViewController implements Initializable {
 				alert.showAndWait();
 			}
 		}
-		
+
 		mainViewController.perpareUserNameCBox(ConfigDB.getInstance().getUser().getUserName());
-		
-    }
-    
-    
-    
-    
-    
-    
-    
-    public void init(InputRepository inputRepo) {
-    	configViewController.init();
-    	columnSelectionViewController.init(inputRepo);
-    	
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    public void inject(MainViewController mainViewController) {
-    	this.mainViewController = mainViewController;
-    	
-    }
-    
-    
-    
-    /**
-     * Initializes the controller class.
-     */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-    	
-    }    
-    
+
+	}
+
+
+
+
+
+
+
+	public void init(InputRepository inputRepo) {
+		configViewController.init(columnSelectionViewController);
+		columnSelectionViewController.init(inputRepo);
+
+	}
+
+
+
+
+
+
+
+
+
+
+	public void inject(MainViewController mainViewController) {
+		this.mainViewController = mainViewController;
+
+	}
+
+
+
+	/**
+	 * Initializes the controller class.
+	 */
+	@Override
+	public void initialize(URL url, ResourceBundle rb) {
+
+	}    
+
 }

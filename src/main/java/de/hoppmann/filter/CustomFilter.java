@@ -6,8 +6,6 @@ package de.hoppmann.filter;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
 
 /**
  * @author hoppmann
@@ -111,22 +109,16 @@ public class CustomFilter {
 
 
 
-	private Double stringToDouble (String numericString, boolean wasWarned, String warningText) {
+	private Double stringToDouble (String numericString) {
 
-		Double stringValue;
+		Double stringValue = null;
 
 		try {
 			stringValue = Double.valueOf(numericString);
 		} catch (Exception e) {
-			if (wasWarned == false) {
-				Alert alert = new Alert(AlertType.WARNING);
-				alert.setTitle("ERROR");
-				alert.setHeaderText(null);
-				alert.setContentText(warningText);
-				alert.showAndWait();
-			}
-			return null;
+			
 		}
+		
 
 		return stringValue;
 	}
@@ -202,20 +194,18 @@ public class CustomFilter {
 
 		Integer colIndex = getColIndex(colName);
 
-		Double filterValueAsDouble = stringToDouble(filterValue, false, "Non numeric values chosen for numeric operation in filter value field");
+		Double filterValueAsDouble = stringToDouble(filterValue);
 
 		if (filterValueAsDouble == null || colIndex == null) {
 			return;
 		}
 
-		boolean wasWarned = false;
 		for (TableData curRow : input.getRowData()) {
 
 
-			Double colValueAsDouble = stringToDouble(curRow.getEntry(colIndex), wasWarned, "Entries in table contain non numeric data. Filter is not applyable for all entries");
+			Double colValueAsDouble = stringToDouble(curRow.getEntry(colIndex));
 
 			if (colValueAsDouble == null) {
-				wasWarned = true;
 				continue;
 			}
 

@@ -32,9 +32,12 @@ public class ConfigViewController implements Initializable {
 	@FXML private ComboBox<String> userNameCBox;
 	@FXML private TextField zygotPrefixField;
 	@FXML private ComboBox<String> delimiterCBox;
+	
+	private ColumnSelectionViewController columnSelectionViewController;
 
 	// delimiter choices
 	private Map<String, String> delimChoices = new TreeMap<String, String>();
+	private User user = ConfigDB.getInstance().getUser();
 	
 	
 	
@@ -48,8 +51,9 @@ public class ConfigViewController implements Initializable {
 	@FXML
 	private void newUserButtonAction (ActionEvent event) {
 		
-		ConfigDB.getInstance().setUser(new User());
+		user = new User();
 		updateBoxes();
+		columnSelectionViewController.fillBoxes();
 		userNameCBox.getSelectionModel().select(null);
 		userNameCBox.requestFocus();
 		
@@ -68,10 +72,8 @@ public class ConfigViewController implements Initializable {
 	@FXML
 	private void removeUserButtonAction(ActionEvent event) {
 
-		User user = ConfigDB.getInstance().getUser();
 		ConfigDB.getInstance().removeUser(user.getId());
-		ConfigDB.getInstance().setUser(null);
-
+		user = null;
 		updateNameList();
 
 	}
@@ -86,13 +88,11 @@ public class ConfigViewController implements Initializable {
 	
 	
 	protected void storeSettings () {
-		User user = ConfigDB.getInstance().getUser();
-		
+
 		if (user == null) {
 			user = new User();
 			ConfigDB.getInstance().setUser(user);
 		}
-		
 		
 		user.setZygocityPrefix(zygotPrefixField.getText());
 		user.setUserName(userNameCBox.getValue());
@@ -103,6 +103,8 @@ public class ConfigViewController implements Initializable {
 		} else {
 			user.setInputFileDelimiter(delimiterCBox.getValue());
 		}
+		
+		ConfigDB.getInstance().setUser(user);
 	}
 	
 	
@@ -117,7 +119,6 @@ public class ConfigViewController implements Initializable {
 	
 	
 	private void updateBoxes() {
-		User user = ConfigDB.getInstance().getUser();
 
 		if (user != null) {
 			zygotPrefixField.setText(user.getZygocityPrefix());
@@ -134,7 +135,7 @@ public class ConfigViewController implements Initializable {
 					}
 				}
 			} else {
-				delimiterCBox.getSelectionModel().select(null);;
+				delimiterCBox.getSelectionModel().selectFirst();
 			}
 		}
 	}
@@ -165,8 +166,8 @@ public class ConfigViewController implements Initializable {
 			
 			// choose current user if available
 			String curUser = null;
-			if (ConfigDB.getInstance().getUser() != null) {
-				curUser = ConfigDB.getInstance().getUser().getUserName();
+			if (user != null) {
+				curUser = user.getUserName();
 			}
 
 			if (curUser != null) {
@@ -217,6 +218,7 @@ public class ConfigViewController implements Initializable {
 	private void loadConfig(String userName) {
 		
 		ConfigDB.getInstance().getData(userName);
+		user = ConfigDB.getInstance().getUser();
 		updateBoxes();
 		
 		
@@ -232,11 +234,9 @@ public class ConfigViewController implements Initializable {
 	
 	
 	
-	public void init () {
-		
+	public void init (ColumnSelectionViewController columnSelectionViewController) {
+		this.columnSelectionViewController = columnSelectionViewController;
 		updateNameList();
-    	
-    	
 		
 	}
 	
@@ -260,13 +260,19 @@ public class ConfigViewController implements Initializable {
 		delimChoices.put("Colon", ":");
 		
 				
-				
 		
 		userNameCBox.valueProperty().addListener(new ChangeListener<String>() {
                     @Override
                     public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
                     	if (oldValue != null && newValue != null && !oldValue.equals(newValue)) {
-                    		loadConfig(newValue);
+                    		
+                    		if (ConfigDB.getInstance().getNameList().contains(newValue)) {
+                    			loadConfig(newValue);
+                    			columnSelectionViewController.fillBoxes();
+                    		} else {
+                    			user.setUserName(newValue);
+                    		}
+
                     	}
                     }
                 });
@@ -276,10 +282,11 @@ public class ConfigViewController implements Initializable {
 		
 		delimiterCBox.setEditable(true);
 	}
-	
-	
-	
-	
+
+
+
+
+
 	
 
 }

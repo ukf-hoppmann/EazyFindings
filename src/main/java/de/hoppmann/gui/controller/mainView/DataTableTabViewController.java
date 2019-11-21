@@ -21,6 +21,7 @@ import de.hoppmann.gui.controller.filterView.FilterMainViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -29,6 +30,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
+import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 
 /**
@@ -191,8 +194,17 @@ public class DataTableTabViewController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        
-	// TODO
+    	
+    	inputTableView.setOnMouseClicked(new EventHandler<MouseEvent>() {
+    		@Override
+    		public void handle(MouseEvent event) {
+    			if (event.getButton().equals(MouseButton.PRIMARY)) {
+    				if (event.getClickCount() == 2) {
+    					browseButtonAction(new ActionEvent());
+    				}
+    			}
+    		}
+		});
     }    
     
     

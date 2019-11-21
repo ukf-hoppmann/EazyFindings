@@ -47,7 +47,6 @@ public class MainViewController implements Initializable {
 	
     @FXML private Button closeButton;
     @FXML private ComboBox<String> userCBox = new ComboBox<String>();
-    @FXML private SettingMainViewController settingMainViewController;
     @FXML private AnchorPane dataTableTabView;
     @FXML private DataTableTabViewController dataTableTabViewController;
     @FXML private AnchorPane storedFindingsTabView;
@@ -76,20 +75,17 @@ public class MainViewController implements Initializable {
             stage.setTitle("Settings");
             stage.setScene(new Scene(root));
             
-            settingMainViewController = fXMLLoader.getController();
+            SettingMainViewController settingMainViewController = fXMLLoader.getController();
             settingMainViewController.inject(this);
             settingMainViewController.init(inputRepo);
             
             
             
             stage.showAndWait();
+            
         } catch (IOException ex) {
             Logger.getLogger(MainViewController.class.getName()).log(Level.SEVERE, null, ex);
         }
-        
-        
-        
-        
         
     }
     
@@ -117,7 +113,6 @@ public class MainViewController implements Initializable {
         // open previous directory if available
         String lastUsedDir = ConfigDB.getInstance().getUser().getLastUsedFilePath();
         
-
         // choose last used directory
         if (lastUsedDir != null ) {
         	if (new File(lastUsedDir).exists()) {

@@ -27,6 +27,7 @@ public class FilterSettings {
 	
 	private boolean highImpact = false;
 	private boolean medImpact = false;
+	private boolean lowImpact = false;
 	
 	private boolean trio = false;
 	private boolean deNovo = false;
@@ -703,6 +704,30 @@ public class FilterSettings {
 	 */
 	public ObservableList<String> getFilterTypeChoiceList() {
 		return filterTypeChoiceList;
+	}
+
+
+
+
+
+
+	/**
+	 * @return the lowImpact
+	 */
+	public boolean isLowImpact() {
+		return lowImpact;
+	}
+
+
+
+
+
+
+	/**
+	 * @param lowImpact the lowImpact to set
+	 */
+	public void setLowImpact(boolean lowImpact) {
+		this.lowImpact = lowImpact;
 	}
 
 

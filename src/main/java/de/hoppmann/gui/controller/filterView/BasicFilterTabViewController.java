@@ -18,11 +18,9 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Alert.AlertType;
 
 /**
  * FXML Controller class
@@ -37,6 +35,7 @@ public class BasicFilterTabViewController implements Initializable {
 	
 	@FXML private CheckBox highCheckBox;
 	@FXML private CheckBox medCheckBox;
+	@FXML private CheckBox lowCheckBox;
 	
 	@FXML private CheckBox trioCheckBox;
 	@FXML private CheckBox deNovoCheckBox;
@@ -74,6 +73,7 @@ public class BasicFilterTabViewController implements Initializable {
 		
 		settings.setHighImpact(false);
 		settings.setMedImpact(false);
+		settings.setLowImpact(false);
 		
 		settings.setDeNovo(false);
 		settings.setTrio(false);
@@ -111,6 +111,7 @@ public class BasicFilterTabViewController implements Initializable {
 		
 		highCheckBox.setSelected(settings.isHighImpact());
 		medCheckBox.setSelected(settings.isMedImpact());
+		lowCheckBox.setSelected(settings.isLowImpact());
 		
 		trioCheckBox.setSelected(settings.isTrio());
 		deNovoCheckBox.setSelected(settings.isDeNovo());
@@ -209,17 +210,6 @@ public class BasicFilterTabViewController implements Initializable {
 	
 	
 	
-	public void what() {
-		Alert alert = new Alert(AlertType.INFORMATION);
-		alert.setTitle("Wofür war das noch mal?");
-		alert.setHeaderText(null);
-		alert.setContentText("Wat soll das?");
-		alert.showAndWait();
-	}
-	
-	
-	
-	
 	
 	
     /**
@@ -302,7 +292,6 @@ public class BasicFilterTabViewController implements Initializable {
     	paternalInheritancePatternCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			what();
     			settings.setPaternalInheritance(newValue);
     		}
 		});
@@ -314,7 +303,6 @@ public class BasicFilterTabViewController implements Initializable {
     	maternalInheritancePatternCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			what();
     			settings.setMaternalInheritance(newValue);
     		}
 		});
@@ -325,9 +313,6 @@ public class BasicFilterTabViewController implements Initializable {
     	highCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			if (newValue == true) {
-    				medCheckBox.setSelected(false);
-    			}
     			settings.setHighImpact(newValue);
     		}
 		});
@@ -338,11 +323,15 @@ public class BasicFilterTabViewController implements Initializable {
     	medCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
 			@Override
 			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-				if (newValue == true) {
-					highCheckBox.setSelected(false);
-				}
 				settings.setMedImpact(newValue);
 			}
+		});
+    	
+    	lowCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+    		@Override
+    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+    			settings.setLowImpact(newValue);
+    		}
 		});
     	
     	

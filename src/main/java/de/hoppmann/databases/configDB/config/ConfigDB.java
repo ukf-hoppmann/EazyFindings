@@ -126,6 +126,7 @@ public class ConfigDB {
 
 		Session session = sf.openSession();
 		session.beginTransaction();
+		
 		session.saveOrUpdate(user);
 
 		session.getTransaction().commit();
