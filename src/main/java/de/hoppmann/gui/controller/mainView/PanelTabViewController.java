@@ -11,7 +11,7 @@ import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import de.hoppmann.gui.controller.editorView.HtmlEditorViewController;
+import de.hoppmann.gui.controller.editorView.EditorViewController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -48,14 +48,14 @@ public class PanelTabViewController implements Initializable {
     private void findingsTableButtonAction (ActionEvent event) {
         
         try {
-            FXMLLoader fXMLLoader = new FXMLLoader(getClass().getResource("/fxml/editorView/HtmlEditorView.fxml"));
+            FXMLLoader fXMLLoader = new FXMLLoader(getClass().getResource("/fxml/editorView/EditorView.fxml"));
             
             Parent root = fXMLLoader.load();
             Stage stage = new Stage();
             stage.setTitle("Findings Table");
             stage.setScene(new Scene(root));
             
-            HtmlEditorViewController editorViewController = fXMLLoader.getController();
+            EditorViewController editorViewController = fXMLLoader.getController();
             
             stage.showAndWait();
         } catch (IOException ex) {
@@ -83,14 +83,14 @@ public class PanelTabViewController implements Initializable {
     private void billingTableButtonAction (ActionEvent event) {
         
         try {
-            FXMLLoader fXMLLoader = new FXMLLoader(getClass().getResource("/fxml/editorView/HtmlEditorView.fxml"));
+            FXMLLoader fXMLLoader = new FXMLLoader(getClass().getResource("/fxml/editorView/EditorView.fxml"));
             
             Parent root = fXMLLoader.load();
             Stage stage = new Stage();
             stage.setTitle("Billing Table");
             stage.setScene(new Scene(root));
             
-            HtmlEditorViewController editorViewController = fXMLLoader.getController();
+            EditorViewController editorViewController = fXMLLoader.getController();
             
             stage.showAndWait();
         } catch (IOException ex) {

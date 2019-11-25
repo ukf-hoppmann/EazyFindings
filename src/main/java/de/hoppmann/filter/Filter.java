@@ -16,10 +16,11 @@ public class Filter {
 	
 	
 	
-	public void applyFilter (InputRepository input) {
+	public void applyFilter () {
 		
+		InputRepository input = InputRepository.getInstance();
 		
-		if (input == null) {
+		if (input.getRowData() == null) {
 			return;
 		}
 		
@@ -29,17 +30,10 @@ public class Filter {
 		}
 		
 		
-		new BasicFilter().apply(input);;
 		
-		new CustomFilter().apply(input);
+		new BasicFilter().apply();
 		
-		
-		numberOfVariantsLeft = 0;
-		for (TableData curRow : input.getRowData()) {
-			if (curRow.isKeep()) {
-				numberOfVariantsLeft++;
-			}
-		}
+		new CustomFilter().apply();
 		
 		
 		
@@ -56,40 +50,6 @@ public class Filter {
 
 
 
-	/**
-	 * @param numberOfVariantsLeft the numberOfVariantsLeft to set
-	 */
-	public void setNumberOfVariantsLeft(int numberOfVariantsLeft) {
-		this.numberOfVariantsLeft = numberOfVariantsLeft;
-	}
-	
-	
-	
-	
-	
-	
-	
-
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
 	
 	
 	

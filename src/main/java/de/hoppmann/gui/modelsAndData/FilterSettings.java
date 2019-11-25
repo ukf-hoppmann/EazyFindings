@@ -25,9 +25,9 @@ public class FilterSettings {
 	private boolean recessive = false;
 	private boolean compHet = false;
 	
-	private boolean highImpact = false;
-	private boolean medImpact = false;
-	private boolean lowImpact = false;
+	private boolean highImpact = true;
+	private boolean medImpact = true;
+	private boolean lowImpact = true;
 	
 	private boolean trio = false;
 	private boolean deNovo = false;
@@ -69,7 +69,7 @@ public class FilterSettings {
 	
 	
 	
-	
+	private FilterSettings () {}
 	
 	
 	public static synchronized FilterSettings getInstance () {

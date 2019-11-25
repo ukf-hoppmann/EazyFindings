@@ -10,7 +10,6 @@ import java.util.ResourceBundle;
 
 import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.gui.controller.mainView.MainViewController;
-import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -31,12 +30,14 @@ public class SettingMainViewController implements Initializable {
 
 	@FXML private ConfigViewController configViewController;
 	@FXML private ColumnSelectionViewController columnSelectionViewController;
+	@FXML private FilemakerColumnsViewController filemakerColumnsViewController;
 	@FXML private MainViewController mainViewController;
 	@FXML private Button cancelButton;
 	@FXML private ComboBox<String> userNameCBox = new ComboBox<>();
 	@FXML private TabPane tabPane;
 	@FXML private Tab configTab;
 	@FXML private Tab columnsTab;
+	@FXML private Tab fileMakerTab;
 
 
 
@@ -100,8 +101,11 @@ public class SettingMainViewController implements Initializable {
 			configViewController.storeSettings();
 		} else if (tabPane.getSelectionModel().getSelectedItem() == columnsTab) {
 			columnSelectionViewController.storeSettings();
+		} else if (tabPane.getSelectionModel().getSelectedItem() == fileMakerTab) {
+			filemakerColumnsViewController.storeSettings();
 		}
 
+		
 		
 		if (percist) {
 			try {
@@ -126,9 +130,10 @@ public class SettingMainViewController implements Initializable {
 
 
 
-	public void init(InputRepository inputRepo) {
+	public void init() {
 		configViewController.init(columnSelectionViewController);
-		columnSelectionViewController.init(inputRepo);
+		columnSelectionViewController.init(	);
+		filemakerColumnsViewController.init();
 
 	}
 

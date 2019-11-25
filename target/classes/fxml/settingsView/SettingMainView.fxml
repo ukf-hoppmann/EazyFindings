@@ -19,6 +19,11 @@
                   <fx:include fx:id="columnSelectionView" source="ColumnSelectionView.fxml" />
                </content>
           </Tab>
+            <Tab fx:id="fileMakerTab" text="Filmaker">
+               <content>
+                  <fx:include fx:id="filemakerColumnsView" source="FilemakerColumnsView.fxml" />
+               </content>
+            </Tab>
         </tabs>
       </TabPane>
       <Button layoutX="139.0" layoutY="365.0" mnemonicParsing="false" onAction="#saveButtonAction" prefHeight="25.0" prefWidth="110.0" text="Save" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="130.0" />

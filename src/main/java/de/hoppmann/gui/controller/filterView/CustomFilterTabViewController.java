@@ -94,7 +94,9 @@ public class CustomFilterTabViewController implements Initializable {
     
     
     
-    protected void fillBoxes(InputRepository input) {
+    protected void fillBoxes() {
+    	
+    	
     	
     	ObservableList<String> choiceList = settings.getFilterTypeChoiceList();
     	filterTypeChoiceBox1.setItems(choiceList);
@@ -102,11 +104,12 @@ public class CustomFilterTabViewController implements Initializable {
         filterTypeChoiceBox3.setItems(choiceList);
         filterTypeChoiceBox4.setItems(choiceList);
         
-        
+        InputRepository input = InputRepository.getInstance();
 
-        if (input == null) {
+        if (input.getHeader() == null) {
         	return;
         }
+        
         prepareBox(colCBox1, input.getHeader(), settings.getCustomCol1());
         prepareBox(colCBox2, input.getHeader(), settings.getCustomCol2());
         prepareBox(colCBox3, input.getHeader(), settings.getCustomCol3());

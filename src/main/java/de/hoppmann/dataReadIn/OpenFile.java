@@ -35,9 +35,9 @@ public class OpenFile {
 	
 	
 	
-	public OpenFile(File fileIn, InputRepository inputRepo) {
+	public OpenFile(File fileIn) {
 	
-		readInFile(fileIn, inputRepo);
+		readInFile(fileIn);
 		
 	}
 
@@ -51,16 +51,19 @@ public class OpenFile {
 	
 	
 	
-	private void readInFile (File fileIn, InputRepository inputRepo) {
+	private void readInFile (File fileIn) {
 		String line;
 
 		try {
 
-			
-			
+			InputRepository inputRepo = InputRepository.getInstance();
+			inputRepo.getHeader().clear();
+			inputRepo.getRowData().clear();
 			
 			BufferedReader br = new BufferedReader(new FileReader(fileIn));
 			boolean isHeader = true;
+			
+			
 			while ((line = br.readLine()) != null) {
 				
 				String delim = "\t";

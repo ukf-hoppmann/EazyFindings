@@ -7,18 +7,19 @@ package de.hoppmann.gui.controller.editorView;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.web.HTMLEditor;
+import javafx.scene.control.TextArea;
 
 /**
  * FXML Controller class
  *
  * @author hoppmann
  */
-public class HtmlEditorViewController implements Initializable {
+public class EditorViewController implements Initializable {
     
-    @FXML HTMLEditor htmlEditor = new HTMLEditor();
+    @FXML private TextArea textArea;
     
     
     
@@ -85,7 +86,7 @@ public class HtmlEditorViewController implements Initializable {
 "			<td><small><small><b></b></small></small></td>\n" +
 "	</tbody>";
         
-        htmlEditor.setHtmlText(string);
+        textArea.setText(string);
         
         
         

@@ -32,8 +32,6 @@ public class ConfigDB {
 	
 	
 	
-	
-	
 	public static synchronized ConfigDB getInstance() {
 		
 		if (ConfigDB.instance == null) {

@@ -37,17 +37,36 @@ public class StoredFindingsTabViewController implements Initializable {
 	@FXML private TableView<TableData> findingsTable = new TableView<TableData>();
 	@FXML private Label varNumberLabel;
 	
-	private InputRepository findings;
 	
 	
-	
-	
-	
+
 	
 	
 	@FXML
 	private void fileMakerButtonAction(ActionEvent event) {
 
+//		InputRepository findings = InputRepository.getInstance();
+//		User user = ConfigDB.getInstance().getUser();
+//
+//		if (findings.getRowData() == null) {
+//			return;
+//		}
+//		
+//		
+//		for (TableData curRow : findings.getRowData()) {
+//			if (curRow.isSelected()) {
+//				
+//				
+//				
+//				
+//			}
+//		}
+//		
+		
+		
+		
+		
+		
 		Alert alert = new Alert(AlertType.INFORMATION);
 		alert.setTitle("TO BE IMPLEMENTED");
 		alert.setHeaderText(null);
@@ -73,6 +92,8 @@ public class StoredFindingsTabViewController implements Initializable {
 	
 	@FXML
 	private void exportButtonAction(ActionEvent event) {
+		
+		InputRepository findings = InputRepository.getInstance();
 		
 		User user = ConfigDB.getInstance().getUser();
 		
@@ -121,11 +142,18 @@ public class StoredFindingsTabViewController implements Initializable {
 	
 	
 	
-	protected void init(InputRepository findings) {
-		this.findings = findings;
+	
+	
+	
+	
+	
+	
+	
+	
+	protected void init() {
 		
-		if (findings != null) {
-			CreateTable createTable = new CreateTable(findingsTable, findings);
+		if (InputRepository.getInstance().getHeader() != null) {
+			CreateTable createTable = new CreateTable(findingsTable);
 			int numberOfVariants = createTable.fillFindingsTable();
 			varNumberLabel.setText(numberOfVariants + " Variants");
 		}

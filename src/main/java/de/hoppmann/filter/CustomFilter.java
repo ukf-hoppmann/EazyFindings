@@ -15,7 +15,7 @@ public class CustomFilter {
 
 
 	private FilterSettings settings = FilterSettings.getInstance();
-	private InputRepository input;
+	private InputRepository input = InputRepository.getInstance();
 
 
 
@@ -25,8 +25,7 @@ public class CustomFilter {
 
 
 
-	protected void apply(InputRepository input) {
-		this.input = input;
+	protected void apply() {
 
 		customFilter1();
 		customFilter2();

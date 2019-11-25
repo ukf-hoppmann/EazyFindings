@@ -36,18 +36,21 @@ public class BasicFilter {
 
 
 
-	protected void apply(InputRepository inputRepo) {
+	protected void apply() {
 
+		InputRepository inputRepo = InputRepository.getInstance();
 
-		if (inputRepo == null) {
+		if (inputRepo.getRowData() == null) {
 			return;
 		}
+
 
 
 		// filter for lookup gene
 		if (filterSettings.getLookUpGenes() != null) {
 			lookupGene(inputRepo);
 		}
+
 
 
 		// filter for impact severity
@@ -62,13 +65,14 @@ public class BasicFilter {
 
 
 
-
 		// filter mode of inheritance
 		if (!filterSettings.isTrio()) {
 			filterSingleMOI(inputRepo);
 		} else {
 			filterTrioMOI(inputRepo);
 		}
+
+
 
 
 	}
@@ -201,12 +205,12 @@ public class BasicFilter {
 			if (filterSettings.isMedImpact() && impactSeverity.equalsIgnoreCase("MED")) {
 				toKeep = true;
 			}
-			
+
 			// check for LOW impact
 			if (filterSettings.isLowImpact() && impactSeverity.equalsIgnoreCase("LOW")) {
 				toKeep = true;
 			}
-			
+
 			if (!toKeep) {
 				curRow.setKeep(false);
 			}
@@ -316,7 +320,7 @@ public class BasicFilter {
 
 
 
-	
+
 
 
 	private boolean isMatInheritance (int paternalZygocity, int maternalZygocity) {
@@ -333,8 +337,8 @@ public class BasicFilter {
 
 
 
-	
-	
+
+
 	private boolean isDeNovo (int paternalZygocity, int maternalZygocity) {
 
 		boolean deNovo = false;
@@ -348,8 +352,8 @@ public class BasicFilter {
 
 
 
-	
-	
+
+
 	private void filterTrioMOI (InputRepository input) {
 
 
@@ -386,12 +390,12 @@ public class BasicFilter {
 				int paternalZygocity = Integer.valueOf(curRow.getEntry(paternalZygocityColIndex));
 				int maternalZygocity = Integer.valueOf(curRow.getEntry(maternalZygocityColInde));
 
-				
+
 				boolean patInheritance = isPatInheritance(paternalZygocity, maternalZygocity);
 				boolean matInheritance = isMatInheritance(paternalZygocity, maternalZygocity);
 				boolean isDenovo = isDeNovo(paternalZygocity, maternalZygocity);
-				
-				
+
+
 
 				// check inheritance pattern
 
@@ -408,8 +412,8 @@ public class BasicFilter {
 				 *  	if Pat != 1 && Mat ==1
 				 *  	if Pat == 0/2 && Mat == 0/2
 				 */
-				
-				
+
+
 
 				if (filterSettings.isDominant()) {
 
@@ -449,7 +453,7 @@ public class BasicFilter {
 
 				if (filterSettings.isCompHet()) {
 					if (patInheritance || matInheritance) {
-						
+
 						Set<String> splitGeneSet = new HashSet<String>(Arrays.asList(curRow.getEntry(geneColIndex).split(";|\\s+|,|:|\t")));
 
 						for (String curGene : splitGeneSet) {
@@ -461,7 +465,7 @@ public class BasicFilter {
 				} // end if isCompHet
 
 				curRow.setKeep(toKeep);
-				
+
 			} // end loop over table data
 		} // end pat and mat id check
 

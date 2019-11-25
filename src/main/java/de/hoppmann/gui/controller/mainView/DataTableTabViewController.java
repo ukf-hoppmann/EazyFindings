@@ -13,6 +13,8 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.controlsfx.control.table.TableFilter;
+
 import de.hoppmann.dataReadIn.CreateTable;
 import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.databases.configDB.config.User;
@@ -43,8 +45,7 @@ public class DataTableTabViewController implements Initializable {
     
 	@FXML private TableView<TableData> inputTableView = new TableView<TableData>();
 	@FXML private Label varNumberLabel;
-	
-	private MainViewController mainViewController;
+	private FilterMainViewController filterMainViewController;
 	
     
     
@@ -59,12 +60,20 @@ public class DataTableTabViewController implements Initializable {
     @FXML
     private void remarksButton (ActionEvent event) {
         
+    	
+    	
+    	
+    	
         String text = "Automatic classification by:\n"
                 + "-> percentDamagin by min 3 totalPredictions\n"
                 + "-> ClinVar \"Patho\""
                 + "-> Pred45Dec by min 2 total Predictions\n"
                 + "-> Pred15Dec by min 2 total Predictions\n"
-                + "-> ACMG (When annotated externally)";
+                + "-> ACMG (When annotated externally)\n"
+                + "0 = HOM_REF\n"
+                + "2 = missing (mostly HOM_REF)\n"
+                + "1 = HET\n"
+                + "3 = HOM_ALT\n";
         
         
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -97,8 +106,8 @@ public class DataTableTabViewController implements Initializable {
             stage.setTitle("Choose filter settings");
             stage.setScene(new Scene(root));
             
-            FilterMainViewController filterMainViewController = fXMLLoader.getController();
-            filterMainViewController.init(mainViewController.getInputRepo(), this);
+            filterMainViewController = fXMLLoader.getController();
+            filterMainViewController.init(this);
             
             stage.show();
         } catch (IOException ex) {
@@ -108,6 +117,12 @@ public class DataTableTabViewController implements Initializable {
     }
     
     
+    
+    protected void reInitFilterMainView() {
+    	if (filterMainViewController != null) {
+    		filterMainViewController.init(this);
+    	}
+    }
     
     
     
@@ -124,8 +139,8 @@ public class DataTableTabViewController implements Initializable {
         	// get current selected line and the gene Names
         	TableData selectedRow = inputTableView.getSelectionModel().getSelectedItem();
         	User user = ConfigDB.getInstance().getUser();
-        	InputRepository input = mainViewController.getInputRepo();
-        	if (user.getGeneCol() == null || input == null || input.getHeaderMap().get(user.getGeneCol()) == null || selectedRow == null) {
+        	InputRepository input = InputRepository.getInstance();
+        	if (user.getGeneCol() == null || input.getHeader() == null || input.getHeaderMap().get(user.getGeneCol()) == null || selectedRow == null) {
         		return;
         	}
         	
@@ -161,20 +176,18 @@ public class DataTableTabViewController implements Initializable {
     
     
     
-    public void refreshTable (InputRepository inputRepo) {
-    	if (inputRepo != null) {
-    		CreateTable createTable = new CreateTable(inputTableView, inputRepo);
+    
+    
+    public void refreshTable () {
+    	InputRepository inputRepo = InputRepository.getInstance();
+    	if (inputRepo.getHeader() != null) {
+    		CreateTable createTable = new CreateTable(inputTableView);
     		int numberOfVariants = createTable.fillInputTable();
     		varNumberLabel.setText(numberOfVariants + " Variants");
     	}
     }
     
     
-    
-    
-    public void inject (MainViewController mainViewController) {
-    	this.mainViewController = mainViewController;
-    }
     
     
     

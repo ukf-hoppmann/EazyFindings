@@ -71,9 +71,9 @@ public class BasicFilterTabViewController implements Initializable {
 		settings.setRecessive(false);
 		settings.setCompHet(false);
 		
-		settings.setHighImpact(false);
-		settings.setMedImpact(false);
-		settings.setLowImpact(false);
+		settings.setHighImpact(true);
+		settings.setMedImpact(true);
+		settings.setLowImpact(true);
 		
 		settings.setDeNovo(false);
 		settings.setTrio(false);
@@ -141,14 +141,16 @@ public class BasicFilterTabViewController implements Initializable {
 	
 	
 	
-	protected void loadZygocityBoxes (InputRepository inputRepo) {
+	protected void loadZygocityBoxes () {
 
-
+		InputRepository inputRepo = InputRepository.getInstance();
 		String zygocityPrefix = ConfigDB.getInstance().getUser().getZygocityPrefix();
 
+		
 		// check for potential index patient
 		List<String> colNames = new ArrayList<String>();
-		if (zygocityPrefix != null && inputRepo != null) {
+
+		if (zygocityPrefix != null && inputRepo.getHeader() != null) {
 
 			// get List of zygocity matches
 			for (String key : inputRepo.getHeaderMap().keySet()) {
@@ -157,7 +159,6 @@ public class BasicFilterTabViewController implements Initializable {
 				}
 			}
 		}
-		
 		
 		
 		// fill index combobox
@@ -180,11 +181,6 @@ public class BasicFilterTabViewController implements Initializable {
 		maternalCBox.getItems().addAll(colNames);
 		maternalCBox.setEditable(true);
 		
-		if (settings.getMaternalIdCol() != null && inputRepo.getHeaderMap().containsKey(settings.getMaternalIdCol())) {
-			maternalCBox.getSelectionModel().select(settings.getMaternalIdCol());
-		} else {
-			maternalCBox.getSelectionModel().selectFirst();
-		}
 		
 		
 		
@@ -195,11 +191,6 @@ public class BasicFilterTabViewController implements Initializable {
 		paternalCBox.getItems().addAll(colNames);
 		paternalCBox.setEditable(true);
 		
-		if (settings.getPaternalIdCol() != null &&  inputRepo.getHeaderMap().containsKey(settings.getPaternalIdCol())) {
-			paternalCBox.getSelectionModel().select(settings.getPaternalIdCol());
-		} else {
-			paternalCBox.getSelectionModel().selectFirst();
-		}
 		
 		
 
@@ -327,6 +318,9 @@ public class BasicFilterTabViewController implements Initializable {
 			}
 		});
     	
+    	
+    	
+    	// Low impact
     	lowCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {

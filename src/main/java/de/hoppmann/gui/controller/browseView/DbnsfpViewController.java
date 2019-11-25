@@ -12,7 +12,6 @@ import java.util.Set;
 
 import de.hoppmann.databases.geneInfoDB.DbNSFP;
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
-import de.hoppmann.databases.geneInfoDB.OMIM;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;

@@ -35,17 +35,15 @@ import javafx.util.Callback;
 public class CreateTable {
 
 	private TableView<TableData> tableView;
-	private InputRepository inputRepo;
+	private InputRepository inputRepo = InputRepository.getInstance();
 
-
 	
 	
 	
 	
 	
-	public CreateTable(TableView<TableData> tableView, InputRepository inputRepo) {
+	public CreateTable(TableView<TableData> tableView) {
 		this.tableView = tableView;
-		this.inputRepo = inputRepo;
 		
 		prepareTable();
 		fillHeader();
@@ -141,13 +139,7 @@ public class CreateTable {
 		TableColumn<TableData,String> pathoCol = new TableColumn<TableData, String>("Patho");
 		
 		
-		
-		
 		return pathoCol;
-		
-		
-		
-		
 		
 	}
 	
@@ -210,7 +202,7 @@ public class CreateTable {
 	
 	private void fillHeader() {
 		
-		if (inputRepo == null) {
+		if (inputRepo.getHeader() == null) {
 			return;
 		}
 		
@@ -240,17 +232,23 @@ public class CreateTable {
 	
 	public int fillInputTable () {
 		
+		int numberOfVariants = 0;
+		
+		if (inputRepo.getRowData() == null) {
+			return numberOfVariants;
+		}
+		
 		List<TableData> lines = inputRepo.getRowData();
 		
 		tableView.getItems().clear();
-//		
+
 		lines.forEach(curLine -> {
 			if(curLine.isKeep()) {
 				tableView.getItems().add(curLine);
 			}
 		});
 		
-		int numberOfVariants = 0;
+		
 		for (TableData curRow : inputRepo.getRowData()) {
 			if (curRow.isKeep()) {
 				numberOfVariants++;
@@ -266,6 +264,13 @@ public class CreateTable {
 	
 	
 	public int fillFindingsTable() {
+
+		int numberOfVariants = 0;
+		
+		if (inputRepo.getRowData() == null) {
+			return numberOfVariants;
+		}
+		
 		List<TableData> lines = inputRepo.getRowData();
 
 		tableView.getItems().clear();
@@ -276,7 +281,6 @@ public class CreateTable {
 		});
 		
 
-		int numberOfVariants = 0;
 		for (TableData curRow : inputRepo.getRowData()) {
 			if (curRow.isSelected()) {
 				numberOfVariants++;

@@ -11,7 +11,6 @@ import java.util.ResourceBundle;
 import de.hoppmann.dataReadIn.CreateTable;
 import de.hoppmann.filter.Filter;
 import de.hoppmann.gui.controller.mainView.DataTableTabViewController;
-import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -31,10 +30,6 @@ public class FilterMainViewController implements Initializable {
     private DataTableTabViewController dataTableTabViewController;
     
     
-    private InputRepository inputRepo;
-    
-    
-    
     
     
     
@@ -52,10 +47,10 @@ public class FilterMainViewController implements Initializable {
     private void applyButtonAction (ActionEvent event) {
         
     	Filter filter = new Filter();
-    	filter.applyFilter(inputRepo);
+    	filter.applyFilter();
     	dataTableTabViewController.getVarNumberLabel().setText(filter.getNumberOfVariantsLeft() + " Variants");
     	
-    	CreateTable createTable = new CreateTable(dataTableTabViewController.getInputTableView(), inputRepo);
+    	CreateTable createTable = new CreateTable(dataTableTabViewController.getInputTableView());
     	int numberOfVariants = createTable.fillInputTable();
     	dataTableTabViewController.getVarNumberLabel().setText(numberOfVariants + " Variants");
     	
@@ -82,12 +77,11 @@ public class FilterMainViewController implements Initializable {
     
     
     
-    public void init(InputRepository inputRepo, DataTableTabViewController dataTableTabViewController) {
-    	this.inputRepo = inputRepo;
+    public void init(DataTableTabViewController dataTableTabViewController) {
     	this.dataTableTabViewController = dataTableTabViewController;
     	basicFilterTabViewController.loadStoredSettings();
-    	basicFilterTabViewController.loadZygocityBoxes(inputRepo);
-    	customFilterTabViewController.fillBoxes(inputRepo);
+    	basicFilterTabViewController.loadZygocityBoxes();
+    	customFilterTabViewController.fillBoxes();
     }
     
     

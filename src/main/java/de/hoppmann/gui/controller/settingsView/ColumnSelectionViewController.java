@@ -40,8 +40,11 @@ public class ColumnSelectionViewController implements Initializable {
 	@FXML private ComboBox<String> splice45ColCBox;
 	@FXML private ComboBox<String> impactColCBox;
 	@FXML private ComboBox<String> totPredColCBox;
+	@FXML private ComboBox<String> numberOfDamagingPredictionsColCBox;
 	@FXML private ComboBox<String> predScoreColCBox;
-
+	@FXML private ComboBox<String> cNomenColCBox;
+	@FXML private ComboBox<String> pNomenColCBox;
+	
 	ObservableList<String> header = FXCollections.observableArrayList();
 
 
@@ -70,7 +73,10 @@ public class ColumnSelectionViewController implements Initializable {
 		user.setSplice45Col(splice45ColCBox.getValue());
 		user.setImpactCol(impactColCBox.getValue());
 		user.setTotPredCol(totPredColCBox.getValue());
+		user.setNumberOfDamagingPredCol(numberOfDamagingPredictionsColCBox.getValue());
 		user.setPredScoreCol(predScoreColCBox.getValue());
+		user.setcNomenCol(cNomenColCBox.getValue());
+		user.setpNomenCol(pNomenColCBox.getValue());
 
 	}
 
@@ -236,6 +242,40 @@ public class ColumnSelectionViewController implements Initializable {
 			predScoreColCBox.getSelectionModel().select(user.getPredScoreCol());
 		}
 		TextFields.bindAutoCompletion(predScoreColCBox.getEditor(), header);
+		
+		
+		// Number of damaging predictions
+		numberOfDamagingPredictionsColCBox.setEditable(true);
+		numberOfDamagingPredictionsColCBox.getItems().addAll(header);
+		numberOfDamagingPredictionsColCBox.getSelectionModel().clearSelection();
+		if (user != null && checkStringList(header, user.getNumberOfDamagingPredCol())) {
+			numberOfDamagingPredictionsColCBox.getSelectionModel().select(user.getNumberOfDamagingPredCol());
+		}
+		TextFields.bindAutoCompletion(numberOfDamagingPredictionsColCBox.getEditor(), header);
+		
+		
+		// protein nomenclature 
+		pNomenColCBox.setEditable(true);
+		pNomenColCBox.getItems().addAll(header);
+		pNomenColCBox.getSelectionModel().clearSelection();
+		if(user != null && checkStringList(header, user.getpNomenCol())) {
+			pNomenColCBox.getSelectionModel().select(user.getpNomenCol());
+		}
+		TextFields.bindAutoCompletion(pNomenColCBox.getEditor(), header);
+		
+		
+		// cDNA nomenclature
+		cNomenColCBox.setEditable(true);
+		cNomenColCBox.getItems().addAll(header);
+		cNomenColCBox.getSelectionModel().clearSelection();
+		if(user != null && checkStringList(header, user.getcNomenCol())) {
+			cNomenColCBox.getSelectionModel().select(user.getcNomenCol());
+		}
+		TextFields.bindAutoCompletion(cNomenColCBox.getEditor(), header);
+		
+		
+		
+		
 	}
 
 
@@ -275,9 +315,11 @@ public class ColumnSelectionViewController implements Initializable {
 
 
 
-	public void init (InputRepository inputRepo) {
+	public void init () {
 
-		if (inputRepo != null) {header = FXCollections.observableArrayList(inputRepo.getHeader());}
+		if (InputRepository.getInstance().getHeader() != null) {
+			header = FXCollections.observableArrayList(InputRepository.getInstance().getHeader());
+		}
 		fillBoxes();
 
 	}

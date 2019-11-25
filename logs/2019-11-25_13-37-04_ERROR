@@ -1,0 +1,26 @@
+Nov 25, 2019 1:37:05 PM org.hibernate.Version logVersion
+INFO: HHH000412: Hibernate Core {5.4.6.Final}
+Nov 25, 2019 1:37:06 PM org.hibernate.annotations.common.reflection.java.JavaReflectionManager <clinit>
+INFO: HCANN000001: Hibernate Commons Annotations {5.1.0.Final}
+Nov 25, 2019 1:37:07 PM org.hibernate.dialect.Dialect <init>
+INFO: HHH000400: Using dialect: org.hibernate.dialect.SQLiteDialect
+Nov 25, 2019 1:37:07 PM org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl configure
+WARN: HHH10001002: Using Hibernate built-in connection pool (not for production use!)
+Nov 25, 2019 1:37:07 PM org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl buildCreator
+INFO: HHH10001005: using driver [org.sqlite.JDBC] at URL [jdbc:sqlite:databases/config.db]
+Nov 25, 2019 1:37:07 PM org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl buildCreator
+INFO: HHH10001001: Connection properties: {user=, password=****, foreign_keys=true}
+Nov 25, 2019 1:37:07 PM org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl buildCreator
+INFO: HHH10001003: Autocommit mode: false
+Nov 25, 2019 1:37:07 PM org.hibernate.engine.jdbc.connections.internal.DriverManagerConnectionProviderImpl$PooledConnections <init>
+INFO: HHH000115: Hibernate connection pool size: 20 (min=1)
+Nov 25, 2019 1:37:07 PM org.hibernate.dialect.Dialect <init>
+INFO: HHH000400: Using dialect: org.hibernate.dialect.SQLiteDialect
+Nov 25, 2019 1:37:09 PM org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl getIsolatedConnection
+INFO: HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@5e941f46] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+Nov 25, 2019 1:37:09 PM org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator initiateService
+INFO: HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+Nov 25, 2019 1:37:10 PM com.sun.javafx.css.StyleManager loadStylesheetUnPrivileged
+INFORMATION: Could not find stylesheet: file:/C:/Users/hoppmann/Documents/GitHub/EazyFindings/target/classes/fxml/mainView/datatabletabview.css
+Nov 25, 2019 1:37:10 PM com.sun.javafx.css.StyleManager loadStylesheetUnPrivileged
+INFORMATION: Could not find stylesheet: file:/C:/Users/hoppmann/Documents/GitHub/EazyFindings/target/classes/fxml/mainView/storedfindingstabview.css

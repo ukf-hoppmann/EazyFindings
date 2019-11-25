@@ -15,7 +15,6 @@ import java.util.logging.Logger;
 import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
-import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -55,9 +54,6 @@ public class MainViewController implements Initializable {
     @FXML private Tab findingsTab;
     @FXML private Tab dataTab;
     
-    private InputRepository inputRepo;
-    
-    
     
     
     
@@ -77,7 +73,7 @@ public class MainViewController implements Initializable {
             
             SettingMainViewController settingMainViewController = fXMLLoader.getController();
             settingMainViewController.inject(this);
-            settingMainViewController.init(inputRepo);
+            settingMainViewController.init();
             
             
             
@@ -132,13 +128,9 @@ public class MainViewController implements Initializable {
 			ConfigDB.getInstance().getUser().setLastUsedFilePath(fileIn.getAbsoluteFile().getParent());
 			ConfigDB.getInstance().persistFileInPath();
 			
-			inputRepo = new InputRepository();
-			
-			new OpenFile(fileIn, inputRepo);
-			dataTableTabViewController.refreshTable(inputRepo);
-			
-			
-			
+			new OpenFile(fileIn);
+			dataTableTabViewController.refreshTable();
+			dataTableTabViewController.reInitFilterMainView();
 		}
     }
     
@@ -185,17 +177,6 @@ public class MainViewController implements Initializable {
     
     
     
-    public InputRepository getInputRepo() {
-		return inputRepo;
-	}    
-
-    
-    
-    
-    
-    
-    
-    
     
     
     
@@ -204,9 +185,6 @@ public class MainViewController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-    	
-    	dataTableTabViewController.inject(this);
-    	
     	
     	
     	userCBox.valueProperty().addListener(new ChangeListener<String>() {
@@ -226,9 +204,9 @@ public class MainViewController implements Initializable {
     		public void changed(ObservableValue<? extends Tab> observable, Tab oldValue, Tab newValue) {
     			if (newValue != null) {
     				if (newValue == findingsTab) {
-    					storedFindingsTabViewController.init(inputRepo);
+    					storedFindingsTabViewController.init();
     				} else if (newValue == dataTab) {
-    					dataTableTabViewController.refreshTable(inputRepo);
+    					dataTableTabViewController.refreshTable();
     				}
     			}
     		}

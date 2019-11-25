@@ -51,7 +51,10 @@ public class User {
 	private String impactCol;
 	private String totPredCol;
 	private String predScoreCol;
-	
+	private String numberOfDamagingPredCol;
+	private String cNomenCol;
+	private String pNomenCol;
+	private String fileMakerExportListCol;
 	
 	
 	
@@ -198,6 +201,30 @@ public class User {
 	}
 	public void setRsIdCol(String rsIdCol) {
 		this.rsIdCol = rsIdCol;
+	}
+	public String getNumberOfDamagingPredCol() {
+		return numberOfDamagingPredCol;
+	}
+	public void setNumberOfDamagingPredCol(String numberOfDamagingPredCol) {
+		this.numberOfDamagingPredCol = numberOfDamagingPredCol;
+	}
+	public String getcNomenCol() {
+		return cNomenCol;
+	}
+	public void setcNomenCol(String cNomenCol) {
+		this.cNomenCol = cNomenCol;
+	}
+	public String getpNomenCol() {
+		return pNomenCol;
+	}
+	public void setpNomenCol(String pNomenCol) {
+		this.pNomenCol = pNomenCol;
+	}
+	public String getFileMakerExportListCol() {
+		return fileMakerExportListCol;
+	}
+	public void setFileMakerExportListCol(String fileMakerExportListCol) {
+		this.fileMakerExportListCol = fileMakerExportListCol;
 	}
 	
 	

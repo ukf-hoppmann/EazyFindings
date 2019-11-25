@@ -20,12 +20,33 @@ public class InputRepository {
 	
 	private List<String> header = new LinkedList<String>();
 	private List<TableData> rowData = new ArrayList<TableData>();
-	private Map<String, Integer> headerMap = new HashMap<String, Integer>();
+	private Map<String, Integer> headerMap;
 	
+	private static InputRepository instance; 
+	
+	
+	
+	private InputRepository () {}
+	
+	public static synchronized InputRepository getInstance () {
+		
+		 if (InputRepository.instance == null) {
+			 InputRepository.instance = new InputRepository();
+		 }
+		 
+		 return instance;
+		
+	}
+	
+	
+		
 	
 	
 	
 	private void createHeaderMap () {
+		
+		headerMap = new HashMap<String, Integer>();
+		
 		if (header != null && header.size() > 0) {
 			
 			for (int i = 0; i < header.size(); i++) {

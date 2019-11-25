@@ -19,12 +19,12 @@ public class TableData {
 
     
    
-	private Boolean isSelected = false;
+	
     private LinkedList<String> inputLine;
     private String catagory;
     private String catagoryEvidence;
     private Boolean keep = true;
-
+    private Boolean isSelected = false;
     
     
     public TableData(LinkedList<String> inputLine) {
