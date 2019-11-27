@@ -31,6 +31,14 @@ public class ConfigDB {
 	
 	
 	
+	// Programmstart: Session Factory aufmachen und Session beginnen
+	// Ende: Session zumachen
+	
+	// Für Queries und Updates: via "getCurrentSession" Zugriff auf die Session gewähren
+	
+	// Transaktionen: Stelle Methoden beginTransaction und endTransaction bereit
+	
+	
 	
 	public static synchronized ConfigDB getInstance() {
 		

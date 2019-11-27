@@ -18,7 +18,9 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.util.Callback;
 
 /**
  * FXML Controller class
@@ -52,8 +54,15 @@ public class FilemakerColumnsViewController implements Initializable {
 	
 	
 	private void loadChosenColumn() {
-		ObservableList<String> chosenList = FXCollections.observableArrayList(selectedItemsSet);
-		chosenColumns.setItems(chosenList);
+		
+		User user = ConfigDB.getInstance().getUser();
+		
+		if (user.getFileMakerExportListCol() != null || !user.getFileMakerExportListCol().isEmpty()) {
+			selectedItemsSet.clear();
+			selectedItemsSet.addAll(Arrays.asList(user.getFileMakerExportListCol().split(",")));
+		}
+		
+		chosenColumns.setItems(FXCollections.observableArrayList(selectedItemsSet));
 		
 	}
 	
@@ -96,6 +105,51 @@ public class FilemakerColumnsViewController implements Initializable {
 	@FXML
 	private void checkEntriesButtonAction () {
 
+		String defaultBackground = "-fx-control-inner-background: derive(-fx-base,80%);";
+		String highlightedBackground = "-fx-control-inner-background: derive(palegreen, 50%)";
+		
+		Set<String> headerSet = new HashSet<String>(InputRepository.getInstance().getHeader());
+		Set<String> falseEntries = selectedItemsSet;
+		
+		falseEntries.removeAll(headerSet);
+		
+		for (String curEntry : falseEntries) {
+			
+			System.out.println(curEntry);
+			
+			
+			
+			
+			
+			chosenColumns.setCellFactory(new Callback<ListView<String>, ListCell<String>>() {
+				
+				@Override
+				public ListCell<String> call(ListView<String> arg0) {
+					return new ListCell<String>() {
+						@Override
+						protected void updateItem(String item, boolean empty) {
+							super.updateItem(item, empty);
+							
+							if (selectedItemsSet.contains(item)) {
+								setStyle(highlightedBackground);
+								setText(curEntry);
+							} else {
+								setStyle(defaultBackground);
+								setText(curEntry);
+							}
+						}
+					};
+				}
+			});
+			
+			
+			
+			
+			
+			
+		}
+		
+		
 	
 	}
 	
@@ -120,6 +174,12 @@ public class FilemakerColumnsViewController implements Initializable {
 	
 	
 	protected void storeSettings() {
+		
+		User user = ConfigDB.getInstance().getUser();
+		
+		String columListString = String.join(",", selectedItemsSet);
+		
+		user.setFileMakerExportListCol(columListString);
 		
 	}
 	
@@ -155,6 +215,11 @@ public class FilemakerColumnsViewController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
 
+    	
+    	
+    	
+    	
+    	
     	
     
     }    

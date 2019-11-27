@@ -23,7 +23,7 @@
             </ListView>
          </left>
          <right>
-            <ListView fx:id="chosenColumns" BorderPane.alignment="CENTER" />
+            <ListView fx:id="chosenColumns" stylesheets="@../../styles/settingsView/FilemakerColumnsViewListView.css" BorderPane.alignment="CENTER" />
          </right>
          <center>
             <ToolBar orientation="VERTICAL" prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">

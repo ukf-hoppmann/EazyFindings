@@ -77,9 +77,9 @@ public class EazyFindings extends Application {
       
     	
 //    	redirectToLog();
+
     	
-    	
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/MainView.fxml")); 
+    	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/MainView.fxml")); 
         Parent root = fxmlLoader.load();
 
         Scene scene = new Scene(root);
