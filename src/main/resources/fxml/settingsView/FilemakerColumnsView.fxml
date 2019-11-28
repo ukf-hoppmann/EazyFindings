@@ -56,13 +56,6 @@
                </children>
             </GridPane>
          </top>
-         <bottom>
-            <ToolBar prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-              <items>
-                <Button mnemonicParsing="false" onAction="#checkEntriesButtonAction" prefHeight="25.0" prefWidth="110.0" text="Check Entries" />
-              </items>
-            </ToolBar>
-         </bottom>
       </BorderPane>
    </children>
 </AnchorPane>

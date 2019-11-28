@@ -29,199 +29,177 @@ import javafx.util.Callback;
  */
 public class FilemakerColumnsViewController implements Initializable {
 
-	
-	
+
+
 	@FXML private ListView<String> headerColumns;
 	@FXML private ListView<String> chosenColumns;
 	private Set<String> selectedItemsSet = new HashSet<String>();
-	
-	
-	
-	
-	
+
+
+
+
+
 	private void loadHeaderColumn() {
-		
+
 		InputRepository input = InputRepository.getInstance();
-		
+
 		ObservableList<String> headerList = FXCollections.observableArrayList(input.getHeader());
 		headerColumns.setItems(headerList);
-		
+
 	}
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
 	private void loadChosenColumn() {
-		
-		User user = ConfigDB.getInstance().getUser();
-		
-		if (user.getFileMakerExportListCol() != null || !user.getFileMakerExportListCol().isEmpty()) {
-			selectedItemsSet.clear();
-			selectedItemsSet.addAll(Arrays.asList(user.getFileMakerExportListCol().split(",")));
-		}
-		
 		chosenColumns.setItems(FXCollections.observableArrayList(selectedItemsSet));
-		
 	}
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
 	@FXML
 	private void addButtonAction () {
-	
+
 		String curSelection = headerColumns.getSelectionModel().getSelectedItem();
 		if (curSelection != null) {
 			selectedItemsSet.add(curSelection);
 		}
-		
+
 		loadChosenColumn();
+
 	}
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
 	@FXML
 	private void removeButtonAction () {
-		
+
 		String curSelection = chosenColumns.getSelectionModel().getSelectedItem();
 		selectedItemsSet.remove(curSelection);
 		loadChosenColumn();
-		
-	}
-	
-	
-	
-	
-	
-	
-	@FXML
-	private void checkEntriesButtonAction () {
 
-		String defaultBackground = "-fx-control-inner-background: derive(-fx-base,80%);";
-		String highlightedBackground = "-fx-control-inner-background: derive(palegreen, 50%)";
+	}
+
+
+
+
+
+
+	private void checkIfChosenEntriesInHeader () {
+
+		String goodEntriesTextColor = "-fx-text-fill: black;";
+		String falseEntriesTextColor = "-fx-text-fill: red";
 		
+
 		Set<String> headerSet = new HashSet<String>(InputRepository.getInstance().getHeader());
 		Set<String> falseEntries = selectedItemsSet;
-		
+
 		falseEntries.removeAll(headerSet);
-		
-		for (String curEntry : falseEntries) {
-			
-			System.out.println(curEntry);
-			
-			
-			
-			
-			
-			chosenColumns.setCellFactory(new Callback<ListView<String>, ListCell<String>>() {
-				
-				@Override
-				public ListCell<String> call(ListView<String> arg0) {
-					return new ListCell<String>() {
-						@Override
-						protected void updateItem(String item, boolean empty) {
-							super.updateItem(item, empty);
-							
-							if (selectedItemsSet.contains(item)) {
-								setStyle(highlightedBackground);
-								setText(curEntry);
-							} else {
-								setStyle(defaultBackground);
-								setText(curEntry);
-							}
+		System.out.println(falseEntries);
+
+
+		chosenColumns.setCellFactory(new Callback<ListView<String>, ListCell<String>>() {
+
+			@Override
+			public ListCell<String> call(ListView<String> arg0) {
+				return new ListCell<String>() {
+					@Override
+					protected void updateItem(String item, boolean empty) {
+						super.updateItem(item, empty);
+
+						if (selectedItemsSet.contains(item)) {
+							setStyle(falseEntriesTextColor);
+							setText(item);
+						} else {
+							setStyle(goodEntriesTextColor);
+							setText(item);
 						}
-					};
-				}
-			});
-			
-			
-			
-			
-			
-			
-		}
-		
-		
-	
+					}
+				};
+			}
+		});
 	}
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
 	private void initChosenColumn() {
-		
+
 		User user = ConfigDB.getInstance().getUser();
 		if (user.getFileMakerExportListCol() != null) {
 			selectedItemsSet = new HashSet<String>(Arrays.asList(user.getFileMakerExportListCol().split(",")));
 		}
+
 		loadChosenColumn();
+		checkIfChosenEntriesInHeader();
 	}
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
 	protected void storeSettings() {
-		
+
 		User user = ConfigDB.getInstance().getUser();
-		
+
 		String columListString = String.join(",", selectedItemsSet);
-		
+
 		user.setFileMakerExportListCol(columListString);
-		
+
 	}
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
+
 	protected void init() {
 		loadHeaderColumn();
-		loadChosenColumn();
-		
-	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-    /**
-     * Initializes the controller class.
-     */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
+		initChosenColumn();
 
-    	
-    	
-    	
-    	
-    	
-    	
-    
-    }    
-    
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	/**
+	 * Initializes the controller class.
+	 */
+	@Override
+	public void initialize(URL url, ResourceBundle rb) {
+
+
+
+
+
+
+
+
+	}    
+
 }

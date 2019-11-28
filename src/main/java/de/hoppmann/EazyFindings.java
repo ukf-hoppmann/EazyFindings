@@ -70,8 +70,13 @@ public class EazyFindings extends Application {
     public void start(Stage stage) throws Exception {
 	
 //    	PanelDB panelDB = new PanelDB();
-//    	panelDB.saveDisease();
-//    	panelDB.getData();
+////    	panelDB.saveDisease();
+////    	panelDB.getData();
+//    	List<Disease> diseases = panelDB.getDiseaseList();
+//    	for (Disease disease : diseases) {
+//    		List<String> panelNames = panelDB.getPanelNameList(disease);
+//    		System.out.println(panelNames);
+//    	}
 //        
 //        Platform.exit();
       

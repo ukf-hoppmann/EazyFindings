@@ -50,9 +50,12 @@ public class MainViewController implements Initializable {
     @FXML private DataTableTabViewController dataTableTabViewController;
     @FXML private AnchorPane storedFindingsTabView;
     @FXML private StoredFindingsTabViewController storedFindingsTabViewController;
+    @FXML private AnchorPane panelTabView;
+    @FXML private PanelTabViewController panelTabViewController;
     @FXML private TabPane tabPane;
     @FXML private Tab findingsTab;
     @FXML private Tab dataTab;
+    @FXML private Tab panelTab;
     
     
     
@@ -207,6 +210,8 @@ public class MainViewController implements Initializable {
     					storedFindingsTabViewController.init();
     				} else if (newValue == dataTab) {
     					dataTableTabViewController.refreshTable();
+    				} else if (newValue == panelTab) {
+    					panelTabViewController.init();
     				}
     			}
     		}

@@ -19,9 +19,9 @@
                <content>
                   <fx:include fx:id="storedFindingsTabView" source="StoredFindingsTabView.fxml" />
                </content></Tab>
-            <Tab text="Panels">
+            <Tab fx:id="panelTab" text="Panels">
                <content>
-                  <fx:include source="PanelTabView.fxml" />
+                  <fx:include fx:id="panelTabView" source="PanelTabView.fxml" />
                </content>
             </Tab>
         </tabs>
