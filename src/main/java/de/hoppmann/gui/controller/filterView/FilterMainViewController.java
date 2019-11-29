@@ -81,6 +81,7 @@ public class FilterMainViewController implements Initializable {
     	this.dataTableTabViewController = dataTableTabViewController;
     	basicFilterTabViewController.loadStoredSettings();
     	basicFilterTabViewController.loadZygocityBoxes();
+    	basicFilterTabViewController.loadDiseaseCBox();
     	customFilterTabViewController.fillBoxes();
     }
     

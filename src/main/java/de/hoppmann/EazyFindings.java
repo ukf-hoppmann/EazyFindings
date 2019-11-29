@@ -82,7 +82,15 @@ public class EazyFindings extends Application {
       
     	
 //    	redirectToLog();
-
+    	
+    	
+    	String databaseDir = "databases";
+    	File file = new File(databaseDir);
+    	if (!file.exists()) {
+    		file.mkdir();
+    		System.out.println("Dbe");
+    	}
+    	
     	
     	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/MainView.fxml")); 
         Parent root = fxmlLoader.load();

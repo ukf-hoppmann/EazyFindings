@@ -38,7 +38,7 @@ public class FilterSettings {
 	private String paternalIdCol;
 	private String maternalIdCol;
 	
-	private String disease;
+	private String diseaseName;
 	private String panel;
 	
 	private Double mafThreshold;
@@ -334,7 +334,7 @@ public class FilterSettings {
 	 * @return the disease
 	 */
 	public String getDisease() {
-		return disease;
+		return diseaseName;
 	}
 
 
@@ -343,8 +343,8 @@ public class FilterSettings {
 	/**
 	 * @param disease the disease to set
 	 */
-	public void setDisease(String disease) {
-		this.disease = disease;
+	public void setDiseaseName(String disease) {
+		this.diseaseName = disease;
 	}
 
 

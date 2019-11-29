@@ -142,7 +142,7 @@ public class FilemakerColumnsViewController implements Initializable {
 		}
 
 		loadChosenColumn();
-		checkIfChosenEntriesInHeader();
+//		checkIfChosenEntriesInHeader();
 	}
 
 

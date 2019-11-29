@@ -11,11 +11,16 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.ResourceBundle;
 
+import org.controlsfx.control.textfield.TextFields;
+
 import de.hoppmann.databases.configDB.config.ConfigDB;
+import de.hoppmann.databases.configDB.panels.Disease;
+import de.hoppmann.databases.configDB.panels.PanelDB;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.CheckBox;
@@ -85,7 +90,7 @@ public class BasicFilterTabViewController implements Initializable {
 		settings.setPaternalIdCol(null);
 		settings.setMaternalIdCol(null);
 		
-		settings.setDisease(null);
+		settings.setDiseaseName(null);
 		settings.setPanel(null);
 		
 		settings.setMafThreshold(null);
@@ -134,6 +139,47 @@ public class BasicFilterTabViewController implements Initializable {
 	
 	
 	
+	
+	
+	
+	protected void loadPanelCBox (Disease disease) {
+		
+		PanelDB panelDB = new PanelDB();
+		
+		List<String> panelNameList = panelDB.getPanelNameList(disease);
+
+		panelCBox.getItems().clear();
+		panelCBox.getItems().addAll(panelNameList);
+		if (settings.getPanel() != null && panelNameList.contains(settings.getPanel())) {
+			panelCBox.getSelectionModel().select(settings.getPanel());
+		} else {
+			panelCBox.getSelectionModel().selectFirst();
+		}
+		TextFields.bindAutoCompletion(panelCBox.getEditor(), panelNameList);
+		
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	protected void loadDiseaseCBox () {
+		
+		PanelDB panelDB = new PanelDB();
+		
+		List<String> diseaseNameList = panelDB.getDiseaseNameList();
+		
+		diseaseCBox.getItems().addAll(diseaseNameList);
+		if (settings.getDisease() != null && diseaseNameList.contains(settings.getDisease())) {
+			diseaseCBox.getSelectionModel().select(settings.getDisease());
+		} else {
+			diseaseCBox.getSelectionModel().selectFirst();
+		}
+		TextFields.bindAutoCompletion(diseaseCBox.getEditor(), diseaseNameList);
+	}
 	
 	
 	
@@ -374,7 +420,11 @@ public class BasicFilterTabViewController implements Initializable {
     	diseaseCBox.valueProperty().addListener(new ChangeListener<String>() {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			settings.setDisease(newValue);
+    			settings.setDiseaseName(newValue);
+    			if (newValue != null) {
+	    			PanelDB panelDB = new PanelDB();
+	    			loadPanelCBox(panelDB.getDiseaseByName(newValue));
+    			}
     		}
 		});
     	
@@ -413,6 +463,7 @@ public class BasicFilterTabViewController implements Initializable {
     			}
     		}
 		});
+    	
     	
     	
     
