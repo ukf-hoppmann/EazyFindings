@@ -202,68 +202,6 @@ public class DataTableTabViewController implements Initializable {
     
     
     
-//    final KeyCodeCombination keyCodeCopy = new KeyCodeCombination(KeyCode.C, KeyCodeCombination.CONTROL_ANY);
-//    tableView.setOnKeyPressed(event -> {
-//    	if (keyCodeCopy.match(event)) {
-//    		copySelectionToClipboard(tableView);
-//    	}
-//    });
-    
-    
-    
-    
-    
-    
-    
-    public void copySelectionToClipboard (TableView<TableData> table) {
-
-    	
-    	
-    	
-    	System.out.println(curRow);
-    	System.out.println(curCol);
-    	
-
-//    	ObservableList<TablePosition> posList = table.getSelectionModel().getSelectedCells();
-//    	System.out.println(posList);
-//    	StringBuilder clipboardString = new StringBuilder();
-//    	int oldRow = -1;
-//
-//    	//		Object celle = table.getSelectionModel().selectedItemProperty().get();
-//    	//		System.out.println(celle);
-//
-//
-//
-//    	for (TablePosition p : posList) {
-//    		int row = p.getRow();
-//    		int col = p.getRow();
-//
-//    		Object cell  = table.getColumns().get(col).getCellData(row);
-//
-//
-//    		if (cell == null)
-//    			cell = "";
-//
-//
-//    		if (oldRow == row)
-//    			clipboardString.append('\t');
-//    		else if (oldRow != -1)
-//    			clipboardString.append('\n');
-//
-//    		clipboardString.append(cell);
-//
-//    		oldRow = row;
-//    	}
-//
-//
-//    	final ClipboardContent clipboardContent = new ClipboardContent();
-//    	clipboardContent.putString(clipboardString.toString());
-//    	Clipboard.getSystemClipboard().setContent(clipboardContent);
-
-    }
-
-    
-    
     
     
     
@@ -290,19 +228,6 @@ public class DataTableTabViewController implements Initializable {
     			}
     		}
 		});
-    	
-    	
-    	inputTableView.getFocusModel().focusedCellProperty().addListener(new ChangeListener<TablePosition>() {
-    		@Override
-    		public void changed(ObservableValue<? extends TablePosition> observable, TablePosition oldValue,
-    				TablePosition newValue) {
-    				
-//    			System.out.println(newValue.getColumn());
-//    			System.out.println(newValue.getRow());
-    			
-    		}
-		});
-    	
     	
     	
     	

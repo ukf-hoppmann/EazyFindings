@@ -85,8 +85,8 @@ public class InternetViewController implements Initializable {
     	if (refSeqCBox.getValue() == null) {
     		return;
     	}
-    	
-    	String refSeqURL = "https://www.ncbi.nlm.nih.gov/nuccore/";
+    	String refSeqURL = "https://www.ncbi.nlm.nih.gov/gene/?term=";
+//    	String refSeqURL = "https://www.ncbi.nlm.nih.gov/nuccore/";
     	
     	String refSeqId = refSeqCBox.getValue();
     	
@@ -177,6 +177,7 @@ public class InternetViewController implements Initializable {
     		dbnsfpList.addAll(new GeneInfoDB().getdbNSFPInfoByGene(geneName));
     		
     		
+    		
         	// add rsId (from) for dbSNP if available
     		User user = ConfigDB.getInstance().getUser();
     		if (user.getRsIdCol() != null && input.getHeaderMap().get(user.getRsIdCol()) != null) {
@@ -220,7 +221,7 @@ public class InternetViewController implements Initializable {
     	omimCBox.getItems().addAll(omimMap.keySet());
     	omimCBox.getSelectionModel().selectFirst();
     	
-        refSeqCBox.getItems().addAll(refSeqIdSet);
+        refSeqCBox.getItems().addAll(geneNameSet);
         refSeqCBox.getSelectionModel().selectFirst();
         
         hgmdCBox.getItems().addAll(geneNameSet);
