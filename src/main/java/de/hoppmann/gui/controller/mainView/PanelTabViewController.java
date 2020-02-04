@@ -242,8 +242,8 @@ public class PanelTabViewController implements Initializable {
 		panelCBox.getSelectionModel().clearSelection();
 
 		FilterSettings settings = FilterSettings.getInstance();
-		if (settings.getPanel() != null) {
-			panelCBox.getSelectionModel().select(settings.getPanel());
+		if (settings.getPanelName() != null) {
+			panelCBox.getSelectionModel().select(settings.getPanelName());
 		} else {
 			panelCBox.getSelectionModel().selectFirst();
 		}
@@ -268,8 +268,8 @@ public class PanelTabViewController implements Initializable {
 
 		FilterSettings settings = FilterSettings.getInstance();
 
-		if (settings.getDisease() != null) {
-			diseaseCBox.getSelectionModel().select(settings.getDisease());
+		if (settings.getDiseaseName() != null) {
+			diseaseCBox.getSelectionModel().select(settings.getDiseaseName());
 		} else if (disease.getDiseaseName() != null && !disease.getDiseaseName().isEmpty()) {
 			diseaseCBox.getSelectionModel().select(disease.getDiseaseName());
 		} else {

@@ -38,8 +38,10 @@ public class FilterSettings {
 	private String paternalIdCol;
 	private String maternalIdCol;
 	
+	private boolean filterPanel;
+	private boolean applyMoi;
 	private String diseaseName;
-	private String panel;
+	private String panelName;
 	
 	private Double mafThreshold;
 	private List<String> lookUpGenes;
@@ -333,7 +335,7 @@ public class FilterSettings {
 	/**
 	 * @return the disease
 	 */
-	public String getDisease() {
+	public String getDiseaseName() {
 		return diseaseName;
 	}
 
@@ -353,8 +355,8 @@ public class FilterSettings {
 	/**
 	 * @return the panel
 	 */
-	public String getPanel() {
-		return panel;
+	public String getPanelName() {
+		return panelName;
 	}
 
 
@@ -363,8 +365,8 @@ public class FilterSettings {
 	/**
 	 * @param panel the panel to set
 	 */
-	public void setPanel(String panel) {
-		this.panel = panel;
+	public void setPanelName(String panel) {
+		this.panelName = panel;
 	}
 
 
@@ -728,6 +730,38 @@ public class FilterSettings {
 	 */
 	public void setLowImpact(boolean lowImpact) {
 		this.lowImpact = lowImpact;
+	}
+
+
+	/**
+	 * @return the filterPanel
+	 */
+	public boolean isFilterPanel() {
+		return filterPanel;
+	}
+
+
+	/**
+	 * @param filterPanel the filterPanel to set
+	 */
+	public void setFilterPanel(boolean filterPanel) {
+		this.filterPanel = filterPanel;
+	}
+
+
+	/**
+	 * @return the applyMoi
+	 */
+	public boolean isApplyMoi() {
+		return applyMoi;
+	}
+
+
+	/**
+	 * @param applyMoi the applyMoi to set
+	 */
+	public void setApplyMoi(boolean applyMoi) {
+		this.applyMoi = applyMoi;
 	}
 
 

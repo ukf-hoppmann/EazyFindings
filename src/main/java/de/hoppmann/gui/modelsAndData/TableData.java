@@ -48,7 +48,7 @@ public class TableData {
         
         List<String> entryList = new LinkedList<>();
         
-        if (i >= 0) {
+        if (i >= 0 && i < inputLine.size()) {
             entryList.addAll(Arrays.asList(inputLine.get(i).split(delim)));
         }
         return entryList;
@@ -56,7 +56,13 @@ public class TableData {
     
     
     public String getEntry(int i) {
-    	return this.inputLine.get(i);
+    	String entry = "";
+    	try {
+    		entry = this.inputLine.get(i);
+    	} catch (Exception e) {
+    	}
+    	
+    	return entry;
     }
     
     

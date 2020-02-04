@@ -20,7 +20,6 @@ import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.CheckBox;
@@ -53,6 +52,8 @@ public class BasicFilterTabViewController implements Initializable {
 	
 	@FXML private ComboBox<String> diseaseCBox;
 	@FXML private ComboBox<String> panelCBox;
+	@FXML private CheckBox filterPanelCheckBox;
+	@FXML private CheckBox applyMoiCheckBox;
 	
 	@FXML private TextField mafField;
 	@FXML private TextField geneTextField;
@@ -91,7 +92,9 @@ public class BasicFilterTabViewController implements Initializable {
 		settings.setMaternalIdCol(null);
 		
 		settings.setDiseaseName(null);
-		settings.setPanel(null);
+		settings.setPanelName(null);
+		settings.setFilterPanel(false);
+		settings.setApplyMoi(false);
 		
 		settings.setMafThreshold(null);
 		
@@ -128,8 +131,10 @@ public class BasicFilterTabViewController implements Initializable {
 		paternalCBox.getSelectionModel().select(settings.getPaternalIdCol());
 		maternalCBox.getSelectionModel().select(settings.getMaternalIdCol());
 		
-		diseaseCBox.getSelectionModel().select(settings.getDisease());
-		panelCBox.getSelectionModel().select(settings.getPanel());
+		diseaseCBox.getSelectionModel().select(settings.getDiseaseName());
+		panelCBox.getSelectionModel().select(settings.getPanelName());
+		filterPanelCheckBox.setSelected(settings.isFilterPanel());
+		applyMoiCheckBox.setSelected(settings.isApplyMoi());
 		
 		mafField.setText(settings.getMafThresholdAsString());
 		
@@ -150,8 +155,8 @@ public class BasicFilterTabViewController implements Initializable {
 
 		panelCBox.getItems().clear();
 		panelCBox.getItems().addAll(panelNameList);
-		if (settings.getPanel() != null && panelNameList.contains(settings.getPanel())) {
-			panelCBox.getSelectionModel().select(settings.getPanel());
+		if (settings.getPanelName() != null && panelNameList.contains(settings.getPanelName())) {
+			panelCBox.getSelectionModel().select(settings.getPanelName());
 		} else {
 			panelCBox.getSelectionModel().selectFirst();
 		}
@@ -173,8 +178,8 @@ public class BasicFilterTabViewController implements Initializable {
 		List<String> diseaseNameList = panelDB.getDiseaseNameList();
 		
 		diseaseCBox.getItems().addAll(diseaseNameList);
-		if (settings.getDisease() != null && diseaseNameList.contains(settings.getDisease())) {
-			diseaseCBox.getSelectionModel().select(settings.getDisease());
+		if (settings.getDiseaseName() != null && diseaseNameList.contains(settings.getDiseaseName())) {
+			diseaseCBox.getSelectionModel().select(settings.getDiseaseName());
 		} else {
 			diseaseCBox.getSelectionModel().selectFirst();
 		}
@@ -434,12 +439,32 @@ public class BasicFilterTabViewController implements Initializable {
     	panelCBox.valueProperty().addListener(new ChangeListener<String>() {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			settings.setPanel(newValue);
+    			settings.setPanelName(newValue);
     		}
 		});
     	
     	
-    
+    	
+    	// filter panel
+    	filterPanelCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+    		@Override
+    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+    			settings.setFilterPanel(newValue);
+    		}
+		});
+    	
+    	
+    	// apply MOi on panel
+    	applyMoiCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+    		@Override
+    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+    			settings.setApplyMoi(newValue);
+    		}
+		});
+    	
+    	
+    	
+    	
     
     	// MAF
     	mafField.focusedProperty().addListener(new ChangeListener<Boolean>() {

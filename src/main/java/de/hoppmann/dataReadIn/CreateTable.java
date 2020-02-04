@@ -93,9 +93,10 @@ public class CreateTable {
 		int oldRow = -1;
 		
 		
+		
 		for (TablePosition p : posList) {
 			int row = p.getRow();
-			int col = p.getRow();
+			int col = p.getColumn();
 			
 			Object cell  = table.getColumns().get(col).getCellData(row);
 			
@@ -115,8 +116,11 @@ public class CreateTable {
 		}
 		
 		
+		
+		
+		
 		final ClipboardContent clipboardContent = new ClipboardContent();
-		clipboardContent.putString(clipboardString.toString());
+		clipboardContent.putString(clipboardString.toString().trim());
 		Clipboard.getSystemClipboard().setContent(clipboardContent);
 		
 	}
@@ -218,8 +222,10 @@ public class CreateTable {
 			// create table column and load header
 			TableColumn<TableData, String> column = new TableColumn<TableData, String>(header.get(i));
 			column.setPrefWidth(60);
+			try {
 			column.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getEntry(finalIdx)));
-			
+			} catch (Exception e) {
+			}
 			// add column to table
 			tableView.getColumns().add(column);
 		}
