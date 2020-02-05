@@ -9,7 +9,11 @@
    <children>
       <Accordion fx:id="accordion" prefHeight="400.0" prefWidth="600.0" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <panes>
-            <TitledPane prefHeight="200.0" prefWidth="200.0" text="Notes" />
+            <TitledPane fx:id="notesPane" prefHeight="200.0" prefWidth="200.0" text="Notes">
+               <content>
+                  <fx:include fx:id="notesView" source="NotesView.fxml" />
+               </content>
+            </TitledPane>
           <TitledPane fx:id="internetPane" animated="false" text="Internet">
                <content>
                   <fx:include fx:id="internetView" source="InternetView.fxml" />

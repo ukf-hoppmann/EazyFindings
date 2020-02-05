@@ -9,6 +9,8 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.Set;
 
+import de.hoppmann.gui.controller.mainView.DataTableTabViewController;
+import de.hoppmann.gui.controller.mainView.MainViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.event.ActionEvent;
@@ -29,6 +31,8 @@ public class BrowseMainViewController implements Initializable {
 
 	
 	@FXML private Button closeButton;
+	@FXML private AnchorPane notesView;
+	@FXML private NotesViewController notesViewController;
 	@FXML private AnchorPane internetView;
 	@FXML private InternetViewController internetViewController;
 	@FXML private AnchorPane omimView;
@@ -38,7 +42,8 @@ public class BrowseMainViewController implements Initializable {
 	@FXML private AnchorPane dbnsfpView;
 	@FXML private DbnsfpViewController dbnsfpViewController;
 	@FXML private Accordion accordion;
-	@FXML private TitledPane internetPane, omimPane, hgmdPane, dbnsfpPane;
+	@FXML private TitledPane notesPane, internetPane, omimPane, hgmdPane, dbnsfpPane;
+	private DataTableTabViewController dataTableTabViewController;
 	
 	
 	
@@ -58,6 +63,8 @@ public class BrowseMainViewController implements Initializable {
 	
 	@FXML
 	private void closeButtonAction (ActionEvent event) {
+
+		dataTableTabViewController.refreshTable();
 		Stage stage = (Stage) closeButton.getScene().getWindow();
 		stage.close();
 	}
@@ -70,14 +77,17 @@ public class BrowseMainViewController implements Initializable {
 	
 	
 	
-	public void init(Set<String> geneNameSet, InputRepository input, TableData selectedRow) {
+	public void init(Set<String> geneNameSet, InputRepository input, TableData selectedRow, DataTableTabViewController dataTableViewController) {
 		
+		this.dataTableTabViewController = dataTableViewController;
+		
+		notesViewController.init(selectedRow);
 		internetViewController.init(geneNameSet, input, selectedRow);
 		dbnsfpViewController.fillTable(geneNameSet);
 		hgmdViewController.fillTable(geneNameSet);
 		omimViewController.fillTable(geneNameSet);
 		
-		accordion.setExpandedPane(internetPane);
+		accordion.setExpandedPane(notesPane);
 		
 	}
 	

@@ -56,7 +56,6 @@ public void fillTable (Set<String> geneNameSet) {
 		ObservableList<HGMD> resultList = FXCollections.observableArrayList();
 		for (String geneName : geneNameSet) {
 			resultList.addAll(getGeneInfos(geneName));
-			System.out.println(getGeneInfos(geneName).size());
 		}
 		hgmdTableView.setItems(resultList);
 	}

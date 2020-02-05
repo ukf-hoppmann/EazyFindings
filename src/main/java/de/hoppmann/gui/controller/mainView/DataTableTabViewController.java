@@ -157,7 +157,7 @@ public class DataTableTabViewController implements Initializable {
         	stage.setScene(new Scene(root));
         	
         	BrowseMainViewController browseMainViewController = fxmlLoader.getController();
-        	browseMainViewController.init(geneNameSet, input, selectedRow);
+        	browseMainViewController.init(geneNameSet, input, selectedRow, this);
         	
             stage.show();
             

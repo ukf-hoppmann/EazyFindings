@@ -25,7 +25,7 @@ public class TableData {
     private String numberOfEvidences;
     private Boolean keep = true;
     private Boolean isSelected = false;
-    private String notes; 
+    private String notes = "";
     
     
     
@@ -67,6 +67,18 @@ public class TableData {
     	return entry;
     }
     
+    
+    
+    
+    
+    private boolean checkForNotes() {
+    	if (notes.isEmpty() || notes.equals("")) {
+    		return false;
+    	} else {
+    		return true;
+    	}
+    	
+    }
     
     
     
@@ -116,6 +128,11 @@ public class TableData {
 		this.numberOfEvidences = numberOfEvidences;
 	}
 
+	public Boolean hasNotes() {
+		return checkForNotes();
+	}
+
+
 	public String getNotes() {
 		return notes;
 	}
@@ -124,6 +141,7 @@ public class TableData {
 		this.notes = notes;
 	}
 
+	
 
 	
 

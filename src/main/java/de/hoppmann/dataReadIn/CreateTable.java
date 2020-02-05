@@ -17,6 +17,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.ObservableList;
+import javafx.scene.control.Cell;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -142,36 +143,45 @@ public class CreateTable {
 	
 	
 	
-	private TableColumn<TableData, String> prepareNotesColumn() {
-		
-		TableColumn<TableData, String> notesColumn = new TableColumn<TableData, String>("Notes");
-		
-		
-		
-		notesColumn.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<TableData,String>, ObservableValue<String>>() {
-			
+	private TableColumn<TableData, Boolean> prepareNotesColumn() {
+
+		TableColumn<TableData, Boolean> notesColumn = new TableColumn<TableData, Boolean>("Notes");
+
+		notesColumn.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<TableData,Boolean>, ObservableValue<Boolean>>() {
 			@Override
-			public ObservableValue<String> call(CellDataFeatures<TableData, String> param) {
+			public ObservableValue<Boolean> call(CellDataFeatures<TableData, Boolean> param) {
 				TableData tableData = param.getValue();
-				SimpleStringProperty stringProperty = new SimpleStringProperty(tableData.getNotes());
-				
-				stringProperty.addListener(new ChangeListener<String>() {
-					@Override
-					public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-						tableData.setNotes(newValue);
-					}
-				});
-				return stringProperty;
+				SimpleBooleanProperty booleanProperty = new SimpleBooleanProperty(tableData.hasNotes());
+				return booleanProperty;
 			}
 		});
+
 		
 		
-		notesColumn.setCellFactory(TextFieldTableCell.forTableColumn());
-		
-		
-		
+		notesColumn.setCellFactory(new Callback<TableColumn<TableData,Boolean>, TableCell<TableData,Boolean>>() {
+			@Override
+			public TableCell<TableData, Boolean> call(TableColumn<TableData, Boolean> param) {
+
+				return new TableCell<TableData, Boolean>() {
+					@Override
+					protected void updateItem(Boolean item, boolean empty) {
+						super.updateItem(item, empty);
+						
+						if (item == null || !item) {
+							setText("");
+							setStyle("");
+						} else if (item) {
+							setStyle("-fx-background-color: green");
+						}
+					}
+				};
+			}
+		});
+
+
+
 		return notesColumn;
-	}
+		}
 	
 	
 	

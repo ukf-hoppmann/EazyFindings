@@ -10,6 +10,8 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URL;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 import de.hoppmann.dataReadIn.CreateTable;
@@ -106,19 +108,27 @@ public class StoredFindingsTabViewController implements Initializable {
 		
 		File fileOut = chooser.showSaveDialog(new Stage());
 		
-		if (fileOut != null && fileOut.exists()) {
+		if (fileOut != null ) {
 			try {
 
 				BufferedWriter writer = new BufferedWriter(new FileWriter(fileOut));
 
+				// add additional columns
+				List<String> outHeader = new LinkedList<String>();
+				outHeader.add("Notes");
+				outHeader.addAll(findings.getHeader());
 
-				writer.write(String.join(user.getInputFileDelimiter(), findings.getHeader()));
+				writer.write(String.join(user.getInputFileDelimiter(), outHeader));
 				writer.newLine();
 				
 
 				for (TableData curRow : findings.getRowData()) {
 					if (curRow.isSelected()) {
-						writer.write(String.join(user.getInputFileDelimiter(), curRow.getInputLine()));
+						List<String> outLine = new LinkedList<String>();
+						outLine.add(curRow.getNotes());
+						outLine.addAll(curRow.getInputLine());
+						
+						writer.write(String.join(user.getInputFileDelimiter(), outLine));
 						writer.newLine();
 					}
 				}
