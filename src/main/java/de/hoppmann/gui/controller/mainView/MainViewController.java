@@ -12,6 +12,7 @@ import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import de.hoppmann.dataReadIn.CheckCatagories;
 import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
@@ -132,6 +133,8 @@ public class MainViewController implements Initializable {
 			ConfigDB.getInstance().persistFileInPath();
 			
 			new OpenFile(fileIn);
+			new CheckCatagories();
+			
 			dataTableTabViewController.refreshTable();
 			dataTableTabViewController.reInitFilterMainView();
 		}

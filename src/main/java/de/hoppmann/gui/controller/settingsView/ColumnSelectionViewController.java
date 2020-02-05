@@ -44,6 +44,12 @@ public class ColumnSelectionViewController implements Initializable {
 	@FXML private ComboBox<String> predScoreColCBox;
 	@FXML private ComboBox<String> cNomenColCBox;
 	@FXML private ComboBox<String> pNomenColCBox;
+	@FXML private ComboBox<String> acmgColCBox;
+	@FXML private ComboBox<String> adMoiColCBox;
+	@FXML private ComboBox<String> arMoiColCBox;
+	@FXML private ComboBox<String> xldMoiColCBox;
+	@FXML private ComboBox<String> xlrMoiColCBox;
+	
 	
 	ObservableList<String> header = FXCollections.observableArrayList();
 
@@ -77,6 +83,11 @@ public class ColumnSelectionViewController implements Initializable {
 		user.setPredScoreCol(predScoreColCBox.getValue());
 		user.setcNomenCol(cNomenColCBox.getValue());
 		user.setpNomenCol(pNomenColCBox.getValue());
+		user.setAcmgCol(acmgColCBox.getValue());
+		user.setAdMoiCol(adMoiColCBox.getValue());
+		user.setArMoiCol(arMoiColCBox.getValue());
+		user.setXldMoiCol(xldMoiColCBox.getValue());
+		user.setXlrMoiCol(xlrMoiColCBox.getValue());
 
 	}
 
@@ -84,198 +95,42 @@ public class ColumnSelectionViewController implements Initializable {
 
 
 
+	
+	
+	
+	
+	
 
 	protected void fillBoxes() {
 
 		User user = ConfigDB.getInstance().getUser();
 		// Prepare comboboxes
 
-
-		// gene
-		geneColCBox.setEditable(true);
-		geneColCBox.getItems().addAll(header);
-		geneColCBox.getSelectionModel().clearSelection();
-		if (user != null && checkStringList(header, user.getGeneCol())) {
-			geneColCBox.getSelectionModel().select(user.getGeneCol());
+		if (user != null) {
+			addBox(geneColCBox, user.getGeneCol());
+			addBox(mafAllColCBox, user.getMafAllCol());
+			addBox(mafNfeColCBox, user.getMafNfeCol());
+			addBox(mafAfrColCBox, user.getMafAfrCol());
+			addBox(mafSasColCBox, user.getMafSasCol());
+			addBox(mafEasColCBox, user.getMafEasCol());
+			addBox(rsIdColCBox, user.getRsIdCol());
+			addBox(clinVarColCBox, user.getClinVarCol());
+			addBox(totSplicePredColCBox, user.getTotSpliceCol());
+			addBox(splice15ColCBox, user.getSplice15Col());
+			addBox(splice45ColCBox, user.getSplice45Col());
+			addBox(impactColCBox, user.getImpactCol());
+			addBox(totPredColCBox, user.getTotPredCol());
+			addBox(predScoreColCBox, user.getPredScoreCol());
+			addBox(numberOfDamagingPredictionsColCBox, user.getNumberOfDamagingPredCol());
+			addBox(pNomenColCBox, user.getpNomenCol());
+			addBox(cNomenColCBox, user.getcNomenCol());
+			addBox(acmgColCBox, user.getAcmgCol());
+			addBox(adMoiColCBox, user.getAdMoiCol());
+			addBox(arMoiColCBox, user.getArMoiCol());
+			addBox(xldMoiColCBox, user.getXldMoiCol());
+			addBox(xlrMoiColCBox, user.getXlrMoiCol());
 		}
-		TextFields.bindAutoCompletion(geneColCBox.getEditor(), header);
 
-
-
-		// MAF All
-		mafAllColCBox.setEditable(true);
-		mafAllColCBox.getItems().addAll(header);
-		mafAllColCBox.getSelectionModel().clearSelection();
-		if (user != null && checkStringList(header, user.getMafAllCol())) {
-			mafAllColCBox.getSelectionModel().select(user.getMafAllCol());
-		}
-		TextFields.bindAutoCompletion(mafAllColCBox.getEditor(), header);
-
-
-
-		// MAF NFE
-		mafNfeColCBox.setEditable(true);
-		mafNfeColCBox.getItems().addAll(header);
-		mafNfeColCBox.getSelectionModel().clearSelection();
-		if (user != null && checkStringList(header, user.getMafNfeCol())) {
-			mafNfeColCBox.getSelectionModel().select(user.getMafNfeCol());
-		}
-		TextFields.bindAutoCompletion(mafNfeColCBox.getEditor(), header);
-
-
-
-		// MAF AFR
-		mafAfrColCBox.setEditable(true);
-		mafAfrColCBox.getItems().addAll(header);
-		mafAfrColCBox.getSelectionModel().clearSelection();
-		if (user != null && checkStringList(header, user.getMafAfrCol())) {
-			mafAfrColCBox.getSelectionModel().select(user.getMafAfrCol());
-		}
-		TextFields.bindAutoCompletion(mafAfrColCBox.getEditor(), header);
-
-
-
-		// MAF SAS
-		mafSasColCBox.setEditable(true);
-		mafSasColCBox.getItems().addAll(header);
-		mafSasColCBox.getSelectionModel().clearSelection();
-		if (user != null && checkStringList(header, user.getMafSasCol())) {
-			mafSasColCBox.getSelectionModel().select(user.getMafSasCol());
-		}
-		TextFields.bindAutoCompletion(mafSasColCBox.getEditor(), header);
-
-
-
-		// MAF EAS
-		mafEasColCBox.setEditable(true);
-		mafEasColCBox.getItems().addAll(header);
-		mafEasColCBox.getSelectionModel().clearSelection();
-		if (user != null && checkStringList(header, user.getMafEasCol())) {
-			mafEasColCBox.getSelectionModel().select(user.getMafEasCol());
-		}
-		TextFields.bindAutoCompletion(mafEasColCBox.getEditor(), header);
-
-
-
-		// rsID
-		rsIdColCBox.setEditable(true);
-		rsIdColCBox.getItems().addAll(header);
-		rsIdColCBox.getSelectionModel().clearSelection();
-		if (user != null && checkStringList(header, user.getRsIdCol())) {
-			rsIdColCBox.getSelectionModel().select(user.getRsIdCol());
-		}
-		TextFields.bindAutoCompletion(rsIdColCBox.getEditor(), header);
-
-
-
-		// ClinVar
-		clinVarColCBox.setEditable(true);
-		clinVarColCBox.getItems().addAll(header);
-		clinVarColCBox.getSelectionModel().clearSelection();
-		if (user != null && checkStringList(header, user.getClinVarCol())) {
-			clinVarColCBox.getSelectionModel().select(user.getClinVarCol());
-		}
-		TextFields.bindAutoCompletion(clinVarColCBox.getEditor(), header);
-
-
-
-		// Total number of splice predictors
-		totSplicePredColCBox.setEditable(true);
-		totSplicePredColCBox.getItems().addAll(header);
-		totSplicePredColCBox.getSelectionModel().clearSelection();
-		if (user != null && checkStringList(header, user.getTotSpliceCol())) {
-			totSplicePredColCBox.getSelectionModel().select(user.getTotSpliceCol());
-		}
-		TextFields.bindAutoCompletion(totSplicePredColCBox.getEditor(), header);
-
-
-
-		// splice 15 predictions
-		splice15ColCBox.setEditable(true);
-		splice15ColCBox.getItems().addAll(header);
-		splice15ColCBox.getSelectionModel().clearSelection();
-		if (user != null && checkStringList(header, user.getSplice15Col())) {
-			splice15ColCBox.getSelectionModel().select(user.getSplice15Col());
-		}
-		TextFields.bindAutoCompletion(splice15ColCBox.getEditor(), header);
-
-
-
-		// Slice 45 predictions
-		splice45ColCBox.setEditable(true);
-		splice45ColCBox.getItems().addAll(header);
-		splice45ColCBox.getSelectionModel().clearSelection();
-		if (user != null && checkStringList(header, user.getSplice45Col())) {
-			splice45ColCBox.getSelectionModel().select(user.getSplice45Col());
-		}
-		TextFields.bindAutoCompletion(splice45ColCBox.getEditor(), header);
-
-
-
-		// impact 
-		impactColCBox.setEditable(true);
-		impactColCBox.getItems().addAll(header);
-		impactColCBox.getSelectionModel().clearSelection();
-		if (user != null && checkStringList(header, user.getImpactCol())) {
-			impactColCBox.getSelectionModel().select(user.getImpactCol());
-		}
-		TextFields.bindAutoCompletion(impactColCBox.getEditor(), header);
-
-
-
-		// Total number of protein impact prediction tools
-		totPredColCBox.setEditable(true);
-		totPredColCBox.getItems().addAll(header);
-		totPredColCBox.getSelectionModel().clearSelection();
-		if (user != null && checkStringList(header, user.getTotPredCol())) {
-			totPredColCBox.getSelectionModel().select(user.getTotPredCol());
-		}
-		TextFields.bindAutoCompletion(totPredColCBox.getEditor(), header);
-
-
-
-		// Prediction Score
-		predScoreColCBox.setEditable(true);
-		predScoreColCBox.getItems().addAll(header);
-		predScoreColCBox.getSelectionModel().clearSelection();
-		if (user != null && checkStringList(header, user.getPredScoreCol())) {
-			predScoreColCBox.getSelectionModel().select(user.getPredScoreCol());
-		}
-		TextFields.bindAutoCompletion(predScoreColCBox.getEditor(), header);
-		
-		
-		// Number of damaging predictions
-		numberOfDamagingPredictionsColCBox.setEditable(true);
-		numberOfDamagingPredictionsColCBox.getItems().addAll(header);
-		numberOfDamagingPredictionsColCBox.getSelectionModel().clearSelection();
-		if (user != null && checkStringList(header, user.getNumberOfDamagingPredCol())) {
-			numberOfDamagingPredictionsColCBox.getSelectionModel().select(user.getNumberOfDamagingPredCol());
-		}
-		TextFields.bindAutoCompletion(numberOfDamagingPredictionsColCBox.getEditor(), header);
-		
-		
-		// protein nomenclature 
-		pNomenColCBox.setEditable(true);
-		pNomenColCBox.getItems().addAll(header);
-		pNomenColCBox.getSelectionModel().clearSelection();
-		if(user != null && checkStringList(header, user.getpNomenCol())) {
-			pNomenColCBox.getSelectionModel().select(user.getpNomenCol());
-		}
-		TextFields.bindAutoCompletion(pNomenColCBox.getEditor(), header);
-		
-		
-		// cDNA nomenclature
-		cNomenColCBox.setEditable(true);
-		cNomenColCBox.getItems().addAll(header);
-		cNomenColCBox.getSelectionModel().clearSelection();
-		if(user != null && checkStringList(header, user.getcNomenCol())) {
-			cNomenColCBox.getSelectionModel().select(user.getcNomenCol());
-		}
-		TextFields.bindAutoCompletion(cNomenColCBox.getEditor(), header);
-		
-		
-		
-		
 	}
 
 
@@ -305,7 +160,19 @@ public class ColumnSelectionViewController implements Initializable {
 
 
 
+	private void addBox(ComboBox<String> curCBox, String colName) {
 
+		curCBox.setEditable(true);
+		curCBox.getItems().addAll(header);
+		curCBox.getSelectionModel().clearSelection();
+		if (checkStringList(header, colName)) {
+			curCBox.getSelectionModel().select(colName);
+		}
+		TextFields.bindAutoCompletion(curCBox.getEditor(), header);
+
+
+	}
+	
 
 
 

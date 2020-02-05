@@ -55,6 +55,11 @@ public class User {
 	private String cNomenCol;
 	private String pNomenCol;
 	private String fileMakerExportListCol;
+	private String acmgCol;
+	private String arMoiCol;
+	private String adMoiCol;
+	private String xlrMoiCol;
+	private String xldMoiCol;
 	
 	
 	
@@ -225,6 +230,66 @@ public class User {
 	}
 	public void setFileMakerExportListCol(String fileMakerExportListCol) {
 		this.fileMakerExportListCol = fileMakerExportListCol;
+	}
+	/**
+	 * @return the acmgCol
+	 */
+	public String getAcmgCol() {
+		return acmgCol;
+	}
+	/**
+	 * @param acmgCol the acmgCol to set
+	 */
+	public void setAcmgCol(String acmgCol) {
+		this.acmgCol = acmgCol;
+	}
+	/**
+	 * @return the arMoiCol
+	 */
+	public String getArMoiCol() {
+		return arMoiCol;
+	}
+	/**
+	 * @param arMoiCol the arMoiCol to set
+	 */
+	public void setArMoiCol(String arMoiCol) {
+		this.arMoiCol = arMoiCol;
+	}
+	/**
+	 * @return the adMoiCol
+	 */
+	public String getAdMoiCol() {
+		return adMoiCol;
+	}
+	/**
+	 * @param adMoiCol the adMoiCol to set
+	 */
+	public void setAdMoiCol(String adMoiCol) {
+		this.adMoiCol = adMoiCol;
+	}
+	/**
+	 * @return the xlrMoiCol
+	 */
+	public String getXlrMoiCol() {
+		return xlrMoiCol;
+	}
+	/**
+	 * @param xlrMoiCol the xlrMoiCol to set
+	 */
+	public void setXlrMoiCol(String xlrMoiCol) {
+		this.xlrMoiCol = xlrMoiCol;
+	}
+	/**
+	 * @return the xldMoiCol
+	 */
+	public String getXldMoiCol() {
+		return xldMoiCol;
+	}
+	/**
+	 * @param xldMoiCol the xldMoiCol to set
+	 */
+	public void setXldMoiCol(String xldMoiCol) {
+		this.xldMoiCol = xldMoiCol;
 	}
 	
 	

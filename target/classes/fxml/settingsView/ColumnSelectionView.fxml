@@ -5,9 +5,9 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" fx:id="columnSelectionView" prefHeight="302.0" prefWidth="555.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController">
+<AnchorPane id="AnchorPane" fx:id="columnSelectionView" prefHeight="386.0" prefWidth="555.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController">
    <children>
-      <Label layoutX="10.0" layoutY="26.0" prefHeight="25.0" prefWidth="80.0" text="Gene" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0">
+      <Label layoutX="11.0" layoutY="11.0" prefHeight="25.0" prefWidth="80.0" text="Gene" AnchorPane.leftAnchor="11.0" AnchorPane.topAnchor="11.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
@@ -49,54 +49,54 @@
          </font>
       </Label>
       <ComboBox fx:id="rsIdColCBox" layoutX="104.0" layoutY="185.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="190.0" />
-      <Label layoutX="287.0" layoutY="10.0" prefHeight="25.0" prefWidth="80.0" text="ClinVar" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="10.0">
+      <Label layoutX="20.0" layoutY="291.0" prefHeight="25.0" prefWidth="80.0" text="ClinVar" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="280.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox fx:id="clinVarColCBox" layoutX="377.0" layoutY="10.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="10.0" />
-      <Label layoutX="278.0" layoutY="40.0" prefHeight="25.0" prefWidth="80.0" text="Tot Splice" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="40.0">
+      <ComboBox fx:id="clinVarColCBox" layoutX="100.0" layoutY="291.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="280.0" />
+      <Label layoutX="20.0" layoutY="321.0" prefHeight="25.0" prefWidth="80.0" text="Tot Splice" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="310.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox fx:id="totSplicePredColCBox" layoutX="368.0" layoutY="40.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="40.0" />
-      <Label layoutX="287.0" layoutY="40.0" prefHeight="25.0" prefWidth="80.0" text="Splice 15" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="70.0">
+      <ComboBox fx:id="totSplicePredColCBox" layoutX="100.0" layoutY="321.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="310.0" />
+      <Label layoutX="287.0" layoutY="40.0" prefHeight="25.0" prefWidth="80.0" text="Splice 15" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="10.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox fx:id="splice15ColCBox" layoutX="377.0" layoutY="40.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="70.0" />
-      <Label layoutX="287.0" layoutY="70.0" prefHeight="25.0" prefWidth="80.0" text="Splice 45" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="100.0">
+      <ComboBox fx:id="splice15ColCBox" layoutX="377.0" layoutY="40.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="10.0" />
+      <Label layoutX="287.0" layoutY="70.0" prefHeight="25.0" prefWidth="80.0" text="Splice 45" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="40.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox fx:id="splice45ColCBox" layoutX="377.0" layoutY="70.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="100.0" />
-      <Label layoutX="290.0" layoutY="100.0" prefHeight="25.0" prefWidth="80.0" text="Impact" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="130.0">
+      <ComboBox fx:id="splice45ColCBox" layoutX="377.0" layoutY="70.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="40.0" />
+      <Label layoutX="290.0" layoutY="100.0" prefHeight="25.0" prefWidth="80.0" text="Impact" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="70.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox fx:id="impactColCBox" layoutX="380.0" layoutY="100.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="130.0" />
-      <Label layoutX="287.0" layoutY="143.0" prefHeight="25.0" prefWidth="80.0" text="Total pred" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="160.0">
+      <ComboBox fx:id="impactColCBox" layoutX="380.0" layoutY="100.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="70.0" />
+      <Label layoutX="287.0" layoutY="143.0" prefHeight="25.0" prefWidth="80.0" text="Total pred" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="100.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox fx:id="totPredColCBox" layoutX="377.0" layoutY="143.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="160.0" />
-      <Label layoutX="287.0" layoutY="173.0" prefHeight="25.0" prefWidth="80.0" text="Pred score" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="220.0">
+      <ComboBox fx:id="totPredColCBox" layoutX="377.0" layoutY="143.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="100.0" />
+      <Label layoutX="287.0" layoutY="173.0" prefHeight="25.0" prefWidth="80.0" text="Pred score" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="160.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox fx:id="predScoreColCBox" layoutX="377.0" layoutY="173.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="220.0" />
-      <Label layoutX="290.0" layoutY="190.0" prefHeight="25.0" prefWidth="92.0" text="Damag pred" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="190.0">
+      <ComboBox fx:id="predScoreColCBox" layoutX="377.0" layoutY="173.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="160.0" />
+      <Label layoutX="290.0" layoutY="190.0" prefHeight="25.0" prefWidth="92.0" text="Damag pred" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="130.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox fx:id="numberOfDamagingPredictionsColCBox" layoutX="380.0" layoutY="190.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="190.0" />
+      <ComboBox fx:id="numberOfDamagingPredictionsColCBox" layoutX="380.0" layoutY="190.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="130.0" />
       <Label layoutX="14.0" layoutY="220.0" prefHeight="25.0" prefWidth="80.0" text="cNomen" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="220.0">
          <font>
             <Font name="System Bold" size="12.0" />
@@ -109,5 +109,35 @@
          </font>
       </Label>
       <ComboBox fx:id="pNomenColCBox" layoutX="100.0" layoutY="249.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="250.0" />
+      <Label layoutX="290.0" layoutY="250.0" prefHeight="25.0" prefWidth="80.0" text="ACMG" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="190.0">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <ComboBox fx:id="acmgColCBox" layoutX="380.0" layoutY="250.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="190.0" />
+      <Label layoutX="278.0" layoutY="220.0" prefHeight="25.0" prefWidth="80.0" text="AD" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="220.0">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <ComboBox fx:id="adMoiColCBox" layoutX="368.0" layoutY="220.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="220.0" />
+      <Label layoutX="278.0" layoutY="250.0" prefHeight="25.0" prefWidth="80.0" text="AR" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="250.0">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <ComboBox fx:id="arMoiColCBox" layoutX="368.0" layoutY="250.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="250.0" />
+      <Label layoutX="278.0" layoutY="280.0" prefHeight="25.0" prefWidth="80.0" text="XLD" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="280.0">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <ComboBox layoutX="368.0" layoutY="280.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="280.0" fx:id="xldMoiColCBox" />
+      <Label layoutX="278.0" layoutY="310.0" prefHeight="25.0" prefWidth="80.0" text="XLR" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="310.0">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <ComboBox layoutX="368.0" layoutY="310.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="370.0" AnchorPane.topAnchor="310.0" fx:id="xlrMoiColCBox" />
    </children>
 </AnchorPane>

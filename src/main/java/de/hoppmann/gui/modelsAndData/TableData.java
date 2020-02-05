@@ -21,10 +21,12 @@ public class TableData {
    
 	
     private LinkedList<String> inputLine;
-    private String catagory;
-    private String catagoryEvidence;
+    private String evidences;
+    private String numberOfEvidences;
     private Boolean keep = true;
     private Boolean isSelected = false;
+    private String notes; 
+    
     
     
     public TableData(LinkedList<String> inputLine) {
@@ -90,41 +92,40 @@ public class TableData {
         this.inputLine = inputLine;
     }
 
-    public String getCatagory() {
-        return catagory;
+    public String getEvidences() {
+        return evidences;
     }
 
-    public void setCatagory(String catagory) {
-        this.catagory = catagory;
+    public void setEvidences(String catagory) {
+        this.evidences = catagory;
     }
 
-    public String getCatagoryEvidence() {
-        return catagoryEvidence;
-    }
-
-    public void setCatagoryEvidence(String catagoryEvidence) {
-        this.catagoryEvidence = catagoryEvidence;
-    }
-
-
-
-	/**
-	 * @return the keep
-	 */
 	public Boolean isKeep() {
 		return keep;
 	}
 
-
-
-	/**
-	 * @param keep the keep to set
-	 */
 	public void setKeep(Boolean keep) {
 		this.keep = keep;
 	}
 
+	public String getNumberOfEvidences() {
+		return numberOfEvidences;
+	}
 
+	public void setNumberOfEvidences(String numberOfEvidences) {
+		this.numberOfEvidences = numberOfEvidences;
+	}
+
+	public String getNotes() {
+		return notes;
+	}
+
+	public void setNotes(String notes) {
+		this.notes = notes;
+	}
+
+
+	
 
 
 

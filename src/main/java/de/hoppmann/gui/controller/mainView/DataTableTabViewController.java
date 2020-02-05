@@ -13,8 +13,6 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import org.controlsfx.control.table.TableFilter;
-
 import de.hoppmann.dataReadIn.CreateTable;
 import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.databases.configDB.config.User;
@@ -22,9 +20,6 @@ import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
 import de.hoppmann.gui.controller.filterView.FilterMainViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -34,12 +29,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
-import javafx.scene.control.TablePosition;
 import javafx.scene.control.TableView;
-import javafx.scene.input.Clipboard;
-import javafx.scene.input.ClipboardContent;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
@@ -55,11 +45,6 @@ public class DataTableTabViewController implements Initializable {
 	@FXML private Label varNumberLabel;
 	private FilterMainViewController filterMainViewController;
 	
-	private int curRow = -1; 
-	private int curCol = -1;
-	
-    
-    
     
     
     
@@ -81,6 +66,7 @@ public class DataTableTabViewController implements Initializable {
                 + "-> Pred45Dec by min 2 total Predictions\n"
                 + "-> Pred15Dec by min 2 total Predictions\n"
                 + "-> ACMG (When annotated externally)\n"
+                + "\n\n"
                 + "0 = HOM_REF\n"
                 + "2 = missing (mostly HOM_REF)\n"
                 + "1 = HET\n"
@@ -89,6 +75,7 @@ public class DataTableTabViewController implements Initializable {
         
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Information about classification");
+        alert.setHeaderText(null);
         alert.setContentText(text);
         alert.showAndWait();
         

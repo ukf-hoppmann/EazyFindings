@@ -12,6 +12,8 @@ import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.ObservableList;
@@ -22,6 +24,7 @@ import javafx.scene.control.TableColumn.CellDataFeatures;
 import javafx.scene.control.TablePosition;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.CheckBoxTableCell;
+import javafx.scene.control.cell.TextFieldTableCell;
 import javafx.scene.input.Clipboard;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.KeyCode;
@@ -60,6 +63,8 @@ public class CreateTable {
 	private void prepareTable () {
 		tableView.getColumns().clear();
 		tableView.getColumns().add(prepareStoreCol());
+		tableView.getColumns().add(prepareNotesColumn());
+		tableView.getColumns().add(prepareNumEvidenceColumn());
 		tableView.getColumns().add(preparePathoColumn());
 		
 		
@@ -76,12 +81,16 @@ public class CreateTable {
         		copySelectionToClipboard(tableView);
         	}
         });
-        
-        
-        
-		
 		
 	}
+	
+
+	
+	
+	
+	
+	
+	
 	
 	
 	
@@ -133,6 +142,66 @@ public class CreateTable {
 	
 	
 	
+	private TableColumn<TableData, String> prepareNotesColumn() {
+		
+		TableColumn<TableData, String> notesColumn = new TableColumn<TableData, String>("Notes");
+		
+		
+		
+		notesColumn.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<TableData,String>, ObservableValue<String>>() {
+			
+			@Override
+			public ObservableValue<String> call(CellDataFeatures<TableData, String> param) {
+				TableData tableData = param.getValue();
+				SimpleStringProperty stringProperty = new SimpleStringProperty(tableData.getNotes());
+				
+				stringProperty.addListener(new ChangeListener<String>() {
+					@Override
+					public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+						tableData.setNotes(newValue);
+					}
+				});
+				return stringProperty;
+			}
+		});
+		
+		
+		notesColumn.setCellFactory(TextFieldTableCell.forTableColumn());
+		
+		
+		
+		return notesColumn;
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	private TableColumn<TableData, String> prepareNumEvidenceColumn () {
+		
+		
+		TableColumn<TableData, String> numEvidecnceCol = new TableColumn<TableData, String>("# Evidences");
+		numEvidecnceCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<TableData,String>, ObservableValue<String>>() {
+			
+			@Override
+			public ObservableValue<String> call(CellDataFeatures<TableData, String> param) {
+				TableData tableData = param.getValue();
+				SimpleStringProperty stringProperty = new SimpleStringProperty(tableData.getNumberOfEvidences());
+				
+				return stringProperty;
+			}
+		});
+		
+		return numEvidecnceCol;
+	}
+	
+	
+	
+	
 	
 	
 	
@@ -140,11 +209,20 @@ public class CreateTable {
 	private TableColumn<TableData, String> preparePathoColumn () {
 		
 		
-		TableColumn<TableData,String> pathoCol = new TableColumn<TableData, String>("Patho");
+		TableColumn<TableData,String> pathoCol = new TableColumn<TableData, String>("Evidences");
+		
+		pathoCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<TableData,String>, ObservableValue<String>>() {
+			@Override
+			public ObservableValue<String> call(CellDataFeatures<TableData, String> param) {
+				TableData tableData = param.getValue();
+				SimpleStringProperty stringProperty = new SimpleStringProperty(tableData.getEvidences());
+				
+				return stringProperty;
+			}
+		});
 		
 		
 		return pathoCol;
-		
 	}
 	
 	
@@ -263,6 +341,8 @@ public class CreateTable {
 		
 		return numberOfVariants;
 	}
+	
+	
 	
 	
 	
