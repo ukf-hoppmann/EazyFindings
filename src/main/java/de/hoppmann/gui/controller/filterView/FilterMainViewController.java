@@ -48,7 +48,6 @@ public class FilterMainViewController implements Initializable {
         
     	Filter filter = new Filter();
     	filter.applyFilter();
-    	dataTableTabViewController.getVarNumberLabel().setText(filter.getNumberOfVariantsLeft() + " Variants");
     	
     	CreateTable createTable = new CreateTable(dataTableTabViewController.getInputTableView());
     	int numberOfVariants = createTable.fillInputTable();

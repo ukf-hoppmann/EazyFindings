@@ -4,7 +4,6 @@
 package de.hoppmann.filter;
 
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -14,8 +13,6 @@ import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.databases.configDB.config.User;
 import de.hoppmann.databases.configDB.panels.Panel;
 import de.hoppmann.databases.configDB.panels.PanelDB;
-import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
-import de.hoppmann.databases.geneInfoDB.OMIM;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
@@ -38,11 +35,8 @@ public class BasicFilter {
 
 
 
-
-
-
 	protected void apply() {
-
+		
 		InputRepository inputRepo = InputRepository.getInstance();
 
 		if (inputRepo.getRowData() == null) {
@@ -50,12 +44,10 @@ public class BasicFilter {
 		}
 
 
-
 		// filter for lookup gene
 		if (filterSettings.getLookUpGenes() != null) {
 			lookupGene(inputRepo);
 		}
-
 
 
 		// filter for impact severity
@@ -69,7 +61,6 @@ public class BasicFilter {
 
 
 
-
 		// filter mode of inheritance
 		if (!filterSettings.isTrio()) {
 			filterSingleMOI(inputRepo);
@@ -77,14 +68,11 @@ public class BasicFilter {
 			filterTrioMOI(inputRepo);
 		}
 		
-		
 		// Panel filter
 		if (filterSettings.isFilterPanel()) {
 			panelFilter();
 		}
 		
-
-
 	}
 
 
@@ -241,7 +229,7 @@ public class BasicFilter {
 
 
 	private void filterSingleMOI(InputRepository input) {
-
+		
 		Set<String> duplicatedGeneSet = new HashSet<String>();
 		Set<String> uniqGeneSet = new HashSet<String>();
 
@@ -250,39 +238,80 @@ public class BasicFilter {
 			return;
 		}
 
+		
+		
 		int indexZygocityColIndex = input.getHeaderMap().get(filterSettings.getIndexIdCol());
 		int geneColIndex = input.getHeaderMap().get(user.getGeneCol());
+		int adMoiColIndex = input.getHeaderMap().get(user.getAdMoiCol());
+		int arMoiColIndex = input.getHeaderMap().get(user.getArMoiCol());
 
+		
 		for (TableData curRow : input.getRowData()) {
 
 			if (!curRow.isKeep()) {
 				continue;
 			}
+			
+			
 
 			int indexPatientZygocity = Integer.valueOf(curRow.getEntry(indexZygocityColIndex));
-			boolean toKeep = true;
+			
+			boolean isAdMoi = false;
+			if (curRow.getEntry(adMoiColIndex) != null && curRow.getEntry(adMoiColIndex).matches("[+-]?\\d+"))
+				if (Integer.valueOf(curRow.getEntry(adMoiColIndex)) == 1)
+					isAdMoi = true;
 
+			
+			boolean isArMoi = false;
+			if (curRow.getEntry(arMoiColIndex) != null && curRow.getEntry(arMoiColIndex).matches("[+-]?\\d+"))
+				if (Integer.valueOf(curRow.getEntry(arMoiColIndex)) == 1)
+					isArMoi = true;
+			
+			boolean isMoiKnown =false;
+			if (isArMoi || isAdMoi)
+				isMoiKnown = true;
+			
+			
+			
+			boolean toKeep = true;
+			
 			// DOM MOI
 			if (filterSettings.isDominant() && indexPatientZygocity != 1) {
 				toKeep = false;
+			} else if (filterSettings.isDominant()){
+				if (filterSettings.isApplyMoi() && isMoiKnown && !isAdMoi) {
+					toKeep = false;
+				}
 			}
-
+			
+			
 			// REC MOI
 			if (filterSettings.isRecessive() && indexPatientZygocity != 3) {
 				toKeep = false;
+			} else if (filterSettings.isRecessive()) {
+				if (filterSettings.isApplyMoi() && isMoiKnown && !isArMoi) {
+					toKeep = false;
+				}
 			}
+
+			
+			
 
 			// prepare COMP HET check -> get HET variants
 			if (filterSettings.isCompHet() && indexPatientZygocity != 1) {
 				toKeep = false;
-			} else {
+			} else if (filterSettings.isCompHet()){
+				if (filterSettings.isApplyMoi() && isMoiKnown && !isArMoi) {
+					toKeep = false;
+				} else { 
 
-				Set<String> splitGeneSet = new HashSet<String>(
-						Arrays.asList(curRow.getEntry(geneColIndex).split(";|\\s+|,|:|\t")));
+					Set<String> splitGeneSet = new HashSet<String>(
+							Arrays.asList(curRow.getEntry(geneColIndex).split(";|\\s+|,|:|\t")));
 
-				for (String curGene : splitGeneSet) {
-					if (!uniqGeneSet.add(curGene)) {
-						duplicatedGeneSet.add(curGene);
+					for (String curGene : splitGeneSet) {
+						if (!uniqGeneSet.add(curGene)) {
+							duplicatedGeneSet.add(curGene);
+						}
 					}
 				}
 			}
@@ -290,6 +319,8 @@ public class BasicFilter {
 			curRow.setKeep(toKeep);
 		}
 
+		
+		
 		// check if multiple genes are affected by COMP HET setting
 		if (filterSettings.isCompHet()) {
 			for (TableData curRow : input.getRowData()) {
@@ -304,8 +335,6 @@ public class BasicFilter {
 			}
 		}
 	}
-
-
 
 
 
@@ -498,24 +527,6 @@ public class BasicFilter {
 
 	
 	
-	private void getMoi (Set<String> panelGenes) {
-		
-		Map<String, String> panelWithMoi = new HashMap<String, String>();
-		GeneInfoDB geneInfoDB = new GeneInfoDB();
-		
-		for (String curGene : panelGenes) {
-			List<OMIM> omimList = geneInfoDB.getOmimInfoByGene(curGene);
-			
-			System.out.println(omimList);
-			
-			return;
-		}
-		
-		System.out.println("");
-		
-	}
-
-
 
 	private void panelFilter () {
 		

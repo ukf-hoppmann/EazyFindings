@@ -11,6 +11,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.ResourceBundle;
 import java.util.Set;
 import java.util.logging.Level;
@@ -31,6 +32,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.stage.Stage;
@@ -114,7 +117,22 @@ public class PanelTabViewController implements Initializable {
 			if (panel == null) {
 				panel = new Panel();
 			}
+			
 			panel.setPanelName(panelCBox.getValue());
+			
+			// check if panelname allready exists
+			Map<String, Long> panelMap = panelDB.getPanelMap(disease);
+			
+			if (panelMap.containsKey(panel.getPanelName()) && !panelMap.get(panel.getPanelName()).equals(panel.getPanelId())) {
+				Alert alert = new Alert(AlertType.WARNING);
+				alert.setHeaderText(null);
+				alert.setContentText("Panel name allready exists.");
+				alert.showAndWait();
+				fillDiseaseBox();
+				return;
+			}
+
+			
 			Set<String> geneSet = new HashSet<String>(Arrays.asList(geneTextArea.getText().toUpperCase().split("\n")));
 
 			// remove empty lines

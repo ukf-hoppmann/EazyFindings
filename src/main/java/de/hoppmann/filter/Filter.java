@@ -12,9 +12,6 @@ import de.hoppmann.gui.modelsAndData.TableData;
  */
 public class Filter {
 
-	private int numberOfVariantsLeft;
-	
-	
 	
 	public void applyFilter () {
 		
@@ -29,29 +26,12 @@ public class Filter {
 			curRow.setKeep(true);
 		}
 		
-		
-		
 		new BasicFilter().apply();
-		
 		new CustomFilter().apply();
 		
-		
-		
 	}
 
 
-
-	/**
-	 * @return the numberOfVariantsLeft
-	 */
-	public int getNumberOfVariantsLeft() {
-		return numberOfVariantsLeft;
-	}
-
-
-
-	
-	
 	
 	
 }

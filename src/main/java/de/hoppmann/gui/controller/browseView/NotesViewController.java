@@ -34,7 +34,7 @@ public class NotesViewController implements Initializable {
 		this.selectedRow = selectedRow;
 		
 		if (selectedRow.hasNotes()) {
-			notesTextArea.setText(selectedRow.getNotes());
+			notesTextArea.setText(selectedRow.getNotes().replaceAll(";", "\n"));
 		}
 		
 	}
@@ -51,7 +51,7 @@ public class NotesViewController implements Initializable {
     	notesTextArea.focusedProperty().addListener((obs,lostFocus,gainedFocus) -> {
 
     		if (lostFocus) {
-    			selectedRow.setNotes(notesTextArea.getText());
+    			selectedRow.setNotes(notesTextArea.getText().replaceAll("\n", ";"));
     		}
     		
     	});

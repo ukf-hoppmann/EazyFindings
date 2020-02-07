@@ -32,6 +32,11 @@ public class TableData {
     public TableData(LinkedList<String> inputLine) {
         this.inputLine = inputLine;
     }
+    
+    
+    public TableData() {
+    	
+    }
 
     
     

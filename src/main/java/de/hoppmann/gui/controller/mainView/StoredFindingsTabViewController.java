@@ -5,16 +5,12 @@
  */
 package de.hoppmann.gui.controller.mainView;
 
-import java.io.BufferedWriter;
 import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.net.URL;
-import java.util.LinkedList;
-import java.util.List;
 import java.util.ResourceBundle;
 
 import de.hoppmann.dataReadIn.CreateTable;
+import de.hoppmann.dataWriter.FileOutWriter;
 import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.databases.configDB.config.User;
 import de.hoppmann.gui.modelsAndData.InputRepository;
@@ -27,6 +23,7 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.stage.FileChooser;
+import javafx.stage.FileChooser.ExtensionFilter;
 import javafx.stage.Stage;
 
 /**
@@ -95,8 +92,6 @@ public class StoredFindingsTabViewController implements Initializable {
 	@FXML
 	private void exportButtonAction(ActionEvent event) {
 		
-		InputRepository findings = InputRepository.getInstance();
-		
 		User user = ConfigDB.getInstance().getUser();
 		
 		FileChooser chooser = new FileChooser();
@@ -104,48 +99,27 @@ public class StoredFindingsTabViewController implements Initializable {
 			chooser.setInitialDirectory(new File(user.getLastSavedFilePath()));
 		}
 		chooser.setTitle("Save filtered file");
+		chooser.getExtensionFilters().add(new ExtensionFilter("Eazy Findings output format", "*.ez"));
+		
 		
 		
 		File fileOut = chooser.showSaveDialog(new Stage());
-		
-		if (fileOut != null ) {
-			try {
-
-				BufferedWriter writer = new BufferedWriter(new FileWriter(fileOut));
-
-				// add additional columns
-				List<String> outHeader = new LinkedList<String>();
-				outHeader.add("Notes");
-				outHeader.addAll(findings.getHeader());
-
-				writer.write(String.join(user.getInputFileDelimiter(), outHeader));
-				writer.newLine();
-				
-
-				for (TableData curRow : findings.getRowData()) {
-					if (curRow.isSelected()) {
-						List<String> outLine = new LinkedList<String>();
-						outLine.add(curRow.getNotes());
-						outLine.addAll(curRow.getInputLine());
-						
-						writer.write(String.join(user.getInputFileDelimiter(), outLine));
-						writer.newLine();
-					}
-				}
-
-				writer.close();
-
-
-				// remember folder
-				ConfigDB.getInstance().getUser().setLastSavedFilePath(fileOut.getAbsoluteFile().getParent());
-				ConfigDB.getInstance().persistFileOutPath();
-
-			} catch (IOException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-
+		if (!fileOut.getName().endsWith(".ez")) {
+			fileOut = new File(fileOut.getAbsoluteFile().toString() + ".ez");
 		}
+		
+		
+		
+		try {
+			new FileOutWriter().exportToFile(fileOut, false);
+		} catch (Exception e) {
+			Alert errorAlert = new Alert(AlertType.ERROR);
+			errorAlert.setHeaderText(null);
+			errorAlert.setContentText("An error occured while saving the file!");
+			errorAlert.showAndWait();
+		}
+		
+		
 	}
 	
 	

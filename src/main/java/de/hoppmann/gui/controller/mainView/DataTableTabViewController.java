@@ -5,6 +5,7 @@
  */
 package de.hoppmann.gui.controller.mainView;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.HashSet;
@@ -14,6 +15,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import de.hoppmann.dataReadIn.CreateTable;
+import de.hoppmann.dataWriter.FileOutWriter;
 import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.databases.configDB.config.User;
 import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
@@ -30,9 +32,12 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import javafx.stage.FileChooser.ExtensionFilter;
 
 /**
  * FXML Controller class
@@ -55,10 +60,6 @@ public class DataTableTabViewController implements Initializable {
     
     @FXML
     private void remarksButton (ActionEvent event) {
-        
-    	
-    	
-    	
     	
         String text = "Automatic classification by:\n"
                 + "-> percentDamagin by min 3 totalPredictions\n"
@@ -80,6 +81,48 @@ public class DataTableTabViewController implements Initializable {
         alert.showAndWait();
         
     }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    @FXML
+    private void exportButtonAction (ActionEvent event) {
+
+
+    	User user = ConfigDB.getInstance().getUser();
+
+    	FileChooser chooser = new FileChooser();
+    	if (user.getLastSavedFilePath() != null && new File(user.getLastSavedFilePath()).exists()) {
+    		chooser.setInitialDirectory(new File(user.getLastSavedFilePath()));
+    	}
+    	chooser.setTitle("Export to file");
+    	chooser.getExtensionFilters().add(new ExtensionFilter("Eazy Findings output format", "*.ez"));
+
+
+
+    	File fileOut = chooser.showSaveDialog(new Stage());
+    	if (!fileOut.getName().endsWith(".ez")) {
+    		fileOut = new File(fileOut.getAbsoluteFile().toString() + ".ez");
+    	}
+
+
+
+    	try {
+    		new FileOutWriter().exportToFile(fileOut, true);
+    	} catch (Exception e) {
+    		Alert errorAlert = new Alert(AlertType.ERROR);
+    		errorAlert.setHeaderText(null);
+    		errorAlert.setContentText("An error occured while saving the file!");
+    		errorAlert.showAndWait();
+    	}
+
+    }
+    
     
     
     

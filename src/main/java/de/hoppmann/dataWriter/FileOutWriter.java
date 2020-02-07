@@ -1,0 +1,94 @@
+package de.hoppmann.dataWriter;
+
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.util.LinkedList;
+import java.util.List;
+
+import de.hoppmann.dataReadIn.HeaderNamings;
+import de.hoppmann.databases.configDB.config.ConfigDB;
+import de.hoppmann.databases.configDB.config.User;
+import de.hoppmann.gui.modelsAndData.InputRepository;
+import de.hoppmann.gui.modelsAndData.TableData;
+
+public class FileOutWriter {
+
+	
+	
+	
+	
+	
+	
+	
+	
+	public void exportToFile(File fileOut, Boolean saveFullList) throws Exception {
+	
+		
+		InputRepository findings = InputRepository.getInstance();
+		User user = ConfigDB.getInstance().getUser();
+
+		
+		if (fileOut != null ) {
+			BufferedWriter writer = new BufferedWriter(new FileWriter(fileOut));
+
+			// add additional columns
+			List<String> outHeader = new LinkedList<String>();
+			outHeader.add(HeaderNamings.STORE_COL);
+			outHeader.add(HeaderNamings.NOTES_COL);
+			outHeader.add(HeaderNamings.NUMBER_OF_EVIDENCE_COL);
+			outHeader.add(HeaderNamings.EVIDENCE_COL);
+			outHeader.addAll(findings.getHeader());
+
+			writer.write(String.join(user.getInputFileDelimiter(), outHeader));
+			writer.newLine();
+
+
+			for (TableData curRow : findings.getRowData()) {
+				if (saveFullList) {
+					addToFile(curRow, writer, user);
+				} else {
+					if (curRow.isSelected()) {
+						addToFile(curRow, writer, user);
+					}
+				}
+			}
+
+			writer.close();
+
+
+			// remember folder
+			ConfigDB.getInstance().getUser().setLastSavedFilePath(fileOut.getAbsoluteFile().getParent());
+			ConfigDB.getInstance().persistFileOutPath();
+
+		}
+
+
+	}
+	
+	
+	
+	private void addToFile (TableData curRow, BufferedWriter writer, User user) throws Exception {
+		
+		List<String> outLine = new LinkedList<String>();
+		outLine.add(curRow.isSelected().toString());
+		outLine.add(curRow.getNotes());
+		outLine.add(curRow.getNumberOfEvidences());
+		outLine.add(curRow.getEvidences());
+		outLine.addAll(curRow.getInputLine());
+
+		writer.write(String.join(user.getInputFileDelimiter(), outLine));
+		writer.newLine();
+		
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+}
