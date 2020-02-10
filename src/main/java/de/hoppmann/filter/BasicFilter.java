@@ -543,9 +543,13 @@ public class BasicFilter {
 		
 		
 		PanelDB panelDB = new PanelDB();
-		Panel panel = panelDB.getPanelByName(filterSettings.getPanelName());
-		Set<String> geneNameSet = panel.getGeneNamesAsSet();
-		
+		Set<String> geneNameSet = new HashSet<String>();
+		if (filterSettings.getPanelName() == "ALL") {
+			geneNameSet = panelDB.getAllGenesOfDisease(filterSettings.getDiseaseName());
+		} else {
+			Panel panel = panelDB.getPanelByName(filterSettings.getPanelName());
+			geneNameSet = panel.getGeneNamesAsSet();
+		}
 		
 		for (TableData curRow : input.getRowData()) {
 			if (!curRow.isKeep()) {

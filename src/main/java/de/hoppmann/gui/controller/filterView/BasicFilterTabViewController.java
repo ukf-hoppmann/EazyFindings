@@ -152,6 +152,7 @@ public class BasicFilterTabViewController implements Initializable {
 		PanelDB panelDB = new PanelDB();
 		
 		List<String> panelNameList = panelDB.getPanelNameList(disease);
+		panelNameList.add("ALL");
 
 		panelCBox.getItems().clear();
 		panelCBox.getItems().addAll(panelNameList);
