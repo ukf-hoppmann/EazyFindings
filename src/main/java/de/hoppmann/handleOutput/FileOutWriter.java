@@ -1,4 +1,4 @@
-package de.hoppmann.dataWriter;
+package de.hoppmann.handleOutput;
 
 import java.io.BufferedWriter;
 import java.io.File;

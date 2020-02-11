@@ -159,7 +159,7 @@ public class BasicFilterTabViewController implements Initializable {
 		if (settings.getPanelName() != null && panelNameList.contains(settings.getPanelName())) {
 			panelCBox.getSelectionModel().select(settings.getPanelName());
 		} else {
-			panelCBox.getSelectionModel().selectFirst();
+			panelCBox.getSelectionModel().select("ALL");
 		}
 		TextFields.bindAutoCompletion(panelCBox.getEditor(), panelNameList);
 		

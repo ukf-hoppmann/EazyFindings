@@ -22,7 +22,6 @@
          </font>
       </Label>
       <Button layoutX="137.0" layoutY="365.0" mnemonicParsing="false" onAction="#billingTableButtonAction" prefHeight="25.0" prefWidth="110.0" text="Billing Table" AnchorPane.bottomAnchor="40.0" AnchorPane.leftAnchor="10.0" />
-      <Button layoutX="261.0" layoutY="365.0" mnemonicParsing="false" onAction="#findingsTableButtonAction" prefHeight="25.0" prefWidth="110.0" text="Findings Table" AnchorPane.bottomAnchor="40.0" AnchorPane.leftAnchor="130.0" />
       <ComboBox fx:id="diseaseCBox" layoutX="65.0" layoutY="10.0" prefHeight="25.0" prefWidth="220.0" AnchorPane.leftAnchor="60.0" AnchorPane.topAnchor="10.0" />
       <ComboBox fx:id="panelCBox" layoutX="352.0" layoutY="10.0" prefHeight="25.0" prefWidth="220.0" AnchorPane.leftAnchor="350.0" AnchorPane.topAnchor="10.0" />
       <Button layoutX="130.0" layoutY="365.0" mnemonicParsing="false" onAction="#newDiseaseButtonAction" prefHeight="25.0" prefWidth="110.0" text="New Disease" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="130.0" />

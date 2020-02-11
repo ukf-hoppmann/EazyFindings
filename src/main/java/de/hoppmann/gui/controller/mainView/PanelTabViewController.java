@@ -22,7 +22,7 @@ import org.controlsfx.control.textfield.TextFields;
 import de.hoppmann.databases.configDB.panels.Disease;
 import de.hoppmann.databases.configDB.panels.Panel;
 import de.hoppmann.databases.configDB.panels.PanelDB;
-import de.hoppmann.gui.controller.editorView.EditorViewController;
+import de.hoppmann.gui.controller.billingTableView.BillingTableViewController;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -187,34 +187,6 @@ public class PanelTabViewController implements Initializable {
 
 
 
-	@FXML
-	private void findingsTableButtonAction (ActionEvent event) {
-
-		try {
-			FXMLLoader fXMLLoader = new FXMLLoader(getClass().getResource("/fxml/editorView/EditorView.fxml"));
-
-			Parent root = fXMLLoader.load();
-			Stage stage = new Stage();
-			stage.setTitle("Findings Table");
-			stage.setScene(new Scene(root));
-
-			EditorViewController editorViewController = fXMLLoader.getController();
-
-			stage.showAndWait();
-		} catch (IOException ex) {
-			Logger.getLogger(PanelTabViewController.class.getName()).log(Level.SEVERE, null, ex);
-		}
-
-	}
-
-
-
-
-
-
-
-
-
 
 
 
@@ -223,28 +195,35 @@ public class PanelTabViewController implements Initializable {
 	@FXML 
 	private void billingTableButtonAction (ActionEvent event) {
 
-
-		System.out.println(disease + "\t" + disease.getDiseaseId() + "\t" + disease.getDiseaseName());
-		System.out.println(panel + "\t" + panel.getPanelId()+ "\t" + panel.getPanelName());
-		//        
-		//        try {
-		//            FXMLLoader fXMLLoader = new FXMLLoader(getClass().getResource("/fxml/editorView/EditorView.fxml"));
-		//            
-		//            Parent root = fXMLLoader.load();
-		//            Stage stage = new Stage();
-		//            stage.setTitle("Billing Table");
-		//            stage.setScene(new Scene(root));
-		//            
-		//            EditorViewController editorViewController = fXMLLoader.getController();
-		//            
-		//            stage.showAndWait();
-		//        } catch (IOException ex) {
-		//            Logger.getLogger(PanelTabViewController.class.getName()).log(Level.SEVERE, null, ex);
-		//        }
-
+		
+		
+		Set<String> geneSet = panel.getGeneNamesAsSet();
+		
+		try {
+			
+			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/billingView/BillingTableView.fxml"));
+			
+			Parent root;	
+			root = fxmlLoader.load();
+			
+			Stage stage = new Stage();
+			stage.setTitle("Billing Table");
+			stage.setScene(new Scene(root));
+			
+			BillingTableViewController billingTableViewController = fxmlLoader.getController();
+			billingTableViewController.init(geneSet);
+			
+			stage.show();
+			
+		} catch (IOException e) {
+			Logger.getLogger(PanelTabViewController.class.getName()).log(Level.SEVERE, null, e);
+		}
 	}
 
 
+	
+	
+	
 
 
 
