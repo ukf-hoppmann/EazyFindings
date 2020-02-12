@@ -6,7 +6,11 @@
 
 package de.hoppmann.dataReadIn;
 
+import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
@@ -47,12 +51,40 @@ public class CreateTable {
 		this.tableView = tableView;
 		
 		prepareTable();
-		fillHeader();
-		
-		
+		List<String> header = inputRepo.getHeader();
+		fillHeader(header);
 		
 	}
 
+	
+	public CreateTable(TableView<TableData> tableView, List<String> includededHeader) {
+		
+		this.tableView = tableView;
+		
+		prepareFileMakerTable();
+		fillHeader(includededHeader);
+		fillFindingsTable();
+		
+	}
+	
+	
+	
+	
+	
+	private void prepareFileMakerTable () {
+		// make entries copyable
+		tableView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+		tableView.setEditable(true);
+
+
+
+		final KeyCodeCombination keyCodeCopy = new KeyCodeCombination(KeyCode.C, KeyCodeCombination.CONTROL_ANY);
+		tableView.setOnKeyPressed(event -> {
+			if (keyCodeCopy.match(event)) {
+				copySelectionToClipboard(tableView);
+			}
+		});
+	}
 	
 	
 	
@@ -91,7 +123,7 @@ public class CreateTable {
 	
 	
 	
-	
+	@SuppressWarnings("rawtypes")
 	private void copySelectionToClipboard (TableView<TableData> table) {
 		
 		
@@ -285,36 +317,32 @@ public class CreateTable {
 	
 	
 
-    
+	
+	private void fillHeader(List<String> reducedHeaderList) {
 
-	
-	
-	private void fillHeader() {
-		
 		if (inputRepo.getHeader() == null) {
 			return;
 		}
+
+		List <String> fullHeader = inputRepo.getHeader();
+		List<String> header = new LinkedList<String>();
+
+		Map<String, Integer> headerMap = new HashMap<String, Integer>();
+		header = fullHeader.stream().distinct().filter(reducedHeaderList::contains).collect(Collectors.toList());
 		
-		List <String> header = inputRepo.getHeader();
-		
-		
-		// add header from imput file
-		for (int i = 0; i < header.size(); i++) {
+		for (String curHeader : header) {
 			
-			
-			final int finalIdx = i;
-			
-			// create table column and load header
-			TableColumn<TableData, String> column = new TableColumn<TableData, String>(header.get(i));
+			final int finalIdx = fullHeader.indexOf(curHeader);
+			TableColumn<TableData, String> column = new TableColumn<TableData, String>(curHeader);
 			column.setPrefWidth(60);
-			try {
 			column.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getEntry(finalIdx)));
-			} catch (Exception e) {
-			}
-			// add column to table
+			
 			tableView.getColumns().add(column);
 		}
 	}
+	
+	
+	
 	
 	
 	

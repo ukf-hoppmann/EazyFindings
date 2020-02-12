@@ -22,7 +22,7 @@ import org.controlsfx.control.textfield.TextFields;
 import de.hoppmann.databases.configDB.panels.Disease;
 import de.hoppmann.databases.configDB.panels.Panel;
 import de.hoppmann.databases.configDB.panels.PanelDB;
-import de.hoppmann.gui.controller.billingTableView.BillingTableViewController;
+import de.hoppmann.gui.controller.outputTableView.BillingTableViewController;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -100,7 +100,19 @@ public class PanelTabViewController implements Initializable {
 
 
 
+	private Set<String> getGeneSetFromField () {
+		
+		Set<String> geneSet = new HashSet<String>(Arrays.asList(geneTextArea.getText().toUpperCase().split("\n")));
 
+		// remove empty lines
+		for (Iterator<String> iterator = geneSet.iterator(); iterator.hasNext();) {
+			if (iterator.next().trim().isEmpty()) {
+				iterator.remove();
+			}
+		}
+		
+		return geneSet;
+	}
 
 
 
@@ -132,17 +144,7 @@ public class PanelTabViewController implements Initializable {
 				return;
 			}
 
-			
-			Set<String> geneSet = new HashSet<String>(Arrays.asList(geneTextArea.getText().toUpperCase().split("\n")));
-
-			// remove empty lines
-			for (Iterator<String> iterator = geneSet.iterator(); iterator.hasNext();) {
-				if (iterator.next().trim().isEmpty()) {
-					iterator.remove();
-				}
-			}
-
-			panel.setGeneNamesAsSet(geneSet);
+			panel.setGeneNamesAsSet(getGeneSetFromField());
 			panel.setDisease(disease);
 		}
 
@@ -196,7 +198,7 @@ public class PanelTabViewController implements Initializable {
 	private void billingTableButtonAction (ActionEvent event) {
 
 		
-		
+		panel.setGeneNamesAsSet(getGeneSetFromField());
 		Set<String> geneSet = panel.getGeneNamesAsSet();
 		
 		try {

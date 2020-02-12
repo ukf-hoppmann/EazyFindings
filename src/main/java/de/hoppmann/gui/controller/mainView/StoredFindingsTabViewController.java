@@ -6,18 +6,25 @@
 package de.hoppmann.gui.controller.mainView;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import de.hoppmann.dataReadIn.CreateTable;
 import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.databases.configDB.config.User;
+import de.hoppmann.gui.controller.outputTableView.BillingTableViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
 import de.hoppmann.handleOutput.FileOutWriter;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Label;
@@ -44,33 +51,34 @@ public class StoredFindingsTabViewController implements Initializable {
 	@FXML
 	private void fileMakerButtonAction(ActionEvent event) {
 
-//		InputRepository findings = InputRepository.getInstance();
-//		User user = ConfigDB.getInstance().getUser();
-//
-//		if (findings.getRowData() == null) {
-//			return;
-//		}
-//		
-//		
-//		for (TableData curRow : findings.getRowData()) {
-//			if (curRow.isSelected()) {
-//				
-//				
-//				
-//				
-//			}
-//		}
-//		
+		InputRepository findings = InputRepository.getInstance();
+		User user = ConfigDB.getInstance().getUser();
+		
+		if (findings.getRowData() == null) {
+			return;
+		}
 		
 		
 		
-		
-		
-		Alert alert = new Alert(AlertType.INFORMATION);
-		alert.setTitle("TO BE IMPLEMENTED");
-		alert.setHeaderText(null);
-		alert.setContentText("TO BE IMPLEMENTED");
-		alert.showAndWait();
+		try {
+			
+			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/billingView/BillingTableView.fxml"));
+			
+			Parent root;	
+			root = fxmlLoader.load();
+			
+			Stage stage = new Stage();
+			stage.setTitle("Billing Table");
+			stage.setScene(new Scene(root));
+			
+			BillingTableViewController billingTableViewController = fxmlLoader.getController();
+			billingTableViewController.init(user.getFileMakerExportListColAsList());
+			
+			stage.show();
+			
+		} catch (IOException e) {
+			Logger.getLogger(PanelTabViewController.class.getName()).log(Level.SEVERE, null, e);
+		}
 		
 	}
 	

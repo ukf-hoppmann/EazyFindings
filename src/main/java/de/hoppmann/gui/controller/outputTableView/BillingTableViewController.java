@@ -3,19 +3,22 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package de.hoppmann.gui.controller.billingTableView;
+package de.hoppmann.gui.controller.outputTableView;
 
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 import java.util.Set;
 
-import de.hoppmann.gui.modelsAndData.BillingTableData;
+import de.hoppmann.dataReadIn.CreateTable;
 import de.hoppmann.handleOutput.CreateBillingTables;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 /**
@@ -25,19 +28,12 @@ import javafx.stage.Stage;
  */
 public class BillingTableViewController implements Initializable {
     
-	@FXML private TableView<BillingTableData> billingTable = new TableView<BillingTableData>();
+	@FXML private TableView tableView = new TableView();
 	@FXML private Button closeButton;
-	
+	@FXML private TextField panelSizeTextField;
+	@FXML private Label panelSizeLable;
 	
     
-	
-	
-	@FXML
-	private void copyButtonAction (ActionEvent event) {
-		
-		
-		
-	}
 	
 	
 	
@@ -54,7 +50,20 @@ public class BillingTableViewController implements Initializable {
 	
     
     public void init (Set<String> geneSet) {
-    	CreateBillingTables.createBillingTable(billingTable, geneSet);
+    	
+    	panelSizeTextField.setEditable(false);
+    	CreateBillingTables.createBillingTable(tableView, geneSet, panelSizeTextField);
+    	
+    }
+    
+    
+    
+    public void init (List<String> headerList) {
+    	
+    	panelSizeTextField.setVisible(false);
+    	panelSizeLable.setVisible(false);
+    	
+    	CreateTable createTable = new CreateTable(tableView, headerList);
     }
 	
 	

@@ -1,5 +1,8 @@
 package de.hoppmann.databases.configDB.config;
 
+import java.util.Arrays;
+import java.util.List;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -230,6 +233,9 @@ public class User {
 	}
 	public void setFileMakerExportListCol(String fileMakerExportListCol) {
 		this.fileMakerExportListCol = fileMakerExportListCol;
+	}
+	public List<String> getFileMakerExportListColAsList() {
+		return Arrays.asList(fileMakerExportListCol.split(","));
 	}
 	/**
 	 * @return the acmgCol

@@ -6,7 +6,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 import java.util.StringJoiner;
-import java.util.TreeSet;
 
 import de.hoppmann.databases.geneInfoDB.CCDS;
 import de.hoppmann.databases.geneInfoDB.DbNSFP;
@@ -18,6 +17,7 @@ import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TablePosition;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.Clipboard;
 import javafx.scene.input.ClipboardContent;
@@ -30,53 +30,38 @@ public class CreateBillingTables {
 	
 	
 
-	
-	
-	
-	
-	
-	
-	private static Set<Integer> getTablePositionList(TableView tableView) {
+	@SuppressWarnings("rawtypes")
+	private static void copyToClipboard(TableView<BillingTableData> table) {
 		
-		final Set<Integer> rows = new TreeSet<Integer>();
-		ObservableList<TablePosition> posList = tableView.getSelectionModel().getSelectedCells();
 		
-		for (final TablePosition tablePosition : posList) {
-			rows.add(tablePosition.getRow());
-		}
+		ObservableList<TablePosition> posList = table.getSelectionModel().getSelectedCells();
+		StringBuilder clipboardString = new StringBuilder();
+		int oldRow = -1;
 		
-		return rows;
-		
-	}
-	
-	
-	
-	
-	private static void copyToClipboard(Set<Integer> rows, TableView tableView) {
-		
-		final StringBuilder strb = new StringBuilder();
-		boolean firstRow = true;
-		
-		for (final Integer row : rows) {
-			if (!firstRow) {
-				strb.append("\n");
-			}
-			firstRow = false;
+		for (TablePosition p : posList) {
+			int row = p.getRow();
+			int col = p.getColumn();
 			
-			boolean firstCol = true;
-			List<TableColumn<?, ?>> tableColList = tableView.getColumns();
-			for (final TableColumn<?, ?> column : tableColList) {
-				if (!firstCol) {
-					strb.append("\t");
-				}
-				firstCol = false;
-				final Object cellData = column.getCellData(row);
-				strb.append(cellData == null ? "" : cellData.toString());
-			}
+			Object cell  = table.getColumns().get(col).getCellData(row);
+			
+			
+			if (cell == null)
+				cell = "";
+			
+			
+			if (oldRow == row)
+				clipboardString.append('\t');
+			else if (oldRow != -1)
+				clipboardString.append('\n');
+			
+			clipboardString.append(cell);
+			
+			oldRow = row;
 		}
+		
 		
 		final ClipboardContent clipboardContent = new ClipboardContent();
-		clipboardContent.putString(strb.toString());
+		clipboardContent.putString(clipboardString.toString().trim());
 		Clipboard.getSystemClipboard().setContent(clipboardContent);
 		
 		
@@ -88,10 +73,11 @@ public class CreateBillingTables {
 	
 	
 	
-	private static List<BillingTableData> getBillingTableData (Set<String> geneNameSet) {
+	private static List<BillingTableData> getBillingTableData (Set<String> geneNameSet, TextField panelSizeFiled) {
 
 
 		List<BillingTableData> billingTableList = new LinkedList<BillingTableData>();
+		Integer totLength = 0;
 		
 		for (String curGene : geneNameSet) {
 
@@ -99,11 +85,11 @@ public class CreateBillingTables {
 			
 			List<OMIM> omimList = geneDB.getOmimInfoByGene(curGene);
 
-			StringJoiner omimId = new StringJoiner("\n");
-			StringJoiner moi = new StringJoiner("\n");
-			StringJoiner refSeqId = new StringJoiner("\n");
-			StringJoiner disease = new StringJoiner("\n");
-			StringJoiner diseaseId = new StringJoiner("\n");
+			StringJoiner omimId = new StringJoiner(System.lineSeparator());
+			StringJoiner moi = new StringJoiner(System.lineSeparator());
+			StringJoiner refSeqId = new StringJoiner(System.lineSeparator());
+			StringJoiner disease = new StringJoiner(System.lineSeparator());
+			StringJoiner diseaseId = new StringJoiner(System.lineSeparator());
 			
 			
 			
@@ -154,6 +140,7 @@ public class CreateBillingTables {
 			if (lengthList != null && lengthList.size() > 0) {
 				Collections.sort(lengthList);
 				billingData.setGeneLength(lengthList.get(lengthList.size() - 1));
+				totLength += lengthList.get(lengthList.size() - 1);
 			} else {
 				billingData.setGeneLength(0);
 			}
@@ -161,6 +148,11 @@ public class CreateBillingTables {
 			billingTableList.add(billingData);
 
 		}
+
+		Double divisor = 1000.0;
+		panelSizeFiled.setText(Double.toString(totLength/divisor));
+		
+		
 		
 		return billingTableList;
 
@@ -218,20 +210,21 @@ public class CreateBillingTables {
 	
 	
 	
-	public static void createBillingTable (TableView<BillingTableData> billingTableView, Set<String> geneNameSet) {
+	public static void createBillingTable (TableView<BillingTableData> billingTableView, Set<String> geneNameSet, TextField panleSizeField) {
 		
 		
 		billingTableView.getColumns().clear();
 		billingTableView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+		billingTableView.getSelectionModel().setCellSelectionEnabled(true);
 		
-		List<BillingTableData> billingData = getBillingTableData(geneNameSet);
+		List<BillingTableData> billingData = getBillingTableData(geneNameSet, panleSizeField);
 		prepareBillingColumns(billingTableView);
 		fillTable(billingTableView, billingData);
 
 		final KeyCodeCombination keyCodeCopy = new KeyCodeCombination(KeyCode.C, KeyCodeCombination.CONTROL_ANY);
         billingTableView.setOnKeyPressed(event -> {
         	if (keyCodeCopy.match(event)) {
-        		copyToClipboard(getTablePositionList(billingTableView), billingTableView);
+        		copyToClipboard(billingTableView);
         	}
         });
 		

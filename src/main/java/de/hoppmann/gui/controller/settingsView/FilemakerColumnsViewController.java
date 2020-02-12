@@ -72,6 +72,7 @@ public class FilemakerColumnsViewController implements Initializable {
 		}
 
 		loadChosenColumn();
+		checkIfChosenEntriesInHeader();
 
 	}
 
@@ -83,9 +84,11 @@ public class FilemakerColumnsViewController implements Initializable {
 	@FXML
 	private void removeButtonAction () {
 
+		
 		String curSelection = chosenColumns.getSelectionModel().getSelectedItem();
 		selectedItemsSet.remove(curSelection);
 		loadChosenColumn();
+		checkIfChosenEntriesInHeader();
 
 	}
 
@@ -99,12 +102,10 @@ public class FilemakerColumnsViewController implements Initializable {
 		String goodEntriesTextColor = "-fx-text-fill: black;";
 		String falseEntriesTextColor = "-fx-text-fill: red";
 		
-
 		Set<String> headerSet = new HashSet<String>(InputRepository.getInstance().getHeader());
-		Set<String> falseEntries = selectedItemsSet;
+		Set<String> falseEntries = new HashSet<String>(selectedItemsSet); 
 
 		falseEntries.removeAll(headerSet);
-		System.out.println(falseEntries);
 
 
 		chosenColumns.setCellFactory(new Callback<ListView<String>, ListCell<String>>() {
@@ -116,7 +117,7 @@ public class FilemakerColumnsViewController implements Initializable {
 					protected void updateItem(String item, boolean empty) {
 						super.updateItem(item, empty);
 
-						if (selectedItemsSet.contains(item)) {
+						if (falseEntries.contains(item)) {
 							setStyle(falseEntriesTextColor);
 							setText(item);
 						} else {
@@ -131,18 +132,24 @@ public class FilemakerColumnsViewController implements Initializable {
 
 
 
+	
+	
+	
+	private void fillSelectedItemSet () {
+		
+		User user = ConfigDB.getInstance().getUser();
+		if (user.getFileMakerExportListCol() != null) {
+			selectedItemsSet = new HashSet<String>(Arrays.asList(user.getFileMakerExportListCol().split(",")));
+		}
+	}
 
 
 
 	private void initChosenColumn() {
 
-		User user = ConfigDB.getInstance().getUser();
-		if (user.getFileMakerExportListCol() != null) {
-			selectedItemsSet = new HashSet<String>(Arrays.asList(user.getFileMakerExportListCol().split(",")));
-		}
-
+		fillSelectedItemSet();
 		loadChosenColumn();
-//		checkIfChosenEntriesInHeader();
+		checkIfChosenEntriesInHeader();
 	}
 
 
@@ -172,6 +179,7 @@ public class FilemakerColumnsViewController implements Initializable {
 		loadHeaderColumn();
 		initChosenColumn();
 
+
 	}
 
 
@@ -192,12 +200,6 @@ public class FilemakerColumnsViewController implements Initializable {
 	 */
 	@Override
 	public void initialize(URL url, ResourceBundle rb) {
-
-
-
-
-
-
 
 
 	}    
