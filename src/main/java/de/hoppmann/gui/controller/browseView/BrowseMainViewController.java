@@ -43,7 +43,6 @@ public class BrowseMainViewController implements Initializable {
 	@FXML private DbnsfpViewController dbnsfpViewController;
 	@FXML private Accordion accordion;
 	@FXML private TitledPane notesPane, internetPane, omimPane, hgmdPane, dbnsfpPane;
-	private DataTableTabViewController dataTableTabViewController;
 	
 	
 	
@@ -64,7 +63,6 @@ public class BrowseMainViewController implements Initializable {
 	@FXML
 	private void closeButtonAction (ActionEvent event) {
 
-		dataTableTabViewController.refreshTable();
 		Stage stage = (Stage) closeButton.getScene().getWindow();
 		stage.close();
 	}
@@ -77,9 +75,7 @@ public class BrowseMainViewController implements Initializable {
 	
 	
 	
-	public void init(Set<String> geneNameSet, InputRepository input, TableData selectedRow, DataTableTabViewController dataTableViewController) {
-		
-		this.dataTableTabViewController = dataTableViewController;
+	public void init(Set<String> geneNameSet, InputRepository input, TableData selectedRow) {
 		
 		notesViewController.init(selectedRow);
 		internetViewController.init(geneNameSet, input, selectedRow);

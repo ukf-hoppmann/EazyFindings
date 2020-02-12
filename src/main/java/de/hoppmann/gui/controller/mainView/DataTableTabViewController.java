@@ -174,7 +174,7 @@ public class DataTableTabViewController implements Initializable {
     
     
     @FXML
-    private void browseButtonAction (ActionEvent event) {
+    protected void browseButtonAction (ActionEvent event) {
         try {
         	
         	// get current selected line and the gene Names
@@ -200,10 +200,11 @@ public class DataTableTabViewController implements Initializable {
         	stage.setScene(new Scene(root));
         	
         	BrowseMainViewController browseMainViewController = fxmlLoader.getController();
-        	browseMainViewController.init(geneNameSet, input, selectedRow, this);
+        	browseMainViewController.init(geneNameSet, input, selectedRow);
         	
-            stage.show();
+            stage.showAndWait();
             
+            refreshTable();
             
         } catch (IOException ex) {
             Logger.getLogger(DataTableTabViewController.class.getName()).log(Level.SEVERE, null, ex);

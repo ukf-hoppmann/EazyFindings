@@ -8,18 +8,22 @@ package de.hoppmann.gui.controller.mainView;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.util.HashSet;
 import java.util.ResourceBundle;
+import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import de.hoppmann.dataReadIn.CreateTable;
 import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.databases.configDB.config.User;
+import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
 import de.hoppmann.gui.controller.outputTableView.BillingTableViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
 import de.hoppmann.handleOutput.FileOutWriter;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -29,6 +33,8 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
+import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
 import javafx.stage.Stage;
@@ -42,6 +48,7 @@ public class StoredFindingsTabViewController implements Initializable {
 
 	@FXML private TableView<TableData> findingsTable = new TableView<TableData>();
 	@FXML private Label varNumberLabel;
+	@FXML private DataTableTabViewController dataTableTabViewController;
 	
 	
 	
@@ -134,9 +141,64 @@ public class StoredFindingsTabViewController implements Initializable {
 	
 	
 	
+
+
+	@FXML
+	protected void browseButtonAction (ActionEvent event) {
+		try {
+
+			// get current selected line and the gene Names
+			TableData selectedRow = findingsTable.getSelectionModel().getSelectedItem();
+			User user = ConfigDB.getInstance().getUser();
+			InputRepository input = InputRepository.getInstance();
+			if (user.getGeneCol() == null || input.getHeader() == null || input.getHeaderMap().get(user.getGeneCol()) == null || selectedRow == null) {
+				return;
+			}
+
+			int geneColIndex = input.getHeaderMap().get(user.getGeneCol());
+			Set<String> geneNameSet = new HashSet<String>(selectedRow.getSplitEntry(geneColIndex, ","));
+
+
+
+
+			// load browser view
+			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/browseView/BrowseMainView.fxml"));
+
+			Parent root = fxmlLoader.load();
+			Stage stage = new Stage();
+			stage.setTitle("Browse gene information");
+			stage.setScene(new Scene(root));
+
+			BrowseMainViewController browseMainViewController = fxmlLoader.getController();
+			browseMainViewController.init(geneNameSet, input, selectedRow);
+
+			stage.showAndWait();
+			
+			refreshTable();
+
+
+		} catch (IOException ex) {
+			Logger.getLogger(DataTableTabViewController.class.getName()).log(Level.SEVERE, null, ex);
+		}
+	}
+
+
+
 	
 	
 	
+
+	public void refreshTable () {
+		if (InputRepository.getInstance().getHeader() != null) {
+			CreateTable createTable = new CreateTable(findingsTable);
+			int numberOfVariants = createTable.fillFindingsTable();
+			varNumberLabel.setText(numberOfVariants + " Variants");
+		}
+	}
+
+
+
+
 	
 	
 	
@@ -144,11 +206,7 @@ public class StoredFindingsTabViewController implements Initializable {
 	
 	protected void init() {
 		
-		if (InputRepository.getInstance().getHeader() != null) {
-			CreateTable createTable = new CreateTable(findingsTable);
-			int numberOfVariants = createTable.fillFindingsTable();
-			varNumberLabel.setText(numberOfVariants + " Variants");
-		}
+		refreshTable();
 		
 		
 	}
@@ -160,7 +218,19 @@ public class StoredFindingsTabViewController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-	// TODO
+    	
+    	
+    	findingsTable.setOnMouseClicked(new EventHandler<MouseEvent>() {
+    		@Override
+    		public void handle(MouseEvent event) {
+    			if (event.getButton().equals(MouseButton.PRIMARY)) {
+    				if (event.getClickCount() == 2) {
+    					browseButtonAction(new ActionEvent());
+    				}
+    			}
+    		}
+		});
+    	
     }    
     
 }
