@@ -33,32 +33,32 @@ public class EazyFindings extends Application {
     
     
     
-    private File redirectToLog() throws FileNotFoundException {
-	
-	String logDirName = "logs";
-	
-	File logDir = new File(logDirName);
-	if (!logDir.exists()){
-	    logDir.mkdir();
-	}
-	
-	
-	
-	DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss");
-	Date date = new Date();
-	String errorOut = logDir + File.separator + dateFormat.format(date) + "_ERROR";
-	String standardOut = logDir + File.separator + dateFormat.format(date) + "_STD-OUT";
-	
-	PrintStream errorStream = new PrintStream(errorOut);
-	System.setErr(errorStream);
-	
-	PrintStream standardStream = new PrintStream(standardOut);
-	System.setOut(standardStream);
+	private File redirectToLog() throws FileNotFoundException {
 
-	
-	return logDir;
-    }
-    
+		String logDirName = "logs";
+
+		File logDir = new File(logDirName);
+		if (!logDir.exists()){
+			logDir.mkdir();
+		}
+
+
+
+		DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss");
+		Date date = new Date();
+		String errorOut = logDir + File.separator + dateFormat.format(date) + "_ERROR";
+		String standardOut = logDir + File.separator + dateFormat.format(date) + "_STD-OUT";
+
+		PrintStream errorStream = new PrintStream(errorOut);
+		System.setErr(errorStream);
+
+		PrintStream standardStream = new PrintStream(standardOut);
+		System.setOut(standardStream);
+
+
+		return logDir;
+	}
+
     
     
     
@@ -69,18 +69,6 @@ public class EazyFindings extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 	
-//    	PanelDB panelDB = new PanelDB();
-////    	panelDB.saveDisease();
-////    	panelDB.getData();
-//    	List<Disease> diseases = panelDB.getDiseaseList();
-//    	for (Disease disease : diseases) {
-//    		List<String> panelNames = panelDB.getPanelNameList(disease);
-//    		System.out.println(panelNames);
-//    	}
-//        
-//        Platform.exit();
-      
-    	
 //    	redirectToLog();
     	
     	
@@ -88,7 +76,6 @@ public class EazyFindings extends Application {
     	File file = new File(databaseDir);
     	if (!file.exists()) {
     		file.mkdir();
-    		System.out.println("Dbe");
     	}
     	
     	
@@ -118,7 +105,7 @@ public class EazyFindings extends Application {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-	launch(args);
+    	launch(args);
     }
-    
+
 }

@@ -47,7 +47,7 @@ public class CustomFilterTabViewController implements Initializable {
     @FXML private TextField valueField4;
     
     
-    FilterSettings settings = FilterSettings.getInstance();
+    FilterSettings filterSettings = FilterSettings.getInstance();
     
     
     
@@ -62,6 +62,8 @@ public class CustomFilterTabViewController implements Initializable {
     	
     	if (list.contains(selection)) {
     		cBox.getSelectionModel().select(selection);
+    	} else {
+    		cBox.getSelectionModel().clearSelection();
     	}
     	
     }
@@ -73,6 +75,8 @@ public class CustomFilterTabViewController implements Initializable {
     private void prepareValueField (TextField textField, String selection) {
     	if (selection != null) {
     		textField.setText(selection);
+    	} else {
+    		textField.setText(null);
     	}
     }
 
@@ -82,9 +86,11 @@ public class CustomFilterTabViewController implements Initializable {
     private void prepareFilterType (ChoiceBox<String> choiceBox, String selection) {
 
     	if (selection != null) {
-    		if (settings.getFilterTypeChoiceList().contains(selection)) {
+    		if (filterSettings.getFilterTypeChoiceList().contains(selection)) {
     			choiceBox.getSelectionModel().select(selection);
     		}
+    	} else {
+    		choiceBox.getSelectionModel().clearSelection();
     	}
     	
     	
@@ -98,7 +104,7 @@ public class CustomFilterTabViewController implements Initializable {
     	
     	
     	
-    	ObservableList<String> choiceList = settings.getFilterTypeChoiceList();
+    	ObservableList<String> choiceList = filterSettings.getFilterTypeChoiceList();
     	filterTypeChoiceBox1.setItems(choiceList);
         filterTypeChoiceBox2.setItems(choiceList);
         filterTypeChoiceBox3.setItems(choiceList);
@@ -110,26 +116,51 @@ public class CustomFilterTabViewController implements Initializable {
         	return;
         }
         
-        prepareBox(colCBox1, input.getHeader(), settings.getCustomCol1());
-        prepareBox(colCBox2, input.getHeader(), settings.getCustomCol2());
-        prepareBox(colCBox3, input.getHeader(), settings.getCustomCol3());
-        prepareBox(colCBox3, input.getHeader(), settings.getCustomCol4());
+        prepareBox(colCBox1, input.getHeader(), filterSettings.getCustomCol1());
+        prepareBox(colCBox2, input.getHeader(), filterSettings.getCustomCol2());
+        prepareBox(colCBox3, input.getHeader(), filterSettings.getCustomCol3());
+        prepareBox(colCBox3, input.getHeader(), filterSettings.getCustomCol4());
         
         
-        prepareFilterType(filterTypeChoiceBox1, settings.getFilterType1());
-        prepareFilterType(filterTypeChoiceBox2, settings.getFilterType2());
-        prepareFilterType(filterTypeChoiceBox3, settings.getFilterType3());
-        prepareFilterType(filterTypeChoiceBox4, settings.getFilterType4());
+        prepareFilterType(filterTypeChoiceBox1, filterSettings.getFilterType1());
+        prepareFilterType(filterTypeChoiceBox2, filterSettings.getFilterType2());
+        prepareFilterType(filterTypeChoiceBox3, filterSettings.getFilterType3());
+        prepareFilterType(filterTypeChoiceBox4, filterSettings.getFilterType4());
         
         
-        prepareValueField(valueField1, settings.getFilterValue1());
-        prepareValueField(valueField2, settings.getFilterValue2());
-        prepareValueField(valueField3, settings.getFilterValue3());
-        prepareValueField(valueField4, settings.getFilterValue4());
+        prepareValueField(valueField1, filterSettings.getFilterValue1());
+        prepareValueField(valueField2, filterSettings.getFilterValue2());
+        prepareValueField(valueField3, filterSettings.getFilterValue3());
+        prepareValueField(valueField4, filterSettings.getFilterValue4());
 
         
     }
     
+    
+    
+    
+    
+    
+    protected void clearAllFields () {
+    	
+    	filterSettings.setCustomCol1(null);
+    	filterSettings.setCustomCol2(null);
+    	filterSettings.setCustomCol3(null);
+    	filterSettings.setCustomCol4(null);
+    	
+    	filterSettings.setFilterType1(null);
+    	filterSettings.setFilterType2(null);
+    	filterSettings.setFilterType3(null);
+    	filterSettings.setFilterType4(null);
+    	
+    	filterSettings.setFilterValue1(null);
+    	filterSettings.setFilterValue2(null);
+    	filterSettings.setFilterValue3(null);
+    	filterSettings.setFilterValue4(null);
+    	
+    	
+    	fillBoxes();
+    }
     
     
     
@@ -157,7 +188,7 @@ public class CustomFilterTabViewController implements Initializable {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
     			if (newValue != null) {
-    				settings.setCustomCol1(newValue);
+    				filterSettings.setCustomCol1(newValue);
     			}
     		}
 		});
@@ -169,7 +200,7 @@ public class CustomFilterTabViewController implements Initializable {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
     			if (newValue != null) {
-    				settings.setCustomCol2(newValue);
+    				filterSettings.setCustomCol2(newValue);
     			}
     		}
 		});
@@ -182,7 +213,7 @@ public class CustomFilterTabViewController implements Initializable {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
     			if (newValue != null) {
-    				settings.setCustomCol3(newValue);
+    				filterSettings.setCustomCol3(newValue);
     			}
     		}
 		});
@@ -193,7 +224,7 @@ public class CustomFilterTabViewController implements Initializable {
     	colCBox4.valueProperty().addListener(new ChangeListener<String>() {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			settings.setCustomCol4(newValue);
+    			filterSettings.setCustomCol4(newValue);
     		}
 		});
     	
@@ -208,7 +239,7 @@ public class CustomFilterTabViewController implements Initializable {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
     			if (newValue != null) {
-    				settings.setFilterType1(newValue);
+    				filterSettings.setFilterType1(newValue);
     			}
     		}
 		});
@@ -219,7 +250,7 @@ public class CustomFilterTabViewController implements Initializable {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
     			if (newValue != null) {
-    				settings.setFilterType2(newValue);
+    				filterSettings.setFilterType2(newValue);
     			}
     		}
 		});
@@ -229,7 +260,7 @@ public class CustomFilterTabViewController implements Initializable {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
     			if (newValue != null) {
-    				settings.setFilterType3(newValue);
+    				filterSettings.setFilterType3(newValue);
     			}
     		}
 		});
@@ -239,7 +270,7 @@ public class CustomFilterTabViewController implements Initializable {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
     			if (newValue != null) {
-    				settings.setFilterType4(newValue);
+    				filterSettings.setFilterType4(newValue);
     			}
     		}
 		});
@@ -253,7 +284,7 @@ public class CustomFilterTabViewController implements Initializable {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
     			if (oldValue == true) {
-    				settings.setFilterValue1(valueField1.getText());
+    				filterSettings.setFilterValue1(valueField1.getText());
     			}
     		}
 		});
@@ -263,7 +294,7 @@ public class CustomFilterTabViewController implements Initializable {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
     			if (oldValue == true) {
-    				settings.setFilterValue2(valueField2.getText());
+    				filterSettings.setFilterValue2(valueField2.getText());
     			}
     		}
 		});
@@ -273,7 +304,7 @@ public class CustomFilterTabViewController implements Initializable {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
     			if (oldValue == true) {
-    				settings.setFilterValue3(valueField3.getText());
+    				filterSettings.setFilterValue3(valueField3.getText());
     			}
     		}
 		});
@@ -283,7 +314,7 @@ public class CustomFilterTabViewController implements Initializable {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
     			if (oldValue == true) {
-    				settings.setFilterValue4(valueField4.getText());
+    				filterSettings.setFilterValue4(valueField4.getText());
     			}
     		}
 		});

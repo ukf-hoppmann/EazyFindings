@@ -15,6 +15,8 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 import javafx.stage.Stage;
 
 /**
@@ -27,6 +29,9 @@ public class FilterMainViewController implements Initializable {
     @FXML private Button closeButton;
     @FXML private BasicFilterTabViewController basicFilterTabViewController;
     @FXML private CustomFilterTabViewController customFilterTabViewController;
+    @FXML private TabPane filterTabPane; 
+    @FXML private Tab basicFilterTab;
+    @FXML private Tab customFilterTab;
     private DataTableTabViewController dataTableTabViewController;
     
     
@@ -64,7 +69,11 @@ public class FilterMainViewController implements Initializable {
     @FXML 
     private void clearButtonAction (ActionEvent event) {
     	
-    	basicFilterTabViewController.clearAllFields();
+    	if ( filterTabPane.getSelectionModel().getSelectedItem() == basicFilterTab) {
+    		basicFilterTabViewController.clearAllFields();
+    	} else if (filterTabPane.getSelectionModel().getSelectedItem() == customFilterTab) {
+    		customFilterTabViewController.clearAllFields();
+    	}
 
     }
     

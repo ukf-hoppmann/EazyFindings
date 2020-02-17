@@ -7,14 +7,14 @@
 
 <AnchorPane id="AnchorPane" prefHeight="314.0" prefWidth="443.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.filterView.FilterMainViewController">
    <children>
-      <TabPane layoutX="100.0" layoutY="41.0" prefHeight="400.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <TabPane fx:id="filterTabPane" layoutX="100.0" layoutY="41.0" prefHeight="400.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <tabs>
-          <Tab text="Basic filter">
+          <Tab fx:id="basicFilterTab" text="Basic filter">
                <content>
                   <fx:include fx:id="basicFilterTabView" source="BasicFilterTabVIew.fxml" />
                </content>
           </Tab>
-            <Tab text="Custom Filter">
+            <Tab fx:id="customFilterTab" text="Custom Filter">
                <content>
                   <fx:include fx:id="customFilterTabView" source="CustomFilterTabView.fxml" />
                </content></Tab>

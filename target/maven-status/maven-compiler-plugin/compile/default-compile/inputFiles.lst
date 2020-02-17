@@ -1,3 +1,4 @@
+C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\dataReadIn\HeaderNamings.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\filter\CustomFilter.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\filterView\FilterMainViewController.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\settingsView\ConfigViewController.java
@@ -5,9 +6,11 @@ C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\dataRe
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\mainView\MainViewController.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\browseView\InternetViewController.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\settingsView\SettingMainViewController.java
+C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\outputTableView\BillingTableViewController.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\mainView\StoredFindingsTabViewController.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\databases\geneInfoDB\GeneInfoDB.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\modelsAndData\InputRepository.java
+C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\handleOutput\CreateBillingTables.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\databases\geneInfoDB\DbNSFP.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\databases\geneInfoDB\OMIM.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\dataReadIn\OpenFile.java
@@ -17,14 +20,13 @@ C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\co
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\databases\configDB\config\ConfigDB.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\settingsView\ColumnSelectionViewController.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\browseView\OmimViewController.java
-C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\dataWriter\FileOutWriter.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\settingsView\FilemakerColumnsViewController.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\EazyFindings.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\browseView\HgmdViewController.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\browseView\NotesViewController.java
+C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\modelsAndData\BillingTableData.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\browseView\BrowseMainViewController.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\databases\configDB\panels\Disease.java
-C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\editorView\EditorViewController.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\databases\configDB\config\User.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\filterView\BasicFilterTabViewController.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\filterView\CustomFilterTabViewController.java
@@ -36,4 +38,5 @@ C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\filter
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\controller\browseView\DbnsfpViewController.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\modelsAndData\TableData.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\gui\modelsAndData\FilterSettings.java
+C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\handleOutput\FileOutWriter.java
 C:\Users\hoppmann\Documents\GitHub\EazyFindings\src\main\java\de\hoppmann\dataReadIn\CheckCatagories.java
