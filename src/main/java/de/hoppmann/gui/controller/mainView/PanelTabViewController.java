@@ -35,6 +35,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.stage.Stage;
 
@@ -48,7 +49,8 @@ public class PanelTabViewController implements Initializable {
 	@FXML private ComboBox<String> diseaseCBox;
 	@FXML private ComboBox<String> panelCBox;
 	@FXML private TextArea geneTextArea;
-
+	@FXML private Label lastModLable;
+	
 	private PanelDB panelDB = new PanelDB();
 	private Panel panel = new Panel();
 	private Disease disease = new Disease();
@@ -235,19 +237,26 @@ public class PanelTabViewController implements Initializable {
 	private void fillPanelBox () {
 
 		List<String> panelNameList = panelDB.getPanelNameList(disease);
+		if (panel == null) {
+			return;
+		}
+		
 		panelCBox.setEditable(true);
 		panelCBox.getItems().clear();
 		panelCBox.getItems().addAll(panelNameList);
 		panelCBox.getSelectionModel().clearSelection();
 
 		FilterSettings settings = FilterSettings.getInstance();
+
 		if (settings.getPanelName() != null) {
 			panelCBox.getSelectionModel().select(settings.getPanelName());
 		} else {
 			panelCBox.getSelectionModel().selectFirst();
+			
 		}
-
+				
 		TextFields.bindAutoCompletion(panelCBox.getEditor(), panelNameList);
+		
 	}
 
 
@@ -285,6 +294,7 @@ public class PanelTabViewController implements Initializable {
 	private void fillGeneTextArea () {
 		geneTextArea.clear();
 		geneTextArea.setText(String.join(System.lineSeparator(), panel.getGeneNamesAsSet()));
+		lastModLable.setText("Last modified: " + panel.getLastUpdate());
 	}
 
 
@@ -335,6 +345,14 @@ public class PanelTabViewController implements Initializable {
 	}
 
 
+	
+	
+	private void clearPanelBox () {
+		panel = null;
+		panelCBox.getItems().clear();
+		geneTextArea.clear();
+	}
+	
 
 	/**
 	 * Initializes the controller class.
@@ -360,8 +378,8 @@ public class PanelTabViewController implements Initializable {
 			}
 		});
 
-
-
+		
+		
 		panelCBox.valueProperty().addListener(new ChangeListener<String>() {
 			@Override
 			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
@@ -370,14 +388,10 @@ public class PanelTabViewController implements Initializable {
 						panel = panelDB.getPanelByName(newValue);
 						fillGeneTextArea();
 					} else {
-						panel = null;
-						panelCBox.getItems().clear();
-						geneTextArea.clear();
+						clearPanelBox();
 					}
 				} else {
-					panel = null;
-					panelCBox.getItems().clear();
-					geneTextArea.clear();
+					clearPanelBox();				
 				}
 			}
 		});
