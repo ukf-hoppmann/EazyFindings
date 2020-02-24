@@ -4,6 +4,7 @@
 package de.hoppmann.filter;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -72,10 +73,71 @@ public class BasicFilter {
 		if (filterSettings.isFilterPanel()) {
 			panelFilter();
 		}
+	
+		
+		if (filterSettings.isVariantInOtherPatients()) {
+			checkVarInOtherPatients();
+		}
+		
+		
 		
 	}
 
+	
+	
+	
+	
+	//////// check variant in other patients
+	private void checkVarInOtherPatients() {
+		
+		InputRepository input = InputRepository.getInstance();
+		
+		Map<String, Integer> headerMap = input.getHeaderMap();
+		String zygocityPrefix = ConfigDB.getInstance().getUser().getZygocityPrefix();
+		Map<String, Integer> otherPatientMap = new HashMap<String, Integer>();
+		
+		for (String curHeader : headerMap.keySet()) {
+			if (curHeader.contains(zygocityPrefix)) {
 
+				if (curHeader.equals(filterSettings.getIndexIdCol())) {
+					continue;
+				}
+				
+				if (filterSettings.isTrio()) {
+					if (curHeader.equals(filterSettings.getPaternalIdCol()) || curHeader.equals(filterSettings.getMaternalIdCol())) {
+						continue;
+					}
+				}
+				
+				otherPatientMap.put(curHeader, headerMap.get(curHeader));
+			}
+		}
+
+		
+		
+		
+		for (TableData curRow : input.getRowData()) {
+			
+			if (!curRow.isKeep()) {
+				continue;
+			}
+			
+			
+			for (String curPat : otherPatientMap.keySet()) {
+				Integer compareZygocity = Integer.valueOf(curRow.getEntry(otherPatientMap.get(curPat)));
+				
+				if (compareZygocity == 1 || compareZygocity == 3) {
+					curRow.setKeep(false);
+				}
+			}
+			
+			
+			
+			
+		}
+		
+		
+	}
 
 
 
@@ -279,21 +341,37 @@ public class BasicFilter {
 			if (filterSettings.isDominant() && indexPatientZygocity != 1) {
 				toKeep = false;
 			} else if (filterSettings.isDominant()){
-				if (filterSettings.isApplyMoi() && isMoiKnown && !isAdMoi) {
-					toKeep = false;
+
+				if (filterSettings.isApplyMoi()) {
+					if (filterSettings.isStringentMoi() && !isAdMoi) {
+						toKeep = false;
+					} else if (isMoiKnown && !isAdMoi) {
+						toKeep = false;
+					}
 				}
 			}
+			
+			
+			
 			
 			
 			// REC MOI
 			if (filterSettings.isRecessive() && indexPatientZygocity != 3) {
 				toKeep = false;
 			} else if (filterSettings.isRecessive()) {
-				if (filterSettings.isApplyMoi() && isMoiKnown && !isArMoi) {
-					toKeep = false;
+
+				if (filterSettings.isApplyMoi()) {
+
+					if (filterSettings.isStringentMoi() && !isArMoi) {
+						toKeep = false;
+					} else if (isMoiKnown && !isArMoi) {
+						toKeep = false;
+					}
 				}
 			}
 
+			
+			
 			
 			
 
@@ -301,20 +379,31 @@ public class BasicFilter {
 			if (filterSettings.isCompHet() && indexPatientZygocity != 1) {
 				toKeep = false;
 			} else if (filterSettings.isCompHet()){
-				if (filterSettings.isApplyMoi() && isMoiKnown && !isArMoi) {
-					toKeep = false;
-				} else { 
 
-					Set<String> splitGeneSet = new HashSet<String>(
-							Arrays.asList(curRow.getEntry(geneColIndex).split(";|\\s+|,|:|\t")));
-
-					for (String curGene : splitGeneSet) {
-						if (!uniqGeneSet.add(curGene)) {
-							duplicatedGeneSet.add(curGene);
-						}
+				if (filterSettings.isApplyMoi()) {
+					if (filterSettings.isStringentMoi() && !isArMoi) {
+						toKeep = false;
+					} else if (isMoiKnown && !isArMoi) {
+						toKeep = false;
 					}
 				}
 			}
+
+
+			
+			
+			if (toKeep) {
+
+				Set<String> splitGeneSet = new HashSet<String>(
+						Arrays.asList(curRow.getEntry(geneColIndex).split(";|\\s+|,|:|\t")));
+
+				for (String curGene : splitGeneSet) {
+					if (!uniqGeneSet.add(curGene)) {
+						duplicatedGeneSet.add(curGene);
+					}
+				}
+			}
+
 
 			curRow.setKeep(toKeep);
 		}

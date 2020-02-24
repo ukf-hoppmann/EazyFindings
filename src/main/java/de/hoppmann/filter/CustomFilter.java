@@ -74,6 +74,16 @@ public class CustomFilter {
 		case "matches":
 			applyStringFilter(filterType, colName, filterValue);
 			break;
+			
+			
+		case "contains not":
+			applyStringFilter(filterType, colName, filterValue);
+			break;
+			
+			
+		case "matches not":
+			applyStringFilter(filterType, colName, filterValue);
+			break;
 		}
 
 	}
@@ -150,14 +160,45 @@ public class CustomFilter {
 			case "matches":
 				filterMatches(colEntry, filterValue, curRow);
 				break;
+				
+			case "contains not":
+				filterContainsNot(colEntry, filterValue, curRow);
+				break;
+				
+			case "matches not":
+				filterMatchesNot(colEntry, filterValue, curRow);
+				break;
+				
 			}
 		}
 	}
 
 
 
+	
+	
+	
+	private void filterContainsNot (String colEntry, String filterValue, TableData curRow) {
+		if (colEntry.toLowerCase().contains(filterValue.toLowerCase())) {
+			curRow.setKeep(false);
+		}
+	}
 
 
+	
+	
+	
+	
+	private void filterMatchesNot (String colEntry, String filterValue, TableData curRow) {
+		if (colEntry.equalsIgnoreCase(filterValue)) {
+			curRow.setKeep(false);
+		}
+	}
+
+	
+	
+	
+	
 
 
 	private void filterContains (String colEntry, String filterValue, TableData curRow) {

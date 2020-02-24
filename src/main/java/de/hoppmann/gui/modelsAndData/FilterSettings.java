@@ -34,12 +34,15 @@ public class FilterSettings {
 	private boolean paternalInheritance = false;
 	private boolean maternalInheritance = false;
 	
+	private boolean variantInOtherPatients = false;
+	
 	private String indexIdCol;
 	private String paternalIdCol;
 	private String maternalIdCol;
 	
-	private boolean filterPanel;
-	private boolean applyMoi;
+	private boolean filterPanel = false;
+	private boolean applyMoi = false;
+	private boolean stringentMoi = false;
 	private String diseaseName;
 	private String panelName;
 //	private Map<String, MOI> panelMoiMap = new HashMap<String, FilterSettings.MOI>();
@@ -67,7 +70,9 @@ public class FilterSettings {
 	
 	
 	
-	private ObservableList<String> filterTypeChoiceList = FXCollections.observableArrayList("greater", "greater equal", "less", "less equal", "contains", "matches");
+	private ObservableList<String> filterTypeChoiceList = FXCollections.observableArrayList(
+			"greater", "greater equal", "less", "less equal", 
+			"contains", "matches", "contains not", "matches not");
 	
 	
 	
@@ -481,13 +486,27 @@ public class FilterSettings {
 		this.applyMoi = applyMoi;
 	}
 
-//	public Map<String, MOI> getPanelMoiMap() {
-//		return panelMoiMap;
-//	}
-//
-//	public void setPanelMoiMap(Map<String, MOI> panelMoiMap) {
-//		this.panelMoiMap = panelMoiMap;
-//	}
+	public boolean isStringentMoi() {
+		return stringentMoi;
+	}
+
+	public void setStringentMoi(boolean stringentMoi) {
+		this.stringentMoi = stringentMoi;
+	}
+
+
+	public boolean isVariantInOtherPatients() {
+		return variantInOtherPatients;
+	}
+
+
+	public void setVariantInOtherPatients(boolean variantInOtherPatients) {
+		this.variantInOtherPatients = variantInOtherPatients;
+	}
+
+
+
+	
 
 
 

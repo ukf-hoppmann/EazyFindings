@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="244.0" prefWidth="406.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.filterView.BasicFilterTabViewController">
+<AnchorPane id="AnchorPane" prefHeight="257.0" prefWidth="406.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.filterView.BasicFilterTabViewController">
    <children>
       <CheckBox fx:id="domCheckBox" layoutX="29.0" layoutY="47.0" mnemonicParsing="false" prefHeight="25.0" text="Dominant" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="40.0" />
       <Label layoutX="29.0" layoutY="14.0" prefHeight="25.0" prefWidth="90.0" text="MOI settings" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0">
@@ -30,20 +30,20 @@
          </font>
       </Label>
       <TextField fx:id="mafField" layoutX="255.0" layoutY="185.0" prefHeight="25.0" prefWidth="110.0" AnchorPane.leftAnchor="255.0" AnchorPane.topAnchor="180.0" />
-      <ComboBox fx:id="diseaseCBox" layoutX="20.0" layoutY="164.0" prefWidth="150.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="170.0" />
-      <Label layoutX="13.0" layoutY="128.0" prefHeight="25.0" prefWidth="90.0" text="Disease" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="150.0">
+      <ComboBox fx:id="diseaseCBox" layoutX="20.0" layoutY="164.0" prefWidth="150.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="180.0" />
+      <Label layoutX="13.0" layoutY="128.0" prefHeight="25.0" prefWidth="90.0" text="Disease" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="160.0">
          <font>
             <Font name="Arial Bold" size="12.0" />
          </font>
       </Label>
       <ComboBox fx:id="indexCBox" layoutX="266.0" layoutY="40.0" prefWidth="150.0" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="40.0" />
       <ComboBox fx:id="paternalCBox" layoutX="260.0" layoutY="75.0" prefWidth="150.0" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="70.0" />
-      <Label layoutX="10.0" layoutY="180.0" prefHeight="25.0" prefWidth="90.0" text="Panel" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="190.0">
+      <Label layoutX="10.0" layoutY="180.0" prefHeight="25.0" prefWidth="90.0" text="Panel" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="200.0">
          <font>
             <Font name="Arial Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox fx:id="panelCBox" layoutX="9.0" layoutY="210.0" prefWidth="150.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="210.0" />
+      <ComboBox fx:id="panelCBox" layoutX="9.0" layoutY="210.0" prefWidth="150.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="220.0" />
       <ComboBox fx:id="maternalCBox" layoutX="260.0" layoutY="113.0" prefWidth="150.0" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="100.0" />
       <Label layoutX="228.0" layoutY="40.0" prefHeight="25.0" prefWidth="50.0" text="Index" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="40.0">
          <font>
@@ -81,6 +81,12 @@
          </font>
       </CheckBox>
       <CheckBox fx:id="applyMoiCheckBox" layoutX="84.0" layoutY="135.0" mnemonicParsing="false" text="Apply MOI" AnchorPane.leftAnchor="70.0" AnchorPane.topAnchor="135.0">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </CheckBox>
+      <CheckBox fx:id="stringentMoiCheckBox" layoutX="75.0" layoutY="154.0" mnemonicParsing="false" text="Stringent" AnchorPane.leftAnchor="70.0" AnchorPane.topAnchor="155.0" />
+      <CheckBox fx:id="variantInOtherPatientsCheckBox" layoutX="254.0" layoutY="14.0" mnemonicParsing="false" text="In other patients">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
