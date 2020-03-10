@@ -176,13 +176,28 @@ public class PanelTabViewController implements Initializable {
 
 	@FXML
 	private void newDiseaseButtonAction (ActionEvent event) {
-		diseaseCBox.getSelectionModel().clearSelection();
-		panelCBox.getSelectionModel().clearSelection();
-		panelCBox.getItems().clear();
-		geneTextArea.clear();
+		
 
-		disease = new Disease();
-		panel = new Panel();
+
+		try {
+
+			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/NewPanelView.fxml"));
+			Parent root = fxmlLoader.load();
+
+			Stage stage = new Stage();
+			stage.setTitle("Create new Panel");
+			stage.setScene(new Scene(root));
+			
+			NewPanelViewController newPanelViewController = fxmlLoader.getController();
+			newPanelViewController.init(this);
+			
+			stage.showAndWait();
+
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
 	}
 
 

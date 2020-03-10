@@ -13,7 +13,9 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import de.hoppmann.gui.controller.mainView.MainViewController;
+import de.hoppmann.gui.modelsAndData.FilterSettings;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -69,7 +71,15 @@ public class EazyFindings extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 	
-    	redirectToLog();
+    	
+    	
+//    	FilterSettings fs = FilterSettings.getInstance();
+//    	fs.test();
+//    	Platform.exit();
+    	
+    	
+    	
+//    	redirectToLog();
     	
     	
     	String databaseDir = "databases";

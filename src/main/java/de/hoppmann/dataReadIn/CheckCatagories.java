@@ -46,10 +46,10 @@ public class CheckCatagories {
 				numberOfEvidences++;
 			}
 			
-			if (checkPredScore(curRow)) {
-				catagoryString.add("PredScores");
-				numberOfEvidences++;
-			}
+//			if (checkPredScore(curRow)) {
+//				catagoryString.add("PredScores");
+//				numberOfEvidences++;
+//			}
 			
 			if (checkSplicePredictionScore(curRow)) {
 				catagoryString.add("Splicing");

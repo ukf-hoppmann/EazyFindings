@@ -17,6 +17,8 @@ import de.hoppmann.databases.configDB.panels.PanelDB;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 
 /**
  * @author hoppmann
@@ -295,17 +297,33 @@ public class BasicFilter {
 		Set<String> duplicatedGeneSet = new HashSet<String>();
 		Set<String> uniqGeneSet = new HashSet<String>();
 
-		if (filterSettings.getIndexIdCol() == null || user.getGeneCol() == null
-				|| !input.getHeaderMap().containsKey(user.getGeneCol())) {
-			return;
+		if ( input.getHeaderMap() == null || user.getAdMoiCol() == null || user.getArMoiCol() == null
+				|| user.getGeneCol() == null || input.getHeaderMap().get(user.getGeneCol()) == null
+				|| input.getHeaderMap().get(user.getArMoiCol()) == null || input.getHeaderMap().get(user.getAdMoiCol()) == null) {
+			
+			Alert alert = new Alert(AlertType.WARNING);
+			alert.setHeaderText(null);
+			alert.setTitle("WARINING");
+			alert.setContentText("Not all columns chosen correctly. This might lead to misfiltering. Check your settings.");
+			alert.showAndWait();
 		}
 
 		
 		
 		int indexZygocityColIndex = input.getHeaderMap().get(filterSettings.getIndexIdCol());
-		int geneColIndex = input.getHeaderMap().get(user.getGeneCol());
-		int adMoiColIndex = input.getHeaderMap().get(user.getAdMoiCol());
-		int arMoiColIndex = input.getHeaderMap().get(user.getArMoiCol());
+		int geneColIndex = -1;
+		int adMoiColIndex = -1;
+		int arMoiColIndex = -1;
+		
+		if (input.getHeaderMap().containsKey(user.getGeneCol()))
+			geneColIndex = input.getHeaderMap().get(user.getGeneCol());
+		
+		
+		if (input.getHeaderMap().containsKey(user.getAdMoiCol()))
+			adMoiColIndex = input.getHeaderMap().get(user.getAdMoiCol());
+		
+		if (input.getHeaderMap().containsKey(user.getArMoiCol()))
+			arMoiColIndex = input.getHeaderMap().get(user.getArMoiCol());
 
 		
 		for (TableData curRow : input.getRowData()) {
@@ -353,8 +371,6 @@ public class BasicFilter {
 			
 			
 			
-			
-			
 			// REC MOI
 			if (filterSettings.isRecessive() && indexPatientZygocity != 3) {
 				toKeep = false;
@@ -390,9 +406,13 @@ public class BasicFilter {
 			}
 
 
+			// store if variant is to keep
+			curRow.setKeep(toKeep);
 			
 			
-			if (toKeep) {
+			
+			// store all genes to keep in set for comphet filtering
+			if (toKeep && filterSettings.isCompHet()) {
 
 				Set<String> splitGeneSet = new HashSet<String>(
 						Arrays.asList(curRow.getEntry(geneColIndex).split(";|\\s+|,|:|\t")));
@@ -403,9 +423,6 @@ public class BasicFilter {
 					}
 				}
 			}
-
-
-			curRow.setKeep(toKeep);
 		}
 
 		
