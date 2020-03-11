@@ -214,7 +214,7 @@ public class MainViewController implements Initializable {
     				} else if (newValue == dataTab) {
     					dataTableTabViewController.refreshTable();
     				} else if (newValue == panelTab) {
-    					panelTabViewController.init();
+    					panelTabViewController.fillDiseaseBox();
     				}
     			}
     		}

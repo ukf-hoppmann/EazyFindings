@@ -17,7 +17,7 @@ public class Filter {
 		
 		InputRepository input = InputRepository.getInstance();
 		
-		if (input.getRowData() == null) {
+		if (input == null || input.getRowData() == null || input.getRowData().isEmpty()) {
 			return;
 		}
 		

@@ -223,6 +223,8 @@ public class BasicFilterTabViewController implements Initializable {
 		}
 		
 		
+		
+		
 		// fill index combobox
 		indexCBox.getItems().clear();
 		indexCBox.getItems().addAll(colNames);
@@ -233,7 +235,7 @@ public class BasicFilterTabViewController implements Initializable {
 		} else {
 			indexCBox.getSelectionModel().selectFirst();
 		}
-		
+		TextFields.bindAutoCompletion(indexCBox.getEditor(), colNames);
 		
 		
 		
@@ -242,7 +244,7 @@ public class BasicFilterTabViewController implements Initializable {
 		maternalCBox.getItems().clear();
 		maternalCBox.getItems().addAll(colNames);
 		maternalCBox.setEditable(true);
-		
+		TextFields.bindAutoCompletion(maternalCBox.getEditor(), colNames);
 		
 		
 		
@@ -252,7 +254,7 @@ public class BasicFilterTabViewController implements Initializable {
 		paternalCBox.getItems().clear();
 		paternalCBox.getItems().addAll(colNames);
 		paternalCBox.setEditable(true);
-		
+		TextFields.bindAutoCompletion(paternalCBox.getEditor(), colNames);
 		
 		
 

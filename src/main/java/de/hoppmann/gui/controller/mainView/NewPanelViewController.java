@@ -1,14 +1,17 @@
 package de.hoppmann.gui.controller.mainView;
 
 import java.net.URL;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.Set;
 
 import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.databases.configDB.panels.Disease;
 import de.hoppmann.databases.configDB.panels.Panel;
-import de.hoppmann.databases.configDB.panels.PanelDB;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
@@ -26,18 +29,12 @@ import javafx.stage.Stage;
 
 
 
-public class NewPanelViewController implements Initializable {
+public class NewPanelViewController extends PanelTabViewController implements Initializable  {
 	
 	@FXML ComboBox<String> diseaseCBox;
 	@FXML ComboBox<String> panelCBox;
-	@FXML TextArea panelArea;
+	@FXML TextArea geneTextArea;
 	
-	
-	
-	
-	private PanelDB panelDB = new PanelDB();
-	private Panel panel = new Panel();
-	private Disease disease = new Disease();
 	private List<String> diseaseNameList = panelDB.getDiseaseNameList();
 	private List<String> panelNameList;
 	
@@ -75,6 +72,10 @@ public class NewPanelViewController implements Initializable {
 			return;
 		}
 		
+		
+		
+		
+		
 		if (disease.getDiseaseId() == 0) {
 			disease.setDiseaseName(newDiseaseName);
 		} 
@@ -84,11 +85,21 @@ public class NewPanelViewController implements Initializable {
 		} 
 		
 		
-		panel.setGeneNames(panelArea.getText());
+		
+		// check if panel already exists
+		if (panelAlreadyExists()) {
+			return;
+		}
+		
+		
+		panel.setGeneNamesAsSet(getGeneSetFromField());
 		panel.setDisease(disease);
 		
 		panelDB.persist(disease, panel);
 		
+		
+		super.fillDiseaseBox();
+
 		cancelButtonAction(new ActionEvent());
 		
 	}
@@ -100,7 +111,7 @@ public class NewPanelViewController implements Initializable {
 	@FXML
 	private void cancelButtonAction (ActionEvent event) {
 		
-		Stage stage = (Stage) panelArea.getScene().getWindow();
+		Stage stage = (Stage) geneTextArea.getScene().getWindow();
 		stage.close();
 		
 	}
@@ -145,10 +156,23 @@ public class NewPanelViewController implements Initializable {
 	
 	
 	
+	private Set<String> getGeneSetFromField () {
+
+		Set<String> geneSet = new HashSet<String>(Arrays.asList(geneTextArea.getText().toUpperCase().split("\n")));
+
+		// remove empty lines
+		for (Iterator<String> iterator = geneSet.iterator(); iterator.hasNext();) {
+			if (iterator.next().trim().isEmpty()) {
+				iterator.remove();
+			}
+		}
+
+		return geneSet;
+	}
 	
 	
-	public void init (PanelTabViewController panelTabViewController) {
-		
+	
+	public void init () {
 		
 		diseaseNameList = panelDB.getDiseaseNameList();
 		prepareDiseaseCBox();
@@ -195,9 +219,9 @@ public class NewPanelViewController implements Initializable {
 				if (panelNameList != null && panelNameList.contains(newValue)) {
 					panel = panelDB.getPanelByName(newValue);
 					
-					panelArea.setText(String.join("\n", panel.getGeneNamesAsSet()));
+					geneTextArea.setText(String.join("\n", panel.getGeneNamesAsSet()));
 				} else {
-					panelArea.clear();
+					geneTextArea.clear();
 					panel = new Panel();
 				}
 				
