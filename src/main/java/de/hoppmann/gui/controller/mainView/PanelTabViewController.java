@@ -195,6 +195,8 @@ public class PanelTabViewController implements Initializable {
 			newPanelViewController.init();
 			
 			stage.showAndWait();
+			
+			fillDiseaseBox();
 
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
@@ -264,11 +266,16 @@ public class PanelTabViewController implements Initializable {
 		panelCBox.getItems().clear();
 		panelCBox.getItems().addAll(panelNameList);
 		
-		if (panel != null && panelNameList.contains(panel.getPanelName())) {
-			panelCBox.getSelectionModel().select(panel.getPanelName());
-		} else {
-			panelCBox.getSelectionModel().selectFirst();
-		}
+		if (panelNameList.size() > 0) {
+			if (panel != null && panelNameList.contains(panel.getPanelName())) {
+				panelCBox.getSelectionModel().select(panel.getPanelName());
+			} else {
+				panelCBox.getSelectionModel().selectFirst();
+			}
+		} 
+//		else {
+//			
+//		}
 		
 		TextFields.bindAutoCompletion(panelCBox.getEditor(), panelNameList);
 		
@@ -281,7 +288,7 @@ public class PanelTabViewController implements Initializable {
 
 
 
-	public void fillDiseaseBox () {
+	protected void fillDiseaseBox () {
 		List<String> diseaseNameList = panelDB.getDiseaseNameList();
 
 		diseaseCBox.setEditable(true);
@@ -380,6 +387,7 @@ public class PanelTabViewController implements Initializable {
 		panelCBox.valueProperty().addListener(new ChangeListener<String>() {
 			@Override
 			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+				geneTextArea.clear();
 				if (newValue != null) {
 					if (checkIfPanelInPanelList(diseaseCBox.getValue(), newValue)) {
 						panel = panelDB.getPanelByName(newValue);

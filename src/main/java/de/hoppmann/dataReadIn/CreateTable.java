@@ -6,10 +6,8 @@
 
 package de.hoppmann.dataReadIn;
 
-import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 import de.hoppmann.gui.modelsAndData.InputRepository;
@@ -316,6 +314,8 @@ public class CreateTable {
 	}
 	
 	
+	
+	
 
 	
 	private void fillHeader(List<String> reducedHeaderList) {
@@ -327,14 +327,13 @@ public class CreateTable {
 		List <String> fullHeader = inputRepo.getHeader();
 		List<String> header = new LinkedList<String>();
 
-		Map<String, Integer> headerMap = new HashMap<String, Integer>();
 		header = fullHeader.stream().distinct().filter(reducedHeaderList::contains).collect(Collectors.toList());
 		
 		for (String curHeader : header) {
 			
 			final int finalIdx = fullHeader.indexOf(curHeader);
 			TableColumn<TableData, String> column = new TableColumn<TableData, String>(curHeader);
-			column.setPrefWidth(60);
+			column.setPrefWidth(100);
 			column.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getEntry(finalIdx)));
 			
 			tableView.getColumns().add(column);

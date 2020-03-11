@@ -98,8 +98,6 @@ public class NewPanelViewController extends PanelTabViewController implements In
 		panelDB.persist(disease, panel);
 		
 		
-		super.fillDiseaseBox();
-
 		cancelButtonAction(new ActionEvent());
 		
 	}

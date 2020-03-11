@@ -72,7 +72,7 @@ public class EazyFindings extends Application {
     	
     	
     	
-//    	redirectToLog();
+    	redirectToLog();
     	
     	
     	String databaseDir = "databases";
