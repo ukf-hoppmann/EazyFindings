@@ -1,3 +1,4 @@
 logs/
-databases/
+databases/*.db
 target/
+databases/config.db
