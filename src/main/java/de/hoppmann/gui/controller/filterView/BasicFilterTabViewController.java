@@ -25,6 +25,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 
 /**
  * FXML Controller class
@@ -46,6 +47,8 @@ public class BasicFilterTabViewController implements Initializable {
 	@FXML private CheckBox paternalInheritancePatternCheckBox;
 	@FXML private CheckBox maternalInheritancePatternCheckBox;
 	
+	@FXML private CheckBox variantInOtherPatientsCheckBox;
+	
 	@FXML private ComboBox<String> indexCBox = new ComboBox<String>();
 	@FXML private ComboBox<String> paternalCBox = new ComboBox<String>();
 	@FXML private ComboBox<String> maternalCBox;
@@ -54,6 +57,7 @@ public class BasicFilterTabViewController implements Initializable {
 	@FXML private ComboBox<String> panelCBox;
 	@FXML private CheckBox filterPanelCheckBox;
 	@FXML private CheckBox applyMoiCheckBox;
+	@FXML private CheckBox stringentMoiCheckBox;
 	
 	@FXML private TextField mafField;
 	@FXML private TextField geneTextField;
@@ -91,10 +95,13 @@ public class BasicFilterTabViewController implements Initializable {
 		settings.setPaternalIdCol(null);
 		settings.setMaternalIdCol(null);
 		
+		settings.setVariantInOtherPatients(false);
+		
 		settings.setDiseaseName(null);
 		settings.setPanelName(null);
 		settings.setFilterPanel(false);
 		settings.setApplyMoi(false);
+		settings.setStringentMoi(false);
 		
 		settings.setMafThreshold(null);
 		
@@ -131,10 +138,13 @@ public class BasicFilterTabViewController implements Initializable {
 		paternalCBox.getSelectionModel().select(settings.getPaternalIdCol());
 		maternalCBox.getSelectionModel().select(settings.getMaternalIdCol());
 		
+		variantInOtherPatientsCheckBox.setSelected(settings.isVariantInOtherPatients());
+		
 		diseaseCBox.getSelectionModel().select(settings.getDiseaseName());
 		panelCBox.getSelectionModel().select(settings.getPanelName());
 		filterPanelCheckBox.setSelected(settings.isFilterPanel());
 		applyMoiCheckBox.setSelected(settings.isApplyMoi());
+		stringentMoiCheckBox.setSelected(settings.isStringentMoi());
 		
 		mafField.setText(settings.getMafThresholdAsString());
 		
@@ -213,6 +223,8 @@ public class BasicFilterTabViewController implements Initializable {
 		}
 		
 		
+		
+		
 		// fill index combobox
 		indexCBox.getItems().clear();
 		indexCBox.getItems().addAll(colNames);
@@ -223,7 +235,7 @@ public class BasicFilterTabViewController implements Initializable {
 		} else {
 			indexCBox.getSelectionModel().selectFirst();
 		}
-		
+		TextFields.bindAutoCompletion(indexCBox.getEditor(), colNames);
 		
 		
 		
@@ -232,7 +244,7 @@ public class BasicFilterTabViewController implements Initializable {
 		maternalCBox.getItems().clear();
 		maternalCBox.getItems().addAll(colNames);
 		maternalCBox.setEditable(true);
-		
+		TextFields.bindAutoCompletion(maternalCBox.getEditor(), colNames);
 		
 		
 		
@@ -242,7 +254,7 @@ public class BasicFilterTabViewController implements Initializable {
 		paternalCBox.getItems().clear();
 		paternalCBox.getItems().addAll(colNames);
 		paternalCBox.setEditable(true);
-		
+		TextFields.bindAutoCompletion(paternalCBox.getEditor(), colNames);
 		
 		
 
@@ -250,7 +262,6 @@ public class BasicFilterTabViewController implements Initializable {
 
 	}
 
-	
 	
 	
 	
@@ -275,6 +286,7 @@ public class BasicFilterTabViewController implements Initializable {
     			settings.setDominant(newValue);
     		}
 		});
+    	domCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.DOM_CHECKBOX_TIP));
     	
     	
     	
@@ -290,6 +302,7 @@ public class BasicFilterTabViewController implements Initializable {
     			settings.setRecessive(newValue);
     		}
 		});
+    	recCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.HOM_REC_CHECKBOX_TIP));
     	
     	
     	
@@ -305,7 +318,7 @@ public class BasicFilterTabViewController implements Initializable {
     			settings.setCompHet(newValue);
     		}
 		});
-    	
+    	compHetCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.COMP_REC_CHECKBOX_TIP));
     	
     	
     	
@@ -316,6 +329,7 @@ public class BasicFilterTabViewController implements Initializable {
     			settings.setTrio(newValue);
     		}
 		});
+    	trioCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.TRIO_CHECKBOX_TIP));
     
     	
     	
@@ -327,6 +341,7 @@ public class BasicFilterTabViewController implements Initializable {
     			settings.setDeNovo(newValue);
     		}
 		});
+    	deNovoCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.DE_NOVO_CHECKBOX_TIP));
     	
     	
     	
@@ -338,7 +353,7 @@ public class BasicFilterTabViewController implements Initializable {
     			settings.setPaternalInheritance(newValue);
     		}
 		});
-    	
+    	paternalInheritancePatternCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.PAT_INHERITANCE_CHECKBOX_TIP));
     	
     	
     
@@ -349,6 +364,7 @@ public class BasicFilterTabViewController implements Initializable {
     			settings.setMaternalInheritance(newValue);
     		}
 		});
+    	maternalInheritancePatternCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.MAT_INHERITANCE_CHECKBOX_TIP));
     	
     	
     	
@@ -359,7 +375,7 @@ public class BasicFilterTabViewController implements Initializable {
     			settings.setHighImpact(newValue);
     		}
 		});
-    	
+    	highCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.IMPACT_HIGH_CHECKBOX_TIP));
     	
     	
     	// Med impact
@@ -369,6 +385,7 @@ public class BasicFilterTabViewController implements Initializable {
 				settings.setMedImpact(newValue);
 			}
 		});
+    	medCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.IMPACT_MED_CHECKBOX_TIP));
     	
     	
     	
@@ -379,7 +396,7 @@ public class BasicFilterTabViewController implements Initializable {
     			settings.setLowImpact(newValue);
     		}
 		});
-    	
+    	lowCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.IMPACT_LOW_CHECKBOX_TIP));
     	
     	
     	
@@ -392,6 +409,7 @@ public class BasicFilterTabViewController implements Initializable {
     			}
     		}
 		});
+    	indexCBox.setTooltip(new Tooltip(BasicFilterToolTipText.INDEX_CHOICEBOX_TIP));
 
     	
     	
@@ -405,6 +423,7 @@ public class BasicFilterTabViewController implements Initializable {
     			}
     		}
 		});
+    	paternalCBox.setTooltip(new Tooltip(BasicFilterToolTipText.FATHER_CHOICEBOX_TIP));
     	
     	
     	
@@ -418,8 +437,19 @@ public class BasicFilterTabViewController implements Initializable {
     			}
     		}
 		});
+    	maternalCBox.setTooltip(new Tooltip(BasicFilterToolTipText.MOTHER_CHOICEBOX_TIP));
     	
     	
+    	
+    	// variant in other patients Checkbox
+    	variantInOtherPatientsCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+    		@Override
+    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+    			settings.setVariantInOtherPatients(newValue);
+    		}
+    		
+		});
+    	variantInOtherPatientsCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.IN_OTHER_PATIENTS_CHECKBOX_TIP));
     	
     	
     	// disease name 
@@ -433,6 +463,7 @@ public class BasicFilterTabViewController implements Initializable {
     			}
     		}
 		});
+    	diseaseCBox.setTooltip(new Tooltip(BasicFilterToolTipText.DISEASE_CHOICEBOX_TIP));
     	
     	
     	
@@ -443,7 +474,8 @@ public class BasicFilterTabViewController implements Initializable {
     			settings.setPanelName(newValue);
     		}
 		});
-    	
+    	panelCBox.setTooltip(new Tooltip(BasicFilterToolTipText.PANEL_CHOICEBOX_TIP));
+
     	
     	
     	// filter panel
@@ -453,6 +485,7 @@ public class BasicFilterTabViewController implements Initializable {
     			settings.setFilterPanel(newValue);
     		}
 		});
+    	filterPanelCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.PANEL_CHOICEBOX_TIP));
     	
     	
     	// apply MOi on panel
@@ -462,9 +495,18 @@ public class BasicFilterTabViewController implements Initializable {
     			settings.setApplyMoi(newValue);
     		}
 		});
+    	applyMoiCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.APPLY_MOI_CHECKBOX_TIP));
     	
     	
     	
+    	// apply stringent MOI checkBox
+    	stringentMoiCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+    		@Override
+    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+    			settings.setStringentMoi(newValue);
+    		}
+		});
+    	stringentMoiCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.APPLY_MOI_STRINGENT_CHECKBOX_TIP));
     	
     
     	// MAF
@@ -476,6 +518,7 @@ public class BasicFilterTabViewController implements Initializable {
     			}
     		}
     	});
+    	mafField.setTooltip(new Tooltip(BasicFilterToolTipText.MAF_FIELD_TIP));
     	
     	
     	
@@ -489,6 +532,7 @@ public class BasicFilterTabViewController implements Initializable {
     			}
     		}
 		});
+    	geneTextField.setTooltip(new Tooltip(BasicFilterToolTipText.LUP_GENE_FIELD_TIP));
     	
     	
     	

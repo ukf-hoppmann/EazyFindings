@@ -27,6 +27,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.layout.AnchorPane;
@@ -57,6 +58,7 @@ public class MainViewController implements Initializable {
     @FXML private Tab findingsTab;
     @FXML private Tab dataTab;
     @FXML private Tab panelTab;
+    @FXML private Label openedFileLable;
     
     
     
@@ -137,6 +139,8 @@ public class MainViewController implements Initializable {
 			
 			dataTableTabViewController.refreshTable();
 			dataTableTabViewController.reInitFilterMainView();
+			
+			openedFileLable.setText(fileIn.getName());
 		}
     }
     
@@ -214,7 +218,7 @@ public class MainViewController implements Initializable {
     				} else if (newValue == dataTab) {
     					dataTableTabViewController.refreshTable();
     				} else if (newValue == panelTab) {
-    					panelTabViewController.init();
+    					panelTabViewController.fillDiseaseBox();
     				}
     			}
     		}

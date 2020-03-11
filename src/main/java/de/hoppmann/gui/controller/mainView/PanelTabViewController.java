@@ -23,7 +23,6 @@ import de.hoppmann.databases.configDB.panels.Disease;
 import de.hoppmann.databases.configDB.panels.Panel;
 import de.hoppmann.databases.configDB.panels.PanelDB;
 import de.hoppmann.gui.controller.outputTableView.BillingTableViewController;
-import de.hoppmann.gui.modelsAndData.FilterSettings;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
@@ -35,6 +34,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.stage.Stage;
 
@@ -48,10 +48,11 @@ public class PanelTabViewController implements Initializable {
 	@FXML private ComboBox<String> diseaseCBox;
 	@FXML private ComboBox<String> panelCBox;
 	@FXML private TextArea geneTextArea;
-
-	private PanelDB panelDB = new PanelDB();
-	private Panel panel = new Panel();
-	private Disease disease = new Disease();
+	@FXML private Label lastModLable;
+	
+	protected PanelDB panelDB = new PanelDB();
+	protected Panel panel = new Panel();
+	protected Disease disease = new Disease();
 
 
 
@@ -68,8 +69,8 @@ public class PanelTabViewController implements Initializable {
 			panel = panelDB.getPanelByName(panelCBox.getValue());
 			panelDB.deletePanel(panel);
 			panel = new Panel();
-			panelCBox.getItems().clear();
 			geneTextArea.clear();
+			
 			fillPanelBox();
 		}
 
@@ -85,6 +86,7 @@ public class PanelTabViewController implements Initializable {
 	@FXML
 	private void removeDiseaseButtonAction (ActionEvent event) {
 		if (diseaseCBox.getValue() != null && checkDiseseInDiseaseList(diseaseCBox.getValue())) {
+			
 			disease = panelDB.getDiseaseByName(diseaseCBox.getValue());
 			panelDB.deleteDisease(disease);
 			disease = new Disease();
@@ -92,6 +94,7 @@ public class PanelTabViewController implements Initializable {
 			diseaseCBox.getItems().clear();
 			panelCBox.getItems().clear();
 			geneTextArea.clear();
+			
 			fillDiseaseBox();
 			
 		}
@@ -127,20 +130,17 @@ public class PanelTabViewController implements Initializable {
 
 		if (panelCBox.getValue() != null) {
 			if (panel == null) {
-				panel = new Panel();
+				Alert alert = new Alert(AlertType.ERROR);
+				alert.setTitle("ERROR");
+				alert.setHeaderText(null);
+				alert.setContentText("Something whent wrong. Data not saved.");
+				alert.showAndWait();
+				return;
 			}
 			
 			panel.setPanelName(panelCBox.getValue());
 			
-			// check if panelname allready exists
-			Map<String, Long> panelMap = panelDB.getPanelMap(disease);
-			
-			if (panelMap.containsKey(panel.getPanelName()) && !panelMap.get(panel.getPanelName()).equals(panel.getPanelId())) {
-				Alert alert = new Alert(AlertType.WARNING);
-				alert.setHeaderText(null);
-				alert.setContentText("Panel name allready exists.");
-				alert.showAndWait();
-				fillDiseaseBox();
+			if (panelAlreadyExists()) {
 				return;
 			}
 
@@ -153,20 +153,25 @@ public class PanelTabViewController implements Initializable {
 		fillDiseaseBox();
 	}
 
-
-
-
-
-	@FXML
-	private void newPanelButtonAction (ActionEvent event) {
-		panelCBox.getSelectionModel().clearSelection();
-		geneTextArea.clear();
-
-		panel = new Panel();
-
+	
+	
+	
+	
+	protected boolean panelAlreadyExists() {
+		// check if panelname allready exists
+		Map<String, Long> allPanelsMap = panelDB.getAllPanelsAsSet();
+		
+		if (allPanelsMap.containsKey(panel.getPanelName()) && allPanelsMap.get(panel.getPanelName()) != panel.getPanelId()) {
+			Alert alert = new Alert(AlertType.WARNING);
+			alert.setHeaderText(null);
+			alert.setContentText("Panel name allready exists.");
+			alert.showAndWait();
+			fillDiseaseBox();
+			return true;
+		}
+		
+		return false;
 	}
-
-
 
 
 
@@ -174,13 +179,30 @@ public class PanelTabViewController implements Initializable {
 
 	@FXML
 	private void newDiseaseButtonAction (ActionEvent event) {
-		diseaseCBox.getSelectionModel().clearSelection();
-		panelCBox.getSelectionModel().clearSelection();
-		panelCBox.getItems().clear();
-		geneTextArea.clear();
+		
 
-		disease = new Disease();
-		panel = new Panel();
+
+		try {
+
+			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/NewPanelView.fxml"));
+			Parent root = fxmlLoader.load();
+
+			Stage stage = new Stage();
+			stage.setTitle("Create new Panel");
+			stage.setScene(new Scene(root));
+			
+			NewPanelViewController newPanelViewController = fxmlLoader.getController();
+			newPanelViewController.init();
+			
+			stage.showAndWait();
+			
+			fillDiseaseBox();
+
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
 	}
 
 
@@ -235,19 +257,28 @@ public class PanelTabViewController implements Initializable {
 	private void fillPanelBox () {
 
 		List<String> panelNameList = panelDB.getPanelNameList(disease);
+		if (panel == null) {
+			return;
+		}
+		
 		panelCBox.setEditable(true);
+		panelCBox.getSelectionModel().clearSelection();
 		panelCBox.getItems().clear();
 		panelCBox.getItems().addAll(panelNameList);
-		panelCBox.getSelectionModel().clearSelection();
-
-		FilterSettings settings = FilterSettings.getInstance();
-		if (settings.getPanelName() != null) {
-			panelCBox.getSelectionModel().select(settings.getPanelName());
-		} else {
-			panelCBox.getSelectionModel().selectFirst();
-		}
-
+		
+		if (panelNameList.size() > 0) {
+			if (panel != null && panelNameList.contains(panel.getPanelName())) {
+				panelCBox.getSelectionModel().select(panel.getPanelName());
+			} else {
+				panelCBox.getSelectionModel().selectFirst();
+			}
+		} 
+//		else {
+//			
+//		}
+		
 		TextFields.bindAutoCompletion(panelCBox.getEditor(), panelNameList);
+		
 	}
 
 
@@ -257,24 +288,22 @@ public class PanelTabViewController implements Initializable {
 
 
 
-	private void fillDiseaseBox () {
-		List<String> diseaseNames = panelDB.getDiseaseNameList();
+	protected void fillDiseaseBox () {
+		List<String> diseaseNameList = panelDB.getDiseaseNameList();
 
 		diseaseCBox.setEditable(true);
 		diseaseCBox.getItems().clear();
-		diseaseCBox.getItems().addAll(diseaseNames);
+		diseaseCBox.getItems().addAll(diseaseNameList);
 		diseaseCBox.getSelectionModel().clearSelection();
 
-		FilterSettings settings = FilterSettings.getInstance();
-
-		if (settings.getDiseaseName() != null) {
-			diseaseCBox.getSelectionModel().select(settings.getDiseaseName());
-		} else if (disease.getDiseaseName() != null && !disease.getDiseaseName().isEmpty()) {
+		if (disease != null && diseaseNameList.contains(disease.getDiseaseName())) {
 			diseaseCBox.getSelectionModel().select(disease.getDiseaseName());
 		} else {
 			diseaseCBox.getSelectionModel().selectFirst();
 		}
-		TextFields.bindAutoCompletion(diseaseCBox.getEditor(), diseaseNames);
+		
+		
+		TextFields.bindAutoCompletion(diseaseCBox.getEditor(), diseaseNameList);
 	}
 
 
@@ -285,23 +314,12 @@ public class PanelTabViewController implements Initializable {
 	private void fillGeneTextArea () {
 		geneTextArea.clear();
 		geneTextArea.setText(String.join(System.lineSeparator(), panel.getGeneNamesAsSet()));
+		lastModLable.setText("Last modified: " + panel.getLastUpdate());
 	}
 
 
 
 
-
-
-
-
-
-
-
-	protected void init() {
-
-		fillDiseaseBox();
-
-	}
 
 
 
@@ -335,6 +353,9 @@ public class PanelTabViewController implements Initializable {
 	}
 
 
+	
+	
+	
 
 	/**
 	 * Initializes the controller class.
@@ -351,7 +372,6 @@ public class PanelTabViewController implements Initializable {
 			@Override
 			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
 				if (newValue != null) {
-
 					if (checkDiseseInDiseaseList(newValue)) {
 						disease = panelDB.getDiseaseByName(newValue);
 						fillPanelBox();
@@ -360,31 +380,43 @@ public class PanelTabViewController implements Initializable {
 			}
 		});
 
-
-
+		
+		
+		
+		
 		panelCBox.valueProperty().addListener(new ChangeListener<String>() {
 			@Override
 			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+				geneTextArea.clear();
 				if (newValue != null) {
 					if (checkIfPanelInPanelList(diseaseCBox.getValue(), newValue)) {
 						panel = panelDB.getPanelByName(newValue);
 						fillGeneTextArea();
-					} else {
-						panel = null;
-						panelCBox.getItems().clear();
-						geneTextArea.clear();
-					}
-				} else {
-					panel = null;
-					panelCBox.getItems().clear();
-					geneTextArea.clear();
-				}
+					} 
+				} 
 			}
 		});
 
 
 
 
+	}
+
+
+
+
+
+
+
+
+
+	public void setPanel(Panel panel) {
+		this.panel = panel;
+	}
+
+
+	public void setDisease(Disease disease) {
+		this.disease = disease;
 	}    
 
 }

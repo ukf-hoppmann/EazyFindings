@@ -1,0 +1,241 @@
+package de.hoppmann.gui.controller.mainView;
+
+import java.net.URL;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ResourceBundle;
+import java.util.Set;
+
+import org.controlsfx.control.textfield.TextFields;
+
+import de.hoppmann.databases.configDB.panels.Disease;
+import de.hoppmann.databases.configDB.panels.Panel;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TextArea;
+import javafx.stage.Stage;
+
+
+
+
+
+
+
+public class NewPanelViewController extends PanelTabViewController implements Initializable  {
+	
+	@FXML ComboBox<String> diseaseCBox;
+	@FXML ComboBox<String> panelCBox;
+	@FXML TextArea geneTextArea;
+	
+	private List<String> diseaseNameList = panelDB.getDiseaseNameList();
+	private List<String> panelNameList;
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	@FXML
+	private void okButtonAction (ActionEvent event) {
+		
+		String newDiseaseName = diseaseCBox.getValue();
+		String newPanelName = panelCBox.getValue();
+		
+		
+		if (diseaseCBox.getValue() == null || panelCBox.getValue() == null) {
+			Alert alert = new Alert(AlertType.WARNING);
+			alert.setTitle("WARNING");
+			alert.setHeaderText(null);
+			alert.setContentText("No disease or panel specified.");
+			alert.showAndWait();
+			return;
+		}
+		
+		
+		if (newDiseaseName.replaceAll("\\s", "").isEmpty() || newPanelName.replaceAll("\\s", "").isEmpty()) {
+			Alert alert = new Alert(AlertType.WARNING);
+			alert.setTitle("WARNING");
+			alert.setHeaderText(null);
+			alert.setContentText("Diseaname and panelname musn't be empty or only whitespaces.");
+			alert.showAndWait();
+			return;
+		}
+		
+		
+		
+		
+		
+		if (disease.getDiseaseId() == 0) {
+			disease.setDiseaseName(newDiseaseName);
+		} 
+		
+		if (panel.getPanelId() == 0) {
+			panel.setPanelName(newPanelName);
+		} 
+		
+		
+		
+		// check if panel already exists
+		if (panelAlreadyExists()) {
+			return;
+		}
+		
+		
+		panel.setGeneNamesAsSet(getGeneSetFromField());
+		panel.setDisease(disease);
+		
+		panelDB.persist(disease, panel);
+		
+		
+		cancelButtonAction(new ActionEvent());
+		
+	}
+	
+	
+	
+	
+	
+	@FXML
+	private void cancelButtonAction (ActionEvent event) {
+		
+		Stage stage = (Stage) geneTextArea.getScene().getWindow();
+		stage.close();
+		
+	}
+
+	
+	
+	
+	
+	
+	private void prepareDiseaseCBox () {
+		
+		diseaseNameList = panelDB.getDiseaseNameList();
+		
+		diseaseCBox.setEditable(true);
+		diseaseCBox.getItems().clear();
+		diseaseCBox.getItems().addAll(diseaseNameList);
+
+		TextFields.bindAutoCompletion(diseaseCBox.getEditor(), diseaseNameList);
+	}
+	
+	
+	
+	
+	
+	private void preparePanelCBox () {
+		
+		panelCBox.setEditable(true);
+		panelCBox.getItems().clear();
+		
+		if (disease != null && diseaseNameList.contains(disease.getDiseaseName())) {
+			
+			panelNameList = panelDB.getPanelNameList(disease);
+			
+			panelCBox.getItems().addAll(panelNameList);
+			
+			TextFields.bindAutoCompletion(panelCBox.getEditor(), panelNameList);
+
+		}
+		
+	}
+	
+	
+	
+	
+	private Set<String> getGeneSetFromField () {
+
+		Set<String> geneSet = new HashSet<String>(Arrays.asList(geneTextArea.getText().toUpperCase().split("\n")));
+
+		// remove empty lines
+		for (Iterator<String> iterator = geneSet.iterator(); iterator.hasNext();) {
+			if (iterator.next().trim().isEmpty()) {
+				iterator.remove();
+			}
+		}
+
+		return geneSet;
+	}
+	
+	
+	
+	public void init () {
+		
+		diseaseNameList = panelDB.getDiseaseNameList();
+		prepareDiseaseCBox();
+		preparePanelCBox();
+		
+	}
+	
+
+
+	@Override
+	public void initialize(URL location, ResourceBundle resources) {
+
+		diseaseCBox.valueProperty().addListener(new ChangeListener<String>() {
+			@Override
+			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+				
+				if (newValue != null && newValue.contains("-")) {
+					newValue = newValue.replaceAll("-", "_");
+					diseaseCBox.setValue(newValue);
+				}
+				
+				
+				if (diseaseNameList.contains(newValue)) {
+					disease = panelDB.getDiseaseByName(newValue);
+				} else {
+					disease = new Disease();
+				}
+				preparePanelCBox();
+				
+			}
+		});
+		
+		
+		
+		panelCBox.valueProperty().addListener(new ChangeListener<String>() {
+			@Override
+			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+				
+				if (newValue != null) {
+					newValue = newValue.replaceAll("-", "_");
+					panelCBox.setValue(newValue);
+				}
+				
+				if (panelNameList != null && panelNameList.contains(newValue)) {
+					panel = panelDB.getPanelByName(newValue);
+					
+					geneTextArea.setText(String.join("\n", panel.getGeneNamesAsSet()));
+				} else {
+					geneTextArea.clear();
+					panel = new Panel();
+				}
+				
+			}
+		});
+		
+		
+		
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+
+}
