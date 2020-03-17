@@ -4,6 +4,7 @@
 package de.hoppmann.filter;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -63,6 +64,16 @@ public class BasicFilter {
 		}
 
 
+		
+		// Panel filter
+		if (filterSettings.isFilterPanel()) {
+			panelFilter();
+		}
+
+
+		if (filterSettings.isVariantInOtherPatients()) {
+			checkVarInOtherPatients();
+		}
 
 		// filter mode of inheritance
 		if (!filterSettings.isTrio()) {
@@ -70,19 +81,7 @@ public class BasicFilter {
 		} else {
 			filterTrioMOI(inputRepo);
 		}
-		
-		// Panel filter
-		if (filterSettings.isFilterPanel()) {
-			panelFilter();
-		}
-	
-		
-		if (filterSettings.isVariantInOtherPatients()) {
-			checkVarInOtherPatients();
-		}
-		
-		
-		
+
 	}
 
 	
@@ -663,7 +662,9 @@ public class BasicFilter {
 			}
 			
 			String curGene = curRow.getEntry(geneColIndex);
-			if (!geneNameSet.parallelStream().anyMatch(curGene::contains)) {
+			Set<String> curGeneSet = new HashSet<String>(Arrays.asList(curGene.split(",")));
+			
+			if (Collections.disjoint(curGeneSet, geneNameSet)) {
 				curRow.setKeep(false);
 			}
 		}

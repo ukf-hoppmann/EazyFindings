@@ -89,7 +89,6 @@ public class EazyFindings extends Application {
         stage.setTitle("EazyFindings");
         stage.setScene(scene);
         
-        
         MainViewController mainViewController = fxmlLoader.getController();
         mainViewController.perpareUserNameCBox(null);
         
