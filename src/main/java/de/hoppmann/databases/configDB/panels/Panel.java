@@ -66,7 +66,13 @@ public class Panel {
 	 * @param geneNames the geneNames to set
 	 */
 	public void setGeneNamesAsSet(Set<String> geneNames) {
-		this.geneNames = String.join(";", geneNames);
+		Set<String> cleanGeneNameSet = new HashSet<String>();
+		for (String curGeneName : geneNames) {
+			String cleanGeneName = curGeneName.replaceAll("\\s+", "");
+			cleanGeneNameSet.add(cleanGeneName);
+		}
+		
+		this.geneNames = String.join(";", cleanGeneNameSet);
 	}
 	/**
 	 * @return the panelId
@@ -92,12 +98,12 @@ public class Panel {
 	public void setDisease(Disease disease) {
 		this.disease = disease;
 	}
-	public String getGeneNames() {
-		return geneNames;
-	}
-	public void setGeneNames(String geneNames) {
-		this.geneNames = geneNames;
-	}
+//	public String getGeneNames() {
+//		return geneNames;
+//	}
+//	public void setGeneNames(String geneNames) {
+//		this.geneNames = geneNames;
+//	}
 	/**
 	 * @return the lastUpdate
 	 */
