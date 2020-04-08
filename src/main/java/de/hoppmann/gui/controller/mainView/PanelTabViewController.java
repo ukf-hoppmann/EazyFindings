@@ -8,6 +8,7 @@ package de.hoppmann.gui.controller.mainView;
 import java.io.IOException;
 import java.net.URL;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -16,6 +17,7 @@ import java.util.ResourceBundle;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 import org.controlsfx.control.textfield.TextFields;
 
@@ -273,9 +275,6 @@ public class PanelTabViewController implements Initializable {
 				panelCBox.getSelectionModel().selectFirst();
 			}
 		} 
-//		else {
-//			
-//		}
 		
 		TextFields.bindAutoCompletion(panelCBox.getEditor(), panelNameList);
 		
@@ -313,7 +312,9 @@ public class PanelTabViewController implements Initializable {
 
 	private void fillGeneTextArea () {
 		geneTextArea.clear();
-		geneTextArea.setText(String.join(System.lineSeparator(), panel.getGeneNamesAsSet()));
+		List<String> sortedPanel = panel.getGeneNamesAsSet().stream().collect(Collectors.toList());
+		Collections.sort(sortedPanel);
+		geneTextArea.setText(String.join(System.lineSeparator(), sortedPanel));
 		lastModLable.setText("Last modified: " + panel.getLastUpdate());
 	}
 

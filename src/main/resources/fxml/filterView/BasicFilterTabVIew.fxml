@@ -41,13 +41,13 @@
             <Font name="Arial Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox fx:id="diseaseCBox" layoutX="20.0" layoutY="164.0" prefWidth="150.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="180.0" />
+      <ComboBox fx:id="diseaseCBox" layoutX="20.0" layoutY="164.0" prefHeight="25.0" prefWidth="200.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="180.0" />
       <Label layoutX="10.0" layoutY="180.0" prefHeight="25.0" prefWidth="90.0" text="Panel" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="200.0">
          <font>
             <Font name="Arial Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox fx:id="panelCBox" layoutX="9.0" layoutY="210.0" prefWidth="150.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="220.0" />
+      <ComboBox fx:id="panelCBox" layoutX="9.0" layoutY="210.0" prefHeight="25.0" prefWidth="200.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="220.0" />
       <CheckBox fx:id="trioCheckBox" layoutX="244.0" layoutY="14.0" mnemonicParsing="false" prefHeight="25.0" text="Trio" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="10.0">
          <font>
             <Font name="System Bold" size="12.0" />
@@ -79,17 +79,17 @@
       <CheckBox fx:id="paternalInheritancePatternCheckBox" layoutX="191.0" layoutY="124.0" mnemonicParsing="false" text="Paternal inher" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="130.0" />
       <CheckBox fx:id="maternalInheritancePatternCheckBox" layoutX="296.0" layoutY="130.0" mnemonicParsing="false" text="Maternal inher" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="130.0" />
       <CheckBox fx:id="deNovoCheckBox" layoutX="183.0" layoutY="150.0" mnemonicParsing="false" prefHeight="25.0" text="DeNovo" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="150.0" />
-      <Label layoutX="185.0" layoutY="150.0" prefHeight="25.0" prefWidth="31.0" text="MAF" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="180.0">
+      <Label layoutX="212.0" layoutY="178.0" prefHeight="25.0" prefWidth="31.0" text="MAF" AnchorPane.leftAnchor="220.0" AnchorPane.topAnchor="178.0">
          <font>
             <Font name="Arial Bold" size="12.0" />
          </font>
       </Label>
-      <TextField fx:id="mafField" layoutX="255.0" layoutY="185.0" prefHeight="25.0" prefWidth="110.0" AnchorPane.leftAnchor="255.0" AnchorPane.topAnchor="180.0" />
-      <Label layoutX="184.0" layoutY="180.0" prefHeight="25.0" prefWidth="65.0" text="LUP Gene" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="210.0">
+      <TextField fx:id="mafField" layoutX="277.0" layoutY="178.0" prefHeight="25.0" prefWidth="110.0" AnchorPane.leftAnchor="280.0" AnchorPane.topAnchor="178.0" />
+      <Label layoutX="212.0" layoutY="208.0" prefHeight="25.0" prefWidth="65.0" text="LUP Gene" AnchorPane.leftAnchor="220.0" AnchorPane.topAnchor="208.0">
          <font>
             <Font name="Arial Bold" size="12.0" />
          </font>
       </Label>
-      <TextField fx:id="geneTextField" layoutX="255.0" layoutY="213.0" prefHeight="25.0" prefWidth="110.0" AnchorPane.leftAnchor="255.0" AnchorPane.topAnchor="210.0" />
+      <TextField fx:id="geneTextField" layoutX="277.0" layoutY="208.0" prefHeight="25.0" prefWidth="110.0" AnchorPane.leftAnchor="280.0" AnchorPane.topAnchor="208.0" />
    </children>
 </AnchorPane>

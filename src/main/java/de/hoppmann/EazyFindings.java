@@ -72,7 +72,7 @@ public class EazyFindings extends Application {
     	
     	
     	
-    	redirectToLog();
+//    	redirectToLog();
     	
     	
     	String databaseDir = "databases";
@@ -88,7 +88,6 @@ public class EazyFindings extends Application {
         Scene scene = new Scene(root);
         stage.setTitle("EazyFindings");
         stage.setScene(scene);
-        
         
         MainViewController mainViewController = fxmlLoader.getController();
         mainViewController.perpareUserNameCBox(null);

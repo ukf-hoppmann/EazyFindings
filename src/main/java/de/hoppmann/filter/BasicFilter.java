@@ -4,8 +4,10 @@
 package de.hoppmann.filter;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -63,6 +65,16 @@ public class BasicFilter {
 		}
 
 
+		
+		// Panel filter
+		if (filterSettings.isFilterPanel()) {
+			panelFilter();
+		}
+
+
+		if (filterSettings.isVariantInOtherPatients()) {
+			checkVarInOtherPatients();
+		}
 
 		// filter mode of inheritance
 		if (!filterSettings.isTrio()) {
@@ -70,21 +82,33 @@ public class BasicFilter {
 		} else {
 			filterTrioMOI(inputRepo);
 		}
-		
-		// Panel filter
-		if (filterSettings.isFilterPanel()) {
-			panelFilter();
-		}
-	
-		
-		if (filterSettings.isVariantInOtherPatients()) {
-			checkVarInOtherPatients();
-		}
-		
-		
-		
+
 	}
 
+	
+	
+	
+	
+	
+	
+	private void missingColumnsAlert () {
+		Alert alert = new Alert(AlertType.WARNING);
+		alert.setHeaderText(null);
+		alert.setTitle("WARINING");
+		alert.setContentText("Not all columns chosen correctly. This might lead to misfiltering. Check your settings.");
+		alert.showAndWait();
+	}
+	
+	
+	
+	
+	private void fasleSettingsAlert () {
+		Alert alert = new Alert(AlertType.WARNING);
+		alert.setHeaderText(null);
+		alert.setTitle("WARINING");
+		alert.setContentText("Filtersettings not set correct. This might lead to misfiltering. Check your settings.");
+		alert.showAndWait();
+	}
 	
 	
 	
@@ -291,7 +315,6 @@ public class BasicFilter {
 
 
 
-
 	private void filterSingleMOI(InputRepository input) {
 		
 		Set<String> duplicatedGeneSet = new HashSet<String>();
@@ -301,11 +324,7 @@ public class BasicFilter {
 				|| user.getGeneCol() == null || input.getHeaderMap().get(user.getGeneCol()) == null
 				|| input.getHeaderMap().get(user.getArMoiCol()) == null || input.getHeaderMap().get(user.getAdMoiCol()) == null) {
 			
-			Alert alert = new Alert(AlertType.WARNING);
-			alert.setHeaderText(null);
-			alert.setTitle("WARINING");
-			alert.setContentText("Not all columns chosen correctly. This might lead to misfiltering. Check your settings.");
-			alert.showAndWait();
+			missingColumnsAlert();
 		}
 
 		
@@ -496,8 +515,8 @@ public class BasicFilter {
 
 	private void filterTrioMOI (InputRepository input) {
 
-
 		if (filterSettings.getIndexIdCol() == null || filterSettings.getPaternalIdCol() == null || filterSettings.getMaternalIdCol() == null || user.getGeneCol() == null) {
+			fasleSettingsAlert();
 			return;
 		}
 
@@ -510,130 +529,212 @@ public class BasicFilter {
 		int maternalZygocityColInde = input.getHeaderMap().get(filterSettings.getMaternalIdCol());
 		int geneColIndex = input.getHeaderMap().get(user.getGeneCol());
 
-		Set<String> uniqGeneSet = new HashSet<String>();
-		Set<String> duplicatedGeneSet = new HashSet<String>();
+		Map<String, List<Integer>> compHetFilterMap = new HashMap<String, List<Integer>>();
 
-
-
-		if (filterSettings.getPaternalIdCol() != null && filterSettings.getMaternalIdCol() != null) {
-
-
-
-			for (TableData curRow : input.getRowData()) {
-
-				if (!curRow.isKeep() == true) {
-					continue;
-				}
-
-
-				boolean toKeep = true;
-				int paternalZygocity = Integer.valueOf(curRow.getEntry(paternalZygocityColIndex));
-				int maternalZygocity = Integer.valueOf(curRow.getEntry(maternalZygocityColInde));
-
-
-				boolean patInheritance = isPatInheritance(paternalZygocity, maternalZygocity);
-				boolean matInheritance = isMatInheritance(paternalZygocity, maternalZygocity);
-				boolean isDenovo = isDeNovo(paternalZygocity, maternalZygocity);
-
-
-
-				// check inheritance pattern
-
-				/*
-				 *  DOM
-				 *  Paternal inheritance
-				 *  	Pat == 1 && Mat == 0/2
-				 *  Maternal inheritance
-				 *  	Mat == 1 && Pat == 0/2
-				 *  deNovo
-				 *  	Pat == 0/2 && Mat == 0/2
-				 *  Basic Trio
-				 *  	if Pat == 1 && Mat != 1
-				 *  	if Pat != 1 && Mat ==1
-				 *  	if Pat == 0/2 && Mat == 0/2
-				 */
-
-
-
-				if (filterSettings.isDominant()) {
-
-
-					if (filterSettings.isMaternalInheritance() && !matInheritance) {
-						toKeep = false;
-					} else if (filterSettings.isPaternalInheritance() && !patInheritance) {
-						toKeep = false;
-					} else if (filterSettings.isDeNovo() && !isDenovo) {
-						toKeep = false;
-					} else if (!patInheritance && !matInheritance && !isDenovo) {
-						toKeep = false;
-					}
-
-				}
-
-
-
-
-				/*
-				 *  REC
-				 *  index = 3; pat = 1; mat = 1
-				 */
-				if (filterSettings.isRecessive()) {
-					if (paternalZygocity != 1 || maternalZygocity != 1) {
-						toKeep = false;
-					}
-				}
-
-
-
-				/*
-				 * COMP HET
-				 * index = 1; pat = 1; mat = 0/2
-				 * index = 1; mat = 1; pat = 0/2
-				 */
-
-				if (filterSettings.isCompHet()) {
-					if (patInheritance || matInheritance) {
-
-						Set<String> splitGeneSet = new HashSet<String>(Arrays.asList(curRow.getEntry(geneColIndex).split(";|\\s+|,|:|\t")));
-
-						for (String curGene : splitGeneSet) {
-							if (!uniqGeneSet.add(curGene)) {
-								duplicatedGeneSet.add(curGene);
-							} // end if 
-						} // end for each gene
-					} // end check for inheritance pattern
-				} // end if isCompHet
-
-				curRow.setKeep(toKeep);
-
-			} // end loop over table data
-		} // end pat and mat id check
-
-
-
-
-
-		// check for entries with multiple genes for COMP HET filter
-		for (TableData curRow : input.getRowData()) {
-
-			if (curRow.isKeep() && filterSettings.isCompHet()) {
-
-				if (!duplicatedGeneSet.parallelStream().anyMatch(curRow.getEntry(geneColIndex)::contains)) {
-					curRow.setKeep(false);
-				}
-
-			}
+		if (filterSettings.getPaternalIdCol() == null && filterSettings.getMaternalIdCol() == null) {
+			fasleSettingsAlert();
+			return;
 		}
 
 
 
+		for (int index = 0; index < input.getRowData().size(); index++) {
+
+			TableData curRow = input.getRowData().get(index);
+
+
+			if (!curRow.isKeep() == true) {
+				continue;
+			}
+
+			int paternalZygocity = Integer.valueOf(curRow.getEntry(paternalZygocityColIndex));
+			int maternalZygocity = Integer.valueOf(curRow.getEntry(maternalZygocityColInde));
+
+
+			boolean patInheritance = isPatInheritance(paternalZygocity, maternalZygocity);
+			boolean matInheritance = isMatInheritance(paternalZygocity, maternalZygocity);
+			boolean isDenovo = isDeNovo(paternalZygocity, maternalZygocity);
+
+
+
+			// check inheritance pattern
+
+			/*
+			 *  DOM
+			 *  Paternal inheritance
+			 *  	Pat == 1 && Mat == 0/2
+			 *  Maternal inheritance
+			 *  	Mat == 1 && Pat == 0/2
+			 *  deNovo
+			 *  	Pat == 0/2 && Mat == 0/2
+			 *  Basic Trio
+			 *  	if Pat == 1 && Mat != 1
+			 *  	if Pat != 1 && Mat ==1
+			 *  	if Pat == 0/2 && Mat == 0/2
+			 */
+
+
+
+			if (filterSettings.isDominant()) {
+
+
+				if (filterSettings.isMaternalInheritance() && !matInheritance) {
+					curRow.setKeep(false);
+				} else if (filterSettings.isPaternalInheritance() && !patInheritance) {
+					curRow.setKeep(false);
+				} else if (filterSettings.isDeNovo() && !isDenovo) {
+					curRow.setKeep(false);
+				} else if (!patInheritance && !matInheritance && !isDenovo) {
+					System.out.println("HERE");
+					curRow.setKeep(false);
+				} else if (!filterSettings.isDeNovo() && isDenovo) {
+					System.out.println("FALSE DENOVO");
+					curRow.setKeep(false);
+				}
+				
+			}
+
+
+
+
+			/*
+			 *  REC
+			 *  index = 3; pat = 1; mat = 1
+			 */
+			if (filterSettings.isRecessive()) {
+				if (!filterSettings.isDeNovo() && (paternalZygocity != 1 || maternalZygocity != 1)) {
+					curRow.setKeep(false);
+				} else if (filterSettings.isDeNovo() && !(patInheritance || matInheritance)) {
+					curRow.setKeep(false);
+				} 
+			}
+
+
+
+			
+
+			if (filterSettings.isCompHet()) {
+				Set<String> splitGeneSet = new HashSet<String>(Arrays.asList(curRow.getEntry(geneColIndex).split(";|\\s+|,|:|\t")));
+				for (String curGene : splitGeneSet) {
+					if (!compHetFilterMap.containsKey(curGene)) {
+						compHetFilterMap.put(curGene, new LinkedList<Integer>(Arrays.asList(index)));
+					} else {
+						compHetFilterMap.get(curGene).add(index);
+					}
+				}
+
+			}
+		}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+
+		/*
+		 * screen through map containing genes and corresponding indeces
+		 * take first index -> check if other rows match criteria
+		 * second row -> check if remaining rows match cirteria
+		 * -> set to keep false if no criteria match
+		 * COMP HET
+		 * index = 1; pat = 1; mat = 0/2
+		 * index = 1; pat = 0/2; mat = 1
+		 *
+		 * deNovo
+		 * index = 1; pat = 1; mat = 0/2 || pat = 0/2; mat = 1
+		 * index = 1; pat = 0/2; mat = 0/2
+		 */
+
+		
+		if (filterSettings.isCompHet()) {
+			
+			Set<Integer> lineIndicesToKeepSet = new HashSet<Integer>(); 
+			
+			for (String key : compHetFilterMap.keySet()) {
+
+				for (int outerIndex = 0; outerIndex < compHetFilterMap.get(key).size(); outerIndex++) {
+
+
+					// get comparison zygocity
+					TableData outerRow = input.getRowData().get(compHetFilterMap.get(key).get(outerIndex));
+					int outerPaternalZygocity = Integer.valueOf(outerRow.getEntry(paternalZygocityColIndex));
+					int outerMaternalZygocity = Integer.valueOf(outerRow.getEntry(maternalZygocityColInde));
+
+					boolean outerPaternalInheritance = isPatInheritance(outerPaternalZygocity, outerMaternalZygocity);
+					boolean outerMaternalInheritance = isMatInheritance(outerPaternalZygocity, outerMaternalZygocity);
+
+					
+					if (outerPaternalInheritance || outerMaternalInheritance) {
+
+						for (int innerIndex = outerIndex + 1; innerIndex < compHetFilterMap.get(key).size(); innerIndex++) {
+
+							boolean toKeep = true;
+							
+							// get comparator zygocity
+							TableData innerRow = input.getRowData().get(compHetFilterMap.get(key).get(innerIndex));
+							int innerPaternalZygocity = Integer.valueOf(innerRow.getEntry(paternalZygocityColIndex));
+							int innerMaternalZygocity = Integer.valueOf(innerRow.getEntry(maternalZygocityColInde));
+
+							boolean innerPaternalInheritance = isPatInheritance(innerPaternalZygocity, innerMaternalZygocity);
+							boolean innerMaternalInheritance = isMatInheritance(innerPaternalZygocity, innerMaternalZygocity);
+
+							
+							// check that second variant is het. 
+							if (innerPaternalInheritance || innerMaternalInheritance) {
+								
+								if ((outerPaternalInheritance && innerPaternalInheritance) || (outerMaternalInheritance && innerMaternalInheritance)) {
+									toKeep = false;
+								}
+								
+								// keep variants with pat = 0/2 && mat = 0/2 if set to deNovo exclude 1/1
+							} else if (filterSettings.isDeNovo() && (innerMaternalZygocity != 1 && innerPaternalZygocity != 1)) {
+							} else {
+								toKeep = false;
+							}
+							
+							
+							if (toKeep) {
+								lineIndicesToKeepSet.add(compHetFilterMap.get(key).get(outerIndex));
+								lineIndicesToKeepSet.add(compHetFilterMap.get(key).get(innerIndex));
+							}
+						}
+					}
+				}
+			} // end for each gene
+		
+			
+			
+			// for each inputline check if index is in to keep list else set to keep false
+			for (int curLineIndex = 0; curLineIndex < input.getRowData().size(); curLineIndex++) {
+				
+				if (!lineIndicesToKeepSet.contains(curLineIndex)) {
+					input.getRowData().get(curLineIndex).setKeep(false);
+				}
+				
+			}
+		}
+
 	}
 
 
-
 	
 	
-
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	private void panelFilter () {
 		
 		InputRepository input = InputRepository.getInstance();
@@ -663,7 +764,9 @@ public class BasicFilter {
 			}
 			
 			String curGene = curRow.getEntry(geneColIndex);
-			if (!geneNameSet.parallelStream().anyMatch(curGene::contains)) {
+			Set<String> curGeneSet = new HashSet<String>(Arrays.asList(curGene.split(",")));
+			
+			if (Collections.disjoint(curGeneSet, geneNameSet)) {
 				curRow.setKeep(false);
 			}
 		}

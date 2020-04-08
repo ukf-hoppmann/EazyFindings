@@ -8,6 +8,7 @@ package de.hoppmann.gui.controller.filterView;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.ResourceBundle;
 
@@ -164,6 +165,8 @@ public class BasicFilterTabViewController implements Initializable {
 		List<String> panelNameList = panelDB.getPanelNameList(disease);
 		panelNameList.add("ALL");
 
+		Collections.sort(panelNameList);
+		
 		panelCBox.getItems().clear();
 		panelCBox.getItems().addAll(panelNameList);
 		if (settings.getPanelName() != null && panelNameList.contains(settings.getPanelName())) {
@@ -187,6 +190,8 @@ public class BasicFilterTabViewController implements Initializable {
 		PanelDB panelDB = new PanelDB();
 		
 		List<String> diseaseNameList = panelDB.getDiseaseNameList();
+		
+		Collections.sort(diseaseNameList);
 		
 		diseaseCBox.getItems().addAll(diseaseNameList);
 		if (settings.getDiseaseName() != null && diseaseNameList.contains(settings.getDiseaseName())) {
