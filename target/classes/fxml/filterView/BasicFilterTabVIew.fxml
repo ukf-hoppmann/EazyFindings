@@ -48,12 +48,12 @@
          </font>
       </Label>
       <ComboBox fx:id="panelCBox" layoutX="9.0" layoutY="210.0" prefHeight="25.0" prefWidth="200.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="220.0" />
-      <CheckBox fx:id="trioCheckBox" layoutX="244.0" layoutY="14.0" mnemonicParsing="false" prefHeight="25.0" text="Trio" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="10.0">
+      <CheckBox fx:id="trioCheckBox" layoutX="244.0" layoutY="14.0" mnemonicParsing="false" prefHeight="25.0" text="Duo/Trio" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="10.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </CheckBox>
-      <CheckBox fx:id="variantInOtherPatientsCheckBox" layoutX="254.0" layoutY="14.0" mnemonicParsing="false" text="In other patients">
+      <CheckBox fx:id="variantInOtherPatientsCheckBox" layoutX="254.0" layoutY="14.0" mnemonicParsing="false" prefHeight="25.0" text="In other patients" AnchorPane.leftAnchor="270.0" AnchorPane.topAnchor="10.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
