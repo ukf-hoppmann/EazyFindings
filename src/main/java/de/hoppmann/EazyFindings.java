@@ -12,11 +12,11 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-import de.hoppmann.gui.controller.mainView.MainViewController;
+import de.hoppmann.databases.configDB.DbConnectionHolder;
+import de.hoppmann.databases.configDB.reportSnipletsDB.DiseaseSniplets;
+import de.hoppmann.databases.configDB.reportSnipletsDB.GeneSniplets;
+import de.hoppmann.databases.configDB.reportSnipletsDB.SnipletsDB;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 /**
@@ -70,29 +70,52 @@ public class EazyFindings extends Application {
     public void start(Stage stage) throws Exception {
 	
     	
+    	SnipletsDB snipletsDB = DbConnectionHolder.getSnipletsDB();
+    	
+    	
+    	DiseaseSniplets ds = new DiseaseSniplets();
+    	ds.setDiseaseName("Test");
+    	ds.setDiseaseSniplet("BLUB");
+    	
+    	GeneSniplets gs = new GeneSniplets();
+    	gs.setGeneName("COL");
+    	gs.setGeneSniplet("BLBLBLB");
+    	
+    	
+    	snipletsDB.persist(gs, ds);
+    	
+    	
+    	
+    	
+    	
+    	
+    	
+    	
+    	
+    	
     	
     	
 //    	redirectToLog();
     	
     	
-    	String databaseDir = "databases";
-    	File file = new File(databaseDir);
-    	if (!file.exists()) {
-    		file.mkdir();
-    	}
-    	
-    	
-    	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/MainView.fxml")); 
-        Parent root = fxmlLoader.load();
-
-        Scene scene = new Scene(root);
-        stage.setTitle("EazyFindings");
-        stage.setScene(scene);
-        
-        MainViewController mainViewController = fxmlLoader.getController();
-        mainViewController.perpareUserNameCBox(null);
-        
-        stage.show();
+//    	String databaseDir = "databases";
+//    	File file = new File(databaseDir);
+//    	if (!file.exists()) {
+//    		file.mkdir();
+//    	}
+//    	
+//    	
+//    	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/MainView.fxml")); 
+//        Parent root = fxmlLoader.load();
+//
+//        Scene scene = new Scene(root);
+//        stage.setTitle("EazyFindings");
+//        stage.setScene(scene);
+//        
+//        MainViewController mainViewController = fxmlLoader.getController();
+//        mainViewController.perpareUserNameCBox(null);
+//        
+//        stage.show();
 	
         
     }
