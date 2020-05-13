@@ -15,6 +15,7 @@ import java.util.logging.Logger;
 import de.hoppmann.dataReadIn.CheckCatagories;
 import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.databases.configDB.config.ConfigDB;
+import de.hoppmann.gui.controller.mainView.reportSnipletsView.ReportSnipletsMainViewController;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
@@ -54,10 +55,12 @@ public class MainViewController implements Initializable {
     @FXML private StoredFindingsTabViewController storedFindingsTabViewController;
     @FXML private AnchorPane panelTabView;
     @FXML private PanelTabViewController panelTabViewController;
+    @FXML private ReportSnipletsMainViewController reportSnipletsMainViewController;
     @FXML private TabPane tabPane;
     @FXML private Tab findingsTab;
     @FXML private Tab dataTab;
     @FXML private Tab panelTab;
+    @FXML private Tab snipletTab;
     @FXML private Label openedFileLable;
     
     
@@ -219,6 +222,8 @@ public class MainViewController implements Initializable {
     					dataTableTabViewController.refreshTable();
     				} else if (newValue == panelTab) {
     					panelTabViewController.fillDiseaseBox();
+    				} else if (newValue == snipletTab) {
+    					reportSnipletsMainViewController.init();
     				}
     			}
     		}

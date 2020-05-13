@@ -12,11 +12,11 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-import de.hoppmann.databases.configDB.DbConnectionHolder;
-import de.hoppmann.databases.configDB.reportSnipletsDB.GeneSniplet;
-import de.hoppmann.databases.configDB.reportSnipletsDB.PhenotypeSniplet;
-import de.hoppmann.databases.configDB.reportSnipletsDB.SnipletsDB;
+import de.hoppmann.gui.controller.mainView.MainViewController;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 /**
@@ -70,29 +70,25 @@ public class EazyFindings extends Application {
     public void start(Stage stage) throws Exception {
 	
     	
-    	SnipletsDB snipletsDB = DbConnectionHolder.getSnipletsDB();
-    	
-    	
-//    	GeneSniplet gs = new GeneSniplet();
-//    	gs.setGeneName("COL1");
+//    	SnipletsDB snipletsDB = DbConnectionHolder.getSnipletsDB();
+//    	
+//    	String geneName = "COL1A2";
+//    	String phenoName = "HypoHypos";
+////    	CompKey id = new CompKey(geneName, phenoName);
+////    	GeneSniplet gs = new GeneSniplet();
+////    	gs.setId(id);
+////    	gs.setSniplet("HALLOOOO");
+////    	snipletsDB.persist(gs);
 //    	
 //    	
-//    	PhenotypeSniplet ps = new PhenotypeSniplet();
-//    	ps.setPhenotypeName("Test");
-//    	ps.setPhenotypeSniplet("BLUBBER");
-//    	ps.setGeneSniplets(gs);
+//    	System.out.println(snipletsDB.getGeneNameSet());
+//    	System.out.println(snipletsDB.getPhenotypeSetByGene(geneName));
+//    	System.out.println(snipletsDB.getSnipletText(new CompId(geneName, phenoName)));
 //    	
 //    	
 //    	
-//    	snipletsDB.persist(gs, ps);
-    	
-//    	System.out.println(snipletsDB.getGeneNamesList().get(0));
-    	System.out.println(snipletsDB.getPhenotypeNameList(snipletsDB.getGeneSnipletsList().get(0)));
-    	
-    	
-    	
-    	
-    	
+//    	Platform.exit();
+//    	
     	
     	
     	
@@ -100,24 +96,24 @@ public class EazyFindings extends Application {
 //    	redirectToLog();
     	
     	
-//    	String databaseDir = "databases";
-//    	File file = new File(databaseDir);
-//    	if (!file.exists()) {
-//    		file.mkdir();
-//    	}
-//    	
-//    	
-//    	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/MainView.fxml")); 
-//        Parent root = fxmlLoader.load();
-//
-//        Scene scene = new Scene(root);
-//        stage.setTitle("EazyFindings");
-//        stage.setScene(scene);
-//        
-//        MainViewController mainViewController = fxmlLoader.getController();
-//        mainViewController.perpareUserNameCBox(null);
-//        
-//        stage.show();
+    	String databaseDir = "databases";
+    	File file = new File(databaseDir);
+    	if (!file.exists()) {
+    		file.mkdir();
+    	}
+    	
+    	
+    	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/MainView.fxml")); 
+        Parent root = fxmlLoader.load();
+
+        Scene scene = new Scene(root);
+        stage.setTitle("EazyFindings");
+        stage.setScene(scene);
+        
+        MainViewController mainViewController = fxmlLoader.getController();
+        mainViewController.perpareUserNameCBox(null);
+        
+        stage.show();
 	
         
     }

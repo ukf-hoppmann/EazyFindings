@@ -1,44 +1,40 @@
 package de.hoppmann.databases.configDB.reportSnipletsDB;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
+import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
-import com.sun.istack.NotNull;
 
-
-@Entity
-@Table(name = "findingsSnipletsGenes")
+@Entity 
+@Table(name = "findingsSniplets")
 public class GeneSniplet {
 	
+	@EmbeddedId
+	private SnipletId id;
 	
-	
-	@Id
-	@NotNull
-	@Column(unique = true)
-	private String geneName;
-	
-	@OneToMany(mappedBy = "geneSniplets", cascade = CascadeType.ALL)
-	private List<PhenotypeSniplet> diseaseSniplets= new ArrayList<PhenotypeSniplet>();
+	private String sniplet;
 
-	
-	
-
-
-	public String getGeneName() {
-		return geneName;
+	public SnipletId getId() {
+		if (id == null) {
+			id = new SnipletId();
+		}
+		return id;
 	}
 
-	public void setGeneName(String geneName) {
-		this.geneName = geneName;
+	public void setId(SnipletId id) {
+		this.id = id;
 	}
 
+	public String getSniplet() {
+		return sniplet;
+	}
+
+	public void setSniplet(String sniplet) {
+		this.sniplet = sniplet;
+	}
+	
+
+	
 	
 
 }
