@@ -13,8 +13,8 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import de.hoppmann.databases.configDB.DbConnectionHolder;
-import de.hoppmann.databases.configDB.reportSnipletsDB.DiseaseSniplets;
-import de.hoppmann.databases.configDB.reportSnipletsDB.GeneSniplets;
+import de.hoppmann.databases.configDB.reportSnipletsDB.GeneSniplet;
+import de.hoppmann.databases.configDB.reportSnipletsDB.PhenotypeSniplet;
 import de.hoppmann.databases.configDB.reportSnipletsDB.SnipletsDB;
 import javafx.application.Application;
 import javafx.stage.Stage;
@@ -73,19 +73,21 @@ public class EazyFindings extends Application {
     	SnipletsDB snipletsDB = DbConnectionHolder.getSnipletsDB();
     	
     	
-    	DiseaseSniplets ds = new DiseaseSniplets();
-    	ds.setDiseaseName("Test");
-    	ds.setDiseaseSniplet("BLUB");
+//    	GeneSniplet gs = new GeneSniplet();
+//    	gs.setGeneName("COL1");
+//    	
+//    	
+//    	PhenotypeSniplet ps = new PhenotypeSniplet();
+//    	ps.setPhenotypeName("Test");
+//    	ps.setPhenotypeSniplet("BLUBBER");
+//    	ps.setGeneSniplets(gs);
+//    	
+//    	
+//    	
+//    	snipletsDB.persist(gs, ps);
     	
-    	GeneSniplets gs = new GeneSniplets();
-    	gs.setGeneName("COL");
-    	gs.setGeneSniplet("BLBLBLB");
-    	
-    	
-    	snipletsDB.persist(gs, ds);
-    	
-    	
-    	
+//    	System.out.println(snipletsDB.getGeneNamesList().get(0));
+    	System.out.println(snipletsDB.getPhenotypeNameList(snipletsDB.getGeneSnipletsList().get(0)));
     	
     	
     	

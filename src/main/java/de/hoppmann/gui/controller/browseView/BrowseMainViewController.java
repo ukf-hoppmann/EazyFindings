@@ -9,8 +9,6 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.Set;
 
-import de.hoppmann.gui.controller.mainView.DataTableTabViewController;
-import de.hoppmann.gui.controller.mainView.MainViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.event.ActionEvent;
