@@ -4,6 +4,7 @@ import java.net.URL;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.Set;
 
@@ -18,6 +19,9 @@ import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 
@@ -50,23 +54,30 @@ public class ReportSnipletsMainViewController implements Initializable{
 	}
 	
 	
+	
+	
+	
+	
 	@FXML
-	private void newButtonAction (ActionEvent event) {
+	private void removeSnipletButtonAction(ActionEvent event) {
+		sniplet = new GeneSniplet();
+		if (geneComboBox.getValue() == null || phenotypeComboBox.getValue() == null) {
+			return;
+		}
+		sniplet.getId().setGeneName(geneComboBox.getValue());
+		sniplet.getId().setPhenotypeName(phenotypeComboBox.getValue());
 		
-	}
-	
-	
-	
-	
-	@FXML
-	private void removeGeneButtonAction (ActionEvent event) {
+		Alert alert = new Alert(AlertType.CONFIRMATION);
+		alert.setHeaderText("Are you sure to delete entry? This can't be undone!");
+		alert.setTitle("Delete entry?");
+		Optional<ButtonType> option = alert.showAndWait();
 		
-	}
-	
-	
-	
-	@FXML
-	private void removePhenotypeButtonAction(ActionEvent event) {
+		if ( option.get() == ButtonType.OK) {
+			snipletsDB.removeSniplet(sniplet);
+			init();
+		}
+		
+		
 		
 	}
 	
@@ -119,13 +130,23 @@ public class ReportSnipletsMainViewController implements Initializable{
 	}
 
 	
-	
+	private void clearAll () {
+		geneComboBox.getItems().clear();
+		geneComboBox.getSelectionModel().clearSelection();
+		phenotypeComboBox.getItems().clear();
+		phenotypeComboBox.getSelectionModel().clearSelection();
+		snipletTextArea.clear();
+	}
 	
 	
 	public void init() {
 		List<String> geneNameList = new LinkedList<String>();
 		geneNameList.addAll(snipletsDB.getGeneNameSet());
-		fillCombobox(geneComboBox, "", geneNameList);
+		if (geneNameList.size() > 0) {
+			fillCombobox(geneComboBox, "", geneNameList);
+		} else {
+			clearAll();
+		}
 		
 		
 		
@@ -158,7 +179,7 @@ public class ReportSnipletsMainViewController implements Initializable{
 					if (isGeneInDb(geneComboBox.getValue()) && isPhenoInDb(newValue, geneComboBox.getValue())) {
 						snipletTextArea.setText(snipletsDB.getSnipletText(new SnipletId(geneComboBox.getValue(), newValue)));
 						
-					}
+					} 
 				}
 			}
 		});

@@ -1,5 +1,7 @@
 package de.hoppmann.databases.configDB.reportSnipletsDB;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -38,25 +40,36 @@ public class SnipletsDB {
 	
 	
 	
+	
+	
+	private void storeLastModified (GeneSniplet gs) {
+		
+		DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+		LocalDate localDate = LocalDate.now();
+		
+		gs.setLastModified(dtf.format(localDate));
+	}
+
 
 	
+	public void removeSniplet (GeneSniplet gs) {
+		Session session = null;
+		try {
+			session = sf.openSession();
+			session.beginTransaction();
+			session.delete(gs);
+			session.getTransaction().commit();
+			
+		} finally {
+			if (session != null) {
+				session.close();
+			}
+		}
+		
+		
+	}
 	
 	
-	
-//	public List<String> getGeneNamesList() {
-//		
-//		List<String> geneNameList = new LinkedList<String>();
-//		
-//		for (GeneSniplet curGeneSniplet : getGeneSnipletsList()) {
-////			geneNameList.add(curGeneSniplet.getGeneName());
-//		}
-//		
-//		return geneNameList;
-//		
-//	}
-	
-	
-
 	
 	
 	
@@ -169,6 +182,7 @@ public class SnipletsDB {
 	
 	public void persist (GeneSniplet geneSniplets) {
 		Session session = null;
+		storeLastModified(geneSniplets);
 		try {
 		
 			session = sf.openSession();

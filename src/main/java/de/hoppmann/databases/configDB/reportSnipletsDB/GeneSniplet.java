@@ -13,6 +13,8 @@ public class GeneSniplet {
 	private SnipletId id;
 	
 	private String sniplet;
+	
+	private String lastModified;
 
 	public SnipletId getId() {
 		if (id == null) {
@@ -32,8 +34,16 @@ public class GeneSniplet {
 	public void setSniplet(String sniplet) {
 		this.sniplet = sniplet;
 	}
-	
 
+	public String getLastModified() {
+		return lastModified;
+	}
+
+	public void setLastModified(String lastModified) {
+		this.lastModified = lastModified;
+	}
+	
+	
 	
 	
 

@@ -69,31 +69,7 @@ public class EazyFindings extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 	
-    	
-//    	SnipletsDB snipletsDB = DbConnectionHolder.getSnipletsDB();
-//    	
-//    	String geneName = "COL1A2";
-//    	String phenoName = "HypoHypos";
-////    	CompKey id = new CompKey(geneName, phenoName);
-////    	GeneSniplet gs = new GeneSniplet();
-////    	gs.setId(id);
-////    	gs.setSniplet("HALLOOOO");
-////    	snipletsDB.persist(gs);
-//    	
-//    	
-//    	System.out.println(snipletsDB.getGeneNameSet());
-//    	System.out.println(snipletsDB.getPhenotypeSetByGene(geneName));
-//    	System.out.println(snipletsDB.getSnipletText(new CompId(geneName, phenoName)));
-//    	
-//    	
-//    	
-//    	Platform.exit();
-//    	
-    	
-    	
-    	
-    	
-//    	redirectToLog();
+    	redirectToLog();
     	
     	
     	String databaseDir = "databases";
