@@ -69,10 +69,7 @@ public class EazyFindings extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 	
-    	
-    	
-    	
-//    	redirectToLog();
+    	redirectToLog();
     	
     	
     	String databaseDir = "databases";

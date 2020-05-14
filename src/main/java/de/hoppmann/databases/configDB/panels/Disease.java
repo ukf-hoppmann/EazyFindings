@@ -24,7 +24,6 @@ import com.sun.istack.NotNull;
 
 
 @Entity
-//@Table(name = "disease")
 public class Disease {
 	
 	@Id

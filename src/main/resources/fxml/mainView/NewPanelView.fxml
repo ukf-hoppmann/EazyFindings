@@ -6,13 +6,13 @@
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="276.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.NewPanelViewController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="255.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.NewPanelViewController">
    <children>
       <Label layoutX="39.0" layoutY="37.0" prefHeight="25.0" text="Disease" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
-      <ComboBox fx:id="diseaseCBox" layoutX="64.0" layoutY="10.0" prefWidth="150.0" AnchorPane.leftAnchor="75.0" AnchorPane.topAnchor="10.0" />
+      <ComboBox fx:id="diseaseCBox" layoutX="64.0" layoutY="10.0" prefWidth="150.0" AnchorPane.leftAnchor="65.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0" />
       <Label layoutX="17.0" layoutY="48.0" prefHeight="25.0" text="Panel" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="40.0" />
-      <ComboBox fx:id="panelCBox" layoutX="75.0" layoutY="40.0" prefWidth="150.0" AnchorPane.leftAnchor="75.0" AnchorPane.topAnchor="40.0" />
-      <TextArea fx:id="geneTextArea" layoutX="39.0" layoutY="74.0" prefHeight="290.0" prefWidth="276.0" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="80.0" />
+      <ComboBox fx:id="panelCBox" layoutX="75.0" layoutY="40.0" prefWidth="150.0" AnchorPane.leftAnchor="65.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="40.0" />
+      <TextArea fx:id="geneTextArea" layoutX="39.0" layoutY="74.0" prefHeight="270.0" prefWidth="240.0" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="80.0" />
       <Button layoutX="27.0" layoutY="361.0" mnemonicParsing="false" onAction="#okButtonAction" prefHeight="25.0" prefWidth="115.0" text="Ok" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" />
       <Button layoutX="155.0" layoutY="349.0" mnemonicParsing="false" onAction="#cancelButtonAction" prefHeight="25.0" prefWidth="115.0" text="Cancel" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="130.0" />
    </children>
