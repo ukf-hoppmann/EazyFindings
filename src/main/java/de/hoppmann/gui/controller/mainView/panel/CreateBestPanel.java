@@ -1,0 +1,160 @@
+package de.hoppmann.gui.controller.mainView.panel;
+
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.configDB.panels.Panel;
+import de.hoppmann.databases.geneInfoDB.CCDS;
+import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
+
+public class CreateBestPanel {
+	
+	private Panel panel;
+	private Integer maxLength;
+	private Integer initialLength = 0;
+	private Set<String> requiredSet = new HashSet<String>();
+	private Map<String, Integer> fullMap = new HashMap<String, Integer>();
+	private Map<Integer, String> sizeMap = new HashMap<Integer, String>();
+	private GeneInfoDB geneInfoDB = DbConnectionHolder.getGeneInfoDB();
+	
+	
+	
+	public Set<String> create(Panel panel, List<String> findingsGenes, Integer maxLength) {
+		this.panel = panel;
+		this.maxLength = maxLength;
+		
+		if (panel.getRequiredGenesAsSet() == null) {
+			return null;
+		}
+		
+		
+		prepareInitialMaps(findingsGenes);
+		Set<String> bestGeneSet = generateBestPanel();
+		
+		return bestGeneSet;
+	}
+	
+	
+	
+	
+	private List<Integer> sumSizes (int initialIndex, int maxSize, List<Integer> geneSizes) {
+		List<Integer> usedSizes = new LinkedList<Integer>();
+		int tmpSize = 0;
+
+		for (int index = initialIndex ; index < geneSizes.size() -1; index++) {
+			if (geneSizes.get(index) > 0 && (tmpSize + geneSizes.get(index)) < maxSize) {
+					usedSizes.add(geneSizes.get(index));
+					tmpSize += geneSizes.get(index);
+			}
+		}
+		return usedSizes;
+		
+		
+	}
+	
+	
+	
+	
+	private Set<String> generateBestPanel () {
+		
+		
+		int maxSize = maxLength - initialLength;
+		
+		List<Integer> geneSizes = new LinkedList<Integer>(sizeMap.keySet());
+		Collections.sort(geneSizes, Collections.reverseOrder());
+		
+		List<Integer> bestCombination = new LinkedList<Integer>();
+		int leastReaminingBases = maxSize;
+		
+		for (int i = 0; i < geneSizes.size(); i++) {
+			List<Integer> usedSizes = sumSizes(i, maxSize, geneSizes);
+			Integer remainingBases = maxSize - usedSizes.stream().mapToInt(Integer::intValue).sum();
+			
+			if (remainingBases < leastReaminingBases) {
+				leastReaminingBases = remainingBases;
+				bestCombination = usedSizes;
+			}
+		}
+		
+		
+		Set<String> bestGeneSet = new HashSet<String>();
+		bestGeneSet.addAll(requiredSet);
+		for (Integer curSize : bestCombination) {
+			bestGeneSet.add(sizeMap.get(curSize));
+		}
+		
+		return bestGeneSet;
+		
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	private void prepareInitialMaps (List<String> findingsGeneList) {
+		
+		
+		
+		// prepare map containing all gene sizes
+		for (String curGenen : panel.getGeneNamesAsSet()) {
+			List<CCDS> ccdsList = geneInfoDB.getCCDSinfoByGene(curGenen);
+			Set<Integer> lengthSet = new HashSet<Integer>();
+			for (CCDS curCcds : ccdsList) {
+				lengthSet.add(curCcds.getCds_length());
+			}
+			if (lengthSet.size() > 0) {
+				fullMap.put(curGenen, Collections.max(lengthSet));
+			} else {
+				fullMap.put(curGenen, 0);
+			}
+		}
+		
+		
+		// divide full map in map conatinaing initial genes and reaminding genes
+		requiredSet.addAll(panel.getRequiredGenesAsSet());
+		requiredSet.addAll(findingsGeneList);
+		
+		for (String requiredGene : requiredSet) {
+			if (fullMap.containsKey(requiredGene)) {
+				initialLength += fullMap.get(requiredGene);
+				fullMap.remove(requiredGene);
+			}
+		}
+
+		
+		// reduce map by genes that are to long to be added
+		Integer difference = maxLength - initialLength;
+		List<String> toRemove = new LinkedList<String>();
+		for (String key : fullMap.keySet()) {
+			if (fullMap.get(key) > difference) {
+				toRemove.add(key);
+			}
+		}
+		
+		for (String key : toRemove) {
+			fullMap.remove(key);
+		}
+		
+		// prepare map containing sizes as key and genes as values
+		for (String key : fullMap.keySet()) {
+			sizeMap.put(fullMap.get(key), key);
+		}
+		
+		
+		
+	}
+
+	
+	
+	
+
+}

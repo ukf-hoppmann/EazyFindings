@@ -24,7 +24,8 @@ import org.controlsfx.control.textfield.TextFields;
 import de.hoppmann.databases.configDB.panels.Disease;
 import de.hoppmann.databases.configDB.panels.Panel;
 import de.hoppmann.databases.configDB.panels.PanelDB;
-import de.hoppmann.gui.controller.outputTableView.BillingTableViewController;
+import de.hoppmann.gui.controller.mainView.panel.NewPanelViewController;
+import de.hoppmann.gui.controller.mainView.panel.PrepareBillingTableViewController;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
@@ -186,7 +187,7 @@ public class PanelTabViewController implements Initializable {
 
 		try {
 
-			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/NewPanelView.fxml"));
+			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/Panel/NewPanelView.fxml"));
 			Parent root = fxmlLoader.load();
 
 			Stage stage = new Stage();
@@ -221,29 +222,26 @@ public class PanelTabViewController implements Initializable {
 	@FXML 
 	private void billingTableButtonAction (ActionEvent event) {
 
-		
-		panel.setGeneNamesAsSet(getGeneSetFromField());
-		Set<String> geneSet = panel.getGeneNamesAsSet();
-		
 		try {
 			
-			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/billingView/BillingTableView.fxml"));
-			
-			Parent root;	
-			root = fxmlLoader.load();
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/mainView/panel/PrepareBillingTableView.fxml"));
+
+			Parent root;
+			root = loader.load();
 			
 			Stage stage = new Stage();
-			stage.setTitle("Billing Table");
+			stage.setTitle("Prepare billing table.");
 			stage.setScene(new Scene(root));
 			
-			BillingTableViewController billingTableViewController = fxmlLoader.getController();
-			billingTableViewController.init(geneSet);
+			PrepareBillingTableViewController prepareBillingTableViewController = loader.getController();
+			prepareBillingTableViewController.init(panel);
 			
-			stage.show();
+			stage.showAndWait();
 			
-		} catch (IOException e) {
+		} catch (Exception e) {
 			Logger.getLogger(PanelTabViewController.class.getName()).log(Level.SEVERE, null, e);
 		}
+		
 	}
 
 

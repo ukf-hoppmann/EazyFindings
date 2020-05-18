@@ -26,9 +26,9 @@ import javafx.stage.Stage;
  *
  * @author hoppmann
  */
+
 public class BillingTableViewController implements Initializable {
-    
-	@FXML private TableView tableView = new TableView();
+	@FXML private TableView tableView = new TableView<>();
 	@FXML private Button closeButton;
 	@FXML private TextField panelSizeTextField;
 	@FXML private Label panelSizeLable;
@@ -47,8 +47,6 @@ public class BillingTableViewController implements Initializable {
 	
 	
 	
-	
-    
     public void init (Set<String> geneSet) {
     	
     	panelSizeTextField.setEditable(false);

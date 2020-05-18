@@ -35,6 +35,7 @@ public class Panel {
 	@NotNull
 	private String panelName;
 	private String geneNames;
+	private String requiredGenes;
 	private String lastUpdate;
 	
 	@ManyToOne(fetch = FetchType.LAZY)
@@ -43,28 +44,36 @@ public class Panel {
 	
 	
 	
+	public Set<String> getRequiredGenesAsSet () {
+		if (requiredGenes != null) {
+			return new HashSet<String>(Arrays.asList(requiredGenes.split(";")));
+		} else {
+			return new HashSet<String>();
+		}
+	}
 	
-	/**
-	 * @return the panelName
-	 */
+	public void setRequiredGenesAsSet(Set<String> geneNames) {
+		if (geneNames != null) {
+		Set<String> requiredGenesSet = new HashSet<String>();
+		for (String curGeneName : geneNames) {
+			String cleanGeneName = curGeneName.replaceAll("\\s+", "");
+			requiredGenesSet.add(cleanGeneName);
+		}
+		this.requiredGenes = String.join(";", requiredGenesSet);
+		} else {
+			this.requiredGenes = null;
+		}
+	}
+	
 	public String getPanelName() {
 		return panelName;
 	}
-	/**
-	 * @param panelName the panelName to set
-	 */
 	public void setPanelName(String panelName) {
 		this.panelName = panelName;
 	}
-	/**
-	 * @return the geneNames
-	 */
 	public Set<String> getGeneNamesAsSet() {
 		return new HashSet<String>(Arrays.asList(geneNames.split(";")));
 	}
-	/**
-	 * @param geneNames the geneNames to set
-	 */
 	public void setGeneNamesAsSet(Set<String> geneNames) {
 		Set<String> cleanGeneNameSet = new HashSet<String>();
 		for (String curGeneName : geneNames) {
@@ -74,45 +83,23 @@ public class Panel {
 		
 		this.geneNames = String.join(";", cleanGeneNameSet);
 	}
-	/**
-	 * @return the panelId
-	 */
+
+	
 	public long getPanelId() {
 		return panelId;
 	}
-	/**
-	 * @param panelId the panelId to set
-	 */
 	public void setPanelId(long panelId) {
 		this.panelId = panelId;
 	}
-	/**
-	 * @return the disease
-	 */
 	public Disease getDisease() {
 		return disease;
 	}
-	/**
-	 * @param disease the disease to set
-	 */
 	public void setDisease(Disease disease) {
 		this.disease = disease;
 	}
-//	public String getGeneNames() {
-//		return geneNames;
-//	}
-//	public void setGeneNames(String geneNames) {
-//		this.geneNames = geneNames;
-//	}
-	/**
-	 * @return the lastUpdate
-	 */
 	public String getLastUpdate() {
 		return lastUpdate;
 	}
-	/**
-	 * @param lastUpdate the lastUpdate to set
-	 */
 	public void setLastUpdate(String lastUpdate) {
 		this.lastUpdate = lastUpdate;
 	}

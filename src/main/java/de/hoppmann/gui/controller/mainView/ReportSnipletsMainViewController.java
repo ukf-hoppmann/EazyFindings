@@ -1,4 +1,4 @@
-package de.hoppmann.gui.controller.mainView.reportSnipletsView;
+package de.hoppmann.gui.controller.mainView;
 
 import java.net.URL;
 import java.util.Collections;
@@ -10,7 +10,7 @@ import java.util.Set;
 
 import org.controlsfx.control.textfield.TextFields;
 
-import de.hoppmann.databases.configDB.DbConnectionHolder;
+import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.configDB.reportSnipletsDB.GeneSniplet;
 import de.hoppmann.databases.configDB.reportSnipletsDB.SnipletId;
 import de.hoppmann.databases.configDB.reportSnipletsDB.SnipletsDB;

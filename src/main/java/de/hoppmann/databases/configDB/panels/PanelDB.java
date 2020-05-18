@@ -180,6 +180,16 @@ public class PanelDB {
 		session.close();
 
 	}
+	
+	public void persistPanel (Panel panel) {
+		
+		Session session = sf.openSession();
+		session.beginTransaction();
+		session.saveOrUpdate(panel);
+		session.getTransaction().commit();
+		session.close();
+		
+	}
 
 
 

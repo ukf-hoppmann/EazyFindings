@@ -69,13 +69,13 @@ public class StoredFindingsTabViewController implements Initializable {
 		
 		try {
 			
-			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/billingView/BillingTableView.fxml"));
+			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/panel/BillingTableView.fxml"));
 			
 			Parent root;	
 			root = fxmlLoader.load();
 			
 			Stage stage = new Stage();
-			stage.setTitle("Billing Table");
+			stage.setTitle("FileMaker Table");
 			stage.setScene(new Scene(root));
 			
 			BillingTableViewController billingTableViewController = fxmlLoader.getController();
