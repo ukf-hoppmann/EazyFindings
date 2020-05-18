@@ -15,7 +15,6 @@ import java.util.logging.Logger;
 import de.hoppmann.dataReadIn.CheckCatagories;
 import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.databases.configDB.config.ConfigDB;
-import de.hoppmann.gui.controller.mainView.reportSnipletsView.ReportSnipletsMainViewController;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
