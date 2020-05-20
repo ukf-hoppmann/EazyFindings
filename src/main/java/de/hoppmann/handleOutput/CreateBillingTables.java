@@ -73,7 +73,7 @@ public class CreateBillingTables {
 	
 	
 	
-	private static List<BillingTableData> getBillingTableData (Set<String> geneNameSet, TextField panelSizeFiled) {
+	private static List<BillingTableData> getBillingTableData (Set<String> geneNameSet, TextField panelSizeFiled, TextField sumMultiplyerField) {
 
 
 		List<BillingTableData> billingTableList = new LinkedList<BillingTableData>();
@@ -153,6 +153,12 @@ public class CreateBillingTables {
 		panelSizeFiled.setText(Double.toString(totLength/divisor));
 		
 		
+		Integer sumOfMultiplyer = 0;
+		for (BillingTableData curEntry : billingTableList) {
+			sumOfMultiplyer += Integer.valueOf(curEntry.getMultiplyer());
+		}
+		sumMultiplyerField.setText(sumOfMultiplyer.toString());
+		
 		
 		return billingTableList;
 
@@ -210,14 +216,14 @@ public class CreateBillingTables {
 	
 	
 	
-	public static void createBillingTable (TableView<BillingTableData> billingTableView, Set<String> geneNameSet, TextField panleSizeField) {
+	public static void createBillingTable (TableView<BillingTableData> billingTableView, Set<String> geneNameSet, TextField panleSizeField, TextField sumMultiplyerField) {
 		
 		
 		billingTableView.getColumns().clear();
 		billingTableView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 		billingTableView.getSelectionModel().setCellSelectionEnabled(true);
 		
-		List<BillingTableData> billingData = getBillingTableData(geneNameSet, panleSizeField);
+		List<BillingTableData> billingData = getBillingTableData(geneNameSet, panleSizeField, sumMultiplyerField);
 		prepareBillingColumns(billingTableView);
 		fillTable(billingTableView, billingData);
 

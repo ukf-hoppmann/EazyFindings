@@ -187,7 +187,7 @@ public class PanelTabViewController implements Initializable {
 
 		try {
 
-			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/Panel/NewPanelView.fxml"));
+			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/panel/NewPanelView.fxml"));
 			Parent root = fxmlLoader.load();
 
 			Stage stage = new Stage();
