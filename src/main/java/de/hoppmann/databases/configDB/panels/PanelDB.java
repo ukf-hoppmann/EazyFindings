@@ -181,6 +181,8 @@ public class PanelDB {
 
 	}
 	
+	
+	
 	public void persistPanel (Panel panel) {
 		
 		Session session = sf.openSession();

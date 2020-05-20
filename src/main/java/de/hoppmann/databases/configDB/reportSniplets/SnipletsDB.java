@@ -1,4 +1,4 @@
-package de.hoppmann.databases.configDB.reportSnipletsDB;
+package de.hoppmann.databases.configDB.reportSniplets;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
