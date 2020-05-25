@@ -115,6 +115,7 @@ public class RunInfoViewController implements Initializable, IChosenView{
 	
 	public void clearTable() {
 		runInfoTable.getItems().clear();
+		runInfo = null;
 	}
 	
 	private void refreshTable() {
@@ -174,7 +175,6 @@ public class RunInfoViewController implements Initializable, IChosenView{
 			@Override
 			public void changed(ObservableValue<? extends RunInfo> observable, RunInfo oldValue, RunInfo newValue) {
 					filterInfoViewController.clearTable();
-					System.out.println(newValue);
 					if (newValue != null) {
 						runInfo = newValue;
 						filterInfoViewController.init(newValue);

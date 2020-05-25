@@ -1,7 +1,6 @@
 package de.hoppmann.gui.controller.seqManager;
 
 import java.net.URL;
-import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
@@ -79,7 +78,6 @@ public class FilterInfoViewController implements Initializable, IChosenView {
 	
 	
 	private void openEntryMask (Boolean newFilter) {
-		
 		if (runInfo == null) {
 			return;
 		}
@@ -114,10 +112,13 @@ public class FilterInfoViewController implements Initializable, IChosenView {
 	
 	private void refreshTable () {
 	
-		List<FilterInfo> filterInfoList = DbConnectionHolder.getSeqManagerDB().getFilterInfoList(runInfo);
-		
 		filterTable.getItems().clear();
-		filterTable.getItems().addAll(filterInfoList);
+		filterTable.getItems().addAll(DbConnectionHolder.getSeqManagerDB().getFilterInfoList(runInfo));
+		
+		if (filterTable.getItems().size() == 0) {
+			filterInfo = null;
+		}
+		
 		if (filterInfo != null) {
 			filterTable.getSelectionModel().select(filterInfo);
 		} else {
@@ -131,6 +132,8 @@ public class FilterInfoViewController implements Initializable, IChosenView {
 	
 	public void clearTable() {
 		filterTable.getItems().clear();
+		filterInfo = null;
+		runInfo = null;
 	}
 	
 

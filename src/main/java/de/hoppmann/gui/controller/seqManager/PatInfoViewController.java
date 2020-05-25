@@ -49,6 +49,7 @@ public class PatInfoViewController implements Initializable, IChosenView{
     private SeqManagerMainViewController seqManagerMainViewController;
     private PatInfoEntryMaskViewController patInfoEntryMaskViewController;
     private RunInfoViewController runInfoViewController;
+    private FilterInfoViewController filterInfoViewController;
     
     private SeqManagerDB seqManagerDB = DbConnectionHolder.getSeqManagerDB();
 	private ObservableList<PatientInfo> patInfoList = FXCollections.observableArrayList();
@@ -170,6 +171,7 @@ public class PatInfoViewController implements Initializable, IChosenView{
     public void inject (SeqManagerMainViewController seqManagerMainViewController) {
     	this.seqManagerMainViewController = seqManagerMainViewController;
     	runInfoViewController = seqManagerMainViewController.getRunInfoViewController();
+    	filterInfoViewController = seqManagerMainViewController.getFilterInfoViewController();
     }
     
     
@@ -191,19 +193,18 @@ public class PatInfoViewController implements Initializable, IChosenView{
 		
 		
 		patTable.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<PatientInfo>() {
-			
 			@Override
 			public void changed(ObservableValue<? extends PatientInfo> observable, PatientInfo oldValue,
 					PatientInfo newValue) {
 				runInfoViewController.clearTable();
+				filterInfoViewController.clearTable();
 				if (newValue != null) {
 					patInfo = newValue;
 					runInfoViewController.init(newValue);
-					
-			}
+				}
 			}
 		});
-		
+
 		
 		patTable.setRowFactory(tv -> new TableRow<PatientInfo>() {
 			@Override

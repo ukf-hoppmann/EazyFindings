@@ -10,9 +10,9 @@
         <columns>
           <TableColumn fx:id="sequencerCol" prefWidth="75.0" text="Sequencer" />
             <TableColumn fx:id="runNumberCol" prefWidth="75.0" text="Run #" />
-            <TableColumn fx:id="barcode1FieldCol" prefWidth="75.0" text="Barcode 1 Field" />
+            <TableColumn fx:id="barcode1FieldCol" prefWidth="75.0" text="Barcode 1 Index" />
             <TableColumn fx:id="barcode1Col" prefWidth="75.0" text="Barcode 1" />
-            <TableColumn fx:id="barcode2FieldCol" prefWidth="75.0" text="Barcode 2 Filed" />
+            <TableColumn fx:id="barcode2FieldCol" prefWidth="75.0" text="Barcode 2 Index" />
             <TableColumn fx:id="barcode2Col" prefWidth="75.0" text="Barcode 2" />
             <TableColumn fx:id="chemistryCol" prefWidth="75.0" text="Chemistry" />
             <TableColumn fx:id="runDateCol" prefWidth="75.0" text="Run Date" />
