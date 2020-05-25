@@ -111,7 +111,6 @@ public class RunInfoViewController implements Initializable, IChosenView{
 	
 	
 	
-//	private void loadData () {
 	
 	public void clearTable() {
 		runInfoTable.getItems().clear();
@@ -146,6 +145,7 @@ public class RunInfoViewController implements Initializable, IChosenView{
 	}
 	
 	
+	
 	@SuppressWarnings("incomplete-switch")
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
@@ -161,6 +161,8 @@ public class RunInfoViewController implements Initializable, IChosenView{
 				}
 			}
 		});
+		
+		
 		
 		runInfoTable.focusedProperty().addListener(new ChangeListener<Boolean>() {
 			@Override
@@ -181,6 +183,7 @@ public class RunInfoViewController implements Initializable, IChosenView{
 					}
 			}
 		});
+		
 		
 		
 		runInfoTable.setOnKeyPressed(event -> {

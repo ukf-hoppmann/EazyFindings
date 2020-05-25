@@ -27,6 +27,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
@@ -49,6 +50,7 @@ public class PrepareBillingTableViewController implements Initializable {
 	@FXML private RadioButton requiredGeneListRadioB;
 	@FXML private ListView<String> findingsGenesListView;
 	@FXML private RadioButton findingsGeneListRadioB;
+	@FXML private CheckBox bothRestrictions;
 	
 	private PanelDB panelDB = DbConnectionHolder.getPanelDB();
 	private Panel panel;
@@ -155,7 +157,7 @@ public class PrepareBillingTableViewController implements Initializable {
 		}
 		
 		CreateBestPanel bestPanel = new CreateBestPanel();
-		Set<String> bestGeneSet = bestPanel.create(panel, findingsGenesListView.getItems(), maxPanelSize, maxMultiplyer ,optimizationRuleChooser.getValue());
+		Set<String> bestGeneSet = bestPanel.create(panel, findingsGenesListView.getItems(), maxPanelSize, maxMultiplyer ,optimizationRuleChooser.getValue(), bothRestrictions.isSelected());
 		
 		return bestGeneSet;
 		
@@ -279,9 +281,19 @@ public class PrepareBillingTableViewController implements Initializable {
 		
 		optimizationRuleChooser.getItems().addAll(optimizationRulePossiblities);
 		optimizationRuleChooser.getSelectionModel().select("Multiplyer");
+		optimizationRuleChooser.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+			@Override
+			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+				if (newValue.equals("Multiplyer")) {
+					bothRestrictions.setVisible(true);
+				} else {
+					bothRestrictions.setVisible(false);
+				}				
+			}
+		});
 		
 		
-		
+		bothRestrictions.setSelected(true);
 		
 		
 

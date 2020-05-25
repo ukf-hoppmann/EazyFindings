@@ -15,11 +15,11 @@
       <Label layoutX="38.0" layoutY="34.0" prefHeight="25.0" prefWidth="90.0" text="Run #" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="40.0" />
       <TextField fx:id="runNumberField" layoutX="110.0" layoutY="40.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="40.0" />
       <Label layoutX="14.0" layoutY="84.0" prefHeight="25.0" prefWidth="90.0" text="Barcode 1 Index" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="70.0" />
-      <TextField fx:id="barcode1IndexField" layoutX="114.0" layoutY="84.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="70.0" />
+      <ComboBox fx:id="barcode1IndexCBox" layoutX="110.0" layoutY="70.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="70.0" />
       <Label layoutX="20.0" layoutY="119.0" prefHeight="25.0" prefWidth="90.0" text="Barcode 1" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="100.0" />
       <TextField fx:id="barcode1Field" layoutX="120.0" layoutY="119.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="100.0" />
       <Label layoutX="14.0" layoutY="144.0" prefHeight="25.0" prefWidth="90.0" text="Barcode 2 Index" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="130.0" />
-      <TextField fx:id="barcode2IndexField" layoutX="114.0" layoutY="144.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="130.0" />
+      <ComboBox fx:id="barcode2IndexCBox" layoutX="110.0" layoutY="130.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="130.0" />
       <Label layoutX="14.0" layoutY="179.0" prefHeight="25.0" prefWidth="90.0" text="Barcode 2" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="160.0" />
       <TextField fx:id="barcode2Field" layoutX="114.0" layoutY="179.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="160.0" />
       <Label layoutX="20.0" layoutY="204.0" prefHeight="25.0" prefWidth="90.0" text="Chemistry" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="190.0" />
