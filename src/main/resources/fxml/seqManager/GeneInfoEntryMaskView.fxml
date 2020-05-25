@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane id="AnchorPane" prefHeight="364.0" prefWidth="563.0" xmlns="http://javafx.com/javafx/8.0.141" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.GeneInfoEntryMaskViewController">
+   <children>
+      <Label layoutX="22.0" layoutY="23.0" prefHeight="25.0" text="Gene Name" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
+      <TextField fx:id="geneNameField" layoutX="120.0" layoutY="23.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="10.0" />
+      <Label layoutX="22.0" layoutY="66.0" prefHeight="25.0" text="Exon" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="40.0" />
+      <TextField fx:id="exonField" layoutX="120.0" layoutY="66.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="40.0" />
+      <Label layoutX="22.0" layoutY="102.0" prefHeight="25.0" text="gNomen" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="70.0" />
+      <TextField fx:id="gNomenField" layoutX="120.0" layoutY="102.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="70.0" />
+      <Label layoutX="22.0" layoutY="136.0" prefHeight="25.0" text="cNomen" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="100.0" />
+      <TextField fx:id="cNomenField" layoutX="120.0" layoutY="136.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="100.0" />
+      <Label layoutX="22.0" layoutY="175.0" prefHeight="25.0" text="pNomen" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="130.0" />
+      <TextField fx:id="pNomenField" layoutX="120.0" layoutY="175.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="130.0" />
+      <Label layoutX="22.0" layoutY="214.0" prefHeight="25.0" text="pubMedID" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="160.0" />
+      <TextField fx:id="pubMedIdField" layoutX="120.0" layoutY="214.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="160.0" />
+      <Label layoutX="21.0" layoutY="254.0" prefHeight="25.0" text="Assessment" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="190.0" />
+      <ComboBox fx:id="assessmentBox" layoutX="100.0" layoutY="250.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="190.0" />
+      <Label layoutX="9.0" layoutY="293.0" prefHeight="25.0" text="MAF" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="220.0" />
+      <TextField fx:id="mafField" layoutX="101.0" layoutY="293.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.topAnchor="220.0" />
+      <Label layoutX="9.0" layoutY="320.0" prefHeight="25.0" text="Predictions" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="250.0" />
+      <TextField fx:id="predictionsField" layoutX="100.0" layoutY="320.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.topAnchor="250.0" />
+      <Label layoutX="9.0" layoutY="350.0" prefHeight="25.0" text="Zygocity" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="280.0" />
+      <ComboBox fx:id="zygocityCBox" layoutX="101.0" layoutY="350.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.topAnchor="280.0" />
+      <CheckBox fx:id="primerOrderedBox" layoutX="337.0" layoutY="10.0" mnemonicParsing="false" prefHeight="25.0" text="Primer ordered?" AnchorPane.leftAnchor="330.0" AnchorPane.topAnchor="10.0" />
+      <CheckBox fx:id="causalBox" layoutX="463.0" layoutY="11.0" mnemonicParsing="false" prefHeight="25.0" text="Causal" AnchorPane.leftAnchor="463.0" AnchorPane.topAnchor="11.0" />
+      <Label layoutX="324.0" layoutY="40.0" prefHeight="25.0" text="Notes" AnchorPane.leftAnchor="280.0" AnchorPane.topAnchor="10.0" />
+      <TextArea fx:id="geneInfoNotesArea" layoutX="324.0" layoutY="75.0" prefHeight="267.0" prefWidth="251.0" AnchorPane.leftAnchor="280.0" AnchorPane.topAnchor="40.0" />
+      <Button layoutX="10.0" layoutY="325.0" mnemonicParsing="false" onAction="#saveButtonAction" prefHeight="25.0" prefWidth="110.0" text="Save" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="330.0" />
+      <Button layoutX="137.0" layoutY="325.0" mnemonicParsing="false" onAction="#cancelButtonAction" prefHeight="25.0" prefWidth="110.0" text="Cancel" AnchorPane.leftAnchor="137.0" AnchorPane.topAnchor="330.0" />
+   </children>
+</AnchorPane>

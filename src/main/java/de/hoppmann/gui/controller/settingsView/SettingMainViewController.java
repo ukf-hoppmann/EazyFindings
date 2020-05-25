@@ -109,7 +109,7 @@ public class SettingMainViewController implements Initializable {
 		
 		if (percist) {
 			try {
-				ConfigDB.getInstance().saveData();
+				ConfigDB.getInstance().persist();
 				configViewController.updateNameList();
 			} catch (Exception e) {
 				Alert alert = new Alert(AlertType.WARNING);

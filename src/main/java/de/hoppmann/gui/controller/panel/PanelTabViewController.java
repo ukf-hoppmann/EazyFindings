@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package de.hoppmann.gui.controller.mainView;
+package de.hoppmann.gui.controller.panel;
 
 import java.io.IOException;
 import java.net.URL;
@@ -24,8 +24,6 @@ import org.controlsfx.control.textfield.TextFields;
 import de.hoppmann.databases.configDB.panels.Disease;
 import de.hoppmann.databases.configDB.panels.Panel;
 import de.hoppmann.databases.configDB.panels.PanelDB;
-import de.hoppmann.gui.controller.mainView.panel.NewPanelViewController;
-import de.hoppmann.gui.controller.mainView.panel.PrepareBillingTableViewController;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
@@ -162,7 +160,7 @@ public class PanelTabViewController implements Initializable {
 	
 	protected boolean panelAlreadyExists() {
 		// check if panelname allready exists
-		Map<String, Long> allPanelsMap = panelDB.getAllPanelsAsSet();
+		Map<String, Long> allPanelsMap = panelDB.getAllPanelsAsMap();
 		
 		if (allPanelsMap.containsKey(panel.getPanelName()) && allPanelsMap.get(panel.getPanelName()) != panel.getPanelId()) {
 			Alert alert = new Alert(AlertType.WARNING);
@@ -187,7 +185,7 @@ public class PanelTabViewController implements Initializable {
 
 		try {
 
-			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/panel/NewPanelView.fxml"));
+			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/panel/NewPanelView.fxml"));
 			Parent root = fxmlLoader.load();
 
 			Stage stage = new Stage();
@@ -224,7 +222,7 @@ public class PanelTabViewController implements Initializable {
 
 		try {
 			
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/mainView/panel/PrepareBillingTableView.fxml"));
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/panel/PrepareBillingTableView.fxml"));
 
 			Parent root;
 			root = loader.load();
@@ -285,7 +283,7 @@ public class PanelTabViewController implements Initializable {
 
 
 
-	protected void fillDiseaseBox () {
+	public void fillDiseaseBox () {
 		List<String> diseaseNameList = panelDB.getDiseaseNameList();
 
 		diseaseCBox.setEditable(true);
@@ -298,8 +296,6 @@ public class PanelTabViewController implements Initializable {
 		} else {
 			diseaseCBox.getSelectionModel().selectFirst();
 		}
-		
-		
 		TextFields.bindAutoCompletion(diseaseCBox.getEditor(), diseaseNameList);
 	}
 

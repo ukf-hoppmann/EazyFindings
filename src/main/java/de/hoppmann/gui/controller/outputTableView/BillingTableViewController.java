@@ -28,6 +28,7 @@ import javafx.stage.Stage;
  */
 
 public class BillingTableViewController implements Initializable {
+	@SuppressWarnings("rawtypes")
 	@FXML private TableView tableView = new TableView<>();
 	@FXML private Button closeButton;
 	@FXML private TextField panelSizeTextField;
@@ -49,7 +50,8 @@ public class BillingTableViewController implements Initializable {
 	
 	
 	
-    public void init (Set<String> geneSet) {
+    @SuppressWarnings("unchecked")
+	public void init (Set<String> geneSet) {
     	
     	panelSizeTextField.setEditable(false);
     	sumMultiplyerTextField.setEditable(false);
@@ -59,7 +61,8 @@ public class BillingTableViewController implements Initializable {
     
     
     
-    public void init (List<String> headerList) {
+	@SuppressWarnings("unchecked")
+	public void init (List<String> headerList) {
     	
     	panelSizeTextField.setVisible(false);
     	panelSizeLable.setVisible(false);
@@ -67,7 +70,7 @@ public class BillingTableViewController implements Initializable {
     	sumMultiplyerTextField.setVisible(false);
     	
     	
-    	CreateTable createTable = new CreateTable(tableView, headerList);
+		new CreateTable(tableView, headerList);
     }
 	
 	

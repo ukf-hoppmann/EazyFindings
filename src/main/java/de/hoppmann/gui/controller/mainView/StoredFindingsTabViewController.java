@@ -19,6 +19,7 @@ import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.databases.configDB.config.User;
 import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
 import de.hoppmann.gui.controller.outputTableView.BillingTableViewController;
+import de.hoppmann.gui.controller.panel.PanelTabViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
 import de.hoppmann.handleOutput.FileOutWriter;

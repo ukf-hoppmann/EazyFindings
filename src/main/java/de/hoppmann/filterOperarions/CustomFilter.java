@@ -1,7 +1,7 @@
 /**
  * 
  */
-package de.hoppmann.filter;
+package de.hoppmann.filterOperarions;
 
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;

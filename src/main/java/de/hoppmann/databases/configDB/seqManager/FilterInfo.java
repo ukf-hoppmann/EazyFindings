@@ -1,7 +1,6 @@
 package de.hoppmann.databases.configDB.seqManager;
 
-import java.sql.Date;
-
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
@@ -17,18 +16,38 @@ public class FilterInfo {
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Long filterId;
 	
+	private String panelName;
 	private String referral;
-	private Date referralDate;
-	private Date validationDate;
-	private Date reportDate;
+	private String referralDate;
+	private String validationDate;
+	private String reportDate;
 	private String editorName;
 	private String filterNotes;
 	private Integer billed;
 	
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "runInfo_id")
+
+	
+	@ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+	@JoinColumn(name = "runInfoId")
 	private RunInfo runInfo;
 
+
+
+	public Long getFilterId() {
+		return filterId;
+	}
+
+	public void setFilterId(Long filterId) {
+		this.filterId = filterId;
+	}
+
+	public String getPanelName() {
+		return panelName;
+	}
+
+	public void setPanelName(String panelName) {
+		this.panelName = panelName;
+	}
 
 	public String getReferral() {
 		return referral;
@@ -38,27 +57,27 @@ public class FilterInfo {
 		this.referral = referral;
 	}
 
-	public Date getReferralDate() {
+	public String getReferralDate() {
 		return referralDate;
 	}
 
-	public void setReferralDate(Date referralDate) {
+	public void setReferralDate(String referralDate) {
 		this.referralDate = referralDate;
 	}
 
-	public Date getValidationDate() {
+	public String getValidationDate() {
 		return validationDate;
 	}
 
-	public void setValidationDate(Date validationDate) {
+	public void setValidationDate(String validationDate) {
 		this.validationDate = validationDate;
 	}
 
-	public Date getReportDate() {
+	public String getReportDate() {
 		return reportDate;
 	}
 
-	public void setReportDate(Date reportDate) {
+	public void setReportDate(String reportDate) {
 		this.reportDate = reportDate;
 	}
 
@@ -78,22 +97,6 @@ public class FilterInfo {
 		this.filterNotes = filterNotes;
 	}
 
-	public Integer getBilled() {
-		return billed;
-	}
-
-	public void setBilled(Integer billed) {
-		this.billed = billed;
-	}
-
-	public Long getFilterId() {
-		return filterId;
-	}
-
-	public void setFilterId(Long filterId) {
-		this.filterId = filterId;
-	}
-
 	public RunInfo getRunInfo() {
 		return runInfo;
 	}
@@ -102,11 +105,39 @@ public class FilterInfo {
 		this.runInfo = runInfo;
 	}
 
+	public boolean getBilled() {
+		if (billed != null && billed == 1) {
+			return true;
+		} else {
+			return false;
+		}
+	}
 
+	public void setBilled(Boolean billed) {
+		if (billed == true) {
+			this.billed = 1;
+		} else {
+			this.billed = 0;
+		}
+	}
+
+	public boolean wasValidated() {
+		if (validationDate != null && validationDate != "" ) {
+			return true;
+		} else {
+			return false; 
+		}
+	}
 	
+	public boolean wasReported() {
+		if (reportDate != null && reportDate.equals("")) {
+			return true;
+		} else {
+			return false;
+		}
+	}
 	
-	
-	
+
 	
 	
 	

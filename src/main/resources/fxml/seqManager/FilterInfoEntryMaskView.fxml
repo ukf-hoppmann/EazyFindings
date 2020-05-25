@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane id="AnchorPane" prefHeight="282.0" prefWidth="619.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController">
+   <children>
+      <Label layoutX="14.0" layoutY="1.0" prefHeight="25.0" text="Editor" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
+      <TextField fx:id="editorField" layoutX="114.0" layoutY="1.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="120.0" AnchorPane.topAnchor="10.0" />
+      <Label layoutX="14.0" layoutY="27.0" prefHeight="25.0" text="Panel" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="50.0" />
+      <ComboBox fx:id="panelCBox" layoutX="100.0" layoutY="50.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="120.0" AnchorPane.topAnchor="50.0" />
+      <Label layoutX="10.0" layoutY="123.0" prefHeight="25.0" text="Validation Date" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="90.0" />
+      <DatePicker fx:id="validateDatePicker" layoutX="100.0" layoutY="90.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="120.0" AnchorPane.topAnchor="90.0" />
+      <Label layoutX="10.0" layoutY="145.0" prefHeight="25.0" text="Report Date" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="130.0" />
+      <DatePicker fx:id="reportDatePicker" layoutX="120.0" layoutY="145.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="120.0" AnchorPane.topAnchor="130.0" />
+      <Label layoutX="10.0" layoutY="197.0" prefHeight="25.0" text="Referral" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="170.0" />
+      <ComboBox fx:id="referralCBox" layoutX="100.0" layoutY="170.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="120.0" AnchorPane.topAnchor="170.0" />
+      <Label layoutY="223.0" prefHeight="25.0" text="Referral Date" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="210.0" />
+      <DatePicker fx:id="referralDatePicker" layoutX="110.0" layoutY="223.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="120.0" AnchorPane.topAnchor="210.0" />
+      <CheckBox fx:id="billedBox" layoutX="338.0" layoutY="10.0" mnemonicParsing="false" prefHeight="25.0" text="Is Billed" AnchorPane.leftAnchor="360.0" AnchorPane.topAnchor="10.0" />
+      <Label layoutX="285.0" layoutY="10.0" prefHeight="25.0" text="Notes" AnchorPane.leftAnchor="305.0" AnchorPane.topAnchor="10.0" />
+      <TextArea fx:id="filterNotesArea" layoutX="300.0" layoutY="42.0" prefHeight="194.0" prefWidth="299.0" AnchorPane.leftAnchor="305.0" AnchorPane.topAnchor="42.0" />
+      <Button layoutX="7.0" layoutY="339.0" mnemonicParsing="false" onAction="#saveButtonAction" prefHeight="25.0" prefWidth="110.0" text="Save" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="250.0" />
+      <Button layoutX="119.0" layoutY="339.0" mnemonicParsing="false" onAction="#cancelButtonAction" prefHeight="25.0" prefWidth="110.0" text="Cancel" AnchorPane.leftAnchor="130.0" AnchorPane.topAnchor="250.0" />
+   </children>
+</AnchorPane>

@@ -1,6 +1,5 @@
 package de.hoppmann.databases.configDB.seqManager;
 
-import java.sql.Date;
 import java.util.List;
 
 import javax.persistence.CascadeType;
@@ -10,6 +9,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Index;
+import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
@@ -23,16 +23,17 @@ public class RunInfo	 {
 	private Long runTableIndex;
 	
 	private String sequencer;
-	private Integer runNumber;
+	private String runNumber;
 	private String barcode1;
-	private String barcode1Field;
+	private String barcode1Index;
 	private String barcode2;
-	private String barcode2Field;
+	private String barcode2Index;
 	private String runChemistry;
-	private Date runDate;
+	private String runDate;
 	private String runNotes;
 	
-	@ManyToOne (fetch = FetchType.LAZY)
+	@ManyToOne (fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+	@JoinColumn(name = "patientInfoId")
 	private PatientInfo patientInfo;
 	
 	
@@ -69,16 +70,6 @@ public class RunInfo	 {
 	}
 
 
-	public String getBarcode1Field() {
-		return barcode1Field;
-	}
-
-
-	public void setBarcode1Field(String barcode1Field) {
-		this.barcode1Field = barcode1Field;
-	}
-
-
 	public String getBarcode2() {
 		return barcode2;
 	}
@@ -89,13 +80,23 @@ public class RunInfo	 {
 	}
 
 
-	public String getBarcode2Field() {
-		return barcode2Field;
+	public String getBarcode1Index() {
+		return barcode1Index;
 	}
 
 
-	public void setBarcode2Field(String barcode2Field) {
-		this.barcode2Field = barcode2Field;
+	public void setBarcode1Index(String barcode1Index) {
+		this.barcode1Index = barcode1Index;
+	}
+
+
+	public String getBarcode2Index() {
+		return barcode2Index;
+	}
+
+
+	public void setBarcode2Index(String barcode2Index) {
+		this.barcode2Index = barcode2Index;
 	}
 
 
@@ -109,12 +110,12 @@ public class RunInfo	 {
 	}
 
 
-	public Date getRunDate() {
+	public String getRunDate() {
 		return runDate;
 	}
 
 
-	public void setRunDate(Date runDate) {
+	public void setRunDate(String runDate) {
 		this.runDate = runDate;
 	}
 
@@ -128,12 +129,11 @@ public class RunInfo	 {
 		this.runNotes = runNotes;
 	}
 
-	public Integer getRunNumber() {
+	public String getRunNumber() {
 		return runNumber;
 	}
 
-
-	public void setRunNumber(Integer runNumber) {
+	public void setRunNumber(String runNumber) {
 		this.runNumber = runNumber;
 	}
 

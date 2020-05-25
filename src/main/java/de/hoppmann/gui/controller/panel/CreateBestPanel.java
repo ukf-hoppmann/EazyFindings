@@ -1,6 +1,5 @@
-package de.hoppmann.gui.controller.mainView.panel;
+package de.hoppmann.gui.controller.panel;
 
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -18,7 +17,9 @@ public class CreateBestPanel {
 	
 	private Panel panel;
 	private Integer optimizationThreshold;
+	private Integer initialMaxMultiplyer;
 	private Integer initialLength = 0;
+	private Integer requiredMultiplyer = 0;
 	private Set<String> requiredSet = new HashSet<String>();
 	private Map<String, Integer> fullMap = new HashMap<String, Integer>();
 	private Map<Integer, String> sizeMap = new HashMap<Integer, String>();
@@ -29,6 +30,7 @@ public class CreateBestPanel {
 	public Set<String> create(Panel panel, List<String> findingsGenes, Integer maxPanelSize, Integer maxMultiplyer, String optimizationRule) {
 		this.panel = panel;
 		this.optimizationThreshold = maxPanelSize;
+		this.initialMaxMultiplyer = maxMultiplyer;
 		
 		if (panel.getRequiredGenesAsSet() == null) {
 			return null;
@@ -55,24 +57,38 @@ public class CreateBestPanel {
 	private List<Integer> sumSizes (int initialIndex, int maxSize, List<Integer> geneSizes) {
 		List<Integer> usedSizes = new LinkedList<Integer>();
 		int tmpSize = 0;
-
-		for (int index = initialIndex ; index < geneSizes.size(); index++) {
+		for (int index = initialIndex; index < geneSizes.size(); index++) {
 			if (geneSizes.get(index) > 0 && (tmpSize + geneSizes.get(index)) < maxSize) {
 					usedSizes.add(geneSizes.get(index));
 					tmpSize += geneSizes.get(index);
 			}
 		}
 		return usedSizes;
-		
-		
 	}
+
+	
+	
+	private List<Integer> sumMulitplyer (int initialIndex, int maxMultiplyer, List<Integer> geneSizes) {
+		
+		List<Integer> usedSizes = new LinkedList<Integer>();
+		int tmpMulitplyer = 0;
+		for (int index = initialIndex; index < geneSizes.size(); index++) {
+			if (geneSizes.get(index) > 0 && (tmpMulitplyer + (geneSizes.get(index) / 250)) < maxMultiplyer) {
+				usedSizes.add(geneSizes.get(index));
+				tmpMulitplyer += geneSizes.get(index) / 250;
+			}
+		}
+		
+		return usedSizes;
+	}
+	
 	
 	
 	
 	
 	private Set<String> maximizeMultiplyer(){
 		
-		int maxMultiplyer = optimizationThreshold;
+		int maxMultiplyer = initialMaxMultiplyer - requiredMultiplyer;
 		
 		List<Integer> geneSizes = new LinkedList<Integer>(sizeMap.keySet());
 		Collections.sort(geneSizes, Collections.reverseOrder());
@@ -85,7 +101,7 @@ public class CreateBestPanel {
 		
 		
 		for (int i = 0; i < geneSizes.size(); i++) {
-			List<Integer> usedSizes = sumSizes(i, maxMultiplyer, geneSizes);
+			List<Integer> usedSizes = sumMulitplyer(i, maxMultiplyer, geneSizes);
 			List<Integer> multiplyer = new LinkedList<Integer>();
 			for (int size : usedSizes) {
 				multiplyer.add(size / 250);
@@ -176,6 +192,7 @@ public class CreateBestPanel {
 		for (String requiredGene : requiredSet) {
 			if (fullMap.containsKey(requiredGene)) {
 				initialLength += fullMap.get(requiredGene);
+				requiredMultiplyer += fullMap.get(requiredGene) / 250;
 				fullMap.remove(requiredGene);
 			}
 		}

@@ -1,25 +1,34 @@
 package de.hoppmann.databases.configDB.seqManager;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.persistence.CascadeType;
-import javax.persistence.Embeddable;
-import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
 import javax.persistence.OneToMany;
+
+import com.sun.istack.NotNull;
+
 
 @Entity
 public class PatientInfo {
 
-	@EmbeddedId	
-	private PatientID patientID;
+	@Id
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	private Long patienId;
+	@NotNull
+	private String fid;
+	@NotNull
+	private String iid;
 	private String firstName;
 	private String lastName;
 	private Integer sequencing;
 	private Integer filter;
 	private Integer checks;
+	private Integer validated;
 	private Integer reported;
 	private Integer solved;
 	private Integer urgent;
@@ -30,23 +39,32 @@ public class PatientInfo {
 	private List<RunInfo> runInfos = new ArrayList<RunInfo>();
 	
 	
-	public PatientID getPatientID() {
-		if (patientID == null) {
-			patientID = new PatientID();
+	
+	
+	private Boolean intToBool (Integer i) {
+		if (i != null && i == 1) {
+			return true;
+		} else {
+			return false;
 		}
-		return patientID;
 	}
 
-	public void setPatientID(PatientID patientID) {
-		this.patientID = patientID;
+	
+	private Integer boolToInt (Boolean b) {
+		
+		if (b != null && b) {
+			return 1;
+		} else {
+			return 0;
+		}
 	}
-
+	
 	public String getFirstName() {
 		return firstName;
 	}
 
 	public void setFirstName(String firstName) {
-		this.firstName = firstName;
+		this.firstName = firstName.toUpperCase();
 	}
 
 	public String getLastName() {
@@ -54,55 +72,60 @@ public class PatientInfo {
 	}
 
 	public void setLastName(String lastName) {
-		this.lastName = lastName;
+		this.lastName = lastName.toUpperCase();
 	}
 
-	public Integer getSequencing() {
-		return sequencing;
+	public Boolean getSequencing() {
+		return intToBool(sequencing);
 	}
 
-	public void setSequencing(Integer sequencing) {
-		this.sequencing = sequencing;
+	public void setSequencing(Boolean sequencing) {
+		this.sequencing = boolToInt(sequencing);
 	}
 
-	public Integer getFilter() {
-		return filter;
+	public Boolean getFilter() {
+		return intToBool(filter);
 	}
 
-	public void setFilter(Integer filter) {
-		this.filter = filter;
+	public void setFilter(Boolean filter) {
+		this.filter = boolToInt(filter);
 	}
 
-	public Integer getChecks() {
-		return checks;
+	public Boolean getChecks() {
+		return intToBool(checks);
 	}
 
-	public void setChecks(Integer checks) {
-		this.checks = checks;
+	public void setChecks(Boolean checks) {
+		this.checks = boolToInt(checks);
 	}
 
-	public Integer getReported() {
-		return reported;
+	public Boolean getReported() {
+		return intToBool(reported);
 	}
 
-	public void setReported(Integer reported) {
-		this.reported = reported;
+	public void setReported(Boolean reported) {
+		this.reported = boolToInt(reported);
 	}
 
-	public Integer getSolved() {
-		return solved;
+	public Boolean getSolved() {
+		return intToBool(solved);
 	}
 
-	public void setSolved(Integer solved) {
-		this.solved = solved;
+	public void setSolved(Boolean solved) {
+		this.solved = boolToInt(solved);
+	}
+	public Boolean getValidated() {
+		return intToBool(validated);
+	}
+	public void setValidated(Boolean validated) {
+		this.validated = boolToInt(validated);
+	}
+	public Boolean getUrgent() {
+		return intToBool(urgent);
 	}
 
-	public Integer getUrgent() {
-		return urgent;
-	}
-
-	public void setUrgent(Integer urgent) {
-		this.urgent = urgent;
+	public void setUrgent(Boolean urgent) {
+		this.urgent = boolToInt(urgent);
 	}
 
 	public String getNotes() {
@@ -121,59 +144,41 @@ public class PatientInfo {
 		this.runInfos = runInfos;
 	}
 
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	@Embeddable
-	public class PatientID implements Serializable{
-		private String familyId;
-		private String patientId;
-		public String getFamilyId() {
-			return familyId;
-		}
-		public void setFamilyId(String familyId) {
-			this.familyId = familyId;
-		}
-		public String getPatientId() {
-			return patientId;
-		}
-		public void setPatientId(String patientId) {
-			this.patientId = patientId;
-		}
-		
+
+	public Long getPatienId() {
+		return patienId;
 	}
 
 
+	public void setPatienId(Long patienId) {
+		this.patienId = patienId;
+	}
 
 
+	public String getFid() {
+		return fid;
+	}
 
 
+	public void setFid(String fid) {
+		this.fid = fid;
+	}
 
 
+	public String getIid() {
+		return iid;
+	}
 
 
+	public void setIid(String iid) {
+		this.iid = iid;
+	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	
+	
+	
+	
+	
 
 	
 }

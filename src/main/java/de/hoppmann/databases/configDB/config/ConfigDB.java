@@ -5,7 +5,12 @@
  */
 package de.hoppmann.databases.configDB.config;
 
+import java.util.LinkedList;
 import java.util.List;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -13,6 +18,9 @@ import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.query.Query;
 import org.hibernate.service.ServiceRegistry;
+import org.w3c.dom.ls.LSInput;
+
+import com.sun.xml.bind.v2.runtime.NameList;
 
 /**
  *
@@ -111,14 +119,12 @@ public class ConfigDB {
 	
 	
 	
-	public void removeUser(long id) {
+	public void removeUser(User user) {
 		
 		Session session = sf.openSession();
 		session.beginTransaction();
-		
-		Query q = session.createQuery("delete User where id = :id");
-		q.setParameter("id", id);
-		q.executeUpdate();
+		session.remove(user);
+		session.getTransaction().commit();
 		session.close();
 		
 	}
@@ -128,7 +134,7 @@ public class ConfigDB {
 	
 	
 	
-	public void saveData() {
+	public void persist() {
 
 		Session session = sf.openSession();
 		session.beginTransaction();
@@ -156,12 +162,14 @@ public class ConfigDB {
         Session session = sf.openSession();
         session.beginTransaction();
 
-        Query q = session.createQuery("from User where userName = :name");
-        q.setParameter("name", userName);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<User> query = builder.createQuery(User.class);
         
+        Root<User> root = query.from(User.class);
+        query.select(root).where(builder.equal(root.get("userName"), userName));
         
-        user = (User) q.uniqueResult();
-
+        user = session.createQuery(query).getSingleResult();
+        
         session.getTransaction().commit();
         session.close();
         
@@ -171,21 +179,32 @@ public class ConfigDB {
 	
 	
 	
+	private List<User> getUserList() {
+		
+		Session session = sf.openSession();
+		session.beginTransaction();
+		
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<User> query = builder.createQuery(User.class);
+		query.from(User.class);
+
+		List<User> userList = session.createQuery(query).list();
+		session.getTransaction().commit();
+		session.close();
+
+		return userList;
+		
+	}
+	
 	
 	
 	
 	public List<String> getNameList () {
 		
-		Session session = sf.openSession();
-		
-		session.beginTransaction();
-		
-		Query q = session.createQuery("select userName from User");
-		
-		List<String> nameList = (List<String>) q.getResultList();
-		
-		session.getTransaction().commit();
-		session.close();
+		List<String> nameList = new LinkedList<String>();
+		for (User curUser : getUserList()) {
+			nameList.add(curUser.getUserName());
+		}
 		
 		return nameList;
 		

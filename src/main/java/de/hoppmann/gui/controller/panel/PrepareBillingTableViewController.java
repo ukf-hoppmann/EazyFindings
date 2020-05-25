@@ -1,8 +1,7 @@
-package de.hoppmann.gui.controller.mainView.panel;
+package de.hoppmann.gui.controller.panel;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -116,7 +115,7 @@ public class PrepareBillingTableViewController implements Initializable {
 		if (bestGenSet != null) {
 			try {
 
-				FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/mainView/panel/BillingTableView.fxml"));
+				FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/panel/BillingTableView.fxml"));
 
 				Parent root = loader.load();
 

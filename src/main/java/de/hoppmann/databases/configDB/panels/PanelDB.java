@@ -63,12 +63,6 @@ public class PanelDB {
 	public void deleteDisease (Disease disease) {
 		
 		
-		List<Panel> panleList = getPanelList(disease);
-		
-		for (Panel panel : panleList) {
-			deletePanel(panel);
-		}
-		
 		Session session = sf.openSession();
 		session.beginTransaction();
 		session.delete(disease);
@@ -82,7 +76,7 @@ public class PanelDB {
 	
 	
 	public void deletePanel (Panel panel) {
-		
+		panel.setDisease(null);
 		Session session = sf.openSession();
 		session.beginTransaction();
 		session.delete(panel);
@@ -153,9 +147,17 @@ public class PanelDB {
 	}
 	
 	
+	public Set<String> getAllPanelsAsSet() {
+		Set<String> allPanels = new HashSet<String>();
+		for (Disease curDisease : getDiseaseList()) {
+			for (Panel curPanel : getPanelList(curDisease)) {
+				allPanels.add(curPanel.getPanelName());
+			}
+		}
+		return allPanels;
+	}
 
-
-	public Map<String, Long> getAllPanelsAsSet() {
+	public Map<String, Long> getAllPanelsAsMap() {
 		Map <String, Long> allPanels = new HashMap<String, Long>();
 		
 		for (Disease curDisease : getDiseaseList()) {
@@ -171,10 +173,10 @@ public class PanelDB {
 	public void persist (Disease disease, Panel panel) {
 
 		storeLastModified(panel);
+		panel.setDisease(disease);
 		
 		Session session = sf.openSession();
 		session.beginTransaction();
-		session.saveOrUpdate(disease);
 		session.saveOrUpdate(panel);
 		session.getTransaction().commit();
 		session.close();
