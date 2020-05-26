@@ -1,4 +1,4 @@
-package de.hoppmann.gui.controller.mainView.panel;
+package de.hoppmann.gui.controller.panel;
 
 import java.net.URL;
 import java.util.Arrays;
@@ -12,7 +12,6 @@ import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.databases.configDB.panels.Disease;
 import de.hoppmann.databases.configDB.panels.Panel;
-import de.hoppmann.gui.controller.mainView.PanelTabViewController;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;

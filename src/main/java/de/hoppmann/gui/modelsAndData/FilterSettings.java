@@ -3,7 +3,6 @@
  */
 package de.hoppmann.gui.modelsAndData;
 
-import java.lang.reflect.Field;
 import java.util.List;
 
 import javafx.collections.FXCollections;

@@ -1,9 +1,10 @@
-package de.hoppmann.databases.configDB.reportSnipletsDB;
+package de.hoppmann.databases.configDB.reportSniplets;
 
 import java.io.Serializable;
 
 import javax.persistence.Embeddable;
 
+@SuppressWarnings("serial")
 @Embeddable
 public class SnipletId implements Serializable {
 

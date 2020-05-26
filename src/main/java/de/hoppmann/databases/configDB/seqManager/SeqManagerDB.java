@@ -1,0 +1,152 @@
+package de.hoppmann.databases.configDB.seqManager;
+
+import java.util.List;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
+import org.hibernate.cfg.Configuration;
+import org.hibernate.service.ServiceRegistry;
+
+public class SeqManagerDB {
+	
+	private Configuration configuration;
+	private ServiceRegistry registry;
+	private SessionFactory sf;
+	
+	
+	public SeqManagerDB () {
+		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
+				.addAnnotatedClass(PatientInfo.class)
+				.addAnnotatedClass(RunInfo.class)
+				.addAnnotatedClass(FilterInfo.class);
+		
+		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
+		
+		sf = configuration.buildSessionFactory(registry);
+	}
+
+
+	
+	
+	public List<FilterInfo> getFilterInfoList (RunInfo runInfo) {
+		Session s = sf.openSession();
+		s.beginTransaction();
+		CriteriaBuilder builder = s.getCriteriaBuilder();
+		CriteriaQuery<FilterInfo> query = builder.createQuery(FilterInfo.class);
+		Root<FilterInfo> root = query.from(FilterInfo.class);
+		query.select(root).where(builder.equal(root.get("runInfo"), runInfo));
+		List<FilterInfo> filterInfoList = s.createQuery(query).list();
+		s.close();
+		return filterInfoList;
+		
+	}
+	
+	
+	
+	public List<RunInfo> getRunInfoList (PatientInfo patInfo) {
+		Session s = sf.openSession();
+		s.beginTransaction();
+		CriteriaBuilder builder = s.getCriteriaBuilder();
+		CriteriaQuery<RunInfo> query = builder.createQuery(RunInfo.class);
+		Root<RunInfo> root = query.from(RunInfo.class);
+		query.select(root).where(builder.equal(root.get("patientInfo"), patInfo));
+		List<RunInfo> runInfoList = s.createQuery(query).list();
+		s.close();
+		return runInfoList;
+	}
+	
+	
+	
+	
+	
+	public List<PatientInfo> getPatientInfoList () {
+		
+		Session s = sf.openSession();
+		s.beginTransaction();
+		
+		CriteriaBuilder builder = s.getCriteriaBuilder();
+		CriteriaQuery<PatientInfo> query = builder.createQuery(PatientInfo.class);
+		query.from(PatientInfo.class);
+		
+		List<PatientInfo> patList = s.createQuery(query).getResultList();
+		s.close();
+		
+		return patList;
+	}
+	
+	
+	
+	
+	public void remove (PatientInfo patInfo) {
+		Session s = sf.openSession();
+		s.beginTransaction();
+		s.remove(patInfo);
+		s.getTransaction().commit();
+		s.close();
+	}
+	
+	
+	public void remove (RunInfo runInfo) {
+		runInfo.setPatientInfo(null);
+		Session s = sf.openSession();
+		s.beginTransaction();
+		s.remove(runInfo);
+		s.getTransaction().commit();;
+		s.close();
+	}
+	
+	
+	
+	public void remove (FilterInfo filterInfo) {
+		filterInfo.setRunInfo(null);
+		Session s = sf.openSession();
+		s.beginTransaction();
+		s.remove(filterInfo);
+		s.getTransaction().commit();
+		s.close();
+			
+	}
+	
+
+	public void persist (PatientInfo patInfo) {
+
+		Session s = sf.openSession();
+		s.beginTransaction();
+		s.saveOrUpdate(patInfo);
+		s.getTransaction().commit();
+		s.close();	
+	}
+
+	
+	public void persist (PatientInfo patInfo, RunInfo runInfo) {
+
+		runInfo.setPatientInfo(patInfo);
+		Session s = sf.openSession();
+		s.beginTransaction();
+		s.saveOrUpdate(runInfo);
+		s.getTransaction().commit();;
+		s.close();
+
+	}
+	
+	
+
+	public void persist ( RunInfo runInfo, FilterInfo filterInfo) {
+		filterInfo.setRunInfo(runInfo);
+		Session s = sf.openSession();
+		s.beginTransaction();
+		s.saveOrUpdate(filterInfo);
+		s.getTransaction().commit();
+		s.close();
+	}
+
+	
+	
+	
+	
+}

@@ -9,7 +9,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import de.hoppmann.dataReadIn.CreateTable;
-import de.hoppmann.filter.Filter;
+import de.hoppmann.filterOperarions.Filter;
 import de.hoppmann.gui.controller.mainView.DataTableTabViewController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

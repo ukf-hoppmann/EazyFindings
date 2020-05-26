@@ -50,7 +50,7 @@ public class GeneInfoDB {
 		Session session = sf.openSession();
         session.beginTransaction();
 
-        Query q = session.createQuery("from CCDS where geneName = :geneName");
+        Query<CCDS> q = session.createQuery("from CCDS where geneName = :geneName");
         q.setParameter("geneName", geneName);
         
         List<CCDS> ccdsResultLists = q.getResultList(); 

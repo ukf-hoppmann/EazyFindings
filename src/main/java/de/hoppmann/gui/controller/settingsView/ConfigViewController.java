@@ -72,7 +72,7 @@ public class ConfigViewController implements Initializable {
 	@FXML
 	private void removeUserButtonAction(ActionEvent event) {
 
-		ConfigDB.getInstance().removeUser(user.getId());
+		ConfigDB.getInstance().removeUser(user);
 		user = null;
 		updateNameList();
 

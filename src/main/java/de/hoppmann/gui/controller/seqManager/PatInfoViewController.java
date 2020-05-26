@@ -1,0 +1,281 @@
+package de.hoppmann.gui.controller.seqManager;
+
+import java.net.URL;
+import java.util.Optional;
+import java.util.ResourceBundle;
+
+import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.configDB.seqManager.PatientInfo;
+import de.hoppmann.databases.configDB.seqManager.SeqManagerDB;
+import javafx.beans.property.ReadOnlyBooleanWrapper;
+import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.EventHandler;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.CheckBoxTableCell;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
+
+public class PatInfoViewController implements Initializable, IChosenView{
+
+	
+	@FXML private TableView<PatientInfo> patTable = new TableView<>();
+    @FXML private TableColumn<PatientInfo, String> familyIdCol;
+    @FXML private TableColumn<PatientInfo, String> patIdCol;
+    @FXML private TableColumn<PatientInfo, String> lastNameCol;
+    @FXML private TableColumn<PatientInfo, String> firstNameCol;
+    @FXML private TableColumn<PatientInfo, String> notesCol;
+    @FXML private TableColumn<PatientInfo, Boolean> sequencingCol;
+    @FXML private TableColumn<PatientInfo, Boolean> filterCol;
+    @FXML private TableColumn<PatientInfo, Boolean> checksCol;
+    @FXML private TableColumn<PatientInfo, Boolean> reportedCol;
+    @FXML private TableColumn<PatientInfo, Boolean> validationCol;
+    @FXML private TableColumn<PatientInfo, Boolean> solvedCol;
+    
+    private SeqManagerMainViewController seqManagerMainViewController;
+    private PatInfoEntryMaskViewController patInfoEntryMaskViewController;
+    private RunInfoViewController runInfoViewController;
+    private FilterInfoViewController filterInfoViewController;
+    
+    private SeqManagerDB seqManagerDB = DbConnectionHolder.getSeqManagerDB();
+	private ObservableList<PatientInfo> patInfoList = FXCollections.observableArrayList();
+	private PatientInfo patInfo;
+	
+    
+    
+    private void openEntryMask (Boolean newPat) {
+    	try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/seqManager/PatInfoEntryMask.fxml"));
+			Parent root = loader.load();
+			
+			Stage stage = new Stage();
+			stage.setScene(new Scene(root));
+
+			patInfoEntryMaskViewController = loader.getController();
+			if (newPat) {
+				stage.setTitle("Create new patient!");
+				patInfoEntryMaskViewController.init(new PatientInfo());
+			} else {
+				stage.setTitle("Edit patient!");
+				patInfoEntryMaskViewController.init(patInfo);
+			}
+
+			stage.showAndWait();
+
+			if (patInfoEntryMaskViewController.getPatInfo() != null) {
+				patInfo = patInfoEntryMaskViewController.getPatInfo();
+			}
+			refreshTable();
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+    }
+    
+    
+    
+    public void editEntry() {
+    	if (patInfo != null) {
+    		openEntryMask(false);
+    	}
+    }
+	
+    
+    
+	public void newEntry() {
+		openEntryMask(true);
+	}
+    
+    
+    
+    @Override
+    public void removeEntry() {
+        if (patInfo == null) {
+        	return;
+        }
+        
+    	Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Remove Entry?");
+        alert.setHeaderText(null);
+        alert.setContentText("Remove patient " + patInfo.getFid() + "_" + patInfo.getIid() + " from patient table?");
+        Optional<ButtonType> result = alert.showAndWait();
+
+        if (result.get() == ButtonType.OK) {
+        	seqManagerDB.remove(patInfo);
+        	refreshTable();
+        }
+    }
+    
+    
+    
+    
+    protected void refreshTable () {
+    	
+    	patInfoList.clear();
+    	patInfoList.addAll(seqManagerDB.getPatientInfoList());
+    	
+    	boolean sequencing = seqManagerMainViewController.seqBox.isSelected();
+    	boolean filter = seqManagerMainViewController.filterBox.isSelected();
+    	boolean check = seqManagerMainViewController.checksBox.isSelected();
+    	boolean reports = seqManagerMainViewController.reportsBox.isSelected();
+        boolean validation = seqManagerMainViewController.validationBox.isSelected();
+    	boolean solved = seqManagerMainViewController.solvedBox.isSelected();
+        boolean urgent = seqManagerMainViewController.urgentBox.isSelected();
+
+        
+        patTable.getItems().clear();
+        
+        for (PatientInfo curPat :patInfoList) {
+        	if (sequencing && curPat.getSequencing()) {
+        		patTable.getItems().add(curPat);
+        	} else if (filter && curPat.getFilter()) {
+        		patTable.getItems().add(curPat);
+        	} else if (check && curPat.getChecks()) {
+        		patTable.getItems().add(curPat);
+        	} else if (reports && curPat.getReported()) {
+        		patTable.getItems().add(curPat);
+        	} else if (validation && curPat.getValidated()) {
+        		patTable.getItems().add(curPat);
+			} else if (solved && curPat.getSolved()) {
+				patTable.getItems().add(curPat);
+			} else if (urgent && curPat.getUrgent()) {
+				patTable.getItems().add(curPat);
+			} else if (!sequencing && !filter && !check && !reports && !validation && !solved && !urgent) {
+				patTable.getItems().add(curPat);
+			}
+        }
+        
+        if (patInfo != null) {
+        	patTable.getSelectionModel().select(patInfo);
+        } else {
+        	patTable.getSelectionModel().selectFirst();
+        }
+        
+    }
+    
+    
+    public void inject (SeqManagerMainViewController seqManagerMainViewController) {
+    	this.seqManagerMainViewController = seqManagerMainViewController;
+    	runInfoViewController = seqManagerMainViewController.getRunInfoViewController();
+    	filterInfoViewController = seqManagerMainViewController.getFilterInfoViewController();
+    }
+    
+    
+    
+	@SuppressWarnings("incomplete-switch")
+	@Override
+	public void initialize(URL location, ResourceBundle resources) {
+		patTable.setEditable(false);
+		
+		patTable.focusedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				if (newValue) {
+					seqManagerMainViewController.chosenView = PatInfoViewController.this;
+				}
+			}
+		});
+		
+		
+		
+		patTable.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<PatientInfo>() {
+			@Override
+			public void changed(ObservableValue<? extends PatientInfo> observable, PatientInfo oldValue,
+					PatientInfo newValue) {
+				runInfoViewController.clearTable();
+				filterInfoViewController.clearTable();
+				if (newValue != null) {
+					patInfo = newValue;
+					runInfoViewController.init(newValue);
+				}
+			}
+		});
+
+		
+		patTable.setRowFactory(tv -> new TableRow<PatientInfo>() {
+			@Override
+			public void updateItem(PatientInfo patData, boolean empty) {
+				super.updateItem(patData, empty);
+				if (patData != null && patData.getUrgent()) {
+					setStyle("-fx-background-color: crimson;");
+				} else if (patData != null && patData.getSolved()) {
+					setStyle("-fx-background-color: lightgreen");
+				} else {
+					setStyle("");
+				}
+			}
+		});
+		
+		
+		patTable.setOnMouseClicked(new EventHandler<MouseEvent>() {
+			@Override
+			public void handle(MouseEvent event) {
+				if (event.getButton().equals(MouseButton.PRIMARY)) {
+					if (event.getClickCount() == 2) {
+						editEntry();
+					}
+				}
+			}
+		});
+		
+
+		patTable.setOnKeyPressed(event -> {
+			switch (event.getCode()) {
+			case DELETE:
+				this.removeEntry();
+				break;
+			case ENTER:
+				this.editEntry();
+				break;
+			}
+		});
+		
+		
+		
+		
+		
+		familyIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getFid()));
+		patIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getIid()));
+		firstNameCol.setCellValueFactory(new PropertyValueFactory<PatientInfo, String>("firstName"));
+		lastNameCol.setCellValueFactory(new PropertyValueFactory<PatientInfo, String>("lastName"));
+		notesCol.setCellValueFactory(new PropertyValueFactory<PatientInfo, String>("notes"));
+
+		
+		sequencingCol.setCellFactory(col -> new CheckBoxTableCell<PatientInfo, Boolean>());
+    	sequencingCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().getSequencing()));
+    	
+    	filterCol.setCellFactory(col -> new CheckBoxTableCell<PatientInfo, Boolean>());
+    	filterCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().getFilter()));
+    	
+    	checksCol.setCellFactory(col -> new CheckBoxTableCell<PatientInfo, Boolean>());
+    	checksCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().getChecks()));
+    	
+    	reportedCol.setCellFactory(col -> new CheckBoxTableCell<PatientInfo, Boolean>());
+    	reportedCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().getReported()));
+    	
+    	solvedCol.setCellFactory(col -> new CheckBoxTableCell<PatientInfo, Boolean>());
+    	solvedCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().getSolved()));
+
+    	validationCol.setCellFactory(col -> new CheckBoxTableCell<PatientInfo, Boolean>());
+    	validationCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().getValidated()));
+		
+    	
+	}
+	
+	
+	
+}

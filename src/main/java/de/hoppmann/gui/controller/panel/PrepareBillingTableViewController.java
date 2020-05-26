@@ -1,7 +1,8 @@
-package de.hoppmann.gui.controller.mainView.panel;
+package de.hoppmann.gui.controller.panel;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -26,6 +27,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
@@ -37,17 +40,23 @@ import javafx.util.Callback;
 public class PrepareBillingTableViewController implements Initializable {
 	
 
-	@FXML private TextField geneSizeField;
+	@FXML private TextField maxPanelSizeField;
+	@FXML private TextField maxMultiplyerField;
 	@FXML private TextField searchGeneField;
 	@FXML private Label curPanelLabel;
+	@FXML private ChoiceBox<String> optimizationRuleChooser;
 	@FXML private ListView<String> panelListView;
 	@FXML private ListView<String> requiredGenesListView;
 	@FXML private RadioButton requiredGeneListRadioB;
 	@FXML private ListView<String> findingsGenesListView;
 	@FXML private RadioButton findingsGeneListRadioB;
+	@FXML private CheckBox bothRestrictions;
 	
 	private PanelDB panelDB = DbConnectionHolder.getPanelDB();
 	private Panel panel;
+	private List<String> optimizationRulePossiblities = Arrays.asList("Panel Size", "Multiplyer");
+	private Integer maxPanelSize = 25000;
+	private Integer maxMultiplyer = 100;
 	
 	
 	
@@ -91,76 +100,64 @@ public class PrepareBillingTableViewController implements Initializable {
 	
 	@FXML
 	private void closeButtonAction (ActionEvent event) {
-		Stage stage = (Stage) geneSizeField.getScene().getWindow();
+		Stage stage = (Stage) maxPanelSizeField.getScene().getWindow();
 		stage.close();
 	}
 	
 	
 	@FXML
 	private void createBillingTableButtonAction (ActionEvent event) {
-		
+
 		if (requiredGenesListView.getItems().isEmpty()) {
 			panel.setRequiredGenesAsSet(null);
 		}
 		panelDB.persistPanel(panel);
 		Set<String> bestGenSet = fillPanel();
-		
-		
-		try {
-			
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/mainView/panel/BillingTableView.fxml"));
-			
-			Parent root = loader.load();
-			
-			Stage stage = new Stage();
-			stage.setTitle("Billing Table");
-			stage.setScene(new Scene(root));
-			
-			BillingTableViewController billingTableViewController = loader.getController();
-			billingTableViewController.init(bestGenSet);
-			stage.show();
-		
-//		FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/billingView/BillingTableView.fxml"));
-//		
-//		Parent root;	
-//		root = fxmlLoader.load();
-//		
-//		Stage stage = new Stage();
-//		stage.setTitle("Billing Table");
-//		stage.setScene(new Scene(root));
-//		
-//		BillingTableViewController billingTableViewController = fxmlLoader.getController();
-//		billingTableViewController.init(bestGenSet);
-//		
-//		stage.show();
-		
-	} catch (IOException e) {
-	}
 
-		
+		if (bestGenSet != null) {
+			try {
+
+				FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/panel/BillingTableView.fxml"));
+
+				Parent root = loader.load();
+
+				Stage stage = new Stage();
+				stage.setTitle("Billing Table");
+				stage.setScene(new Scene(root));
+
+				BillingTableViewController billingTableViewController = loader.getController();
+				billingTableViewController.init(bestGenSet);
+				stage.show();
+
+			} catch (IOException e) {
+			}
+		}
+
 	}
 	
 	
 	private Set<String> fillPanel () {
 
+		Alert alert = new Alert(AlertType.ERROR);
+		alert.setTitle("ERROR");
+		alert.setHeaderText(null);
 		if (!checkIfChosenEntriesInPanel()) {
-			Alert alert = new Alert(AlertType.ERROR);
-			alert.setTitle("ERROR");
-			alert.setHeaderText(null);
 			alert.setContentText("Not all required genes were found in panel. Remove false entry to continue.");
 			alert.showAndWait();
 			return null;
 		}
 		
-		Integer maxLength = 0;
 		try {
-			maxLength = Integer.valueOf(geneSizeField.getText());
-		} catch (Exception e) {
+			maxPanelSize = Integer.valueOf(maxPanelSizeField.getText());
+			maxMultiplyer = Integer.valueOf(maxMultiplyerField.getText());
+		} catch (NumberFormatException e) {
+			alert.setContentText("The chosen threshold is not valid.");
+			alert.showAndWait();
 			return null;
 		}
 		
 		CreateBestPanel bestPanel = new CreateBestPanel();
-		Set<String> bestGeneSet = bestPanel.create(panel, findingsGenesListView.getItems(), maxLength);
+		Set<String> bestGeneSet = bestPanel.create(panel, findingsGenesListView.getItems(), maxPanelSize, maxMultiplyer ,optimizationRuleChooser.getValue(), bothRestrictions.isSelected());
 		
 		return bestGeneSet;
 		
@@ -268,7 +265,8 @@ public class PrepareBillingTableViewController implements Initializable {
 		this.panel = panel;
 		fillPanelGenes("");
 		fillRequiredGenes(null);
-		geneSizeField.setText("25000");
+		maxPanelSizeField.setText(maxPanelSize.toString());
+		maxMultiplyerField.setText(maxMultiplyer.toString());
 		checkIfChosenEntriesInPanel();
 		curPanelLabel.setText(panel.getPanelName());
 		
@@ -279,6 +277,25 @@ public class PrepareBillingTableViewController implements Initializable {
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
+		
+		
+		optimizationRuleChooser.getItems().addAll(optimizationRulePossiblities);
+		optimizationRuleChooser.getSelectionModel().select("Multiplyer");
+		optimizationRuleChooser.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+			@Override
+			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+				if (newValue.equals("Multiplyer")) {
+					bothRestrictions.setVisible(true);
+				} else {
+					bothRestrictions.setVisible(false);
+				}				
+			}
+		});
+		
+		
+		bothRestrictions.setSelected(true);
+		
+		
 
 		searchGeneField.textProperty().addListener(new ChangeListener<String>() {
 			@Override
@@ -325,6 +342,8 @@ public class PrepareBillingTableViewController implements Initializable {
 			}
 		});
 	}
+	
+	
 	
 
 }

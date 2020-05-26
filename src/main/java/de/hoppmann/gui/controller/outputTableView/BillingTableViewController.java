@@ -28,10 +28,13 @@ import javafx.stage.Stage;
  */
 
 public class BillingTableViewController implements Initializable {
+	@SuppressWarnings("rawtypes")
 	@FXML private TableView tableView = new TableView<>();
 	@FXML private Button closeButton;
 	@FXML private TextField panelSizeTextField;
+	@FXML private TextField sumMultiplyerTextField;
 	@FXML private Label panelSizeLable;
+	@FXML private Label sumMultiplyerLabel;
 	
     
 	
@@ -47,21 +50,27 @@ public class BillingTableViewController implements Initializable {
 	
 	
 	
-    public void init (Set<String> geneSet) {
+    @SuppressWarnings("unchecked")
+	public void init (Set<String> geneSet) {
     	
     	panelSizeTextField.setEditable(false);
-    	CreateBillingTables.createBillingTable(tableView, geneSet, panelSizeTextField);
+    	sumMultiplyerTextField.setEditable(false);
+    	CreateBillingTables.createBillingTable(tableView, geneSet, panelSizeTextField, sumMultiplyerTextField);
     	
     }
     
     
     
-    public void init (List<String> headerList) {
+	@SuppressWarnings("unchecked")
+	public void init (List<String> headerList) {
     	
     	panelSizeTextField.setVisible(false);
     	panelSizeLable.setVisible(false);
+    	sumMultiplyerLabel.setVisible(false);
+    	sumMultiplyerTextField.setVisible(false);
     	
-    	CreateTable createTable = new CreateTable(tableView, headerList);
+    	
+		new CreateTable(tableView, headerList);
     }
 	
 	
