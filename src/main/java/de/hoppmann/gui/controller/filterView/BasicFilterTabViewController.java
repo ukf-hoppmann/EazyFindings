@@ -52,7 +52,7 @@ public class BasicFilterTabViewController implements Initializable {
 	
 	@FXML private ComboBox<String> indexCBox = new ComboBox<String>();
 	@FXML private ComboBox<String> paternalCBox = new ComboBox<String>();
-	@FXML private ComboBox<String> maternalCBox;
+	@FXML private ComboBox<String> maternalCBox = new ComboBox<String>();
 	
 	@FXML private ComboBox<String> diseaseCBox;
 	@FXML private ComboBox<String> panelCBox;
@@ -65,7 +65,6 @@ public class BasicFilterTabViewController implements Initializable {
 	 
 	
 	private FilterSettings settings = FilterSettings.getInstance();
-	
 	
 	
 	
@@ -267,7 +266,6 @@ public class BasicFilterTabViewController implements Initializable {
 
 	}
 
-	
 	
 	
 	

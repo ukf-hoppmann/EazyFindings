@@ -1,6 +1,8 @@
 package de.hoppmann.gui.controller.seqManager;
 
 import java.net.URL;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
@@ -123,6 +125,30 @@ public class PatInfoViewController implements Initializable, IChosenView{
     
     
     
+    protected void fillTablesBySearchText (String searchString) {
+    
+    	if (searchString == null || searchString.equals("")) {
+    		refreshTable();
+    		return;
+    	}
+    	
+    	refreshTable();
+    	List<PatientInfo> patInfoList = new LinkedList<PatientInfo>(patTable.getItems());
+    	patTable.getItems().clear();
+    	
+    	for (PatientInfo curPatInfo : patInfoList) {
+    		if (curPatInfo.getFid().toLowerCase().contains(searchString.toLowerCase()) 
+    				|| curPatInfo.getIid().toLowerCase().contains(searchString.toLowerCase()) 
+    				|| curPatInfo.getLastName().toLowerCase().contains(searchString.toLowerCase())
+    				|| curPatInfo.getFirstName().toLowerCase().contains(searchString.toLowerCase())
+    				|| curPatInfo.getNotes().toLowerCase().contains(searchString.toLowerCase())) {
+    			patTable.getItems().add(curPatInfo);
+    		}
+    	}
+    }
+    
+    
+    
     protected void refreshTable () {
     	
     	patInfoList.clear();
@@ -157,7 +183,10 @@ public class PatInfoViewController implements Initializable, IChosenView{
 			} else if (!sequencing && !filter && !check && !reports && !validation && !solved && !urgent) {
 				patTable.getItems().add(curPat);
 			}
+        	
+        	
         }
+        
         
         if (patInfo != null) {
         	patTable.getSelectionModel().select(patInfo);

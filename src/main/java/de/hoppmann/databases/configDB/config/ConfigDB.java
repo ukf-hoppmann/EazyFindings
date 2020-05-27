@@ -18,9 +18,6 @@ import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.query.Query;
 import org.hibernate.service.ServiceRegistry;
-import org.w3c.dom.ls.LSInput;
-
-import com.sun.xml.bind.v2.runtime.NameList;
 
 /**
  *

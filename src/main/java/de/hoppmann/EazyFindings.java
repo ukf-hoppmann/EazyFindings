@@ -53,14 +53,9 @@ public class EazyFindings extends Application {
 		DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss");
 		Date date = new Date();
 		String errorOut = logDir + File.separator + dateFormat.format(date) + "_ERROR";
-//		String standardOut = logDir + File.separator + dateFormat.format(date) + "_STD-OUT";
 
 		PrintStream errorStream = new PrintStream(errorOut);
 		System.setErr(errorStream);
-
-//		PrintStream standardStream = new PrintStream(standardOut);
-//		System.setOut(standardStream);
-
 
 		return logDir;
 	}
@@ -76,7 +71,7 @@ public class EazyFindings extends Application {
     public void start(Stage stage) throws Exception {
 	
     	
-    	redirectToLog();
+//    	redirectToLog();
     	
     	
     	String databaseDir = "databases";

@@ -30,7 +30,7 @@ public class SnipletsDB {
 	public SnipletsDB() {
 		
 		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
-				.addAnnotatedClass(GeneSniplet.class);
+				.addAnnotatedClass(GeneSniplets.class);
 		
 		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
 		
@@ -42,7 +42,7 @@ public class SnipletsDB {
 	
 	
 	
-	private void storeLastModified (GeneSniplet gs) {
+	private void storeLastModified (GeneSniplets gs) {
 		
 		DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 		LocalDate localDate = LocalDate.now();
@@ -52,7 +52,7 @@ public class SnipletsDB {
 
 
 	
-	public void removeSniplet (GeneSniplet gs) {
+	public void removeSniplet (GeneSniplets gs) {
 		Session session = null;
 		try {
 			session = sf.openSession();
@@ -76,7 +76,7 @@ public class SnipletsDB {
 	public Set<String> getGeneNameSet () {
 		
 		Set<String> geneNameList = new HashSet<String>();
-		List<GeneSniplet> geneSnipletList = new LinkedList<GeneSniplet>();
+		List<GeneSniplets> geneSnipletList = new LinkedList<GeneSniplets>();
 		Session session = null;
 
 		try {
@@ -84,9 +84,9 @@ public class SnipletsDB {
 			session.beginTransaction();
 			
 			CriteriaBuilder builder = session.getCriteriaBuilder();
-			CriteriaQuery<GeneSniplet> query = builder.createQuery(GeneSniplet.class);
+			CriteriaQuery<GeneSniplets> query = builder.createQuery(GeneSniplets.class);
 			
-			query.from(GeneSniplet.class);
+			query.from(GeneSniplets.class);
 			
 			geneSnipletList = session.createQuery(query).list();
 			
@@ -96,7 +96,7 @@ public class SnipletsDB {
 			}
 		}
 		
-		for (GeneSniplet gs : geneSnipletList) {
+		for (GeneSniplets gs : geneSnipletList) {
 			geneNameList.add(gs.getId().getGeneName());
 		}
 		
@@ -111,7 +111,7 @@ public class SnipletsDB {
 	public Set<String> getPhenotypeSetByGene (String geneName) {
 		
 		Set<String> phenoSet = new HashSet<String>();
-		List<GeneSniplet> geneSnipletList = new LinkedList<>();
+		List<GeneSniplets> geneSnipletList = new LinkedList<>();
 		Session session = null;
 		
 		try {
@@ -119,9 +119,9 @@ public class SnipletsDB {
 			session.beginTransaction();
 			
 			CriteriaBuilder builder = session.getCriteriaBuilder();
-			CriteriaQuery<GeneSniplet> query = builder.createQuery(GeneSniplet.class);
+			CriteriaQuery<GeneSniplets> query = builder.createQuery(GeneSniplets.class);
 			
-			Root<GeneSniplet> root = query.from(GeneSniplet.class);
+			Root<GeneSniplets> root = query.from(GeneSniplets.class);
 			query.select(root).where(builder.equal(root.get("id").get("geneName"), geneName));
 			
 			geneSnipletList = session.createQuery(query).getResultList();
@@ -132,7 +132,7 @@ public class SnipletsDB {
 			}
 		}
 		
-		for (GeneSniplet gs : geneSnipletList) {
+		for (GeneSniplets gs : geneSnipletList) {
 			phenoSet.add(gs.getId().getPhenotypeName());
 		}
 		
@@ -150,10 +150,10 @@ public class SnipletsDB {
 	
 	
 	
-	public GeneSniplet getSniplet (SnipletId id) {
+	public GeneSniplets getSniplet (SnipletId id) {
 		
 		Session session = null;
-		GeneSniplet geneSnipletsList;
+		GeneSniplets geneSnipletsList;
 		
 		try {
 			
@@ -161,8 +161,8 @@ public class SnipletsDB {
 			session.beginTransaction();
 			
 			CriteriaBuilder builder = session.getCriteriaBuilder();
-			CriteriaQuery<GeneSniplet> query = builder.createQuery(GeneSniplet.class);
-			Root<GeneSniplet> root = query.from(GeneSniplet.class);
+			CriteriaQuery<GeneSniplets> query = builder.createQuery(GeneSniplets.class);
+			Root<GeneSniplets> root = query.from(GeneSniplets.class);
 			query.select(root).where(builder.equal(root.get("id"), id));
 			
 			geneSnipletsList = session.createQuery(query).getSingleResult();
@@ -180,7 +180,7 @@ public class SnipletsDB {
 	
 	
 	
-	public void persist (GeneSniplet geneSniplets) {
+	public void persist (GeneSniplets geneSniplets) {
 		Session session = null;
 		storeLastModified(geneSniplets);
 		try {

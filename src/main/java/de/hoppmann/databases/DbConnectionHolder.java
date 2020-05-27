@@ -1,5 +1,6 @@
 package de.hoppmann.databases;
 
+import de.hoppmann.databases.configDB.config.ConfigDB;
 import de.hoppmann.databases.configDB.panels.PanelDB;
 import de.hoppmann.databases.configDB.reportSniplets.SnipletsDB;
 import de.hoppmann.databases.configDB.seqManager.SeqManagerDB;
@@ -12,6 +13,7 @@ public class DbConnectionHolder {
 	private static SnipletsDB snipletsDB;
 	private static GeneInfoDB geneInfoDB;
 	private static SeqManagerDB seqManagerDB;
+	private static ConfigDB configDB;
 	
 	
 	private DbConnectionHolder () {}
@@ -25,6 +27,14 @@ public class DbConnectionHolder {
 		return DbConnectionHolder.instance;
 	}
 
+	
+	public static ConfigDB getConfigDB () {
+		if (configDB == null) {
+			configDB = ConfigDB.getInstance();
+		}
+		return configDB;
+	}
+	
 
 	public static PanelDB getPanelDB() {
 

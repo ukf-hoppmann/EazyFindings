@@ -204,7 +204,7 @@ public class DataTableTabViewController implements Initializable {
         	
             stage.showAndWait();
             
-            refreshTable();
+            inputTableView.refresh();
             
         } catch (IOException ex) {
             Logger.getLogger(DataTableTabViewController.class.getName()).log(Level.SEVERE, null, ex);

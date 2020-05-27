@@ -2,10 +2,12 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController">
+<AnchorPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController">
    <children>
       <CheckBox fx:id="seqBox" layoutX="10.0" layoutY="5.0" mnemonicParsing="false" prefHeight="25.0" text="NGS" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="5.0" />
       <CheckBox fx:id="filterBox" layoutX="70.0" layoutY="5.0" mnemonicParsing="false" prefHeight="25.0" text="Filter" AnchorPane.leftAnchor="70.0" AnchorPane.topAnchor="5.0" />
@@ -42,5 +44,7 @@
       <Button layoutX="178.0" layoutY="405.0" mnemonicParsing="false" onAction="#newButtonAction" prefHeight="25.0" prefWidth="110.0" text="New" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="130.0" />
       <Button layoutX="310.0" layoutY="405.0" mnemonicParsing="false" onAction="#editButtonAction" prefHeight="25.0" prefWidth="110.0" text="Edit" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="250.0" />
       <Button layoutX="390.0" layoutY="405.0" mnemonicParsing="false" onAction="#removeButtonAction" prefHeight="25.0" prefWidth="110.0" text="Remove" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="370.0" />
+      <Label layoutX="506.0" layoutY="9.0" prefHeight="25.0" text="Search: " AnchorPane.leftAnchor="500.0" AnchorPane.topAnchor="5.0" />
+      <TextField fx:id="searchField" layoutX="542.0" layoutY="5.0" prefHeight="25.0" prefWidth="130.0" AnchorPane.leftAnchor="540.0" AnchorPane.topAnchor="5.0" />
    </children>
 </AnchorPane>

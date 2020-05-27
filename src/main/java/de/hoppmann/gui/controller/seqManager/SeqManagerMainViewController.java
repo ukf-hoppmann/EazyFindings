@@ -9,6 +9,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.TextField;
 
 public class SeqManagerMainViewController implements Initializable {
 
@@ -25,6 +26,8 @@ public class SeqManagerMainViewController implements Initializable {
     @FXML protected CheckBox validationBox = new CheckBox();
     @FXML protected CheckBox solvedBox = new CheckBox();
     @FXML protected CheckBox urgentBox = new CheckBox();
+    
+    @FXML private TextField searchField;
 	
     protected String selectedTable;
     protected IChosenView chosenView ;
@@ -87,6 +90,15 @@ public class SeqManagerMainViewController implements Initializable {
 		prepareCheckBox(validationBox);
 		prepareCheckBox(solvedBox);
 		prepareCheckBox(urgentBox);
+		
+		searchField.textProperty().addListener(new ChangeListener<String>() {
+			@Override
+			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+				if (newValue != null) {
+					patInfoViewController.fillTablesBySearchText(newValue);
+				}
+			}
+		});
 		
 		
 	}

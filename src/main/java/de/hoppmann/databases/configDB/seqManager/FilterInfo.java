@@ -13,7 +13,7 @@ import javax.persistence.ManyToOne;
 public class FilterInfo {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long filterId;
 	
 	private String panelName;

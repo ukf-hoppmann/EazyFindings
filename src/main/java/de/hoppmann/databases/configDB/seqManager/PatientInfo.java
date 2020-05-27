@@ -17,7 +17,7 @@ import com.sun.istack.NotNull;
 public class PatientInfo {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long patienId;
 	@NotNull
 	private String fid;

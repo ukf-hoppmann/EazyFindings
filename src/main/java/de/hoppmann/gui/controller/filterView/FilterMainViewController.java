@@ -9,14 +9,18 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import de.hoppmann.dataReadIn.CreateTable;
+import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.configDB.config.User;
 import de.hoppmann.filterOperarions.Filter;
 import de.hoppmann.gui.controller.mainView.DataTableTabViewController;
+import de.hoppmann.gui.modelsAndData.FilterSettings;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
+import javafx.scene.control.TableColumn;
 import javafx.stage.Stage;
 
 /**
@@ -32,7 +36,7 @@ public class FilterMainViewController implements Initializable {
     @FXML private TabPane filterTabPane; 
     @FXML private Tab basicFilterTab;
     @FXML private Tab customFilterTab;
-    private DataTableTabViewController dataTableTabViewController;
+    protected DataTableTabViewController dataTableTabViewController;
     
     
     
@@ -58,6 +62,39 @@ public class FilterMainViewController implements Initializable {
     	int numberOfVariants = createTable.fillInputTable();
     	dataTableTabViewController.getVarNumberLabel().setText(numberOfVariants + " Variants");
     	
+    	
+    	User user = DbConnectionHolder.getConfigDB().getUser();
+    	String prefix = user.getZygocityPrefix();
+    	String indexId = null;
+    	String patId = null;
+    	String matId = null;
+    	
+    	FilterSettings fs = FilterSettings.getInstance();
+    	if (fs.getIndexIdCol() != null) {
+    		indexId = fs.getIndexIdCol().replace(prefix, "");
+    	}
+    	if (fs.getPaternalIdCol() != null) {
+    		patId = fs.getPaternalIdCol().replace(prefix, "");
+    	}
+    	if (fs.getMaternalIdCol() != null) {
+    		matId = fs.getMaternalIdCol().replace(prefix, "");
+    	}
+
+    	for (TableColumn curCol : dataTableTabViewController.getInputTableView().getColumns()) {
+    		
+    		if (curCol.getText().contains("gt_types") || curCol.getText().contains("gt_depth")) {
+    			curCol.setVisible(false);
+    		}
+    		if (indexId != null &&  curCol.getText().contains(indexId)) {
+    			curCol.setVisible(true);
+    		}
+    		if (patId != null && curCol.getText().contains(patId)) {
+    			curCol.setVisible(true);
+    		}
+    		if (matId != null && curCol.getText().contains(matId)) {
+    			curCol.setVisible(true);
+    		}
+    	}
     }
     
     
