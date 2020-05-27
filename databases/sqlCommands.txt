@@ -1,0 +1,30 @@
+
+sqlite3  config.db
+
+
+
+sqlite3
+attach "config.db" as c;
+attach "Patient.db" as p;
+
+.databases
+
+INSERT INTO PatientInfo
+(patienId, fid, iid, firstName, lastName, notes, sequencing, filter, checks, reported, solved, validated, urgent)
+SELECT
+pat_table_index, famID, patID, first_name, last_name, notes, sequencing, filter, checks, reported, solved, validation, urgent
+FROM p.patient_info;
+
+
+INSERT INTO
+RunInfo (runTableIndex, barcode1, runChemistry, runDate, runNotes, runNumber, sequencer, patientInfoId)
+SELECT
+run_table_index, barcode, run_chemistry, run_date, run_notes, run_number, sequencer, pat_table_index
+FROM p.run_info;
+
+
+INSERT INTO FilterInfo
+(filterId, billed, editorName, filterNotes, panelName, referral, referralDate, reportDate, validationDate, runInfoId)
+SELECT
+filter_table_index, billed, editor_name, filter_note, panel_name, referral, referral_date, report_date, validation_date, run_table_index
+FROM p.filter_info;

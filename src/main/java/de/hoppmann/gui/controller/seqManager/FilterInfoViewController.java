@@ -20,6 +20,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.cell.CheckBoxTableCell;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
@@ -212,14 +213,21 @@ public class FilterInfoViewController implements Initializable, IChosenView {
 		editorNameCol.setCellValueFactory(new PropertyValueFactory<FilterInfo, String>("editorName"));
 		filterNotesCol.setCellValueFactory(new PropertyValueFactory<FilterInfo, String>("filterNotes"));
 		panelNameCol.setCellValueFactory(new PropertyValueFactory<FilterInfo, String>("panelName"));
-		wasValidatedCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().wasValidated()));
 		validationDateCol.setCellValueFactory(new PropertyValueFactory<FilterInfo, String>("validationDate"));
-		wasReportedCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().wasReported()));
 		reportDateCol.setCellValueFactory(new PropertyValueFactory<FilterInfo, String>("reportDate"));
 		referralCol.setCellValueFactory(new PropertyValueFactory<FilterInfo, String>("referral"));
 		referralDateCol.setCellValueFactory(new PropertyValueFactory<FilterInfo, String>("referralDate"));
-		wasBilledCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().getBilled()));
 		filterNotesCol.setCellValueFactory(new PropertyValueFactory<FilterInfo, String>("filterNotes"));
+
+		wasValidatedCol.setCellFactory(col -> new CheckBoxTableCell<FilterInfo, Boolean>());
+		wasValidatedCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().wasValidated()));
+		
+		wasBilledCol.setCellFactory(col -> new CheckBoxTableCell<FilterInfo, Boolean>());
+		wasBilledCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().getBilled()));
+		
+		wasReportedCol.setCellFactory(col -> new CheckBoxTableCell<FilterInfo, Boolean>());
+		wasReportedCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().wasReported()));
+
 
 	}
 	
