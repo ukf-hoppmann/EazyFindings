@@ -64,7 +64,7 @@ public class PatientInfo {
 	}
 
 	public void setFirstName(String firstName) {
-		this.firstName = firstName.toUpperCase();
+		this.firstName = firstName;
 	}
 
 	public String getLastName() {
