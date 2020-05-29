@@ -19,8 +19,8 @@ import java.util.Map;
 import java.util.ResourceBundle;
 import java.util.Set;
 
-import de.hoppmann.databases.configDB.config.ConfigDB;
-import de.hoppmann.databases.configDB.config.User;
+import de.hoppmann.databases.dataDB.config.ConfigDB;
+import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.databases.geneInfoDB.DbNSFP;
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
 import de.hoppmann.databases.geneInfoDB.OMIM;

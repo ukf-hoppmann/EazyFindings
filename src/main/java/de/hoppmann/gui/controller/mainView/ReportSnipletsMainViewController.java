@@ -11,9 +11,9 @@ import java.util.Set;
 import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.configDB.reportSniplets.GeneSniplets;
-import de.hoppmann.databases.configDB.reportSniplets.SnipletId;
-import de.hoppmann.databases.configDB.reportSniplets.SnipletsDB;
+import de.hoppmann.databases.dataDB.reportSniplets.GeneSniplets;
+import de.hoppmann.databases.dataDB.reportSniplets.SnipletId;
+import de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;

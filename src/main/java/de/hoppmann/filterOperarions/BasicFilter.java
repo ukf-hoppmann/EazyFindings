@@ -12,10 +12,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import de.hoppmann.databases.configDB.config.ConfigDB;
-import de.hoppmann.databases.configDB.config.User;
-import de.hoppmann.databases.configDB.panels.Panel;
-import de.hoppmann.databases.configDB.panels.PanelDB;
+import de.hoppmann.databases.dataDB.config.ConfigDB;
+import de.hoppmann.databases.dataDB.config.User;
+import de.hoppmann.databases.dataDB.panels.Panel;
+import de.hoppmann.databases.dataDB.panels.PanelDB;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;

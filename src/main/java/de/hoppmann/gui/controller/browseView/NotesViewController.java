@@ -51,7 +51,7 @@ public class NotesViewController implements Initializable {
     	notesTextArea.focusedProperty().addListener((obs,lostFocus,gainedFocus) -> {
 
     		if (lostFocus) {
-    			selectedRow.setNotes(notesTextArea.getText().replaceAll("\n", ";"));
+    			selectedRow.setNotes(notesTextArea.getText().replaceAll("\n", ";").replace("\t", " "));
     		}
     		
     	});

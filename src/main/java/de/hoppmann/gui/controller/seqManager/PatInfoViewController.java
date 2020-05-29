@@ -7,8 +7,8 @@ import java.util.Optional;
 import java.util.ResourceBundle;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.configDB.seqManager.PatientInfo;
-import de.hoppmann.databases.configDB.seqManager.SeqManagerDB;
+import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
+import de.hoppmann.databases.dataDB.seqManager.SeqManagerDB;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.value.ChangeListener;

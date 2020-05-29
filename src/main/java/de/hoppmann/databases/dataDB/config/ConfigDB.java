@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package de.hoppmann.databases.configDB.config;
+package de.hoppmann.databases.dataDB.config;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -76,6 +76,7 @@ public class ConfigDB {
 	
 	
 	
+	@SuppressWarnings("rawtypes")
 	public void persistFileInPath() {
 		
 		Session session = sf.openSession();
@@ -94,6 +95,7 @@ public class ConfigDB {
 	
 
 
+	@SuppressWarnings("rawtypes")
 	public void persistFileOutPath () {
 		
 		

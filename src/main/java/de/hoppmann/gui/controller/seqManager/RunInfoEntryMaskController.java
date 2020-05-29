@@ -9,8 +9,8 @@ import java.util.ResourceBundle;
 import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.configDB.seqManager.PatientInfo;
-import de.hoppmann.databases.configDB.seqManager.RunInfo;
+import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
+import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;

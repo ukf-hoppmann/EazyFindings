@@ -1,4 +1,4 @@
-package de.hoppmann.databases.configDB.seqManager;
+package de.hoppmann.databases.dataDB.seqManager;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;

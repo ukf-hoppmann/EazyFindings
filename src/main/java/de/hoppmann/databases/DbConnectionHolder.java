@@ -1,9 +1,9 @@
 package de.hoppmann.databases;
 
-import de.hoppmann.databases.configDB.config.ConfigDB;
-import de.hoppmann.databases.configDB.panels.PanelDB;
-import de.hoppmann.databases.configDB.reportSniplets.SnipletsDB;
-import de.hoppmann.databases.configDB.seqManager.SeqManagerDB;
+import de.hoppmann.databases.dataDB.config.ConfigDB;
+import de.hoppmann.databases.dataDB.panels.PanelDB;
+import de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB;
+import de.hoppmann.databases.dataDB.seqManager.SeqManagerDB;
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
 
 public class DbConnectionHolder {

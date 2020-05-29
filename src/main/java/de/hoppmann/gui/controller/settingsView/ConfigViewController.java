@@ -9,11 +9,13 @@ import java.net.URL;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+
+import de.hoppmann.databases.dataDB.config.ConfigDB;
+import de.hoppmann.databases.dataDB.config.User;
+
 import java.util.ResourceBundle;
 import java.util.TreeMap;
 
-import de.hoppmann.databases.configDB.config.ConfigDB;
-import de.hoppmann.databases.configDB.config.User;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;

@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Set;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.configDB.panels.Panel;
+import de.hoppmann.databases.dataDB.panels.Panel;
 import de.hoppmann.databases.geneInfoDB.CCDS;
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
 

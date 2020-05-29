@@ -10,7 +10,7 @@ import java.util.ResourceBundle;
 
 import de.hoppmann.dataReadIn.CreateTable;
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.configDB.config.User;
+import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.filterOperarions.Filter;
 import de.hoppmann.gui.controller.mainView.DataTableTabViewController;
 import de.hoppmann.gui.modelsAndData.FilterSettings;

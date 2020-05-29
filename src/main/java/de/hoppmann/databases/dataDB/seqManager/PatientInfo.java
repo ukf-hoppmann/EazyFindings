@@ -1,4 +1,4 @@
-package de.hoppmann.databases.configDB.seqManager;
+package de.hoppmann.databases.dataDB.seqManager;
 
 import java.util.ArrayList;
 import java.util.List;

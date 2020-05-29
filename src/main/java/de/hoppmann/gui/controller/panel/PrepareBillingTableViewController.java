@@ -13,8 +13,8 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.configDB.panels.Panel;
-import de.hoppmann.databases.configDB.panels.PanelDB;
+import de.hoppmann.databases.dataDB.panels.Panel;
+import de.hoppmann.databases.dataDB.panels.PanelDB;
 import de.hoppmann.gui.controller.outputTableView.BillingTableViewController;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;

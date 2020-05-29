@@ -1,4 +1,4 @@
-package de.hoppmann.databases.configDB.config;
+package de.hoppmann.databases.dataDB.config;
 
 import java.util.Arrays;
 import java.util.List;

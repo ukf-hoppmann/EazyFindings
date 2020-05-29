@@ -1,4 +1,4 @@
-package de.hoppmann.databases.configDB.reportSniplets;
+package de.hoppmann.databases.dataDB.reportSniplets;
 
 import java.io.Serializable;
 

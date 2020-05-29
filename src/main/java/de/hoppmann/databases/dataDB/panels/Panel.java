@@ -1,7 +1,7 @@
 /**
  * 
  */
-package de.hoppmann.databases.configDB.panels;
+package de.hoppmann.databases.dataDB.panels;
 
 import java.util.Arrays;
 import java.util.HashSet;

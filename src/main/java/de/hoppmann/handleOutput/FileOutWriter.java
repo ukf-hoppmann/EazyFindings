@@ -7,8 +7,8 @@ import java.util.LinkedList;
 import java.util.List;
 
 import de.hoppmann.dataReadIn.HeaderNamings;
-import de.hoppmann.databases.configDB.config.ConfigDB;
-import de.hoppmann.databases.configDB.config.User;
+import de.hoppmann.databases.dataDB.config.ConfigDB;
+import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
 
