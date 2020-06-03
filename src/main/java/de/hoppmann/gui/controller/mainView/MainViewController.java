@@ -14,7 +14,7 @@ import java.util.logging.Logger;
 
 import de.hoppmann.dataReadIn.CheckCatagories;
 import de.hoppmann.dataReadIn.OpenFile;
-import de.hoppmann.databases.configDB.config.ConfigDB;
+import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.gui.controller.panel.PanelTabViewController;
 import de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
@@ -182,7 +182,7 @@ public class MainViewController implements Initializable {
     		userCBox.getSelectionModel().selectFirst();
     	}
     	
-    	tabPane.getSelectionModel().select(seqManagerTab);
+//    	tabPane.getSelectionModel().select(seqManagerTab);
     	
     }
     
@@ -241,7 +241,7 @@ public class MainViewController implements Initializable {
     }
 
 
-
+    
 
 
 

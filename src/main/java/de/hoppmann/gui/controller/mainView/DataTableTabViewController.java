@@ -15,8 +15,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import de.hoppmann.dataReadIn.CreateTable;
-import de.hoppmann.databases.configDB.config.ConfigDB;
-import de.hoppmann.databases.configDB.config.User;
+import de.hoppmann.databases.dataDB.config.ConfigDB;
+import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
 import de.hoppmann.gui.controller.filterView.FilterMainViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
@@ -204,7 +204,7 @@ public class DataTableTabViewController implements Initializable {
         	
             stage.showAndWait();
             
-            refreshTable();
+            inputTableView.refresh();
             
         } catch (IOException ex) {
             Logger.getLogger(DataTableTabViewController.class.getName()).log(Level.SEVERE, null, ex);

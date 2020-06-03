@@ -11,9 +11,9 @@ import java.util.Set;
 import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.configDB.reportSniplets.GeneSniplet;
-import de.hoppmann.databases.configDB.reportSniplets.SnipletId;
-import de.hoppmann.databases.configDB.reportSniplets.SnipletsDB;
+import de.hoppmann.databases.dataDB.reportSniplets.GeneSniplets;
+import de.hoppmann.databases.dataDB.reportSniplets.SnipletId;
+import de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
@@ -33,7 +33,7 @@ public class ReportSnipletsMainViewController implements Initializable{
 	@FXML private TextArea snipletTextArea;
 	
 	SnipletsDB snipletsDB = DbConnectionHolder.getSnipletsDB();
-	GeneSniplet sniplet;
+	GeneSniplets sniplet;
 
 	
 	
@@ -41,7 +41,7 @@ public class ReportSnipletsMainViewController implements Initializable{
 	private void saveButtonAction (ActionEvent event) {
 		
 		if (geneComboBox.getValue() != null && phenotypeComboBox.getValue() != null) {
-			sniplet = new GeneSniplet();
+			sniplet = new GeneSniplets();
 			sniplet.getId().setGeneName(geneComboBox.getValue().toUpperCase());
 			sniplet.getId().setPhenotypeName(phenotypeComboBox.getValue().toUpperCase());
 			sniplet.setSniplet(snipletTextArea.getText());
@@ -60,7 +60,7 @@ public class ReportSnipletsMainViewController implements Initializable{
 	
 	@FXML
 	private void removeSnipletButtonAction(ActionEvent event) {
-		sniplet = new GeneSniplet();
+		sniplet = new GeneSniplets();
 		if (geneComboBox.getValue() == null || phenotypeComboBox.getValue() == null) {
 			return;
 		}

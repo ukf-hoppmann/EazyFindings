@@ -10,8 +10,8 @@ import java.util.ResourceBundle;
 import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.configDB.seqManager.FilterInfo;
-import de.hoppmann.databases.configDB.seqManager.RunInfo;
+import de.hoppmann.databases.dataDB.seqManager.FilterInfo;
+import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;

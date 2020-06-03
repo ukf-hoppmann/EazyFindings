@@ -1,4 +1,4 @@
-package de.hoppmann.databases.configDB.config;
+package de.hoppmann.databases.dataDB.config;
 
 import java.util.Arrays;
 import java.util.List;
@@ -8,7 +8,6 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.Table;
 
 import com.sun.istack.NotNull;
 
@@ -23,13 +22,12 @@ import com.sun.istack.NotNull;
 
 
 @Entity
-@Table(name = "user")
 public class User {
 
 	
 //	private int idCol;
 	@Id
-	@GeneratedValue(strategy=GenerationType.AUTO)
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	private long id;
 	
 	@Column(name = "userName", unique = true)

@@ -4,7 +4,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.configDB.seqManager.PatientInfo;
+import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;

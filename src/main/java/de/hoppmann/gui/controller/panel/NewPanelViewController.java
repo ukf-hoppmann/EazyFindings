@@ -10,8 +10,8 @@ import java.util.Set;
 
 import org.controlsfx.control.textfield.TextFields;
 
-import de.hoppmann.databases.configDB.panels.Disease;
-import de.hoppmann.databases.configDB.panels.Panel;
+import de.hoppmann.databases.dataDB.panels.Disease;
+import de.hoppmann.databases.dataDB.panels.Panel;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;

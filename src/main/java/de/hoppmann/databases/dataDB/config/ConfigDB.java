@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package de.hoppmann.databases.configDB.config;
+package de.hoppmann.databases.dataDB.config;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -18,9 +18,6 @@ import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.query.Query;
 import org.hibernate.service.ServiceRegistry;
-import org.w3c.dom.ls.LSInput;
-
-import com.sun.xml.bind.v2.runtime.NameList;
 
 /**
  *
@@ -79,6 +76,7 @@ public class ConfigDB {
 	
 	
 	
+	@SuppressWarnings("rawtypes")
 	public void persistFileInPath() {
 		
 		Session session = sf.openSession();
@@ -97,6 +95,7 @@ public class ConfigDB {
 	
 
 
+	@SuppressWarnings("rawtypes")
 	public void persistFileOutPath () {
 		
 		

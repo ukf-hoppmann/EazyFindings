@@ -16,7 +16,7 @@ import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.List;
 
-import de.hoppmann.databases.configDB.config.ConfigDB;
+import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.scene.control.Alert;

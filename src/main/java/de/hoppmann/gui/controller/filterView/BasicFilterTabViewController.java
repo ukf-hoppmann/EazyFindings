@@ -14,9 +14,9 @@ import java.util.ResourceBundle;
 
 import org.controlsfx.control.textfield.TextFields;
 
-import de.hoppmann.databases.configDB.config.ConfigDB;
-import de.hoppmann.databases.configDB.panels.Disease;
-import de.hoppmann.databases.configDB.panels.PanelDB;
+import de.hoppmann.databases.dataDB.config.ConfigDB;
+import de.hoppmann.databases.dataDB.panels.Disease;
+import de.hoppmann.databases.dataDB.panels.PanelDB;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.beans.value.ChangeListener;
@@ -52,7 +52,7 @@ public class BasicFilterTabViewController implements Initializable {
 	
 	@FXML private ComboBox<String> indexCBox = new ComboBox<String>();
 	@FXML private ComboBox<String> paternalCBox = new ComboBox<String>();
-	@FXML private ComboBox<String> maternalCBox;
+	@FXML private ComboBox<String> maternalCBox = new ComboBox<String>();
 	
 	@FXML private ComboBox<String> diseaseCBox;
 	@FXML private ComboBox<String> panelCBox;
@@ -65,7 +65,6 @@ public class BasicFilterTabViewController implements Initializable {
 	 
 	
 	private FilterSettings settings = FilterSettings.getInstance();
-	
 	
 	
 	
@@ -267,7 +266,6 @@ public class BasicFilterTabViewController implements Initializable {
 
 	}
 
-	
 	
 	
 	

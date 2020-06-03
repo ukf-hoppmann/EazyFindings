@@ -8,7 +8,7 @@ package de.hoppmann.gui.controller.settingsView;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import de.hoppmann.databases.configDB.config.ConfigDB;
+import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.gui.controller.mainView.MainViewController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

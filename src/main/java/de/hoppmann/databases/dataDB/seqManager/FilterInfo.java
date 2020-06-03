@@ -1,4 +1,4 @@
-package de.hoppmann.databases.configDB.seqManager;
+package de.hoppmann.databases.dataDB.seqManager;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
@@ -13,7 +13,7 @@ import javax.persistence.ManyToOne;
 public class FilterInfo {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long filterId;
 	
 	private String panelName;

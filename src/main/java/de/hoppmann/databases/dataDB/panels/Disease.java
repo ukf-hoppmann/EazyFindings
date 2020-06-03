@@ -1,7 +1,7 @@
 /**
  * 
  */
-package de.hoppmann.databases.configDB.panels;
+package de.hoppmann.databases.dataDB.panels;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +27,7 @@ import com.sun.istack.NotNull;
 public class Disease {
 	
 	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long diseaseId;
 	
 	@Column(unique = true)

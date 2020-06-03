@@ -1,4 +1,4 @@
-package de.hoppmann.databases.configDB.panels;
+package de.hoppmann.databases.dataDB.panels;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;

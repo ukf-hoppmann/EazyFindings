@@ -1,7 +1,7 @@
 /**
  * 
  */
-package de.hoppmann.databases.configDB.panels;
+package de.hoppmann.databases.dataDB.panels;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -15,7 +15,6 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
-import javax.persistence.Table;
 
 import com.sun.istack.NotNull;
 
@@ -27,11 +26,10 @@ import com.sun.istack.NotNull;
 
 
 @Entity
-@Table(name = "panel")
 public class Panel {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long panelId;
 	
 	@NotNull

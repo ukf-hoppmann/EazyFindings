@@ -1,13 +1,11 @@
-package de.hoppmann.databases.configDB.reportSniplets;
+package de.hoppmann.databases.dataDB.reportSniplets;
 
 import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
-import javax.persistence.Table;
 
 
 @Entity 
-@Table(name = "findingsSniplets")
-public class GeneSniplet {
+public class GeneSniplets {
 	
 	@EmbeddedId
 	private SnipletId id;
