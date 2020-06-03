@@ -32,6 +32,8 @@ public class RunInfo	 {
 	private String runDate;
 	private String runNotes;
 	
+	
+	
 	@ManyToOne (fetch = FetchType.LAZY, cascade = CascadeType.ALL)
 	@JoinColumn(name = "patientInfoId")
 	private PatientInfo patientInfo;
