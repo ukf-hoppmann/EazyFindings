@@ -101,6 +101,8 @@
 		<table name="RunInfo" >
 			<column name="runTableIndex" type="integer" jt="4" />
 			<column name="patInfoId" type="bigint" jt="-5" />
+			<column name="variantId" type="integer" jt="4" />
+			<column name="patientAnnotationId" type="bigint" jt="-5" />
 			<column name="barcode1" type="varchar" length="255" jt="12" />
 			<column name="barcode1Index" type="varchar" length="255" jt="12" />
 			<column name="barcode2" type="varchar" length="255" jt="12" />
@@ -118,6 +120,12 @@
 			</index>
 			<fk name="patientInfoId" to_schema="Default" to_table="PatientInfo" >
 				<fk_column name="patInfoId" pk="patienId" />
+			</fk>
+			<fk name="patientAnnotationId" to_schema="Default" to_table="PatientAnnotations" >
+				<fk_column name="patientAnnotationId" pk="patientAnntoationId" />
+			</fk>
+			<fk name="variantId" to_schema="Default" to_table="Variants" >
+				<fk_column name="variantId" pk="variantsId" />
 			</fk>
 		</table>
 		<table name="User" >
@@ -159,12 +167,12 @@
 		</table>
 		<table name="Variants" >
 			<column name="variantsId" type="bigint" jt="-5" mandatory="y" />
+			<column name="runInfoId" type="bigint" jt="-5" />
 			<column name="chr" type="integer" jt="4" />
 			<column name="start" type="integer" jt="4" />
 			<column name="end" type="integer" jt="4" />
 			<column name="ref" type="integer" jt="4" />
 			<column name="alt" type="integer" jt="4" />
-			<column name="runInfoId" type="bigint" jt="-5" />
 			<index name="Pk_Variants_Id" unique="PRIMARY_KEY" >
 				<column name="variantsId" />
 			</index>
@@ -175,12 +183,12 @@
 	</schema>
 	<connector name="configDB" database="Sqlite" driver_class="org.sqlite.JDBC" driver_jar="sqlite-jdbc-3.30.1.jar" driver_desc="Standard" host="localhost" port="7210" instance="C:/Users/Anselm/Documents/GitHub/EazyFindings/databases/config.db" />
 	<layout name="Default Layout" id="Layout_201e" show_relation="columns" >
-		<entity schema="Default" name="Annotations" color="C1D8EE" x="624" y="608" />
+		<entity schema="Default" name="Annotations" color="C1D8EE" x="784" y="400" />
 		<entity schema="Default" name="Disease" color="BED3F4" x="112" y="128" />
 		<entity schema="Default" name="FilterInfo" color="BED3F4" x="880" y="64" />
 		<entity schema="Default" name="GeneSniplets" color="BED3F4" x="64" y="496" />
 		<entity schema="Default" name="Panel" color="BED3F4" x="96" y="224" />
-		<entity schema="Default" name="PatientAnnotations" color="C1D8EE" x="320" y="432" />
+		<entity schema="Default" name="PatientAnnotations" color="C1D8EE" x="400" y="432" />
 		<entity schema="Default" name="PatientInfo" color="BED3F4" x="352" y="48" />
 		<entity schema="Default" name="RunInfo" color="BED3F4" x="640" y="64" />
 		<entity schema="Default" name="User" color="BED3F4" x="48" y="704" />
