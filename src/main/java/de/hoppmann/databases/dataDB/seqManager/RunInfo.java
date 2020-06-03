@@ -14,6 +14,8 @@ import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
+import de.hoppmann.databases.dataDB.variants.Variants;
+
 @Entity
 @Table(indexes = {@Index(columnList = "runNumber", name = "runNumberIndex")})
 public class RunInfo	 {
@@ -32,17 +34,31 @@ public class RunInfo	 {
 	private String runDate;
 	private String runNotes;
 	
-	
+	/*
+	 * associations
+	 * 
+	 * many runInfos one patient info
+	 * 
+	 * one runInfo many filterInfos
+	 * 
+	 * one runInfo many variants
+	 */
 	
 	@ManyToOne (fetch = FetchType.LAZY, cascade = CascadeType.ALL)
 	@JoinColumn(name = "patientInfoId")
 	private PatientInfo patientInfo;
 	
 	
-	@OneToMany(mappedBy = "runInfo", cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "runInfoId", cascade = CascadeType.ALL)
 	private List<FilterInfo> filterInfos; 
 
-
+	@OneToMany(mappedBy = "vatiantId")
+	private List<Variants> variant;
+	
+	
+	
+	
+	
 	public Long getRunTableIndex() {
 		return runTableIndex;
 	}

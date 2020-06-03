@@ -12,6 +12,8 @@ import javax.persistence.OneToMany;
 
 import com.sun.istack.NotNull;
 
+import de.hoppmann.databases.dataDB.variants.Variants;
+
 
 @Entity
 public class PatientInfo {
@@ -34,9 +36,19 @@ public class PatientInfo {
 	private Integer urgent;
 	private String notes;
 	
+	/*
+	 * associations
+	 * 
+	 * one partient many runs
+	 * 
+	 * one patient many variants
+	 */
 	
 	@OneToMany(mappedBy = "patientInfo", cascade = CascadeType.ALL)
 	private List<RunInfo> runInfos = new ArrayList<RunInfo>();
+	
+	@OneToMany(mappedBy = "variants")
+	private List<Variants> variants = new ArrayList<Variants>();
 	
 	
 	

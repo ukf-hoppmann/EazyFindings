@@ -1,12 +1,17 @@
 package de.hoppmann.databases.dataDB.variants;
 
 import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.OneToOne;
 
 @Entity
 public class Annotations {
 
 	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long annotationId;
 	
 	
@@ -74,8 +79,13 @@ public class Annotations {
 	
 	/*
 	 * associate with variants table
+	 * 	one variant one annotation
 	 */
 	
+	
+	@OneToOne
+	@JoinColumn(name = "variantsId")
+	private Variants variant;
 	
 	
 	

@@ -12,6 +12,10 @@ import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.service.ServiceRegistry;
 
+import de.hoppmann.databases.dataDB.variants.Annotations;
+import de.hoppmann.databases.dataDB.variants.PatientAnnotations;
+import de.hoppmann.databases.dataDB.variants.Variants;
+
 public class SeqManagerDB {
 	
 	private Configuration configuration;
@@ -23,7 +27,10 @@ public class SeqManagerDB {
 		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
 				.addAnnotatedClass(PatientInfo.class)
 				.addAnnotatedClass(RunInfo.class)
-				.addAnnotatedClass(FilterInfo.class);
+				.addAnnotatedClass(FilterInfo.class)
+				.addAnnotatedClass(Variants.class)
+				.addAnnotatedClass(Annotations.class)
+				.addAnnotatedClass(PatientAnnotations.class);
 		
 		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
 		
