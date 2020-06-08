@@ -7,7 +7,7 @@
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.MainViewController">
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="715.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.MainViewController">
    <children>
       <TabPane fx:id="tabPane" layoutY="35.0" prefHeight="337.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="35.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="30.0">
         <tabs>
@@ -21,7 +21,7 @@
                </content></Tab>
             <Tab fx:id="panelTab" text="Panels">
                <content>
-                  <fx:include fx:id="panelTabView" source="/fxml/panel/PanelTabView.fxml" />
+                  <fx:include fx:id="panelTabView" source="../panel/PanelTabView.fxml" />
                </content>
             </Tab>
             <Tab fx:id="snipletTab" text="Sniplets">
@@ -31,17 +31,18 @@
             </Tab>
             <Tab fx:id="seqManagerTab" text="SeqManager">
                <content>
-                  <fx:include fx:id="seqManagerMainView" source="/fxml/seqManager/SeqManagerMainView.fxml" />
+                  <fx:include fx:id="seqManagerMainView" source="../seqManager/SeqManagerMainView.fxml" />
                </content>
             </Tab>
         </tabs>
       </TabPane>
       <Button layoutX="14.0" layoutY="360.0" mnemonicParsing="false" onAction="#openButtonAction" prefHeight="25.0" prefWidth="110.0" text="Open" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" />
-      <Button fx:id="closeButton" layoutX="24.0" layoutY="370.0" mnemonicParsing="false" onAction="#closeButtonAction" prefHeight="25.0" prefWidth="110.0" text="Close" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="130.0" />
-      <Button layoutX="34.0" layoutY="380.0" mnemonicParsing="false" onAction="#settingsButtonAction" prefHeight="25.0" prefWidth="110.0" text="Settings" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="250.0" />
-      <Label layoutX="373.0" layoutY="369.0" prefHeight="25.0" text="User" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="370.0" />
-      <ComboBox fx:id="userCBox" layoutX="407.0" layoutY="365.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="400.0" />
+      <Button fx:id="closeButton" layoutX="24.0" layoutY="370.0" mnemonicParsing="false" onAction="#closeButtonAction" prefHeight="25.0" prefWidth="110.0" text="Close" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="250.0" />
+      <Button layoutX="34.0" layoutY="380.0" mnemonicParsing="false" onAction="#settingsButtonAction" prefHeight="25.0" prefWidth="110.0" text="Settings" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="370.0" />
+      <Label layoutX="373.0" layoutY="369.0" prefHeight="25.0" text="User" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="490.0" />
+      <ComboBox fx:id="userCBox" layoutX="407.0" layoutY="365.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="520.0" />
       <Label layoutX="14.0" layoutY="337.0" text="Processing:" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
       <Label fx:id="openedFileLable" layoutX="92.0" layoutY="337.0" prefHeight="17.0" prefWidth="513.0" AnchorPane.leftAnchor="90.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0" />
+      <Button layoutX="128.0" layoutY="365.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="110.0" text="Add to DB" />
    </children>
 </AnchorPane>

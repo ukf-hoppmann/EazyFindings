@@ -92,11 +92,12 @@
 		</table>
 		<table name="PatientInfo" >
 			<column name="patienId" type="integer" jt="4" />
-			<column name="checks" type="integer" jt="4" />
+			<column name="piz" type="integer" jt="4" />
 			<column name="fid" type="varchar" length="255" jt="12" />
+			<column name="iid" type="varchar" length="255" jt="12" />
+			<column name="checks" type="integer" jt="4" />
 			<column name="filter" type="integer" jt="4" />
 			<column name="firstName" type="varchar" length="255" jt="12" />
-			<column name="iid" type="varchar" length="255" jt="12" />
 			<column name="lastName" type="varchar" length="255" jt="12" />
 			<column name="notes" type="varchar" length="255" jt="12" />
 			<column name="reported" type="integer" jt="4" />

@@ -1,6 +1,8 @@
 package de.hoppmann.databases.dataDB.seqManager;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
@@ -10,10 +12,12 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Index;
 import javax.persistence.JoinColumn;
+import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
+import de.hoppmann.databases.dataDB.variants.PatientAnnotations;
 import de.hoppmann.databases.dataDB.variants.Variants;
 
 @Entity
@@ -22,7 +26,7 @@ public class RunInfo	 {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long runTableIndex;
+	private Long runInfoId;
 	
 	private String sequencer;
 	private String runNumber;
@@ -41,31 +45,37 @@ public class RunInfo	 {
 	 * 
 	 * one runInfo many filterInfos
 	 * 
-	 * one runInfo many variants
+	 * many runInfos many variants
+	 * 
+	 * many runInfos many patientAnnotations
 	 */
 	
-	@ManyToOne (fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+	@ManyToOne (fetch = FetchType.LAZY)
 	@JoinColumn(name = "patientInfoId")
 	private PatientInfo patientInfo;
 	
 	
-	@OneToMany(mappedBy = "runInfoId", cascade = CascadeType.ALL)
-	private List<FilterInfo> filterInfos; 
+	@OneToMany(mappedBy = "filterInfoId", cascade = CascadeType.ALL)
+	private List<FilterInfo> filterInfo; 
 
-	@OneToMany(mappedBy = "vatiantId")
-	private List<Variants> variant;
+	
+	@ManyToMany(fetch = FetchType.LAZY, mappedBy = "runInfos")
+	private Set<Variants> variants = new HashSet<Variants>();
+	
+	@ManyToMany(fetch = FetchType.LAZY, mappedBy = "runInfos")
+	private Set<PatientAnnotations> patientAnnotations = new HashSet<PatientAnnotations>();
 	
 	
 	
-	
-	
-	public Long getRunTableIndex() {
-		return runTableIndex;
+
+
+	public Long getRunInfoId() {
+		return runInfoId;
 	}
 
 
-	public void setRunTableIndex(Long runTableIndex) {
-		this.runTableIndex = runTableIndex;
+	public void setRunInfoId(Long runInfoId) {
+		this.runInfoId = runInfoId;
 	}
 
 
@@ -166,15 +176,36 @@ public class RunInfo	 {
 	}
 
 
-	public List<FilterInfo> getFilterInfos() {
-		return filterInfos;
+	public List<FilterInfo> getFilterInfo() {
+		return filterInfo;
 	}
 
 
-	public void setFilterInfos(List<FilterInfo> filterInfos) {
-		this.filterInfos = filterInfos;
+	public void setFilterInfo(List<FilterInfo> filterInfo) {
+		this.filterInfo = filterInfo;
 	}
 
+
+	public Set<Variants> getVariants() {
+		return variants;
+	}
+
+
+	public void setVariants(Set<Variants> variants) {
+		this.variants = variants;
+	}
+
+
+	public Set<PatientAnnotations> getPatientAnnotations() {
+		return patientAnnotations;
+	}
+
+
+	public void setPatientAnnotations(Set<PatientAnnotations> patientAnnotations) {
+		this.patientAnnotations = patientAnnotations;
+	}
+
+	
 	
 	
 	

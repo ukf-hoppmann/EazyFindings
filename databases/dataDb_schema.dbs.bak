@@ -25,7 +25,7 @@
 			</index>
 		</table>
 		<table name="FilterInfo" >
-			<column name="filterId" type="integer" jt="4" />
+			<column name="filterId" type="bigint" jt="-5" mandatory="y" />
 			<column name="runInfoId" type="bigint" jt="-5" />
 			<column name="billed" type="integer" jt="4" />
 			<column name="editorName" type="varchar" length="255" jt="12" />
@@ -37,6 +37,9 @@
 			<column name="validationDate" type="varchar" length="255" jt="12" />
 			<column name="variantsId" type="integer" jt="4" />
 			<index name="pk_FilterInfo" unique="UNIQUE" >
+				<column name="filterId" />
+			</index>
+			<index name="Pk_FilterInfo_filterId" unique="PRIMARY_KEY" >
 				<column name="filterId" />
 			</index>
 			<fk name="runInfoId" to_schema="Default" to_table="RunInfo" >
@@ -89,11 +92,12 @@
 		</table>
 		<table name="PatientInfo" >
 			<column name="patienId" type="integer" jt="4" />
-			<column name="checks" type="integer" jt="4" />
+			<column name="piz" type="integer" jt="4" />
 			<column name="fid" type="varchar" length="255" jt="12" />
+			<column name="iid" type="varchar" length="255" jt="12" />
+			<column name="checks" type="integer" jt="4" />
 			<column name="filter" type="integer" jt="4" />
 			<column name="firstName" type="varchar" length="255" jt="12" />
-			<column name="iid" type="varchar" length="255" jt="12" />
 			<column name="lastName" type="varchar" length="255" jt="12" />
 			<column name="notes" type="varchar" length="255" jt="12" />
 			<column name="reported" type="integer" jt="4" />
@@ -217,6 +221,9 @@
 		</group>
 		<group name="ConfigDB" color="FFB366" >
 			<entity schema="Default" name="User" />
+		</group>
+		<group name="GeneSnipletDB" color="C4E0F9" >
+			<entity schema="Default" name="GeneSniplets" />
 		</group>
 	</layout>
 	<layout name="Sample Layout with Tools" id="Layout_6df" show_column_type="y" show_relation="columns" >

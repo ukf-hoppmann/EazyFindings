@@ -5,6 +5,9 @@ import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.service.ServiceRegistry;
 
+import de.hoppmann.databases.dataDB.seqManager.FilterInfo;
+import de.hoppmann.databases.dataDB.seqManager.RunInfo;
+
 public class VariantsDB {
 
 	
@@ -17,7 +20,9 @@ public class VariantsDB {
 		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
 				.addAnnotatedClass(Variants.class)
 				.addAnnotatedClass(Annotations.class)
-				.addAnnotatedClass(PatientAnnotations.class);
+				.addAnnotatedClass(PatientAnnotations.class)
+				.addAnnotatedClass(RunInfo.class)
+				.addAnnotatedClass(FilterInfo.class);
 				
 		
 		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();

@@ -10,9 +10,24 @@ import javax.persistence.OneToOne;
 @Entity
 public class Annotations {
 
+	
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long annotationId;
+	
+	
+	/*
+	 * associate with variants table
+	 * 	one variant one annotation
+	 */
+	
+	@OneToOne
+	@JoinColumn(name = "variantId")
+	private Variants variant;
+
+	
+	
 	
 	
 	private String geneName;
@@ -77,15 +92,7 @@ public class Annotations {
 	
 	
 	
-	/*
-	 * associate with variants table
-	 * 	one variant one annotation
-	 */
 	
-	
-	@OneToOne
-	@JoinColumn(name = "variantsId")
-	private Variants variant;
 	
 	
 	

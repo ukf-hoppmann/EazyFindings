@@ -140,7 +140,7 @@ public class MainViewController implements Initializable {
 			ConfigDB.getInstance().getUser().setLastUsedFilePath(fileIn.getAbsoluteFile().getParent());
 			ConfigDB.getInstance().persistFileInPath();
 			
-			new OpenFile(fileIn);
+			new OpenFile(fileIn, true);
 			new CheckCatagories();
 			
 			dataTableTabViewController.refreshTable();

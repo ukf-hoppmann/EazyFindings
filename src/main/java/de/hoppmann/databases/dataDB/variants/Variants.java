@@ -1,14 +1,21 @@
 package de.hoppmann.databases.dataDB.variants;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
+import javax.persistence.JoinTable;
+import javax.persistence.ManyToMany;
+import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 
-import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
+import de.hoppmann.databases.dataDB.seqManager.FilterInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 
 @Entity
@@ -26,9 +33,6 @@ public class Variants {
 
 	
 	/*
-	 * associate with patient table
-	 * 	many variants one patient
-	 * 
 	 * associate with run table
 	 * many variants one run
 	 * 
@@ -39,26 +43,46 @@ public class Variants {
 	 * 	one variant one patient annotation
 	 */
 	
-	@ManyToOne
-	@JoinColumn(name = "patientInfoId")
-	private PatientInfo patInfo;
+	@ManyToMany
+	@JoinTable(
+			name = "Variants_RunInfos",
+			joinColumns = {@JoinColumn(referencedColumnName = "variantId")},
+			inverseJoinColumns = {@JoinColumn(referencedColumnName = "runInfoId")}
+			)
+	private Set<RunInfo> runInfos = new HashSet<RunInfo>();
+
 	
-	@ManyToOne
-	@JoinColumn(name = "runInfoId")
-	private RunInfo runInfo;
+	@ManyToMany
+	@JoinTable(
+			name = "Variants_FilterInfo",
+			joinColumns = {@JoinColumn(referencedColumnName = "variantId")},
+			inverseJoinColumns = {@JoinColumn(referencedColumnName = "filterInfoId")}
+			)
+	private Set<FilterInfo> filterInfos = new HashSet<FilterInfo>();
 	
-	@OneToOne
-	@JoinColumn(name = "annotationId")
+	
+	@OneToOne(mappedBy = "variant")
 	private Annotations annotations;
 	
-	@OneToOne
-	@JoinColumn(name = "patientAnnotationId")
-	private PatientAnnotations patAnno;
-	
+	@OneToMany(mappedBy = "")
+	private List<PatientAnnotations> patAnno = new ArrayList<PatientAnnotations>();
+
 	
 	
 	public Integer getStart() {
 		return start;
+	}
+	public Long getVariantId() {
+		return variantId;
+	}
+	public void setVariantId(Long variantId) {
+		this.variantId = variantId;
+	}
+	public Set<RunInfo> getRunInfos() {
+		return runInfos;
+	}
+	public void setRunInfos(Set<RunInfo> runInfos) {
+		this.runInfos = runInfos;
 	}
 	public void setStart(Integer start) {
 		this.start = start;
@@ -87,12 +111,5 @@ public class Variants {
 	public void setAlt(String alt) {
 		this.alt = alt;
 	}
-	
-	
-	
-	
-	
-	
-	
 	
 }
