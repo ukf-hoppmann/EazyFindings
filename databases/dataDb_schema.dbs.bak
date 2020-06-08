@@ -4,6 +4,9 @@
 		<table name="Annotations" >
 			<column name="annotationId" type="bigint" jt="-5" mandatory="y" />
 			<column name="variantId" type="bigint" jt="-5" />
+			<column name="OMIM" type="integer" jt="4" />
+			<column name="ClinVar" type="integer" jt="4" />
+			<column name="ETC" type="integer" jt="4" />
 			<index name="Pk_Annotations_annotationId" unique="PRIMARY_KEY" >
 				<column name="annotationId" />
 			</index>
@@ -32,11 +35,15 @@
 			<column name="referralDate" type="varchar" length="255" jt="12" />
 			<column name="reportDate" type="varchar" length="255" jt="12" />
 			<column name="validationDate" type="varchar" length="255" jt="12" />
+			<column name="variantsId" type="integer" jt="4" />
 			<index name="pk_FilterInfo" unique="UNIQUE" >
 				<column name="filterId" />
 			</index>
-			<fk name="fk_filterinfo_runinfo" to_schema="Default" to_table="RunInfo" >
+			<fk name="runInfoId" to_schema="Default" to_table="RunInfo" >
 				<fk_column name="runInfoId" pk="runTableIndex" />
+			</fk>
+			<fk name="variantsId" to_schema="Default" to_table="Variants" >
+				<fk_column name="variantsId" pk="variantsId" />
 			</fk>
 		</table>
 		<table name="GeneSniplets" >
@@ -173,6 +180,7 @@
 			<column name="end" type="integer" jt="4" />
 			<column name="ref" type="integer" jt="4" />
 			<column name="alt" type="integer" jt="4" />
+			<column name="isCausal" type="boolean" jt="-7" />
 			<index name="Pk_Variants_Id" unique="PRIMARY_KEY" >
 				<column name="variantsId" />
 			</index>
@@ -183,16 +191,33 @@
 	</schema>
 	<connector name="configDB" database="Sqlite" driver_class="org.sqlite.JDBC" driver_jar="sqlite-jdbc-3.30.1.jar" driver_desc="Standard" host="localhost" port="7210" instance="C:/Users/Anselm/Documents/GitHub/EazyFindings/databases/config.db" />
 	<layout name="Default Layout" id="Layout_201e" show_relation="columns" >
-		<entity schema="Default" name="Annotations" color="C1D8EE" x="784" y="400" />
-		<entity schema="Default" name="Disease" color="BED3F4" x="112" y="128" />
-		<entity schema="Default" name="FilterInfo" color="BED3F4" x="880" y="64" />
-		<entity schema="Default" name="GeneSniplets" color="BED3F4" x="64" y="496" />
-		<entity schema="Default" name="Panel" color="BED3F4" x="96" y="224" />
-		<entity schema="Default" name="PatientAnnotations" color="C1D8EE" x="400" y="432" />
-		<entity schema="Default" name="PatientInfo" color="BED3F4" x="352" y="48" />
-		<entity schema="Default" name="RunInfo" color="BED3F4" x="640" y="64" />
-		<entity schema="Default" name="User" color="BED3F4" x="48" y="704" />
-		<entity schema="Default" name="Variants" color="C1D8EE" x="624" y="400" />
+		<entity schema="Default" name="Annotations" color="C1D8EE" x="1056" y="688" />
+		<entity schema="Default" name="Disease" color="BED3F4" x="80" y="96" />
+		<entity schema="Default" name="FilterInfo" color="BED3F4" x="928" y="128" />
+		<entity schema="Default" name="GeneSniplets" color="BED3F4" x="48" y="560" />
+		<entity schema="Default" name="Panel" color="BED3F4" x="64" y="288" />
+		<entity schema="Default" name="PatientAnnotations" color="C1D8EE" x="496" y="688" />
+		<entity schema="Default" name="PatientInfo" color="BED3F4" x="400" y="112" />
+		<entity schema="Default" name="RunInfo" color="BED3F4" x="688" y="128" />
+		<entity schema="Default" name="User" color="BED3F4" x="1360" y="80" />
+		<entity schema="Default" name="Variants" color="C1D8EE" x="784" y="720" />
+		<group name="SeqManager" color="800080" >
+			<entity schema="Default" name="PatientInfo" />
+			<entity schema="Default" name="RunInfo" />
+			<entity schema="Default" name="FilterInfo" />
+		</group>
+		<group name="VariantsDB" color="00FF00" >
+			<entity schema="Default" name="Annotations" />
+			<entity schema="Default" name="PatientAnnotations" />
+			<entity schema="Default" name="Variants" />
+		</group>
+		<group name="PanelDb" color="C4E0F9" >
+			<entity schema="Default" name="Disease" />
+			<entity schema="Default" name="Panel" />
+		</group>
+		<group name="ConfigDB" color="FFB366" >
+			<entity schema="Default" name="User" />
+		</group>
 	</layout>
 	<layout name="Sample Layout with Tools" id="Layout_6df" show_column_type="y" show_relation="columns" >
 		<entity schema="Default" name="Disease" color="BED3F4" x="336" y="432" />
