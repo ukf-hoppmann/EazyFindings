@@ -34,9 +34,13 @@ public class OpenFile {
 	
 	
 	
-	public OpenFile(File fileIn) {
+	public OpenFile(File fileIn, Boolean addToDb) {
 	
-		readInFile(fileIn);
+		if (addToDb) {
+			
+		} else {
+			readInFile(fileIn);
+		}
 		
 	}
 

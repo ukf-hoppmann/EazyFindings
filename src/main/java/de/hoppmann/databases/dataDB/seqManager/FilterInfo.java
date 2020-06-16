@@ -1,20 +1,25 @@
 package de.hoppmann.databases.dataDB.seqManager;
 
-import javax.persistence.CascadeType;
+import java.util.HashSet;
+import java.util.Set;
+
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
+
+import de.hoppmann.databases.dataDB.variants.Variants;
 
 @Entity
 public class FilterInfo {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long filterId;
+	private Long filterInfoId;
 	
 	private String panelName;
 	private String referral;
@@ -27,18 +32,23 @@ public class FilterInfo {
 	
 
 	
-	@ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "runInfoId")
 	private RunInfo runInfo;
+	
+	
+	@ManyToMany(fetch = FetchType.LAZY, mappedBy = "filterInfos")
+	private Set<Variants> variants = new HashSet<Variants>();
 
 
 
-	public Long getFilterId() {
-		return filterId;
+
+	public Long getFilterInfoId() {
+		return filterInfoId;
 	}
 
-	public void setFilterId(Long filterId) {
-		this.filterId = filterId;
+	public void setFilterInfoId(Long filterInfoId) {
+		this.filterInfoId = filterInfoId;
 	}
 
 	public String getPanelName() {

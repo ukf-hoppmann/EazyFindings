@@ -10,8 +10,6 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
 
-import com.sun.istack.NotNull;
-
 
 @Entity
 public class PatientInfo {
@@ -19,9 +17,8 @@ public class PatientInfo {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long patienId;
-	@NotNull
+	private String piz;
 	private String fid;
-	@NotNull
 	private String iid;
 	private String firstName;
 	private String lastName;
@@ -34,11 +31,15 @@ public class PatientInfo {
 	private Integer urgent;
 	private String notes;
 	
+	/*
+	 * associations
+	 * 
+	 * one patient many runs
+	 * 
+	 */
 	
 	@OneToMany(mappedBy = "patientInfo", cascade = CascadeType.ALL)
 	private List<RunInfo> runInfos = new ArrayList<RunInfo>();
-	
-	
 	
 	
 	private Boolean intToBool (Integer i) {
@@ -174,6 +175,17 @@ public class PatientInfo {
 		this.iid = iid;
 	}
 
+
+	public String getPiz() {
+		return piz;
+	}
+
+
+	public void setPiz(String piz) {
+		this.piz = piz;
+	}
+
+	
 	
 	
 	
