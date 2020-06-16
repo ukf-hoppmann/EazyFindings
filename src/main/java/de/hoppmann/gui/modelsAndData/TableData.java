@@ -34,13 +34,6 @@ public class TableData {
     }
     
     
-    public TableData() {
-    	
-    }
-
-    
-    
-    
     
     
     
