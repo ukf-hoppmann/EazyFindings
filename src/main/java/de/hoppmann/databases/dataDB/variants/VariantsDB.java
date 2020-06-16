@@ -1,5 +1,6 @@
 package de.hoppmann.databases.dataDB.variants;
 
+import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
@@ -20,7 +21,6 @@ public class VariantsDB {
 		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
 				.addAnnotatedClass(Variants.class)
 				.addAnnotatedClass(Annotations.class)
-				.addAnnotatedClass(PatientAnnotations.class)
 				.addAnnotatedClass(RunInfo.class)
 				.addAnnotatedClass(FilterInfo.class);
 				
@@ -34,8 +34,12 @@ public class VariantsDB {
 	
 	
 	
-	public void addVariant() {
-		
+	public void persistVariant(Variants variant) {
+		Session s = sf.openSession();
+		s.beginTransaction();
+		s.saveOrUpdate(variant);
+		s.getTransaction().commit();
+		s.close();
 	}
 	
 	

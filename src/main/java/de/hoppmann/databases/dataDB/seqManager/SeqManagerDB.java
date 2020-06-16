@@ -13,7 +13,6 @@ import org.hibernate.cfg.Configuration;
 import org.hibernate.service.ServiceRegistry;
 
 import de.hoppmann.databases.dataDB.variants.Annotations;
-import de.hoppmann.databases.dataDB.variants.PatientAnnotations;
 import de.hoppmann.databases.dataDB.variants.Variants;
 
 public class SeqManagerDB {
@@ -29,8 +28,7 @@ public class SeqManagerDB {
 				.addAnnotatedClass(RunInfo.class)
 				.addAnnotatedClass(FilterInfo.class)
 				.addAnnotatedClass(Variants.class)
-				.addAnnotatedClass(Annotations.class)
-				.addAnnotatedClass(PatientAnnotations.class);
+				.addAnnotatedClass(Annotations.class);
 		
 		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
 		

@@ -15,9 +15,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
-import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
-import de.hoppmann.databases.dataDB.variants.Variants;
+import de.hoppmann.gui.modelsAndData.TableDataNew;
 
 /**
  *
@@ -35,7 +34,6 @@ public class OpenFile {
 	
 	
 	public OpenFile(File fileIn, Boolean addToDb) {
-	
 		if (addToDb) {
 			
 		} else {
@@ -107,35 +105,183 @@ public class OpenFile {
 	
 	
 	private void sortToEntity (List<String> inputLine, Map<Integer, String> headerMap) {
-		Variants variants = new Variants();
+		TableDataNew tableData = new TableDataNew();
 		for (int index = 0; index < inputLine.size(); index++) {
 			
 
 			
-//			System.out.println(inputLine.get(index));
 			switch (headerMap.get(index)) {
 			case "chrom":
-				variants.setChr(Integer.valueOf(inputLine.get(index).replace("chr", "")));
+				tableData.setChr(inputLine.get(index).replace("chr", ""));
 				break;
 
 			case "start":
-				variants.setStart(Integer.valueOf(inputLine.get(index)));
+				tableData.setStart(inputLine.get(index));
 				break;
 				
 			case "end":
-				variants.setEnd(Integer.valueOf(inputLine.get(index)));
+				tableData.setEnd(inputLine.get(index));
+				break;
+			
+			case "alamut_gene":
+				tableData.setGene(inputLine.get(index));
+				break;
+			
+			case "OMIM":
+				tableData.setOMIM(inputLine.get(index));
+				break;
+			
+			case "ACMG":
+				tableData.setACMG(inputLine.get(index));
+				break;
+			
+			case "alamut_gNomen":
+				tableData.setGene(inputLine.get(index));
+				break;
+			
+			case "alamut_cNomen":
+				tableData.setGene(inputLine.get(index));
+				break;
+			
+			case "alamut_pNomen":
+				tableData.setGene(inputLine.get(index));
 				break;
 				
+			
+			case "alamut_rsId":
+				tableData.setGene(inputLine.get(index));
+				break;
+			
+			case "alamut_clinVarClinSignifs":
+				tableData.setGene(inputLine.get(index));
+				break;
+			
+			case "alamut_clinVarPhenotypes":
+				tableData.setGene(inputLine.get(index));
+				break;
+			
+			case "percentDamagingPredictions":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "totalPredictions":
+				tableData.setGene(inputLine.get(index));
+				break;
+			
+			case "damagingPredictions":
+				tableData.setGene(inputLine.get(index));
+				break;
+			
+			case "sift_pred":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "polyphen_pred":
+				tableData.setGene(inputLine.get(index));
+				break;
+			
+			case "vep_fathmm_pred":
+				tableData.setGene(inputLine.get(index));
+				break;
+			
+			case "vep_metalr_pred":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "vep_metasvm_pred":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "revel_score_pred":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "cadd_pred":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "SSPred15":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "SSPred45":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "SSPred15Dec":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "SSPred45Dec":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "alamut_gnomadAltFreq_all":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "alamut_gnomadAltFreq_nfe":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "alamut_gnomadAltFreq_afr":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "alamut_gnomadAltFreq_eas":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "alamut_gnomadAltFreq_sas":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "impact_severity":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "impact":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "alamut_varType":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "alamut_codingEffect":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "alamut_exon":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "alamut_intron":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "alamut_transLen":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "alamut_localSpliceEffect":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "is_conserved":
+				tableData.setGene(inputLine.get(index));
+				break;
+				
+			case "vep_pubmed":
+				tableData.setGene(inputLine.get(index));
+				break;
 				
 			}
 			
 		}
 		
 		
-		DbConnectionHolder.getVariantsDB().persistVariants(variants);
-		
-		
-		System.out.println(variants.getChr());
+		System.out.println(tableData.getChr());
 		
 		
 		

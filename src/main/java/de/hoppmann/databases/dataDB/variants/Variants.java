@@ -1,35 +1,24 @@
 package de.hoppmann.databases.dataDB.variants;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-
+import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.FetchType;
 import javax.persistence.JoinColumn;
-import javax.persistence.JoinTable;
-import javax.persistence.ManyToMany;
-import javax.persistence.OneToMany;
-import javax.persistence.OneToOne;
+import javax.persistence.JoinColumns;
+import javax.persistence.ManyToOne;
 
-import de.hoppmann.databases.dataDB.seqManager.FilterInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 
 @Entity
 public class Variants {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long variantId;
+	@EmbeddedId
+	private VariantId variantId;
 	
-	private Integer start;
-	private Integer end;
-	private Integer chr;
-	private String ref;
-	private String alt;
+	private Integer gtType;
+	private Integer gtDepth;
+	private String notes;
+	
 
 	
 	/*
@@ -43,97 +32,108 @@ public class Variants {
 	 * 	one variant one patient annotation
 	 */
 	
-	@ManyToMany
-	@JoinTable(
-			name = "Variants_RunInfos",
-			joinColumns = {@JoinColumn(referencedColumnName = "variantId")},
-			inverseJoinColumns = {@JoinColumn(referencedColumnName = "runInfoId")}
-			)
-	private Set<RunInfo> runInfos = new HashSet<RunInfo>();
-
-	
-	@ManyToMany
-	@JoinTable(
-			name = "Variants_FilterInfo",
-			joinColumns = {@JoinColumn(referencedColumnName = "variantId")},
-			inverseJoinColumns = {@JoinColumn(referencedColumnName = "filterInfoId")}
-			)
-	private Set<FilterInfo> filterInfos = new HashSet<FilterInfo>();
+//	@JoinColumn(name = "runInfoId")
+	@ManyToOne(fetch = FetchType.LAZY)
+	private RunInfo runInfo;
 	
 	
-	@OneToOne(mappedBy = "variant")
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "annotationId")
 	private Annotations annotations;
-	
-	@OneToMany(mappedBy = "")
-	private List<PatientAnnotations> patAnno = new ArrayList<PatientAnnotations>();
 
 	
+//	@JoinColumns({
+//		@JoinColumn(name = "chr", referencedColumnName = "variantId.chr"),
+//		@JoinColumn(name = "start", referencedColumnName = "start"),
+//		@JoinColumn(name = "end", referencedColumnName = "end"),
+//		@JoinColumn(name = "ref", referencedColumnName = "ref"),
+//		@JoinColumn(name = "alt", referencedColumnName = "alt")
+//})
 	
-	public Integer getStart() {
-		return start;
+	
+//	@ManyToMany
+//	@JoinTable(
+//			name = "Variants_RunInfos",
+//			joinColumns = {@JoinColumn(referencedColumnName = "variantId")},
+//			inverseJoinColumns = {@JoinColumn(referencedColumnName = "runInfoId")}
+//			)
+//	private Set<RunInfo> runInfos = new HashSet<RunInfo>();
+//
+//	
+//	@ManyToMany
+//	@JoinTable(
+//			name = "Variants_FilterInfo",
+//			joinColumns = {@JoinColumn(referencedColumnName = "variantId")},
+//			inverseJoinColumns = {@JoinColumn(referencedColumnName = "filterInfoId")}
+//			)
+//	private Set<FilterInfo> filterInfos = new HashSet<FilterInfo>();
+//	
+	
+	
+	
+	
+
+
+	public Integer getGtType() {
+		return gtType;
 	}
-	public Long getVariantId() {
+
+
+	public void setGtType(Integer gtType) {
+		this.gtType = gtType;
+	}
+
+
+	public Integer getGtDepth() {
+		return gtDepth;
+	}
+
+
+	public void setGtDepth(Integer gtDepth) {
+		this.gtDepth = gtDepth;
+	}
+
+
+	public RunInfo getRunInfo() {
+		return runInfo;
+	}
+
+
+	public void setRunInfo(RunInfo runInfo) {
+		this.runInfo = runInfo;
+	}
+
+
+	public Annotations getAnnotations() {
+		return annotations;
+	}
+
+
+	public void setAnnotations(Annotations annotations) {
+		this.annotations = annotations;
+	}
+
+
+	public VariantId getVariantId() {
 		return variantId;
 	}
-	public void setVariantId(Long variantId) {
+
+
+	public void setVariantId(VariantId variantId) {
 		this.variantId = variantId;
 	}
-	public Set<RunInfo> getRunInfos() {
-		return runInfos;
+
+
+	public String getNotes() {
+		return notes;
 	}
-	public void setRunInfos(Set<RunInfo> runInfos) {
-		this.runInfos = runInfos;
+
+
+	public void setNotes(String notes) {
+		this.notes = notes;
 	}
-	public void setStart(Integer start) {
-		this.start = start;
-	}
-	public Integer getEnd() {
-		return end;
-	}
-	public void setEnd(Integer end) {
-		this.end = end;
-	}
-	public Integer getChr() {
-		return chr;
-	}
-	public void setChr(Integer chr) {
-		this.chr = chr;
-	}
-	public String getRef() {
-		return ref;
-	}
-	public void setRef(String ref) {
-		this.ref = ref;
-	}
-	public String getAlt() {
-		return alt;
-	}
-	public void setAlt(String alt) {
-		this.alt = alt;
-	}
-	
-	
-	public Integer getStart() {
-		return start;
-	}
-	public void setStart(Integer start) {
-		this.start = start;
-	}
-	public Integer getEnd() {
-		return end;
-	}
-	public void setEnd(Integer end) {
-		this.end = end;
-	}
-	public Integer getChr() {
-		return chr;
-	}
-	public void setChr(Integer chr) {
-		this.chr = chr;
-	}
-	
-	
-	
+
+
 	
 	
 }

@@ -1,8 +1,7 @@
 package de.hoppmann.databases.dataDB.seqManager;
 
-import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
@@ -12,12 +11,10 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Index;
 import javax.persistence.JoinColumn;
-import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
-import de.hoppmann.databases.dataDB.variants.PatientAnnotations;
 import de.hoppmann.databases.dataDB.variants.Variants;
 
 @Entity
@@ -56,15 +53,11 @@ public class RunInfo	 {
 	
 	
 	@OneToMany(mappedBy = "filterInfoId", cascade = CascadeType.ALL)
-	private List<FilterInfo> filterInfo; 
+	private List<FilterInfo> filterInfo = new ArrayList<FilterInfo>(); 
 
 	
-	@ManyToMany(fetch = FetchType.LAZY, mappedBy = "runInfos")
-	private Set<Variants> variants = new HashSet<Variants>();
-	
-	@ManyToMany(fetch = FetchType.LAZY, mappedBy = "runInfos")
-	private Set<PatientAnnotations> patientAnnotations = new HashSet<PatientAnnotations>();
-	
+	@OneToMany(mappedBy = "variantId")
+	private List<Variants> variants = new ArrayList<Variants>();
 	
 	
 
@@ -186,27 +179,17 @@ public class RunInfo	 {
 	}
 
 
-	public Set<Variants> getVariants() {
+	public List<Variants> getVariants() {
 		return variants;
 	}
 
 
-	public void setVariants(Set<Variants> variants) {
+	public void setVariants(List<Variants> variants) {
 		this.variants = variants;
 	}
 
 
-	public Set<PatientAnnotations> getPatientAnnotations() {
-		return patientAnnotations;
-	}
 
-
-	public void setPatientAnnotations(Set<PatientAnnotations> patientAnnotations) {
-		this.patientAnnotations = patientAnnotations;
-	}
-
-	
-	
 	
 	
 	
