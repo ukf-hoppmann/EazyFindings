@@ -10,10 +10,14 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 
+import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
+import de.hoppmann.databases.dataDB.variants.Variants;
 
 /**
  *
@@ -49,6 +53,7 @@ public class OpenFile {
 			BufferedReader br = new BufferedReader(new FileReader(fileIn));
 			boolean isHeader = true;
 			
+			Map<Integer, String> headerMap = new HashMap<Integer, String>();
 			
 			while ((line = br.readLine()) != null) {
 				
@@ -61,10 +66,24 @@ public class OpenFile {
 					
 					List<String> header = new LinkedList<String>(Arrays.asList(line.split(delim)));
 					
-					System.out.println(header);
+					
+					for (int i=0; i < header.size(); i++) {
+						headerMap.put(i, header.get(i).replaceAll("\\s+", ""));
+					}
 					
 					isHeader = false;
+					
+					
+				} else {
+					List <String> inputLine = new LinkedList<String>(Arrays.asList(line.split(delim)));
+					
+					sortToEntity(inputLine, headerMap);
+					
+					
 				}
+				
+				
+				
 				
 			}
 			
@@ -76,14 +95,47 @@ public class OpenFile {
 			// TODO: handle exception
 		}
 		
-		
-		System.out.println("HERE");
-		
-		
 	}
 	
 	
 	
+	
+	
+	
+	private void sortToEntity (List<String> inputLine, Map<Integer, String> headerMap) {
+		Variants variants = new Variants();
+		for (int index = 0; index < inputLine.size(); index++) {
+			
+
+			
+//			System.out.println(inputLine.get(index));
+			switch (headerMap.get(index)) {
+			case "chrom":
+				variants.setChr(Integer.valueOf(inputLine.get(index).replace("chr", "")));
+				break;
+
+			case "start":
+				variants.setStart(Integer.valueOf(inputLine.get(index)));
+				break;
+				
+			case "end":
+				variants.setEnd(Integer.valueOf(inputLine.get(index)));
+				break;
+				
+				
+			}
+			
+		}
+		
+		
+		DbConnectionHolder.getVariantsDB().persistVariants(variants);
+		
+		
+		System.out.println(variants.getChr());
+		
+		
+		
+	}
 	
 	
 	

@@ -5,7 +5,7 @@ import java.util.Map;
 
 public class HeaderEntitySorting {
 
-	private static final Map<String, Object> headerEntityMap = new HashMap<String, Object>();
+	public static final Map<String, Object> headerEntityMap = new HashMap<String, Object>();
 	
 	static {
 		
