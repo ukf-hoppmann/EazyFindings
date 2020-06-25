@@ -8,20 +8,20 @@ package de.hoppmann.gui.controller.mainView;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.ResourceBundle;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import de.hoppmann.dataReadIn.CreateTable;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
 import de.hoppmann.gui.controller.outputTableView.BillingTableViewController;
 import de.hoppmann.gui.controller.panel.PanelTabViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableData;
+import de.hoppmann.gui.modelsAndData.TableDataNew;
 import de.hoppmann.handleOutput.FileOutWriter;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -36,6 +36,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
 import javafx.stage.Stage;
@@ -47,10 +48,13 @@ import javafx.stage.Stage;
  */
 public class StoredFindingsTabViewController implements Initializable {
 
-	@FXML private TableView<TableData> findingsTable = new TableView<TableData>();
+//	@FXML private TableView<TableData> findingsTable = new TableView<TableData>();
+	@FXML private AnchorPane inputTableView;
+	@FXML private InputTableViewController inputTableViewController;
 	@FXML private Label varNumberLabel;
 	@FXML private DataTableTabViewController dataTableTabViewController;
 	
+	private TableView<TableDataNew> findingsTable;
 	
 	
 
@@ -149,17 +153,14 @@ public class StoredFindingsTabViewController implements Initializable {
 		try {
 
 			// get current selected line and the gene Names
-			TableData selectedRow = findingsTable.getSelectionModel().getSelectedItem();
+			TableDataNew selectedRow = findingsTable.getSelectionModel().getSelectedItem();
 			User user = ConfigDB.getInstance().getUser();
 			InputRepository input = InputRepository.getInstance();
 			if (user.getGeneCol() == null || input.getHeader() == null || input.getHeaderMap().get(user.getGeneCol()) == null || selectedRow == null) {
 				return;
 			}
 
-			int geneColIndex = input.getHeaderMap().get(user.getGeneCol());
-			Set<String> geneNameSet = new HashSet<String>(selectedRow.getSplitEntry(geneColIndex, ","));
-
-
+			Set<String> geneNameSet = new HashSet<String>(Arrays.asList(selectedRow.getGene().split(",")));
 
 
 			// load browser view
@@ -191,8 +192,7 @@ public class StoredFindingsTabViewController implements Initializable {
 
 	public void refreshTable () {
 		if (InputRepository.getInstance().getHeader() != null) {
-			CreateTable createTable = new CreateTable(findingsTable);
-			int numberOfVariants = createTable.fillFindingsTable();
+			int numberOfVariants = inputTableViewController.fillFindingsTable();
 			varNumberLabel.setText(numberOfVariants + " Variants");
 		}
 	}
@@ -220,6 +220,8 @@ public class StoredFindingsTabViewController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
     	
+    	
+    	findingsTable = inputTableViewController.getInputTableView();
     	
     	findingsTable.setOnMouseClicked(new EventHandler<MouseEvent>() {
     		@Override

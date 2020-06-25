@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.InputTableViewController">
+   <children>
+      <TableView fx:id="inputTableView" layoutX="14.0" layoutY="46.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <columns>
+          <TableColumn fx:id="storeCol" prefWidth="100.0" text="store" />
+          <TableColumn fx:id="notesCol" prefWidth="100.0" text="Notes" />
+            <TableColumn fx:id="evidenceCol" prefWidth="100.0" text="Evidence" />
+            <TableColumn fx:id="geneCol" prefWidth="100.0" text="Gene" />
+            <TableColumn fx:id="omimCol" prefWidth="100.0" text="OMIM" />
+            <TableColumn fx:id="acmgCol" prefWidth="100.0" text="ACMG" />
+            <TableColumn fx:id="gNomenCol" prefWidth="100.0" text="gNomen" />
+            <TableColumn fx:id="cNomenCol" prefWidth="100.0" text="cNomen" />
+            <TableColumn fx:id="pNomenCol" prefWidth="100.0" text="pNomen" />
+            <TableColumn fx:id="rsIdCol" prefWidth="100.0" text="rsId" />
+            <TableColumn fx:id="clinVarClinSignifsCol" prefWidth="100.0" text="clinVar ClinSignifs" />
+            <TableColumn fx:id="clinVarPhenotypesCol" prefWidth="100.0" text="clinVar Phenotypes" />
+            <TableColumn fx:id="percentDamagingPredictionsCol" prefWidth="100.0" text="Percent Damaging Predictions" />
+            <TableColumn fx:id="totalPredictionsCol" prefWidth="100.0" text="Total Predictions" />
+            <TableColumn fx:id="damagingPredictionsCol" prefWidth="100.0" text="Damaging Predictions" />
+            <TableColumn fx:id="siftScoreCol" prefWidth="100.0" text="Sift Score" />
+            <TableColumn fx:id="siftPredCol" prefWidth="100.0" text="Sift Pred" />
+            <TableColumn fx:id="polyPhenScoreCol" prefWidth="100.0" text="PolyPhen Score" />
+            <TableColumn fx:id="polyPhenPredCol" prefWidth="100.0" text="PolyPhen Pred" />
+            <TableColumn fx:id="fathmmScoreCol" prefWidth="100.0" text="FATHMM Score" />
+            <TableColumn fx:id="fathmmPredCol" prefWidth="100.0" text="FATHMM Pred" />
+            <TableColumn fx:id="metaLRScoreCol" prefWidth="100.0" text="MetaLR Score" />
+            <TableColumn fx:id="metaLRPredCol" prefWidth="100.0" text="MetaLR Pred" />
+            <TableColumn fx:id="metaSVMScoreCol" prefWidth="100.0" text="MetaSVM Score" />
+            <TableColumn fx:id="metaSVMPredCol" prefWidth="100.0" text="MetaSVM Pred" />
+            <TableColumn fx:id="revleScoreCol" prefWidth="100.0" text="REVEL Score" />
+            <TableColumn fx:id="revelPredCol" prefWidth="100.0" text="REVEL Pred" />
+            <TableColumn fx:id="caddScoreCol" prefWidth="100.0" text="CADD Score" />
+            <TableColumn fx:id="caddPredCol" prefWidth="100.0" text="CADD Pred" />
+            <TableColumn fx:id="ssPred15Col" prefWidth="100.0" text="SS Pred 15" />
+            <TableColumn fx:id="ssPred45Col" prefWidth="100.0" text="SS Pred 45" />
+            <TableColumn fx:id="allSsPredCol" prefWidth="100.0" text="All SS Pred" />
+            <TableColumn fx:id="ssPred15DecCol" prefWidth="100.0" text="SS Pred 15 Dec" />
+            <TableColumn fx:id="ssPred45DecCol" prefWidth="100.0" text="SS Pred 45 Dec" />
+            <TableColumn fx:id="gnomadAllCol" prefWidth="100.0" text="GnomAD All" />
+            <TableColumn fx:id="gnomadNFECol" prefWidth="100.0" text="GnomAD NFE" />
+            <TableColumn fx:id="gnomadAFRCol" prefWidth="100.0" text="GnomAD AFR" />
+            <TableColumn fx:id="gnomadEASCol" prefWidth="100.0" text="GnomAD EAS" />
+            <TableColumn fx:id="gnomadSASCol" prefWidth="100.0" text="GnomAD SAS" />
+            <TableColumn fx:id="startCol" prefWidth="100.0" text="Start" />
+            <TableColumn fx:id="endCol" prefWidth="100.0" text="End" />
+            <TableColumn fx:id="chrCol" prefWidth="100.0" text="Chr" />
+            <TableColumn fx:id="impactSeverityCol" prefWidth="100.0" text="Impact Severity" />
+            <TableColumn fx:id="impactCol" prefWidth="100.0" text="Impact" />
+            <TableColumn fx:id="varTypeCol" prefWidth="100.0" text="VarType" />
+            <TableColumn fx:id="codingEffectCol" prefWidth="100.0" text="Coding Effect" />
+            <TableColumn fx:id="exonCol" prefWidth="100.0" text="Exon" />
+            <TableColumn fx:id="intronCol" prefWidth="100.0" text="Intron" />
+            <TableColumn fx:id="transcriptLengthCol" prefWidth="100.0" text="Transcript Length" />
+            <TableColumn fx:id="localSpliceEffectCol" prefWidth="100.0" text="Local Splice Effect" />
+            <TableColumn fx:id="rmskCol" prefWidth="100.0" text="RMSK" />
+            <TableColumn fx:id="isConservedCol" prefWidth="100.0" text="Is Conserved" />
+            <TableColumn fx:id="PubmedCol" prefWidth="100.0" text="Pubmed" />
+            <TableColumn fx:id="arCol" prefWidth="100.0" text="AR" />
+            <TableColumn fx:id="adCol" prefWidth="100.0" text="AD" />
+            <TableColumn prefWidth="100.0" text="XLR" fx:id="xlrCol" />
+            <TableColumn prefWidth="100.0" text="XLD" fx:id="xldCol" />
+        </columns>
+      </TableView>
+   </children>
+</AnchorPane>

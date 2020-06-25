@@ -1,10 +1,12 @@
 package de.hoppmann.databases.dataDB.variants;
 
+import java.io.Serializable;
+
+import javax.persistence.Embeddable;
 import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.JoinColumn;
-import javax.persistence.JoinColumns;
 import javax.persistence.ManyToOne;
 
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
@@ -14,6 +16,7 @@ public class Variants {
 
 	@EmbeddedId
 	private VariantId variantId;
+	
 	
 	private Integer gtType;
 	private Integer gtDepth;
@@ -32,15 +35,17 @@ public class Variants {
 	 * 	one variant one patient annotation
 	 */
 	
-//	@JoinColumn(name = "runInfoId")
+
 	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "runInfoId")
 	private RunInfo runInfo;
 	
 	
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "annotationId")
+	@JoinColumn(name = "annotationsId")
 	private Annotations annotations;
-
+	
+	
 	
 //	@JoinColumns({
 //		@JoinColumn(name = "chr", referencedColumnName = "variantId.chr"),
@@ -49,27 +54,6 @@ public class Variants {
 //		@JoinColumn(name = "ref", referencedColumnName = "ref"),
 //		@JoinColumn(name = "alt", referencedColumnName = "alt")
 //})
-	
-	
-//	@ManyToMany
-//	@JoinTable(
-//			name = "Variants_RunInfos",
-//			joinColumns = {@JoinColumn(referencedColumnName = "variantId")},
-//			inverseJoinColumns = {@JoinColumn(referencedColumnName = "runInfoId")}
-//			)
-//	private Set<RunInfo> runInfos = new HashSet<RunInfo>();
-//
-//	
-//	@ManyToMany
-//	@JoinTable(
-//			name = "Variants_FilterInfo",
-//			joinColumns = {@JoinColumn(referencedColumnName = "variantId")},
-//			inverseJoinColumns = {@JoinColumn(referencedColumnName = "filterInfoId")}
-//			)
-//	private Set<FilterInfo> filterInfos = new HashSet<FilterInfo>();
-//	
-	
-	
 	
 	
 
@@ -133,7 +117,76 @@ public class Variants {
 		this.notes = notes;
 	}
 
+	@Embeddable
+	public static class VariantId implements Serializable{
 
-	
+		
+		
+		/**
+		 * 
+		 */
+		private static final long serialVersionUID = -3734928631771824706L;
+		private String chr;
+		private Integer start;
+		private Integer end;
+		private String ref;
+		private String alt;
+		
+		public VariantId() {}
+		
+		public VariantId(String chr, Integer start, Integer end, String ref, String alt) {
+			this.chr = chr;
+			this.start = start;
+			this.end = end;
+			this.ref = ref;
+			this.alt = alt;
+		}
+		
+		
+
+		public Integer getStart() {
+			return start;
+		}
+
+		public void setStart(Integer start) {
+			this.start = start;
+		}
+
+		public Integer getEnd() {
+			return end;
+		}
+
+		public void setEnd(Integer end) {
+			this.end = end;
+		}
+
+		public String getRef() {
+			return ref;
+		}
+
+		public void setRef(String ref) {
+			this.ref = ref;
+		}
+
+		public String getAlt() {
+			return alt;
+		}
+
+		public void setAlt(String alt) {
+			this.alt = alt;
+		}
+
+		public String getChr() {
+			return chr;
+		}
+
+		public void setChr(String chr) {
+			this.chr = chr;
+		}
+		
+		
+		
+}
+
 	
 }

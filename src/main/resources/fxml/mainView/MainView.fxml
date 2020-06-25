@@ -7,9 +7,9 @@
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="715.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.MainViewController">
+<AnchorPane id="AnchorPane" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.MainViewController">
    <children>
-      <TabPane fx:id="tabPane" layoutY="35.0" prefHeight="337.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="35.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="30.0">
+      <TabPane fx:id="tabPane" layoutY="35.0" prefHeight="337.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="45.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="30.0">
         <tabs>
           <Tab fx:id="dataTab" text="Data">
                <content>
@@ -43,6 +43,6 @@
       <ComboBox fx:id="userCBox" layoutX="407.0" layoutY="365.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="520.0" />
       <Label layoutX="14.0" layoutY="337.0" text="Processing:" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
       <Label fx:id="openedFileLable" layoutX="92.0" layoutY="337.0" prefHeight="17.0" prefWidth="513.0" AnchorPane.leftAnchor="90.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0" />
-      <Button layoutX="128.0" layoutY="365.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="110.0" text="Add to DB" />
+      <Button layoutX="128.0" layoutY="365.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="110.0" text="Add to DB" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="130.0" />
    </children>
 </AnchorPane>

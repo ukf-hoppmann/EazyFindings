@@ -21,6 +21,7 @@ public class TableData {
    
 	
     private LinkedList<String> inputLine;
+    private LinkedList<TableDataNew> inputLineEntries;
     private String evidences;
     private String numberOfEvidences;
     private Boolean keep = true;
@@ -29,11 +30,14 @@ public class TableData {
     
     
     
-    public TableData(LinkedList<String> inputLine) {
-        this.inputLine = inputLine;
+//    public TableData(LinkedList<String> inputLine) {
+//        this.inputLine = inputLine;
+//    }
+    
+    
+    public TableData(LinkedList<TableDataNew> inputLineEntries) {
+    	this.inputLineEntries = inputLineEntries;
     }
-    
-    
     
     
     
@@ -94,13 +98,13 @@ public class TableData {
 	}
 
     
-    public LinkedList<String> getInputLine() {
-        return inputLine;
-    }
-
-    public void setInputLine(LinkedList<String> inputLine) {
-        this.inputLine = inputLine;
-    }
+//    public LinkedList<String> getInputLine() {
+//        return inputLine;
+//    }
+//
+//    public void setInputLine(LinkedList<String> inputLine) {
+//        this.inputLine = inputLine;
+//    }
 
     public String getEvidences() {
         return evidences;

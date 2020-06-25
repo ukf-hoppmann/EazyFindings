@@ -19,7 +19,8 @@ public class InputRepository {
 	
 	
 	private List<String> header = new LinkedList<String>();
-	private List<TableData> rowData = new ArrayList<TableData>();
+//	private List<TableData> rowData = new ArrayList<TableData>();
+	private List<TableDataNew> rowData = new ArrayList<TableDataNew>();
 	private Map<String, Integer> headerMap;
 	
 	private static InputRepository instance; 
@@ -67,19 +68,20 @@ public class InputRepository {
 	public void setHeader(List<String> header) {
 		this.header = header;
 	}
-	
-	public List<TableData> getRowData() {
-		return rowData;
-	}
-
-	public void setRowData(List<TableData> rowData) {
-		this.rowData = rowData;
-	}
 
 	public Map<String, Integer> getHeaderMap() {
 		createHeaderMap();
 		return headerMap;
 	}
+
+	public List<TableDataNew> getRowData() {
+		return rowData;
+	}
+
+	public void setRowData(List<TableDataNew> rowData) {
+		this.rowData = rowData;
+	}
+
 
 	
 	

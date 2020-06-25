@@ -56,8 +56,8 @@ public class RunInfo	 {
 	private List<FilterInfo> filterInfo = new ArrayList<FilterInfo>(); 
 
 	
-	@OneToMany(mappedBy = "variantId")
-	private List<Variants> variants = new ArrayList<Variants>();
+//	@OneToMany(mappedBy = "variantId")
+//	private List<Variants> variants = new ArrayList<Variants>();
 	
 	
 
@@ -179,14 +179,14 @@ public class RunInfo	 {
 	}
 
 
-	public List<Variants> getVariants() {
-		return variants;
-	}
-
-
-	public void setVariants(List<Variants> variants) {
-		this.variants = variants;
-	}
+//	public List<Variants> getVariants() {
+//		return variants;
+//	}
+//
+//
+//	public void setVariants(List<Variants> variants) {
+//		this.variants = variants;
+//	}
 
 
 

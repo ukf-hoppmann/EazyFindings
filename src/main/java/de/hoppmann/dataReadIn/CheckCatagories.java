@@ -31,36 +31,36 @@ public class CheckCatagories {
 	
 	public CheckCatagories() {
 		
-		for (TableData curRow : inputRepo.getRowData()) {
-
-			StringJoiner catagoryString = new StringJoiner(";");
-			int numberOfEvidences = 0;
-			
-			if (checkAcmg(curRow)) {
-				catagoryString.add("ACMG");
-				numberOfEvidences++;
-			}
-		
-			if (checkClinVar(curRow)) {
-				catagoryString.add("ClinVar");
-				numberOfEvidences++;
-			}
-			
-//			if (checkPredScore(curRow)) {
-//				catagoryString.add("PredScores");
+//		for (TableData curRow : inputRepo.getRowData()) {
+//
+//			StringJoiner catagoryString = new StringJoiner(";");
+//			int numberOfEvidences = 0;
+//			
+//			if (checkAcmg(curRow)) {
+//				catagoryString.add("ACMG");
 //				numberOfEvidences++;
 //			}
-			
-			if (checkSplicePredictionScore(curRow)) {
-				catagoryString.add("Splicing");
-				numberOfEvidences++;
-			}
-			
-			// store pathogenic catagories 
-			curRow.setEvidences(catagoryString.toString());
-			curRow.setNumberOfEvidences(Integer.toString(numberOfEvidences));
-		
-		}
+//		
+//			if (checkClinVar(curRow)) {
+//				catagoryString.add("ClinVar");
+//				numberOfEvidences++;
+//			}
+//			
+////			if (checkPredScore(curRow)) {
+////				catagoryString.add("PredScores");
+////				numberOfEvidences++;
+////			}
+//			
+//			if (checkSplicePredictionScore(curRow)) {
+//				catagoryString.add("Splicing");
+//				numberOfEvidences++;
+//			}
+//			
+//			// store pathogenic catagories 
+//			curRow.setEvidences(catagoryString.toString());
+//			curRow.setNumberOfEvidences(Integer.toString(numberOfEvidences));
+//		
+//		}
 		
 		
 

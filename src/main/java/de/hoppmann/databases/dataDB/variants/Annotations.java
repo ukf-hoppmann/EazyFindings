@@ -23,9 +23,11 @@ public class Annotations {
 	 * 	one variant one annotation
 	 */
 	
-	@OneToMany(mappedBy = "variantId")
+	
+	@OneToMany
+//	@JoinColumn(name = "variantsId")
 	private List<Variants> variants;
-
+	
 	
 	
 	

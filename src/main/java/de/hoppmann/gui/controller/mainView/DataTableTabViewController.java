@@ -14,13 +14,12 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import de.hoppmann.dataReadIn.CreateTable;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
 import de.hoppmann.gui.controller.filterView.FilterMainViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableData;
+import de.hoppmann.gui.modelsAndData.TableDataNew;
 import de.hoppmann.handleOutput.FileOutWriter;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -30,14 +29,15 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.FileChooser;
-import javafx.stage.Stage;
 import javafx.stage.FileChooser.ExtensionFilter;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -46,10 +46,13 @@ import javafx.stage.FileChooser.ExtensionFilter;
  */
 public class DataTableTabViewController implements Initializable {
     
-	@FXML private TableView<TableData> inputTableView = new TableView<TableData>();
+	@FXML private AnchorPane inputTableView;
 	@FXML private Label varNumberLabel;
 	private FilterMainViewController filterMainViewController;
 	
+	
+	@FXML private InputTableViewController inputTableViewController;
+	private TableView<TableDataNew> inputTable;
     
     
     
@@ -178,16 +181,17 @@ public class DataTableTabViewController implements Initializable {
         try {
         	
         	// get current selected line and the gene Names
-        	TableData selectedRow = inputTableView.getSelectionModel().getSelectedItem();
+        	TableDataNew selectedRow = inputTable.getSelectionModel().getSelectedItem();
         	User user = ConfigDB.getInstance().getUser();
         	InputRepository input = InputRepository.getInstance();
         	if (user.getGeneCol() == null || input.getHeader() == null || input.getHeaderMap().get(user.getGeneCol()) == null || selectedRow == null) {
         		return;
         	}
         	
-        	int geneColIndex = input.getHeaderMap().get(user.getGeneCol());
-        	Set<String> geneNameSet = new HashSet<String>(selectedRow.getSplitEntry(geneColIndex, ","));
+//        	int geneColIndex = input.getHeaderMap().get(user.getGeneCol());
+//        	Set<String> geneNameSet = new HashSet<String>(selectedRow.getSplitEntry(geneColIndex, ","));
 
+        	Set<String> geneNameSet = new HashSet<String>();
 
         	
         	
@@ -204,7 +208,7 @@ public class DataTableTabViewController implements Initializable {
         	
             stage.showAndWait();
             
-            inputTableView.refresh();
+            inputTable.refresh();
             
         } catch (IOException ex) {
             Logger.getLogger(DataTableTabViewController.class.getName()).log(Level.SEVERE, null, ex);
@@ -223,8 +227,11 @@ public class DataTableTabViewController implements Initializable {
     public void refreshTable () {
     	InputRepository inputRepo = InputRepository.getInstance();
     	if (inputRepo.getHeader() != null) {
-    		CreateTable createTable = new CreateTable(inputTableView);
-    		int numberOfVariants = createTable.fillInputTable();
+    		
+//    		CreateTable createTable = new CreateTable(inputTable);
+//    		int numberOfVariants = createTable.fillInputTable();
+    		int numberOfVariants = inputTableViewController.fillInputTable();
+    		
     		varNumberLabel.setText(numberOfVariants + " Variants");
     	}
     }
@@ -249,7 +256,10 @@ public class DataTableTabViewController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
     	
-    	inputTableView.setOnMouseClicked(new EventHandler<MouseEvent>() {
+    	
+    	inputTable = inputTableViewController.getInputTableView();
+    	
+    	inputTable.setOnMouseClicked(new EventHandler<MouseEvent>() {
     		@Override
     		public void handle(MouseEvent event) {
     			if (event.getButton().equals(MouseButton.PRIMARY)) {
@@ -272,12 +282,12 @@ public class DataTableTabViewController implements Initializable {
     
     
 
-	public TableView<TableData> getInputTableView() {
-		return inputTableView;
+	public TableView<TableDataNew> getInputTableView() {
+		return inputTable;
 	}
 
-	public void setInputTableView(TableView<TableData> inputTableView) {
-		this.inputTableView = inputTableView;
+	public void setInputTableView(TableView<TableDataNew> inputTableView) {
+		this.inputTable = inputTableView;
 	}
 
 

@@ -52,7 +52,8 @@ public class FilterMainViewController implements Initializable {
     
     
     
-    @FXML
+    @SuppressWarnings("rawtypes")
+	@FXML
     private void applyButtonAction (ActionEvent event) {
         
     	Filter filter = new Filter();
