@@ -19,6 +19,7 @@ import de.hoppmann.databases.dataDB.panels.PanelDB;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
+import de.hoppmann.gui.modelsAndData.TableDataNew;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 
@@ -142,9 +143,9 @@ public class BasicFilter {
 		
 		
 		
-		for (TableData curRow : input.getRowData()) {
+		for (TableDataNew curRow : input.getRowData()) {
 			
-			if (!curRow.isKeep()) {
+			if (!curRow.getKeep()) {
 				continue;
 			}
 			
@@ -173,17 +174,17 @@ public class BasicFilter {
 	//// filter for MAF
 	private void filterMaf(InputRepository input) {
 
-		for (TableData curRow : input.getRowData()) {
-			if (!curRow.isKeep() ) {
+		for (TableDataNew curRow : input.getRowData()) {
+			if (!curRow.getKeep()) {
 				continue;
 			}
 
 			Boolean keep = true;
-			if (!filterCurMafCol(user.getMafAllCol(), input.getHeaderMap(), curRow)) {keep = false;}
-			if (!filterCurMafCol(user.getMafAfrCol(), input.getHeaderMap(), curRow)) {keep = false;}
-			if (!filterCurMafCol(user.getMafEasCol(), input.getHeaderMap(), curRow)) {keep = false;}
-			if (!filterCurMafCol(user.getMafNfeCol(), input.getHeaderMap(), curRow)) {keep = false;}
-			if (!filterCurMafCol(user.getMafSasCol(), input.getHeaderMap(), curRow)) {keep = false;}
+			if (!filterCurMafCol(curRow.getGnomadAll())) {keep = false;}
+			if (!filterCurMafCol(curRow.getGnomadAfr())) {keep = false;}
+			if (!filterCurMafCol(curRow.getGnomadEas())) {keep = false;}
+			if (!filterCurMafCol(curRow.getGnomadNfe())) {keep = false;}
+			if (!filterCurMafCol(curRow.getGnomadSas())) {keep = false;}
 
 			if (keep == false) {
 				curRow.setKeep(keep);
@@ -194,20 +195,15 @@ public class BasicFilter {
 
 
 
-	private boolean filterCurMafCol (String mafCol, Map<String, Integer> headerMap, TableData curRow) {
+	private boolean filterCurMafCol (String mafAsString) {
 
-
-		if (headerMap.get(mafCol) == null) {
-			return true;
-		}
 
 
 		Double mafThreshold = filterSettings.getMafThreshold();
 		Double maf;
 
 		try {
-			int mafColIndex = headerMap.get(mafCol);
-			maf = Double.valueOf(curRow.getEntry(mafColIndex));
+			maf = Double.valueOf(mafAsString);
 
 			if (maf <= mafThreshold) {
 				return true;
@@ -232,19 +228,12 @@ public class BasicFilter {
 	//// filter for single genes
 	private void lookupGene (InputRepository input) {
 
-		// get gene name column
-		if (input.getHeaderMap().get(user.getGeneCol()) == null) {
-			return;
-		}
-
-
-		int colIndex = input.getHeaderMap().get(user.getGeneCol());
 		List<String> lookupGenes = filterSettings.getLookUpGenes();
 
 		// check each row for gene name
-		for (TableData curRow : input.getRowData()) {
+		for (TableDataNew curRow : input.getRowData()) {
 
-			String curGene = curRow.getEntry(colIndex);
+			String curGene = curRow.getGene();
 
 			if (!lookupGenes.parallelStream().anyMatch(curGene::contains)) {
 				curRow.setKeep(false);
@@ -269,16 +258,13 @@ public class BasicFilter {
 		}
 
 
-		int colIndex = input.getHeaderMap().get(user.getImpactCol());
-
-
-		for (TableData curRow : input.getRowData()) {
-			if (!curRow.isKeep()) {
+		for (TableDataNew curRow : input.getRowData()) {
+			if (!curRow.getKeep()) {
 				continue;
 			}
 
 
-			String impactSeverity = curRow.getEntry(colIndex);
+			String impactSeverity = curRow.getImpactSeverity();
 
 
 			boolean toKeep = false;

@@ -8,10 +8,7 @@ package de.hoppmann.gui.controller.mainView;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
-import java.util.Arrays;
-import java.util.HashSet;
 import java.util.ResourceBundle;
-import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -160,9 +157,6 @@ public class StoredFindingsTabViewController implements Initializable {
 				return;
 			}
 
-			Set<String> geneNameSet = new HashSet<String>(Arrays.asList(selectedRow.getGene().split(",")));
-
-
 			// load browser view
 			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/browseView/BrowseMainView.fxml"));
 
@@ -172,7 +166,7 @@ public class StoredFindingsTabViewController implements Initializable {
 			stage.setScene(new Scene(root));
 
 			BrowseMainViewController browseMainViewController = fxmlLoader.getController();
-			browseMainViewController.init(geneNameSet, input, selectedRow);
+			browseMainViewController.init(input, selectedRow);
 
 			stage.showAndWait();
 			

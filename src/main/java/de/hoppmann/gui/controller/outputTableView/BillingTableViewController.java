@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.ResourceBundle;
 import java.util.Set;
 
-import de.hoppmann.dataReadIn.CreateTable;
 import de.hoppmann.handleOutput.CreateBillingTables;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -61,7 +60,6 @@ public class BillingTableViewController implements Initializable {
     
     
     
-	@SuppressWarnings("unchecked")
 	public void init (List<String> headerList) {
     	
     	panelSizeTextField.setVisible(false);
@@ -70,7 +68,9 @@ public class BillingTableViewController implements Initializable {
     	sumMultiplyerTextField.setVisible(false);
     	
     	
-		new CreateTable(tableView, headerList);
+    	System.out.println("NEED TO IMPLEMENT NEW TABLE WITH REDUCED HEADER");
+    	
+//		new CreateTable(tableView, headerList);
     }
 	
 	

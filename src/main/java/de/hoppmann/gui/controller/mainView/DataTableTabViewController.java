@@ -8,9 +8,7 @@ package de.hoppmann.gui.controller.mainView;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
-import java.util.HashSet;
 import java.util.ResourceBundle;
-import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -182,19 +180,12 @@ public class DataTableTabViewController implements Initializable {
         	
         	// get current selected line and the gene Names
         	TableDataNew selectedRow = inputTable.getSelectionModel().getSelectedItem();
-        	User user = ConfigDB.getInstance().getUser();
-        	InputRepository input = InputRepository.getInstance();
-        	if (user.getGeneCol() == null || input.getHeader() == null || input.getHeaderMap().get(user.getGeneCol()) == null || selectedRow == null) {
+        	InputRepository inputRepo = InputRepository.getInstance();
+
+        	if (selectedRow == null || selectedRow.getGene() == null ) {
         		return;
         	}
-        	
-//        	int geneColIndex = input.getHeaderMap().get(user.getGeneCol());
-//        	Set<String> geneNameSet = new HashSet<String>(selectedRow.getSplitEntry(geneColIndex, ","));
 
-        	Set<String> geneNameSet = new HashSet<String>();
-
-        	
-        	
         	// load browser view
         	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/browseView/BrowseMainView.fxml"));
         	
@@ -204,7 +195,7 @@ public class DataTableTabViewController implements Initializable {
         	stage.setScene(new Scene(root));
         	
         	BrowseMainViewController browseMainViewController = fxmlLoader.getController();
-        	browseMainViewController.init(geneNameSet, input, selectedRow);
+        	browseMainViewController.init(inputRepo, selectedRow);
         	
             stage.showAndWait();
             
@@ -228,8 +219,6 @@ public class DataTableTabViewController implements Initializable {
     	InputRepository inputRepo = InputRepository.getInstance();
     	if (inputRepo.getHeader() != null) {
     		
-//    		CreateTable createTable = new CreateTable(inputTable);
-//    		int numberOfVariants = createTable.fillInputTable();
     		int numberOfVariants = inputTableViewController.fillInputTable();
     		
     		varNumberLabel.setText(numberOfVariants + " Variants");

@@ -8,12 +8,14 @@ package de.hoppmann;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintStream;
+import java.lang.reflect.Field;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import de.hoppmann.gui.controller.mainView.MainViewController;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -68,23 +70,30 @@ public class EazyFindings extends Application {
 //    	redirectToLog();
     	
     	
-    	String databaseDir = "databases";
-    	File file = new File(databaseDir);
-    	if (!file.exists()) {
-    		file.mkdir();
-    	}
+    	String test = "test";
     	
+    	Field[] fileds = this.getClass().getFields();
+    	System.out.println(fileds[0].toGenericString());
     	
-    	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/MainView.fxml")); 
-        Parent root = fxmlLoader.load();
-
-        Scene scene = new Scene(root);
-        stage.setTitle("EazyFindings");
-        stage.setScene(scene);
-        
-        MainViewController mainViewController = fxmlLoader.getController();
-        mainViewController.perpareUserNameCBox(null);
-        stage.show();
+    	Platform.exit();
+    	
+//    	String databaseDir = "databases";
+//    	File file = new File(databaseDir);
+//    	if (!file.exists()) {
+//    		file.mkdir();
+//    	}
+//    	
+//    	
+//    	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/MainView.fxml")); 
+//        Parent root = fxmlLoader.load();
+//
+//        Scene scene = new Scene(root);
+//        stage.setTitle("EazyFindings");
+//        stage.setScene(scene);
+//        
+//        MainViewController mainViewController = fxmlLoader.getController();
+//        mainViewController.perpareUserNameCBox(null);
+//        stage.show();
 	
         
     }

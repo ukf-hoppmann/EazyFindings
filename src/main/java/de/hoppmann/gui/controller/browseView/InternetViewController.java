@@ -19,13 +19,11 @@ import java.util.Map;
 import java.util.ResourceBundle;
 import java.util.Set;
 
-import de.hoppmann.databases.dataDB.config.ConfigDB;
-import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.databases.geneInfoDB.DbNSFP;
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
 import de.hoppmann.databases.geneInfoDB.OMIM;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableData;
+import de.hoppmann.gui.modelsAndData.TableDataNew;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -164,7 +162,7 @@ public class InternetViewController implements Initializable {
     
     
     
-    private void getGeneInfos (Set<String> geneNameSet, InputRepository input, TableData selectedRow) {
+    private void getGeneInfos (Set<String> geneNameSet, InputRepository input, TableDataNew selectedRow) {
     	
     	
     	List<OMIM> omimList = new ArrayList<OMIM>();
@@ -179,9 +177,8 @@ public class InternetViewController implements Initializable {
     		
     		
         	// add rsId (from) for dbSNP if available
-    		User user = ConfigDB.getInstance().getUser();
-    		if (user.getRsIdCol() != null && input.getHeaderMap().get(user.getRsIdCol()) != null) {
-    			rsIdSet.addAll(selectedRow.getSplitEntry(input.getHeaderMap().get(user.getRsIdCol()), ","));
+    		if (selectedRow.getRsId() != null) {
+    			rsIdSet.addAll(Arrays.asList(selectedRow.getRsId().split(",")));
     		}
     		
     		
@@ -238,7 +235,7 @@ public class InternetViewController implements Initializable {
     
     
     
-    public void init (Set<String> geneNameSet, InputRepository input, TableData selectedRow) {
+    public void init (Set<String> geneNameSet, InputRepository input, TableDataNew selectedRow) {
     	getGeneInfos(geneNameSet, input, selectedRow);
     	fillBoxes(geneNameSet);
     }

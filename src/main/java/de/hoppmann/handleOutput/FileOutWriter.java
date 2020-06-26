@@ -10,7 +10,7 @@ import de.hoppmann.dataReadIn.HeaderNamings;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableData;
+import de.hoppmann.gui.modelsAndData.TableDataNew;
 
 public class FileOutWriter {
 
@@ -44,11 +44,11 @@ public class FileOutWriter {
 			writer.newLine();
 
 
-			for (TableData curRow : findings.getRowData()) {
+			for (TableDataNew curRow : findings.getRowData()) {
 				if (saveFullList) {
 					addToFile(curRow, writer, user);
 				} else {
-					if (curRow.isSelected()) {
+					if (curRow.getIsSelected()) {
 						addToFile(curRow, writer, user);
 					}
 				}
@@ -68,10 +68,10 @@ public class FileOutWriter {
 	
 	
 	
-	private void addToFile (TableData curRow, BufferedWriter writer, User user) throws Exception {
+	private void addToFile (TableDataNew curRow, BufferedWriter writer, User user) throws Exception {
 		
 		List<String> outLine = new LinkedList<String>();
-		outLine.add(curRow.isSelected().toString());
+		outLine.add(curRow.getIsSelected().toString());
 		outLine.add(curRow.getNotes());
 		outLine.add(curRow.getNumberOfEvidences());
 		outLine.add(curRow.getEvidences());

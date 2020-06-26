@@ -56,15 +56,15 @@ public class CreateTables {
 	}
 
 	
-	public CreateTable(TableView<TableDataNew> tableView, List<String> includededHeader) {
-		
-		this.tableView = tableView;
-		
-		prepareFileMakerTable();
-		fillHeader(includededHeader);
-		fillFindingsTable();
-		
-	}
+//	public CreateTable(TableView<TableDataNew> tableView, List<String> includededHeader) {
+//		
+//		this.tableView = tableView;
+//		
+//		prepareFileMakerTable();
+//		fillHeader(includededHeader);
+//		fillFindingsTable();
+//		
+//	}
 	
 	
 	

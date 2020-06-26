@@ -65,6 +65,21 @@ public class TableDataNew {
 	
 	
 	
+	
+	
+	private void getMapOfAttributes () {
+		
+		
+		
+		
+	}
+	
+	
+	
+	
+	
+	
+	
     private boolean checkForNotes() {
     	if (notes.isEmpty() || notes.equals("")) {
     		return false;

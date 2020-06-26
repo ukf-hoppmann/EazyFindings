@@ -9,19 +9,23 @@ import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableColumn.CellDataFeatures;
+import javafx.scene.control.TablePosition;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.CheckBoxTableCell;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
 import javafx.util.Callback;
 
 public class InputTableViewController  implements Initializable {
 	
-	@FXML private TableView<TableDataNew> inputTableView;
+	@FXML private TableView<TableDataNew> inputTable;
 	@FXML private TableColumn<TableDataNew, Boolean> storeCol;
 	@FXML private TableColumn<TableDataNew, Boolean> notesCol;
 	@FXML private TableColumn<TableDataNew, String> evidenceCol;
@@ -111,10 +115,10 @@ public class InputTableViewController  implements Initializable {
 		 }
 		
 		 
-		 inputTableView.getItems().clear();
+		 inputTable.getItems().clear();
 		 
 		 for (TableDataNew curRow : inputRepo.getRowData()) {
-			 inputTableView.getItems().add(curRow);
+			 inputTable.getItems().add(curRow);
 			 numberofVariants++;
 		 }
 		
@@ -128,7 +132,7 @@ public class InputTableViewController  implements Initializable {
 		int numberOfVariants = 0;
 		InputRepository inputRepo = InputRepository.getInstance();
 		
-		inputTableView.getItems().clear();
+		inputTable.getItems().clear();
 		
 		if (inputRepo.getRowData() == null) {
 			return numberOfVariants;
@@ -137,7 +141,7 @@ public class InputTableViewController  implements Initializable {
 		
 		for (TableDataNew curRow : inputRepo.getRowData()) {
 			if (curRow.getIsSelected()) {
-				inputTableView.getItems().add(curRow);
+				inputTable.getItems().add(curRow);
 				numberOfVariants++;
 			}
 		}
@@ -152,14 +156,56 @@ public class InputTableViewController  implements Initializable {
 	
 	
 	
+	@SuppressWarnings("rawtypes")
+	private void copySelectionToClipboard () {
+		
+		ObservableList<TablePosition> posList = inputTable.getSelectionModel().getSelectedCells();
+		StringBuilder clipboardString = new StringBuilder();
+		int oldRow = -1;
+		
+		for (TablePosition p : posList) {
+			int row = p.getRow();
+			int col = p.getColumn();
+			
+			Object cell = inputTable.getColumns().get(col).getCellData(row);
+			
+			if (cell == null) {
+				cell = "";
+			}
+			
+			if (oldRow == row)
+				clipboardString.append('\t');
+			else if (oldRow != -1)
+				clipboardString.append('\n');
+			
+			clipboardString.append(cell);
+			
+			oldRow = row;
+		}
+		
+	}
+	
+	
+	
+	
 	
 	
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 
-		inputTableView.setEditable(true);
-		inputTableView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+		inputTable.setEditable(true);
+		inputTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+		
+		final KeyCodeCombination keyCodeCopy = new KeyCodeCombination(KeyCode.C, KeyCodeCombination.CONTROL_ANY);
+		inputTable.setOnKeyPressed(event -> {
+			if (keyCodeCopy.match(event)) {
+				copySelectionToClipboard();
+			}
+		});
+		
+		
+		
 		
 		notesCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<TableDataNew,Boolean>, ObservableValue<Boolean>>() {
 			@Override
@@ -276,13 +322,13 @@ public class InputTableViewController  implements Initializable {
 
 
 	public TableView<TableDataNew> getInputTableView() {
-		return inputTableView;
+		return inputTable;
 	}
 
 
 
 	public void setInputTableView(TableView<TableDataNew> inputTableView) {
-		this.inputTableView = inputTableView;
+		this.inputTable = inputTableView;
 	}
 	
 	

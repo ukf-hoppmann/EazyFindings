@@ -8,7 +8,6 @@ package de.hoppmann.gui.controller.filterView;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import de.hoppmann.dataReadIn.CreateTable;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.filterOperarions.Filter;
@@ -59,9 +58,7 @@ public class FilterMainViewController implements Initializable {
     	Filter filter = new Filter();
     	filter.applyFilter();
     	
-    	CreateTable createTable = new CreateTable(dataTableTabViewController.getInputTableView());
-    	int numberOfVariants = createTable.fillInputTable();
-    	dataTableTabViewController.getVarNumberLabel().setText(numberOfVariants + " Variants");
+    	dataTableTabViewController.refreshTable();
     	
     	
     	User user = DbConnectionHolder.getConfigDB().getUser();

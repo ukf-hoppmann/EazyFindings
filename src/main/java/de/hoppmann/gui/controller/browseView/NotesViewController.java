@@ -9,7 +9,7 @@ package de.hoppmann.gui.controller.browseView;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import de.hoppmann.gui.modelsAndData.TableData;
+import de.hoppmann.gui.modelsAndData.TableDataNew;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.TextArea;
@@ -22,7 +22,7 @@ import javafx.scene.control.TextArea;
 public class NotesViewController implements Initializable {
 
 	@FXML private TextArea notesTextArea;
-	private TableData selectedRow; 
+	private TableDataNew selectedRow; 
 	
 	
 	
@@ -30,7 +30,7 @@ public class NotesViewController implements Initializable {
 	
 	
 	
-	protected void init (TableData selectedRow) {
+	protected void init (TableDataNew selectedRow) {
 		this.selectedRow = selectedRow;
 		
 		if (selectedRow.hasNotes()) {
