@@ -4,10 +4,10 @@
 package de.hoppmann.gui.modelsAndData;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
 
 /**
  * @author hoppmann
@@ -19,10 +19,8 @@ public class InputRepository {
 	
 	
 	private List<String> header = new LinkedList<String>();
-//	private List<TableData> rowData = new ArrayList<TableData>();
 	private List<TableDataNew> rowData = new ArrayList<TableDataNew>();
-	private Map<String, Integer> headerMap;
-	
+	private Set<String> patIds = new HashSet<String>(); 
 	private static InputRepository instance; 
 	
 	
@@ -40,27 +38,6 @@ public class InputRepository {
 	}
 	
 	
-		
-	
-	
-	
-	private void createHeaderMap () {
-		
-		headerMap = new HashMap<String, Integer>();
-		
-		if (header != null && header.size() > 0) {
-			
-			for (int i = 0; i < header.size(); i++) {
-
-				headerMap.put(header.get(i), i);
-				
-			}
-		}
-	}
-	
-	
-	
-	
 	public List<String> getHeader() {
 		return header;
 	}
@@ -69,10 +46,6 @@ public class InputRepository {
 		this.header = header;
 	}
 
-	public Map<String, Integer> getHeaderMap() {
-		createHeaderMap();
-		return headerMap;
-	}
 
 	public List<TableDataNew> getRowData() {
 		return rowData;
@@ -82,6 +55,15 @@ public class InputRepository {
 		this.rowData = rowData;
 	}
 
+	public Set<String> getPatIds() {
+		return patIds;
+	}
+
+	public void setPatIds(Set<String> patIds) {
+		this.patIds = patIds;
+	}
+
+	
 
 	
 	

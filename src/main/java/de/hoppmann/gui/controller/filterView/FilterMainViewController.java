@@ -8,8 +8,6 @@ package de.hoppmann.gui.controller.filterView;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.filterOperarions.Filter;
 import de.hoppmann.gui.controller.mainView.DataTableTabViewController;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
@@ -61,26 +59,24 @@ public class FilterMainViewController implements Initializable {
     	dataTableTabViewController.refreshTable();
     	
     	
-    	User user = DbConnectionHolder.getConfigDB().getUser();
-    	String prefix = user.getZygocityPrefix();
     	String indexId = null;
     	String patId = null;
     	String matId = null;
     	
     	FilterSettings fs = FilterSettings.getInstance();
     	if (fs.getIndexIdCol() != null) {
-    		indexId = fs.getIndexIdCol().replace(prefix, "");
+    		indexId = fs.getIndexIdCol();
     	}
     	if (fs.getPaternalIdCol() != null) {
-    		patId = fs.getPaternalIdCol().replace(prefix, "");
+    		patId = fs.getPaternalIdCol();
     	}
     	if (fs.getMaternalIdCol() != null) {
-    		matId = fs.getMaternalIdCol().replace(prefix, "");
+    		matId = fs.getMaternalIdCol();
     	}
 
-    	for (TableColumn curCol : dataTableTabViewController.getInputTableView().getColumns()) {
+    	for (TableColumn curCol : dataTableTabViewController.getInputTableViewController().getGtColList()) {
     		
-    		if (curCol.getText().contains("gt_types") || curCol.getText().contains("gt_depth")) {
+    		if (curCol.getText().contains("Depth") || curCol.getText().contains("Type")) {
     			curCol.setVisible(false);
     		}
     		if (indexId != null &&  curCol.getText().contains(indexId)) {

@@ -14,7 +14,6 @@ import java.util.ResourceBundle;
 
 import org.controlsfx.control.textfield.TextFields;
 
-import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.panels.Disease;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
@@ -210,31 +209,19 @@ public class BasicFilterTabViewController implements Initializable {
 	protected void loadZygocityBoxes () {
 
 		InputRepository inputRepo = InputRepository.getInstance();
-		String zygocityPrefix = ConfigDB.getInstance().getUser().getZygocityPrefix();
 
 		
 		// check for potential index patient
-		List<String> colNames = new ArrayList<String>();
+		List<String> colNames = new ArrayList<String>(inputRepo.getPatIds());
 
-		if (zygocityPrefix != null && inputRepo.getHeader() != null) {
-
-			// get List of zygocity matches
-			for (String key : inputRepo.getHeaderMap().keySet()) {
-				if (key.contains(zygocityPrefix)) {
-					colNames.add(key);
-				}
-			}
-		}
-		
-		
-		
 		
 		// fill index combobox
 		indexCBox.getItems().clear();
 		indexCBox.getItems().addAll(colNames);
 		indexCBox.setEditable(true);
 
-		if (settings.getIndexIdCol() != null && inputRepo.getHeaderMap().containsKey(settings.getIndexIdCol())) {
+		
+		if (settings.getIndexIdCol() != null && inputRepo.getPatIds().contains(settings.getIndexIdCol())) {
 			indexCBox.getSelectionModel().select(settings.getIndexIdCol());
 		} else {
 			indexCBox.getSelectionModel().selectFirst();
@@ -260,10 +247,6 @@ public class BasicFilterTabViewController implements Initializable {
 		paternalCBox.setEditable(true);
 		TextFields.bindAutoCompletion(paternalCBox.getEditor(), colNames);
 		
-		
-
-
-
 	}
 
 	

@@ -1,10 +1,13 @@
 package de.hoppmann.gui.controller.mainView;
 
 import java.net.URL;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableDataNew;
+import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.value.ChangeListener;
@@ -78,11 +81,13 @@ public class InputTableViewController  implements Initializable {
 	@FXML private TableColumn<TableDataNew, String> localSpliceEffectCol;
 	@FXML private TableColumn<TableDataNew, String> rmskCol;
 	@FXML private TableColumn<TableDataNew, String> isConservedCol;
-	@FXML private TableColumn<TableDataNew, String> PubmedCol;
-	@FXML private TableColumn<TableDataNew, String> arCol;
-	@FXML private TableColumn<TableDataNew, String> adCol;
-	@FXML private TableColumn<TableDataNew, String> xlrCol;
-	@FXML private TableColumn<TableDataNew, String> xldCol;
+	@FXML private TableColumn<TableDataNew, String> pubmedCol;
+	@FXML private TableColumn<TableDataNew, Number> arCol;
+	@FXML private TableColumn<TableDataNew, Number> adCol;
+	@FXML private TableColumn<TableDataNew, Number> xlrCol;
+	@FXML private TableColumn<TableDataNew, Number> xldCol;
+	
+	private List<TableColumn<TableDataNew, ?>> gtColList = new LinkedList<TableColumn<TableDataNew,?>>();
 	
 	
 	
@@ -118,12 +123,18 @@ public class InputTableViewController  implements Initializable {
 		 inputTable.getItems().clear();
 		 
 		 for (TableDataNew curRow : inputRepo.getRowData()) {
-			 inputTable.getItems().add(curRow);
-			 numberofVariants++;
+			 if (curRow.getKeep()) {
+				 inputTable.getItems().add(curRow);
+				 numberofVariants++;
+			 }
 		 }
 		
 		return numberofVariants;
 	}
+	
+	
+	
+	
 	
 	
 	
@@ -191,6 +202,30 @@ public class InputTableViewController  implements Initializable {
 	
 	
 	
+	public void addGtColumns () {
+		
+		inputTable.getColumns().removeAll(gtColList);
+		
+		for (String patId : InputRepository.getInstance().getPatIds()) {
+			
+			TableColumn<TableDataNew, String> depthCol = new TableColumn<TableDataNew, String>("Depth " + patId);
+			depthCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getGtDepth(patId)));
+			
+			TableColumn<TableDataNew, String> typeCol = new TableColumn<TableDataNew, String>("Type " + patId);
+			typeCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getGtType(patId)));
+
+			inputTable.getColumns().add(depthCol);
+			gtColList.add(depthCol);
+			inputTable.getColumns().add(typeCol);
+			gtColList.add(typeCol);
+			
+		}
+	}
+	
+	
+	
+	
+	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 
@@ -203,6 +238,8 @@ public class InputTableViewController  implements Initializable {
 				copySelectionToClipboard();
 			}
 		});
+		
+		
 		
 		
 		
@@ -237,7 +274,8 @@ public class InputTableViewController  implements Initializable {
 		
 		
 		
-//		storeCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().getIsSelected()));
+		
+		
 		storeCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<TableDataNew,Boolean>, ObservableValue<Boolean>>() {
 			@Override
 			public ObservableValue<Boolean> call(CellDataFeatures<TableDataNew, Boolean> param) {
@@ -308,11 +346,12 @@ public class InputTableViewController  implements Initializable {
 		localSpliceEffectCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getLocalSpliceEffect()));
 		rmskCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getRmsk()));
 		isConservedCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getIsConserved()));
-		PubmedCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPubmed()));
-//		arCol
-//		adCol
-//		xlrCol
-//		xldCol
+		pubmedCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPubmed()));
+		
+		arCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAr()));
+		adCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAd()));
+		xlrCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getXlr()));
+		xldCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getXld()));
 		
 		
 		
@@ -329,6 +368,10 @@ public class InputTableViewController  implements Initializable {
 
 	public void setInputTableView(TableView<TableDataNew> inputTableView) {
 		this.inputTable = inputTableView;
+	}
+
+	public List<TableColumn<TableDataNew, ?>> getGtColList() {
+		return gtColList;
 	}
 	
 	

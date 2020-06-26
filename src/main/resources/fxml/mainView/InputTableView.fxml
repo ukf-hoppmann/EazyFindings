@@ -8,7 +8,7 @@
    <children>
       <TableView fx:id="inputTable" layoutX="14.0" layoutY="46.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columns>
-          <TableColumn fx:id="storeCol" prefWidth="100.0" text="store" />
+          <TableColumn fx:id="storeCol" prefWidth="100.0" text="Store" />
           <TableColumn fx:id="notesCol" prefWidth="100.0" text="Notes" />
             <TableColumn fx:id="evidenceCol" prefWidth="100.0" text="Evidence" />
             <TableColumn fx:id="geneCol" prefWidth="100.0" text="Gene" />
@@ -60,7 +60,7 @@
             <TableColumn fx:id="localSpliceEffectCol" prefWidth="100.0" text="Local Splice Effect" />
             <TableColumn fx:id="rmskCol" prefWidth="100.0" text="RMSK" />
             <TableColumn fx:id="isConservedCol" prefWidth="100.0" text="Is Conserved" />
-            <TableColumn fx:id="PubmedCol" prefWidth="100.0" text="Pubmed" />
+            <TableColumn fx:id="pubmedCol" prefWidth="100.0" text="Pubmed" />
             <TableColumn fx:id="arCol" prefWidth="100.0" text="AR" />
             <TableColumn fx:id="adCol" prefWidth="100.0" text="AD" />
             <TableColumn prefWidth="100.0" text="XLR" fx:id="xlrCol" />

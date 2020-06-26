@@ -219,6 +219,8 @@ public class DataTableTabViewController implements Initializable {
     	InputRepository inputRepo = InputRepository.getInstance();
     	if (inputRepo.getHeader() != null) {
     		
+    		
+    		inputTableViewController.addGtColumns();
     		int numberOfVariants = inputTableViewController.fillInputTable();
     		
     		varNumberLabel.setText(numberOfVariants + " Variants");
@@ -301,7 +303,9 @@ public class DataTableTabViewController implements Initializable {
 	}
 
 
-    
+    public InputTableViewController getInputTableViewController () {
+    	return inputTableViewController;
+    }
 	
 	
     

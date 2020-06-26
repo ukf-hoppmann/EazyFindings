@@ -1,5 +1,16 @@
 package de.hoppmann.gui.modelsAndData;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
+
 public class TableDataNew {
 
 
@@ -10,10 +21,11 @@ public class TableDataNew {
 	private Boolean isSelected = false;
 	private String notes = "";
 	
+	private Map<String, GtData> gtInfo = new HashMap<String, TableDataNew.GtData>();
 	
 	private String gene;
-	private String OMIM;
-	private String ACMG;
+	private String omim = "";
+	private String acmg;
 	private String gNomen;
 	private String cNomen;
 	private String pNomen;
@@ -28,7 +40,7 @@ public class TableDataNew {
 	private String polyPhenScore;
 	private String polyphenPred;
 	private String fathmmScore;
-	private String fathmmPred;
+	private String fathmmPred;	
 	private String metalrScore;
 	private String metalrPred;
 	private String metasvmScore;
@@ -37,11 +49,11 @@ public class TableDataNew {
 	private String revelPred;
 	private String caddScore;
 	private String caddPred;
-	private String SSPred15;
-	private String SSPred45;
+	private String ssPred15;
+	private String ssPred45;
 	private String allSSPred;
-	private String SSPred15Dec;
-	private String SSPred45Dec;
+	private String ssPred15Dec;
+	private String ssPred45Dec;
 	private String gnomadAll;
 	private String gnomadNfe;
 	private String gnomadAfr;
@@ -63,19 +75,11 @@ public class TableDataNew {
 	private String pubmed;
 	
 	
-	
-	
-	
-	
-	private void getMapOfAttributes () {
-		
-		
-		
-		
-	}
-	
-	
-	
+	private int ar = 0;
+	private int ad = 0;
+	private int xlr = 0;
+	private int xld = 0;
+
 	
 	
 	
@@ -89,6 +93,70 @@ public class TableDataNew {
     	
     }
 
+    
+    
+    private void getOmimData () {
+    	
+    	GeneInfoDB geneInfoDb = DbConnectionHolder.getGeneInfoDB();
+    	Set<String> geneSet = new HashSet<String>(Arrays.asList(gene.split(",")));
+    	List<String> omimPhenoList = new LinkedList<String>();
+    	for (String curGene : geneSet) {
+    		List<de.hoppmann.databases.geneInfoDB.OMIM> omimList = geneInfoDb.getOmimInfoByGene(curGene);
+    		for (de.hoppmann.databases.geneInfoDB.OMIM curOmim : omimList) {
+    			if (curOmim.getAD() == 1)
+    				ad = 1;
+    			if (curOmim.getAR() == 1)
+    				ar = 1;
+    			if (curOmim.getXLD() == 1)
+    				xld = 1;
+    			if (curOmim.getXLR() == 1)
+    				xlr = 1;
+    			
+    			if (curOmim.getPhenotypes() != null && !curOmim.getPhenotypes().equals(""))
+    			omimPhenoList.add(curOmim.getPhenotypes());
+    		}
+    	}
+    	omim = String.join(";", omimPhenoList);
+    }
+    
+    
+    
+    
+    
+    public void addGtDepth (String patId, String gtDepth) {
+    	
+    	if (!gtInfo.containsKey(patId)) {
+    		GtData gtData = new GtData();
+    		gtData.setGtDepth(gtDepth);
+    		gtInfo.put(patId, gtData);
+    	} else {
+    		gtInfo.get(patId).setGtDepth(gtDepth);;
+    	}
+    }
+    
+    
+    public String getGtDepth (String patId) {
+    	return gtInfo.get(patId).getGtDepth();
+    }
+    
+    
+    
+    public void addGtType (String patId, String gtType) {
+    	if (!gtInfo.containsKey(patId)) {
+    		GtData gtData = new GtData();
+    		gtData.setGtType(gtType);
+    		gtInfo.put(patId, gtData);
+    		gtInfo.put(patId, gtData);
+    	} else {
+    		gtInfo.get(patId).setGtType(gtType);
+    	}
+    }
+    
+    
+    public String getGtType (String patId) {
+    	return gtInfo.get(patId).getGtType();
+    }
+    
     
     public boolean hasNotes () {
     	return checkForNotes();
@@ -152,26 +220,27 @@ public class TableDataNew {
 
 	public void setGene(String gene) {
 		this.gene = gene;
+		getOmimData();
 	}
 
 
 	public String getOMIM() {
-		return OMIM;
+		return omim;
 	}
 
 
 	public void setOMIM(String oMIM) {
-		OMIM = oMIM;
+		omim = oMIM;
 	}
 
 
 	public String getACMG() {
-		return ACMG;
+		return acmg;
 	}
 
 
 	public void setACMG(String aCMG) {
-		ACMG = aCMG;
+		acmg = aCMG;
 	}
 
 
@@ -406,22 +475,22 @@ public class TableDataNew {
 
 
 	public String getSSPred15() {
-		return SSPred15;
+		return ssPred15;
 	}
 
 
 	public void setSSPred15(String sSPred15) {
-		SSPred15 = sSPred15;
+		ssPred15 = sSPred15;
 	}
 
 
 	public String getSSPred45() {
-		return SSPred45;
+		return ssPred45;
 	}
 
 
 	public void setSSPred45(String sSPred45) {
-		SSPred45 = sSPred45;
+		ssPred45 = sSPred45;
 	}
 
 
@@ -436,22 +505,22 @@ public class TableDataNew {
 
 
 	public String getSSPred15Dec() {
-		return SSPred15Dec;
+		return ssPred15Dec;
 	}
 
 
 	public void setSSPred15Dec(String sSPred15Dec) {
-		SSPred15Dec = sSPred15Dec;
+		ssPred15Dec = sSPred15Dec;
 	}
 
 
 	public String getSSPred45Dec() {
-		return SSPred45Dec;
+		return ssPred45Dec;
 	}
 
 
 	public void setSSPred45Dec(String sSPred45Dec) {
-		SSPred45Dec = sSPred45Dec;
+		ssPred45Dec = sSPred45Dec;
 	}
 
 
@@ -643,9 +712,69 @@ public class TableDataNew {
 	public void setRmsk(String rmsk) {
 		this.rmsk = rmsk;
 	}
-	
-	
 
+	public Map<String, GtData> getGtInfo() {
+		return gtInfo;
+	}
+
+
+	public void setGtInfo(Map<String, GtData> gtInfo) {
+		this.gtInfo = gtInfo;
+	}
+
+	public int getAr() {
+		return ar;
+	}
+
+	public int getAd() {
+		return ad;
+	}
+
+	public int getXlr() {
+		return xlr;
+	}
+
+	public int getXld() {
+		return xld;
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	private class GtData {
+		
+		
+		private String gtDepth;
+		private String gtType;
+		
+		public String getGtDepth() {
+			return gtDepth;
+		}
+
+		public void setGtDepth(String gtDepth) {
+			this.gtDepth = gtDepth;
+		}
+
+		public String getGtType() {
+			return gtType;
+		}
+
+		public void setGtType(String gtType) {
+			this.gtType = gtType;
+		}
+	}
     
 	
 

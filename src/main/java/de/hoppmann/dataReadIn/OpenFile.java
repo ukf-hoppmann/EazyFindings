@@ -48,6 +48,7 @@ public class OpenFile {
 	
 	
 	
+	@SuppressWarnings("resource")
 	private void readInFile (File fileIn) {
 		
 		InputRepository inputRepo = InputRepository.getInstance();
@@ -77,16 +78,24 @@ public class OpenFile {
 					Collections.replaceAll(header, "\\s+", "");
 					for (int i=0; i < header.size(); i++) {
 						headerMap.put(i, header.get(i).replaceAll("\\s+", ""));
+						
+						if (header.get(i).contains("gt_types") || header.get(i).contains("gt_depths")) {
+							String patId = header.get(i).replace("gt_types.", "").replace("gt_depths.", "");
+							inputRepo.getPatIds().add(patId);
+						}
+						
 					}
 					inputRepo.setHeader(header);
 					
 					isHeader = false;
+					
 					
 				} else {
 					List <String> inputLine = new LinkedList<String>(Arrays.asList(line.split(delim)));
 					TableDataNew tableData = sortToEntity(inputLine, headerMap);
 					inputRepo.getRowData().add(tableData);
 				}
+				
 			}
 
 			br.close();
@@ -107,9 +116,25 @@ public class OpenFile {
 			alert.setContentText("An error occured when opening the file " + fileIn.toString());
 			alert.showAndWait();
 
-		}
+		} 
 
 	}
+	
+	
+	
+	
+	
+	
+	private void sortGtEntries (TableDataNew tableData, List<String> inputLine, Map<Integer, String> headerMap, int index) {
+		
+		String patId = headerMap.get(index).replace("gt_types.", "").replace("gt_depths.", "");
+		if (headerMap.get(index).contains("gt_type")) {
+			tableData.addGtType(patId, inputLine.get(index));
+		} else if (headerMap.get(index).contains("gt_depth")) {
+			tableData.addGtDepth(patId, inputLine.get(index));
+		}
+	}
+	
 	
 	
 	
@@ -122,6 +147,7 @@ public class OpenFile {
 			
 
 			switch (headerMap.get(index)) {
+			
 			case "chrom":
 				tableData.setChr(inputLine.get(index).replace("chr", ""));
 				break;
@@ -136,10 +162,6 @@ public class OpenFile {
 			
 			case "alamut_gene":
 				tableData.setGene(inputLine.get(index));
-				break;
-			
-			case "OMIM":
-				tableData.setOMIM(inputLine.get(index));
 				break;
 			
 			case "ACMG":
@@ -322,6 +344,11 @@ public class OpenFile {
 				tableData.setPubmed(inputLine.get(index));
 				break;
 				
+			default:
+				if (headerMap.get(index).contains("gt_type") || headerMap.get(index).contains("gt_depth")) {
+					sortGtEntries (tableData, inputLine, headerMap, index);
+				}
+				
 			}
 			
 		}
@@ -330,110 +357,5 @@ public class OpenFile {
 		
 	}
 	
-	
-	
-	
-	
-	
-	
-//	private void readInFile (File fileIn) {
-//		String line;
-//
-//		try {
-//
-//			InputRepository inputRepo = InputRepository.getInstance();
-//			inputRepo.getHeader().clear();
-//			inputRepo.getRowData().clear();
-//			
-//			BufferedReader br = new BufferedReader(new FileReader(fileIn));
-//			boolean isHeader = true;
-//			
-//			// prepare indeces for EZFindings columns
-//			List<Integer> indexesToRemove =  new LinkedList<Integer>();
-//			int storeIndex = -1;
-//			int notesIndex = -1;
-//			int numEvidenceIndex = -1;
-//			int evidenceIndex = -1;
-//			
-//			
-//			
-//			while ((line = br.readLine()) != null) {
-//				
-//				String delim = "\t";
-//				if (ConfigDB.getInstance().getUser().getInputFileDelimiter() != null) {
-//					delim = ConfigDB.getInstance().getUser().getInputFileDelimiter();
-//				}
-//				
-//				
-//				if (isHeader) {
-//					List<String> header = new LinkedList<String>(Arrays.asList(line.split(delim)));
-//					
-//					storeIndex = header.indexOf(HeaderNamings.STORE_COL);
-//					notesIndex = header.indexOf(HeaderNamings.NOTES_COL);
-//					numEvidenceIndex = header.indexOf(HeaderNamings.NUMBER_OF_EVIDENCE_COL);
-//					evidenceIndex = header.indexOf(HeaderNamings.EVIDENCE_COL);
-//					
-//					if(storeIndex != -1)
-//						indexesToRemove.add(storeIndex);
-//					if (notesIndex != -1)
-//						indexesToRemove.add(notesIndex);
-//					if (numEvidenceIndex != -1)
-//						indexesToRemove.add(numEvidenceIndex);
-//					if (evidenceIndex != -1)
-//						indexesToRemove.add(evidenceIndex);
-//					
-//					indexesToRemove.sort(Comparator.reverseOrder());
-//					for (int i : indexesToRemove)
-//						header.remove(i);
-//
-//					inputRepo.getHeader().addAll(header);
-//					isHeader = false;
-//				
-//				
-//				
-//				// read in rest of file
-//				} else {
-//					
-//					LinkedList<String> curLineSplit = new LinkedList<String>(Arrays.asList(line.split(delim)));
-//					TableData curRow = new TableData();
-//					
-//					if (storeIndex != -1)
-//						curRow.setSelected(Boolean.parseBoolean(curLineSplit.get(storeIndex)));
-//					if (notesIndex != -1)
-//						curRow.setNotes(curLineSplit.get(notesIndex));
-//
-//					
-//					for (int i : indexesToRemove)
-//						curLineSplit.remove(i);
-//					
-//					curRow.setInputLine(curLineSplit);
-//					
-//					inputRepo.getRowData().add(curRow);
-//					
-//				}
-//			}
-//
-//			br.close();
-//			
-//		} catch (FileNotFoundException e) {
-//			Alert alert = new Alert(AlertType.WARNING);
-//			alert.setTitle("File not found");
-//			alert.setHeaderText(null);
-//			alert.setContentText("File " + fileIn.toString() + " not found!");
-//			alert.showAndWait();
-//
-//		} catch (IOException e) {
-//
-//			Alert alert = new Alert(AlertType.WARNING);
-//			alert.setTitle("ERROR");
-//			alert.setHeaderText(null);
-//			alert.setContentText("An error occured when opening the file " + fileIn.toString());
-//			alert.showAndWait();
-//
-//		}
-//
-//
-//	}
-		
 
 }

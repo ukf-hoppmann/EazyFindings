@@ -151,9 +151,8 @@ public class StoredFindingsTabViewController implements Initializable {
 
 			// get current selected line and the gene Names
 			TableDataNew selectedRow = findingsTable.getSelectionModel().getSelectedItem();
-			User user = ConfigDB.getInstance().getUser();
 			InputRepository input = InputRepository.getInstance();
-			if (user.getGeneCol() == null || input.getHeader() == null || input.getHeaderMap().get(user.getGeneCol()) == null || selectedRow == null) {
+			if (selectedRow == null) {
 				return;
 			}
 
@@ -185,7 +184,9 @@ public class StoredFindingsTabViewController implements Initializable {
 	
 
 	public void refreshTable () {
+		
 		if (InputRepository.getInstance().getHeader() != null) {
+			inputTableViewController.addGtColumns();
 			int numberOfVariants = inputTableViewController.fillFindingsTable();
 			varNumberLabel.setText(numberOfVariants + " Variants");
 		}

@@ -70,20 +70,20 @@ public class CreateTables {
 	
 	
 	
-	private void prepareFileMakerTable () {
-		// make entries copyable
-		tableView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
-		tableView.setEditable(true);
-
-
-
-		final KeyCodeCombination keyCodeCopy = new KeyCodeCombination(KeyCode.C, KeyCodeCombination.CONTROL_ANY);
-		tableView.setOnKeyPressed(event -> {
-			if (keyCodeCopy.match(event)) {
-				copySelectionToClipboard(tableView);
-			}
-		});
-	}
+//	private void prepareFileMakerTable () {
+//		// make entries copyable
+//		tableView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+//		tableView.setEditable(true);
+//
+//
+//
+//		final KeyCodeCombination keyCodeCopy = new KeyCodeCombination(KeyCode.C, KeyCodeCombination.CONTROL_ANY);
+//		tableView.setOnKeyPressed(event -> {
+//			if (keyCodeCopy.match(event)) {
+//				copySelectionToClipboard(tableView);
+//			}
+//		});
+//	}
 	
 	
 	
