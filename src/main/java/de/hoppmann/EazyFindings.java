@@ -68,13 +68,6 @@ public class EazyFindings extends Application {
 //    	redirectToLog();
     	
     	
-//    	String test = "test";
-//    	
-//    	Field[] fileds = this.getClass().getFields();
-//    	System.out.println(fileds[0].toGenericString());
-//    	
-//    	Platform.exit();
-    	
     	String databaseDir = "databases";
     	File file = new File(databaseDir);
     	if (!file.exists()) {

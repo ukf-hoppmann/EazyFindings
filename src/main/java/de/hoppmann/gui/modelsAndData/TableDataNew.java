@@ -82,6 +82,186 @@ public class TableDataNew {
 
 	
 	
+	
+	
+	
+	
+	public String get(String varName) {
+		
+		switch (varName) {
+		case "gene" :
+			return gene;
+			
+		case "omim" :
+			return omim;
+			
+		case "acmg" :
+			return acmg;
+			
+		case "gNomen" :
+			return gNomen;
+			
+		case "cNomen" :
+			return cNomen;
+			
+		case "pNomen" :
+			return pNomen;
+			
+		case "rsId" :
+			return rsId;
+			
+		case "clinVarClinSignifs" :
+			return clinVarClinSignifs;
+			
+		case "clinVarPhenotypes" :
+			return clinVarPhenotypes;
+			
+		case "percentDamagingPredictions" :
+			return percentDamagingPredictions;
+			
+		case "totalPredictions" :
+			return totalPredictions;
+			
+		case "damagingPredictions" :
+			return damagingPredictions;
+			
+		case "siftScore" :
+			return siftScore;
+			
+		case "siftPred" :
+			return siftPred;
+			
+		case "polyPhenScore" :
+			return polyPhenScore;
+			
+		case "polyphenPred" :
+			return polyphenPred;
+			
+		case "fathmmScore" :
+			return fathmmScore;
+			
+		case "fathmmPred" :
+			return fathmmPred;
+			
+		case "metalrScore" :
+			return metalrScore;
+			
+		case "metalrPred" :
+			return metalrPred;
+			
+		case "metasvmScore" :
+			return metasvmScore;
+			
+		case "metasvmPred" :
+			return metasvmPred;
+			
+		case "revelScore" :
+			return revelScore;
+			
+		case "revelPred" :
+			return revelPred;
+			
+		case "caddScore" :
+			return caddScore;
+			
+		case "caddPred" :
+			return caddPred;
+			
+		case "ssPred15" :
+			return ssPred15;
+			
+		case "ssPred45" :
+			return ssPred45;
+			
+		case "allSSPred" :
+			return allSSPred;
+			
+		case "ssPred15Dec" :
+			return ssPred15Dec;
+			
+		case "ssPred45Dec" :
+			return ssPred45Dec;
+
+		case "gnomadAll" :
+			return gnomadAll;
+		
+		case "gnomadNfe" :
+			return gnomadNfe;
+
+		case "gnomadAfr" :
+			return gnomadAfr;
+		
+		case "gnomadEas" :
+			return gnomadEas;
+
+		case "gnomadSas" :
+			return gnomadSas;
+		
+		case "start" :
+			return start;
+
+		case "end" :
+			return end;
+		
+		case "chr" :
+			return chr;
+
+		case "impactSeverity" :
+			return impactSeverity;
+		
+		case "impact" :
+			return impact;
+
+		case "varType" :
+			return varType;
+			
+		case "codingEffect" :
+			return codingEffect;
+
+		case "exon" :
+			return exon;
+		
+		case "intron" :
+			return intron;
+
+		case "transLen" :
+			return transLen;
+		
+		case "localSpliceEffect" :
+			return localSpliceEffect;
+
+		case "rmsk" :
+			return rmsk;
+		
+		case "isConserved" :
+			return isConserved;
+
+		case "pubmed" :
+			return pubmed;
+		
+		case "ar" :
+			return String.valueOf(ar);
+
+		case "ad" :
+			return String.valueOf(ad);
+
+		case "xlr" :
+			return String.valueOf(xlr);
+
+		case "xld" :
+			return String.valueOf(xld);
+		
+		}
+		
+		return "";
+		
+		
+		
+	}
+	
+	
+	
+	
     private boolean checkForNotes() {
     	if (notes.isEmpty() || notes.equals("")) {
     		return false;
@@ -736,6 +916,7 @@ public class TableDataNew {
 		return xld;
 	}
 
+	
 
 
 
@@ -750,8 +931,7 @@ public class TableDataNew {
 
 
 
-
-	private class GtData {
+	public class GtData {
 		
 		
 		private String gtDepth;

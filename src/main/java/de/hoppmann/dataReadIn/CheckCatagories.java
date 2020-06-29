@@ -120,6 +120,7 @@ public class CheckCatagories {
 	
 	private boolean checkAcmg (TableDataNew curRow) {
 		String filterValue = "Patho";
+		
 		if (curRow.getACMG().toLowerCase().contains(filterValue.toLowerCase())) {
 			return true;
 		}

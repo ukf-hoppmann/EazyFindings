@@ -106,7 +106,7 @@ public class FilterMainViewController implements Initializable {
     	if ( filterTabPane.getSelectionModel().getSelectedItem() == basicFilterTab) {
     		basicFilterTabViewController.clearAllFields();
     	} else if (filterTabPane.getSelectionModel().getSelectedItem() == customFilterTab) {
-//    		customFilterTabViewController.clearAllFields();
+    		customFilterTabViewController.clearAllFields();
     	}
 
     }

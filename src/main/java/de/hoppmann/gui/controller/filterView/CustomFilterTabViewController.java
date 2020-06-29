@@ -6,16 +6,16 @@
 package de.hoppmann.gui.controller.filterView;
 
 import java.net.URL;
-import java.util.List;
 import java.util.ResourceBundle;
+import java.util.Set;
 
 import org.controlsfx.control.textfield.TextFields;
 
-import de.hoppmann.gui.controller.mainView.InputTableViewController;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -48,20 +48,21 @@ public class CustomFilterTabViewController implements Initializable {
     @FXML private TextField valueField4;
     
     
-    FilterSettings filterSettings = FilterSettings.getInstance();
+    private FilterSettings filterSettings = FilterSettings.getInstance();
+    private ObservableList<String> possibleHeader = FXCollections.observableArrayList();
     
     
     
     
     
     
-    private void prepareBox(ComboBox<String> cBox, List<String> list, String selection) {
+    private void prepareBox(ComboBox<String> cBox, String selection) {
     	
-    	cBox.getItems().addAll(list);
+    	cBox.getItems().addAll(possibleHeader);
     	cBox.setEditable(true);
-    	TextFields.bindAutoCompletion(cBox.getEditor(), list);
+    	TextFields.bindAutoCompletion(cBox.getEditor(), possibleHeader);
     	
-    	if (list.contains(selection)) {
+    	if (possibleHeader.contains(selection)) {
     		cBox.getSelectionModel().select(selection);
     	} else {
     		cBox.getSelectionModel().clearSelection();
@@ -103,23 +104,18 @@ public class CustomFilterTabViewController implements Initializable {
     
     protected void fillBoxes() {
     	
-    	
     	ObservableList<String> choiceList = filterSettings.getFilterTypeChoiceList();
+    	preparePossibleHeader();
+    	
     	filterTypeChoiceBox1.setItems(choiceList);
         filterTypeChoiceBox2.setItems(choiceList);
         filterTypeChoiceBox3.setItems(choiceList);
         filterTypeChoiceBox4.setItems(choiceList);
         
-        InputRepository input = InputRepository.getInstance();
-
-        if (input.getHeader() == null) {
-        	return;
-        }
-        
-        prepareBox(colCBox1, input.getHeader(), filterSettings.getCustomCol1());
-        prepareBox(colCBox2, input.getHeader(), filterSettings.getCustomCol2());
-        prepareBox(colCBox3, input.getHeader(), filterSettings.getCustomCol3());
-        prepareBox(colCBox3, input.getHeader(), filterSettings.getCustomCol4());
+        prepareBox(colCBox1, filterSettings.getCustomCol1());
+        prepareBox(colCBox2, filterSettings.getCustomCol2());
+        prepareBox(colCBox3, filterSettings.getCustomCol3());
+        prepareBox(colCBox3, filterSettings.getCustomCol4());
         
         
         prepareFilterType(filterTypeChoiceBox1, filterSettings.getFilterType1());
@@ -132,7 +128,6 @@ public class CustomFilterTabViewController implements Initializable {
         prepareValueField(valueField2, filterSettings.getFilterValue2());
         prepareValueField(valueField3, filterSettings.getFilterValue3());
         prepareValueField(valueField4, filterSettings.getFilterValue4());
-
         
     }
     
@@ -142,7 +137,6 @@ public class CustomFilterTabViewController implements Initializable {
     
     
     protected void clearAllFields () {
-    	
     	filterSettings.setCustomCol1(null);
     	filterSettings.setCustomCol2(null);
     	filterSettings.setCustomCol3(null);
@@ -165,6 +159,74 @@ public class CustomFilterTabViewController implements Initializable {
     
     
     
+    public void preparePossibleHeader() {
+    	possibleHeader.clear();
+    	possibleHeader.add("gene");
+    	possibleHeader.add("omim");
+    	possibleHeader.add("acmg");
+    	possibleHeader.add("gNomen");
+    	possibleHeader.add("cNomen");
+    	possibleHeader.add("pNomen");
+    	possibleHeader.add("rsId");
+    	possibleHeader.add("clinVarClinSignifs");
+    	possibleHeader.add("clinVarPhenotypes");
+    	possibleHeader.add("percentDamagingPredictions");
+    	possibleHeader.add("totalPredictions");
+    	possibleHeader.add("damagingPredictions");
+    	possibleHeader.add("siftScore");
+    	possibleHeader.add("siftPred");
+    	possibleHeader.add("polyPhenScore");
+    	possibleHeader.add("polyphenPred");
+    	possibleHeader.add("fathmmScore");
+    	possibleHeader.add("fathmmPred	");
+    	possibleHeader.add("metalrScore");
+    	possibleHeader.add("metalrPred");
+    	possibleHeader.add("metasvmScore");
+    	possibleHeader.add("metasvmPred");
+    	possibleHeader.add("revelScore");
+    	possibleHeader.add("revelPred");
+    	possibleHeader.add("caddScore");
+    	possibleHeader.add("caddPred");
+    	possibleHeader.add("ssPred15");
+    	possibleHeader.add("ssPred45");
+    	possibleHeader.add("allSSPred");
+    	possibleHeader.add("ssPred15Dec");
+    	possibleHeader.add("ssPred45Dec");
+    	possibleHeader.add("gnomadAll");
+    	possibleHeader.add("gnomadNfe");
+    	possibleHeader.add("gnomadAfr");
+    	possibleHeader.add("gnomadEas");
+    	possibleHeader.add("gnomadSas");
+    	possibleHeader.add("start");
+    	possibleHeader.add("end");
+    	possibleHeader.add("chr");
+    	possibleHeader.add("impactSeverity");
+    	possibleHeader.add("impact");
+    	possibleHeader.add("varType");
+    	possibleHeader.add("codingEffect");
+    	possibleHeader.add("exon");
+    	possibleHeader.add("intron");
+    	possibleHeader.add("transLen");
+    	possibleHeader.add("localSpliceEffect");
+    	possibleHeader.add("rmsk");
+    	possibleHeader.add("isConserved");
+    	possibleHeader.add("pubmed");
+    	possibleHeader.add("ar");
+    	possibleHeader.add("ad");
+    	possibleHeader.add("xlr");
+    	possibleHeader.add("xld");
+    	
+    	
+    	InputRepository input = InputRepository.getInstance();
+    	if (input.getRowData() != null && input.getRowData().size() > 0) {
+	    	Set<String> patIds = input.getPatIds();
+	    	for (String curPat : patIds) {
+	    		possibleHeader.add("gtType " + curPat);
+	    		possibleHeader.add("gtDepth " + curPat);
+	    	}
+    	}
+    	
+    }
     
     
     
@@ -316,6 +378,9 @@ public class CustomFilterTabViewController implements Initializable {
     			}
     		}
 		});
+    	
+    	
+    	
     	
     	
     	
