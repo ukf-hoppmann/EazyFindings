@@ -185,11 +185,9 @@ public class StoredFindingsTabViewController implements Initializable {
 
 	public void refreshTable () {
 		
-		if (InputRepository.getInstance().getHeader() != null) {
-			inputTableViewController.addGtColumns();
-			int numberOfVariants = inputTableViewController.fillFindingsTable();
-			varNumberLabel.setText(numberOfVariants + " Variants");
-		}
+		inputTableViewController.addGtColumns();
+		int numberOfVariants = inputTableViewController.fillFindingsTable();
+		varNumberLabel.setText(numberOfVariants + " Variants");
 	}
 
 

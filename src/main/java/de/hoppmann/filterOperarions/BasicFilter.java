@@ -3,6 +3,7 @@
  */
 package de.hoppmann.filterOperarions;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -12,8 +13,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import de.hoppmann.databases.dataDB.config.ConfigDB;
-import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.databases.dataDB.panels.Panel;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
@@ -29,14 +28,7 @@ import javafx.scene.control.Alert.AlertType;
 public class BasicFilter {
 
 
-	private User user = ConfigDB.getInstance().getUser();
 	private FilterSettings filterSettings = FilterSettings.getInstance();
-
-
-
-
-
-
 
 
 
@@ -91,17 +83,6 @@ public class BasicFilter {
 	
 	
 	
-	private void missingColumnsAlert () {
-		Alert alert = new Alert(AlertType.WARNING);
-		alert.setHeaderText(null);
-		alert.setTitle("WARINING");
-		alert.setContentText("Not all columns chosen correctly. This might lead to misfiltering. Check your settings.");
-		alert.showAndWait();
-	}
-	
-	
-	
-	
 	private void falseSettingsAlert () {
 		Alert alert = new Alert(AlertType.WARNING);
 		alert.setHeaderText(null);
@@ -118,29 +99,12 @@ public class BasicFilter {
 		
 		InputRepository input = InputRepository.getInstance();
 		
-		Map<String, Integer> headerMap = input.getHeaderMap();
-		String zygocityPrefix = ConfigDB.getInstance().getUser().getZygocityPrefix();
-		Map<String, Integer> otherPatientMap = new HashMap<String, Integer>();
-		
-		for (String curHeader : headerMap.keySet()) {
-			if (curHeader.contains(zygocityPrefix)) {
-
-				if (curHeader.equals(filterSettings.getIndexIdCol())) {
-					continue;
-				}
-				
-				if (filterSettings.isTrio()) {
-					if (curHeader.equals(filterSettings.getPaternalIdCol()) || curHeader.equals(filterSettings.getMaternalIdCol())) {
-						continue;
-					}
-				}
-				
-				otherPatientMap.put(curHeader, headerMap.get(curHeader));
-			}
+		List<String> excludingIds = new ArrayList<String>(input.getPatIds());
+		excludingIds.remove(filterSettings.getIndexIdCol());
+		if (filterSettings.isTrio()) {
+			excludingIds.remove(filterSettings.getMaternalIdCol());
+			excludingIds.remove(filterSettings.getPaternalIdCol());
 		}
-
-		
-		
 		
 		for (TableDataNew curRow : input.getRowData()) {
 			
@@ -149,8 +113,8 @@ public class BasicFilter {
 			}
 			
 			
-			for (String curPat : otherPatientMap.keySet()) {
-				Integer compareZygocity = Integer.valueOf(curRow.getEntry(otherPatientMap.get(curPat)));
+			for (String curPat : excludingIds) {
+				Integer compareZygocity = Integer.valueOf(curRow.getGtType(curPat));
 				
 				if (compareZygocity == 1 || compareZygocity == 3) {
 					curRow.setKeep(false);
@@ -468,13 +432,14 @@ public class BasicFilter {
 	
 	private void checkDuoOrTrio(InputRepository input) {
 		
-		if (filterSettings.getPaternalIdCol() != null && filterSettings.getMaternalIdCol() != null) {
+		if ((filterSettings.getPaternalIdCol() != null && input.getPatIds().contains(filterSettings.getPaternalIdCol())) 
+			&& (filterSettings.getMaternalIdCol() != null && input.getPatIds().contains(filterSettings.getMaternalIdCol()))) {
 			filterTrioMOI(input);
-		} else if (filterSettings.getPaternalIdCol() != null && filterSettings.getMaternalIdCol() == null) {
+		} else if ((filterSettings.getPaternalIdCol() != null && input.getPatIds().contains(filterSettings.getPaternalIdCol())) && filterSettings.getMaternalIdCol() == null) {
 			
 			filterDuoMOI(input, filterSettings.getPaternalIdCol());
 			
-		} else if (filterSettings.getPaternalIdCol() == null && filterSettings.getMaternalIdCol() != null) {
+		} else if (filterSettings.getPaternalIdCol() == null && (filterSettings.getMaternalIdCol() != null && input.getPatIds().contains(filterSettings.getMaternalIdCol()))) {
 			
 			filterDuoMOI(input, filterSettings.getMaternalIdCol());
 			
@@ -489,7 +454,7 @@ public class BasicFilter {
 
 	private void filterDuoMOI (InputRepository input, String parentelIdCol) {
 		
-		if (filterSettings.getIndexIdCol() == null || parentelIdCol == null || user.getGeneCol() == null) {
+		if (filterSettings.getIndexIdCol() == null || parentelIdCol == null) {
 			falseSettingsAlert();
 			return;
 		}
@@ -705,7 +670,8 @@ public class BasicFilter {
 
 	private void filterTrioMOI (InputRepository input) {
 
-		if (filterSettings.getIndexIdCol() == null || filterSettings.getPaternalIdCol() == null || filterSettings.getMaternalIdCol() == null || user.getGeneCol() == null) {
+		
+		if (filterSettings.getIndexIdCol() == null || filterSettings.getPaternalIdCol() == null || filterSettings.getMaternalIdCol() == null) {
 			falseSettingsAlert();
 			return;
 		}

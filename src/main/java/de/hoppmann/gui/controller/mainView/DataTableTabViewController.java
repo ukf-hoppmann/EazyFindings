@@ -147,6 +147,7 @@ public class DataTableTabViewController implements Initializable {
             Stage stage = new Stage();
             stage.setTitle("Choose filter settings");
             stage.setScene(new Scene(root));
+            stage.setResizable(false);
             
             filterMainViewController = fXMLLoader.getController();
             filterMainViewController.init(this);

@@ -102,15 +102,6 @@ public class InputTableViewController  implements Initializable {
 	
 	
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
 	public int fillInputTable() {
 		
 		InputRepository inputRepo = InputRepository.getInstance();

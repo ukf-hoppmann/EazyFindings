@@ -11,6 +11,7 @@ import java.util.ResourceBundle;
 
 import org.controlsfx.control.textfield.TextFields;
 
+import de.hoppmann.gui.controller.mainView.InputTableViewController;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.beans.value.ChangeListener;
@@ -103,7 +104,6 @@ public class CustomFilterTabViewController implements Initializable {
     protected void fillBoxes() {
     	
     	
-    	
     	ObservableList<String> choiceList = filterSettings.getFilterTypeChoiceList();
     	filterTypeChoiceBox1.setItems(choiceList);
         filterTypeChoiceBox2.setItems(choiceList);
@@ -179,8 +179,6 @@ public class CustomFilterTabViewController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         
-    	
-
     	
     	// add listener to comboboxes
     	colCBox1.setEditable(true);

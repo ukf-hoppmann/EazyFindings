@@ -82,8 +82,6 @@ public class TableDataNew {
 
 	
 	
-	
-	
     private boolean checkForNotes() {
     	if (notes.isEmpty() || notes.equals("")) {
     		return false;
