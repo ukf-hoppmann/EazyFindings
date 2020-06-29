@@ -55,7 +55,7 @@ public class ConfigViewController implements Initializable {
 		
 		user = new User();
 		updateBoxes();
-		columnSelectionViewController.fillBoxes();
+		columnSelectionViewController.init();
 		userNameCBox.getSelectionModel().select(null);
 		userNameCBox.requestFocus();
 		
@@ -270,7 +270,7 @@ public class ConfigViewController implements Initializable {
                     		
                     		if (ConfigDB.getInstance().getNameList().contains(newValue)) {
                     			loadConfig(newValue);
-                    			columnSelectionViewController.fillBoxes();
+                    			columnSelectionViewController.init();
                     		} else {
                     			user.setUserName(newValue);
                     		}

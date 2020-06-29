@@ -287,7 +287,6 @@ public class PanelTabViewController implements Initializable {
 	public void fillDiseaseBox () {
 		List<String> diseaseNameList = panelDB.getDiseaseNameList();
 		Collections.sort(diseaseNameList, String.CASE_INSENSITIVE_ORDER);
-
 		diseaseCBox.setEditable(true);
 		diseaseCBox.getItems().clear();
 		diseaseCBox.getItems().addAll(diseaseNameList);

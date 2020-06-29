@@ -19,9 +19,10 @@ public class InputRepository {
 	
 	
 	private List<String> header = new LinkedList<String>();
+	private List<String> allVarList = new LinkedList<String>();
 	private List<TableDataNew> rowData = new ArrayList<TableDataNew>();
 	private Set<String> patIds = new HashSet<String>(); 
-	private static InputRepository instance; 
+	private static InputRepository instance;
 	
 	
 	
@@ -32,9 +33,74 @@ public class InputRepository {
 		 if (InputRepository.instance == null) {
 			 InputRepository.instance = new InputRepository();
 		 }
-		 
 		 return instance;
 		
+	}
+	
+	private void prepareAllVarList() {
+		allVarList.clear();
+    	allVarList.add("gene");
+    	allVarList.add("omim");
+    	allVarList.add("acmg");
+    	allVarList.add("gNomen");
+    	allVarList.add("cNomen");
+    	allVarList.add("pNomen");
+    	allVarList.add("rsId");
+    	allVarList.add("clinVarClinSignifs");
+    	allVarList.add("clinVarPhenotypes");
+    	allVarList.add("percentDamagingPredictions");
+    	allVarList.add("totalPredictions");
+    	allVarList.add("damagingPredictions");
+    	allVarList.add("siftScore");
+    	allVarList.add("siftPred");
+    	allVarList.add("polyPhenScore");
+    	allVarList.add("polyphenPred");
+    	allVarList.add("fathmmScore");
+    	allVarList.add("fathmmPred");
+    	allVarList.add("metalrScore");
+    	allVarList.add("metalrPred");
+    	allVarList.add("metasvmScore");
+    	allVarList.add("metasvmPred");
+    	allVarList.add("revelScore");
+    	allVarList.add("revelPred");
+    	allVarList.add("caddScore");
+    	allVarList.add("caddPred");
+    	allVarList.add("ssPred15");
+    	allVarList.add("ssPred45");
+    	allVarList.add("allSSPred");
+    	allVarList.add("ssPred15Dec");
+    	allVarList.add("ssPred45Dec");
+    	allVarList.add("gnomadAll");
+    	allVarList.add("gnomadNfe");
+    	allVarList.add("gnomadAfr");
+    	allVarList.add("gnomadEas");
+    	allVarList.add("gnomadSas");
+    	allVarList.add("start");
+    	allVarList.add("end");
+    	allVarList.add("chr");
+    	allVarList.add("impactSeverity");
+    	allVarList.add("impact");
+    	allVarList.add("varType");
+    	allVarList.add("codingEffect");
+    	allVarList.add("exon");
+    	allVarList.add("intron");
+    	allVarList.add("transLen");
+    	allVarList.add("localSpliceEffect");
+    	allVarList.add("rmsk");
+    	allVarList.add("isConserved");
+    	allVarList.add("pubmed");
+    	allVarList.add("ar");
+    	allVarList.add("ad");
+    	allVarList.add("xlr");
+    	allVarList.add("xld");
+    	
+    	
+    	if (rowData.size() > 0) {
+	    	for (String curPat : patIds) {
+	    		allVarList.add("gtType " + curPat);
+	    		allVarList.add("gtDepth " + curPat);
+	    	}
+    	}
 	}
 	
 	
@@ -63,8 +129,10 @@ public class InputRepository {
 		this.patIds = patIds;
 	}
 
-	
-
+	public List<String> getAllVarList() {
+		prepareAllVarList();
+		return allVarList;
+	}
 	
 	
 	

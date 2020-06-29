@@ -6,6 +6,8 @@ import java.io.FileWriter;
 import java.util.LinkedList;
 import java.util.List;
 
+import org.omg.PortableInterceptor.INACTIVE;
+
 import de.hoppmann.dataReadIn.HeaderNamings;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.config.User;
@@ -75,8 +77,11 @@ public class FileOutWriter {
 		outLine.add(curRow.getNotes());
 		outLine.add(curRow.getNumberOfEvidences());
 		outLine.add(curRow.getEvidences());
-		outLine.addAll(curRow.getInputLine());
 
+		for (String curEntry : InputRepository.getInstance().getAllVarList()) {
+			outLine.add(curRow.get(curEntry));
+		}
+		
 		writer.write(String.join(user.getInputFileDelimiter(), outLine));
 		writer.newLine();
 		

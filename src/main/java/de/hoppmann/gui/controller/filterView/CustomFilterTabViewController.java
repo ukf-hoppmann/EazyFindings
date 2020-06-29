@@ -7,12 +7,10 @@ package de.hoppmann.gui.controller.filterView;
 
 import java.net.URL;
 import java.util.ResourceBundle;
-import java.util.Set;
 
 import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.gui.modelsAndData.FilterSettings;
-import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
@@ -160,71 +158,6 @@ public class CustomFilterTabViewController implements Initializable {
     
     
     public void preparePossibleHeader() {
-    	possibleHeader.clear();
-    	possibleHeader.add("gene");
-    	possibleHeader.add("omim");
-    	possibleHeader.add("acmg");
-    	possibleHeader.add("gNomen");
-    	possibleHeader.add("cNomen");
-    	possibleHeader.add("pNomen");
-    	possibleHeader.add("rsId");
-    	possibleHeader.add("clinVarClinSignifs");
-    	possibleHeader.add("clinVarPhenotypes");
-    	possibleHeader.add("percentDamagingPredictions");
-    	possibleHeader.add("totalPredictions");
-    	possibleHeader.add("damagingPredictions");
-    	possibleHeader.add("siftScore");
-    	possibleHeader.add("siftPred");
-    	possibleHeader.add("polyPhenScore");
-    	possibleHeader.add("polyphenPred");
-    	possibleHeader.add("fathmmScore");
-    	possibleHeader.add("fathmmPred	");
-    	possibleHeader.add("metalrScore");
-    	possibleHeader.add("metalrPred");
-    	possibleHeader.add("metasvmScore");
-    	possibleHeader.add("metasvmPred");
-    	possibleHeader.add("revelScore");
-    	possibleHeader.add("revelPred");
-    	possibleHeader.add("caddScore");
-    	possibleHeader.add("caddPred");
-    	possibleHeader.add("ssPred15");
-    	possibleHeader.add("ssPred45");
-    	possibleHeader.add("allSSPred");
-    	possibleHeader.add("ssPred15Dec");
-    	possibleHeader.add("ssPred45Dec");
-    	possibleHeader.add("gnomadAll");
-    	possibleHeader.add("gnomadNfe");
-    	possibleHeader.add("gnomadAfr");
-    	possibleHeader.add("gnomadEas");
-    	possibleHeader.add("gnomadSas");
-    	possibleHeader.add("start");
-    	possibleHeader.add("end");
-    	possibleHeader.add("chr");
-    	possibleHeader.add("impactSeverity");
-    	possibleHeader.add("impact");
-    	possibleHeader.add("varType");
-    	possibleHeader.add("codingEffect");
-    	possibleHeader.add("exon");
-    	possibleHeader.add("intron");
-    	possibleHeader.add("transLen");
-    	possibleHeader.add("localSpliceEffect");
-    	possibleHeader.add("rmsk");
-    	possibleHeader.add("isConserved");
-    	possibleHeader.add("pubmed");
-    	possibleHeader.add("ar");
-    	possibleHeader.add("ad");
-    	possibleHeader.add("xlr");
-    	possibleHeader.add("xld");
-    	
-    	
-    	InputRepository input = InputRepository.getInstance();
-    	if (input.getRowData() != null && input.getRowData().size() > 0) {
-	    	Set<String> patIds = input.getPatIds();
-	    	for (String curPat : patIds) {
-	    		possibleHeader.add("gtType " + curPat);
-	    		possibleHeader.add("gtDepth " + curPat);
-	    	}
-    	}
     	
     }
     

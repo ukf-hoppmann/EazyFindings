@@ -893,12 +893,9 @@ public class BasicFilter {
 		
 		InputRepository input = InputRepository.getInstance();
 
-		
 		if (filterSettings.getDiseaseName() == null || filterSettings.getPanelName() == null) {
 			return;
 		}
-		
-		
 		
 		
 		PanelDB panelDB = new PanelDB();
