@@ -255,6 +255,7 @@ public class PanelTabViewController implements Initializable {
 	private void fillPanelBox () {
 
 		List<String> panelNameList = panelDB.getPanelNameList(disease);
+		Collections.sort(panelNameList, String.CASE_INSENSITIVE_ORDER);
 		if (panel == null) {
 			return;
 		}
@@ -285,6 +286,7 @@ public class PanelTabViewController implements Initializable {
 
 	public void fillDiseaseBox () {
 		List<String> diseaseNameList = panelDB.getDiseaseNameList();
+		Collections.sort(diseaseNameList, String.CASE_INSENSITIVE_ORDER);
 
 		diseaseCBox.setEditable(true);
 		diseaseCBox.getItems().clear();
@@ -307,7 +309,7 @@ public class PanelTabViewController implements Initializable {
 	private void fillGeneTextArea () {
 		geneTextArea.clear();
 		List<String> sortedPanel = panel.getGeneNamesAsSet().stream().collect(Collectors.toList());
-		Collections.sort(sortedPanel);
+		Collections.sort(sortedPanel, String.CASE_INSENSITIVE_ORDER);
 		geneTextArea.setText(String.join(System.lineSeparator(), sortedPanel));
 		lastModLable.setText("Last modified: " + panel.getLastUpdate());
 	}
