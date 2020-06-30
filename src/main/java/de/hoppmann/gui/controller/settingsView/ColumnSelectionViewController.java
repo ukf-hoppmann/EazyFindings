@@ -6,7 +6,7 @@
 package de.hoppmann.gui.controller.settingsView;
 
 import java.net.URL;
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -32,75 +32,81 @@ public class ColumnSelectionViewController implements Initializable {
 
 	ObservableList<String> header = FXCollections.observableArrayList();
 
-	@FXML private ListView<String> allVarListView;
-	@FXML private ListView<String> chosenColumnsView;
-	private Set<String> selectedColumnsSet = new HashSet<String>();
-
-	
-	
-	
-	private void fillAllVarList () {
-		ObservableList<String> allVarList = FXCollections.observableArrayList(InputRepository.getInstance().getAllVarList());
-		System.out.println(allVarList);
-		allVarList.addAll(allVarList);
-	}
+	@FXML private ListView<String> visibleColumnsListView;
+	@FXML private ListView<String> excludedColumnsView;
 	
 	
 	
 	
-	private void loadChosenColumns () {
-		chosenColumnsView.setItems(FXCollections.observableArrayList(selectedColumnsSet));
+	private void loadListViews () {
+		User user = DbConnectionHolder.getConfigDB().getUser();
+		List<String> visibleColumns = user.getVisibleColumns();
+		
+		if (visibleColumns == null || visibleColumns.size() == 0) {
+			visibleColumnsListView.getItems().addAll(InputRepository.getInstance().getAllVarList());
+		} else {
+			visibleColumnsListView.getItems().addAll(visibleColumns);
+			Set<String> excludedColumnsSet = new HashSet<String>(InputRepository.getInstance().getAllVarList());
+			excludedColumnsSet.removeAll(visibleColumns);
+			excludedColumnsView.getItems().addAll(excludedColumnsSet);
+			excludedColumnsView.getItems().removeIf(s -> s.startsWith("gtType"));
+			excludedColumnsView.getItems().removeIf(s -> s.startsWith("gtDepth"));
+		}
+		
+		
 	}
 	
 	
 	
 	 @FXML
 	 private void addButtonAction() {
-		 String curSelection = allVarListView.getSelectionModel().getSelectedItem();
+		 String curSelection = visibleColumnsListView.getSelectionModel().getSelectedItem();
 		 if (curSelection != null) {
-			 selectedColumnsSet.add(curSelection);
+			 visibleColumnsListView.getItems().remove(curSelection);
+			 excludedColumnsView.getItems().add(curSelection);
 		 }
-		 
-		 loadChosenColumns();
 	 }
 	 
 	 @FXML
 	 private void removeButtonAction() {
-		String curSelection = chosenColumnsView.getSelectionModel().getSelectedItem();
-		selectedColumnsSet.remove(curSelection);
-		loadChosenColumns();
+		String curSelection = excludedColumnsView.getSelectionModel().getSelectedItem();
+		if (curSelection != null) {
+			visibleColumnsListView.getItems().add(curSelection);
+			excludedColumnsView.getItems().remove(curSelection);
+		}
 	 }
 	
-
 	 
-	 private void fillSelectedItemSet () {
-		 User user = DbConnectionHolder.getConfigDB().getUser();
-		 System.out.println(user);
-		 if ( user.getVisibleColumns() != null) {
-			 selectedColumnsSet = new HashSet<String>(user.getVisibleColumns());
+	 @FXML
+	 private void upButtonAction() {
+		 String curSelection = visibleColumnsListView.getSelectionModel().getSelectedItem();
+		 int selectionIndex = visibleColumnsListView.getItems().indexOf(curSelection);
+		 if (selectionIndex > 0) {
+			 Collections.swap(visibleColumnsListView.getItems(), selectionIndex, selectionIndex - 1);
+			 visibleColumnsListView.getSelectionModel().select(curSelection);
 		 }
 	 }
 	 
-	 
-	 
-//	 private void initChosenColumn() {
-//		 fillSelectedItemSet();
-//		 loadChosenColumns();
-//	 }
-	 
-	 
+	 @FXML
+	 private void downButtonAction () {
+		 String curSelection = visibleColumnsListView.getSelectionModel().getSelectedItem();
+		 int selectionIndex = visibleColumnsListView.getItems().indexOf(curSelection);
+		 if (selectionIndex < visibleColumnsListView.getItems().size()) {
+			 Collections.swap(visibleColumnsListView.getItems(), selectionIndex, selectionIndex + 1);
+			 visibleColumnsListView.getSelectionModel().select(curSelection);
+		 }
+	 }
+
 	 
 	 protected void storeSettings() {
 		 User user = DbConnectionHolder.getConfigDB().getUser();
-		 user.setVisibleColumns(new LinkedList<String>(selectedColumnsSet));
+		 user.setVisibleColumns(new LinkedList<String>(visibleColumnsListView.getItems()));
 	 }
 	 
 	 
 
 	public void init () {
-		fillAllVarList();
-		fillSelectedItemSet();
-		loadChosenColumns();
+		loadListViews();
 	}
 
 

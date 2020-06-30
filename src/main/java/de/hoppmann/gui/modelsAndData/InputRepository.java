@@ -9,6 +9,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
+import de.hoppmann.dataReadIn.TableHeaderNaming;
+
 /**
  * @author hoppmann
  *	
@@ -39,60 +41,61 @@ public class InputRepository {
 	
 	private void prepareAllVarList() {
 		allVarList.clear();
-    	allVarList.add("gene");
-    	allVarList.add("omim");
-    	allVarList.add("acmg");
-    	allVarList.add("gNomen");
-    	allVarList.add("cNomen");
-    	allVarList.add("pNomen");
-    	allVarList.add("rsId");
-    	allVarList.add("clinVarClinSignifs");
-    	allVarList.add("clinVarPhenotypes");
-    	allVarList.add("percentDamagingPredictions");
-    	allVarList.add("totalPredictions");
-    	allVarList.add("damagingPredictions");
-    	allVarList.add("siftScore");
-    	allVarList.add("siftPred");
-    	allVarList.add("polyPhenScore");
-    	allVarList.add("polyphenPred");
-    	allVarList.add("fathmmScore");
-    	allVarList.add("fathmmPred");
-    	allVarList.add("metalrScore");
-    	allVarList.add("metalrPred");
-    	allVarList.add("metasvmScore");
-    	allVarList.add("metasvmPred");
-    	allVarList.add("revelScore");
-    	allVarList.add("revelPred");
-    	allVarList.add("caddScore");
-    	allVarList.add("caddPred");
-    	allVarList.add("ssPred15");
-    	allVarList.add("ssPred45");
-    	allVarList.add("allSSPred");
-    	allVarList.add("ssPred15Dec");
-    	allVarList.add("ssPred45Dec");
-    	allVarList.add("gnomadAll");
-    	allVarList.add("gnomadNfe");
-    	allVarList.add("gnomadAfr");
-    	allVarList.add("gnomadEas");
-    	allVarList.add("gnomadSas");
-    	allVarList.add("start");
-    	allVarList.add("end");
-    	allVarList.add("chr");
-    	allVarList.add("impactSeverity");
-    	allVarList.add("impact");
-    	allVarList.add("varType");
-    	allVarList.add("codingEffect");
-    	allVarList.add("exon");
-    	allVarList.add("intron");
-    	allVarList.add("transLen");
-    	allVarList.add("localSpliceEffect");
-    	allVarList.add("rmsk");
-    	allVarList.add("isConserved");
-    	allVarList.add("pubmed");
-    	allVarList.add("ar");
-    	allVarList.add("ad");
-    	allVarList.add("xlr");
-    	allVarList.add("xld");
+		
+    	allVarList.add(TableHeaderNaming.GENE);
+    	allVarList.add(TableHeaderNaming.OMIM);
+    	allVarList.add(TableHeaderNaming.ACMG);
+    	allVarList.add(TableHeaderNaming.GNOMEN);
+    	allVarList.add(TableHeaderNaming.CNOMEN);
+    	allVarList.add(TableHeaderNaming.PNOMEN);
+    	allVarList.add(TableHeaderNaming.RSID);
+    	allVarList.add(TableHeaderNaming.CLINVAR_CLINSIGNIFS);
+    	allVarList.add(TableHeaderNaming.CLINVAR_PHENOTYPES);
+    	allVarList.add(TableHeaderNaming.PERCENT_DAMAGING_PREDICTIONS);
+    	allVarList.add(TableHeaderNaming.TOTAL_PREDICTIONS);
+    	allVarList.add(TableHeaderNaming.DAMAGING_PREDICTIONS);
+    	allVarList.add(TableHeaderNaming.SIFT_SCORE);
+    	allVarList.add(TableHeaderNaming.SIFT_PRED);
+    	allVarList.add(TableHeaderNaming.POLYPHEN_SCORE);
+    	allVarList.add(TableHeaderNaming.POLYPHEN_PRED);
+    	allVarList.add(TableHeaderNaming.FATHMM_SCORE);
+    	allVarList.add(TableHeaderNaming.FATHMM_PRED);
+    	allVarList.add(TableHeaderNaming.METALR_SCORE);
+    	allVarList.add(TableHeaderNaming.METALR_PRED);
+    	allVarList.add(TableHeaderNaming.METASVM_SCORE);
+    	allVarList.add(TableHeaderNaming.METASVM_PRED);
+    	allVarList.add(TableHeaderNaming.REVEL_SCORE);
+    	allVarList.add(TableHeaderNaming.REVEL_PRED);
+    	allVarList.add(TableHeaderNaming.CADD_SCORE);
+    	allVarList.add(TableHeaderNaming.CADD_PRED);
+    	allVarList.add(TableHeaderNaming.SS_PRED_15);
+    	allVarList.add(TableHeaderNaming.SS_PRED_45);
+    	allVarList.add(TableHeaderNaming.ALL_SS_PRED);
+    	allVarList.add(TableHeaderNaming.SS_PRED_15_DEC);
+    	allVarList.add(TableHeaderNaming.SS_PRED_45_DEC);
+    	allVarList.add(TableHeaderNaming.GNOMAD_ALL);
+    	allVarList.add(TableHeaderNaming.GNOMAD_NFE);
+    	allVarList.add(TableHeaderNaming.GNOMAD_AFR);
+    	allVarList.add(TableHeaderNaming.GNOMAD_EAS);
+    	allVarList.add(TableHeaderNaming.GNOMAD_SAS);
+    	allVarList.add(TableHeaderNaming.START);
+    	allVarList.add(TableHeaderNaming.END);
+    	allVarList.add(TableHeaderNaming.CHR);
+    	allVarList.add(TableHeaderNaming.IMPACT_SEVERITY);
+    	allVarList.add(TableHeaderNaming.IMPACT);
+    	allVarList.add(TableHeaderNaming.VARTYPE);
+    	allVarList.add(TableHeaderNaming.CODING_EFFECT);
+    	allVarList.add(TableHeaderNaming.EXON);
+    	allVarList.add(TableHeaderNaming.INTRON);
+    	allVarList.add(TableHeaderNaming.TRANSCRIPT_LENGTH);
+    	allVarList.add(TableHeaderNaming.LOCAL_SPLICE_EFFECT);
+    	allVarList.add(TableHeaderNaming.RMSK);
+    	allVarList.add(TableHeaderNaming.IS_CONSERVED);
+    	allVarList.add(TableHeaderNaming.PUBMED);
+    	allVarList.add(TableHeaderNaming.AR);
+    	allVarList.add(TableHeaderNaming.AD);
+    	allVarList.add(TableHeaderNaming.XLR);
+    	allVarList.add(TableHeaderNaming.XLD);
     	
     	
     	if (rowData.size() > 0) {

@@ -1,6 +1,6 @@
 package de.hoppmann.dataReadIn;
 
-public final class HeaderNamings {
+public final class InputHeaderNamings {
 
 	
 	public static String STORE_COL = "Store";

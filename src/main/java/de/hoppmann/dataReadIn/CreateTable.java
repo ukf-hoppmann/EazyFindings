@@ -440,210 +440,210 @@ public class CreateTables {
 		
 		
 		
-		TableColumn<TableDataNew, String> geneCol = new TableColumn<TableDataNew, String>(HeaderNamings.GENE_COL);
+		TableColumn<TableDataNew, String> geneCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.GENE_COL);
 		geneCol.setPrefWidth(100);
 		geneCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getGene()));
-		columnMap.put(HeaderNamings.GENE_COL, geneCol);
+		columnMap.put(InputHeaderNamings.GENE_COL, geneCol);
 		
-		TableColumn<TableDataNew, String> omimCol = new TableColumn<TableDataNew, String>(HeaderNamings.OMIM_COL);
+		TableColumn<TableDataNew, String> omimCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.OMIM_COL);
 		omimCol.setPrefWidth(100);
 		omimCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getOMIM()));
-		columnMap.put(HeaderNamings.OMIM_COL, omimCol);
+		columnMap.put(InputHeaderNamings.OMIM_COL, omimCol);
 		
-		TableColumn<TableDataNew, String> acmgCol = new TableColumn<TableDataNew, String>(HeaderNamings.ACMG_COL);
+		TableColumn<TableDataNew, String> acmgCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.ACMG_COL);
 		acmgCol.setPrefWidth(100);
 		acmgCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getACMG()));
-		columnMap.put(HeaderNamings.ACMG_COL, acmgCol);
+		columnMap.put(InputHeaderNamings.ACMG_COL, acmgCol);
 		
-		TableColumn<TableDataNew, String> gNomenCol = new TableColumn<TableDataNew, String>(HeaderNamings.GNOMEN_COL);
+		TableColumn<TableDataNew, String> gNomenCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.GNOMEN_COL);
 		gNomenCol.setPrefWidth(100);
 		gNomenCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getgNomen()));
-		columnMap.put(HeaderNamings.GNOMEN_COL, gNomenCol);
+		columnMap.put(InputHeaderNamings.GNOMEN_COL, gNomenCol);
 		
-		TableColumn<TableDataNew, String> cNomenCol = new TableColumn<TableDataNew, String>(HeaderNamings.CNOMEN_COL);
+		TableColumn<TableDataNew, String> cNomenCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.CNOMEN_COL);
 		cNomenCol.setPrefWidth(100);
 		cNomenCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getcNomen()));
-		columnMap.put(HeaderNamings.CNOMEN_COL, cNomenCol);
+		columnMap.put(InputHeaderNamings.CNOMEN_COL, cNomenCol);
 		
-		TableColumn<TableDataNew, String> pNomenCol = new TableColumn<TableDataNew, String>(HeaderNamings.PNOMEN_COL);
+		TableColumn<TableDataNew, String> pNomenCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.PNOMEN_COL);
 		pNomenCol.setPrefWidth(100);
 		pNomenCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getpNomen()));
-		columnMap.put(HeaderNamings.PNOMEN_COL, pNomenCol);
+		columnMap.put(InputHeaderNamings.PNOMEN_COL, pNomenCol);
 		
-		TableColumn<TableDataNew, String> clinVarSigCol = new TableColumn<TableDataNew, String>(HeaderNamings.CLINVAR_CLINSIG_COL);
+		TableColumn<TableDataNew, String> clinVarSigCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.CLINVAR_CLINSIG_COL);
 		clinVarSigCol.setPrefWidth(100);
 		clinVarSigCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getClinVarClinSignifs()));
-		columnMap.put(HeaderNamings.CLINVAR_CLINSIG_COL, clinVarSigCol);
+		columnMap.put(InputHeaderNamings.CLINVAR_CLINSIG_COL, clinVarSigCol);
 		
-		TableColumn<TableDataNew, String> clinVarPhenoCol = new TableColumn<TableDataNew, String>(HeaderNamings.CLINVAR_PHENO_COL);
+		TableColumn<TableDataNew, String> clinVarPhenoCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.CLINVAR_PHENO_COL);
 		clinVarPhenoCol.setPrefWidth(100);
 		clinVarPhenoCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getClinVarPhenotypes()));
-		columnMap.put(HeaderNamings.CLINVAR_PHENO_COL, clinVarPhenoCol);
+		columnMap.put(InputHeaderNamings.CLINVAR_PHENO_COL, clinVarPhenoCol);
 		
-		TableColumn<TableDataNew, String> percentDamagingCol = new TableColumn<TableDataNew, String>(HeaderNamings.PERCENT_DAMAGING_PREDICTIONS_COL);
+		TableColumn<TableDataNew, String> percentDamagingCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.PERCENT_DAMAGING_PREDICTIONS_COL);
 		percentDamagingCol.setPrefWidth(100);
 		percentDamagingCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getPercentDamagingPredictions()));
-		columnMap.put(HeaderNamings.PERCENT_DAMAGING_PREDICTIONS_COL, percentDamagingCol);
+		columnMap.put(InputHeaderNamings.PERCENT_DAMAGING_PREDICTIONS_COL, percentDamagingCol);
 		
-		TableColumn<TableDataNew, String> totalPredictionsCol = new TableColumn<TableDataNew, String>(HeaderNamings.TOTAL_PREDICTIONS_COL);
+		TableColumn<TableDataNew, String> totalPredictionsCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.TOTAL_PREDICTIONS_COL);
 		totalPredictionsCol.setPrefWidth(100);
 		totalPredictionsCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getTotalPredictions()));
-		columnMap.put(HeaderNamings.TOTAL_PREDICTIONS_COL, totalPredictionsCol);
+		columnMap.put(InputHeaderNamings.TOTAL_PREDICTIONS_COL, totalPredictionsCol);
 		
-		TableColumn<TableDataNew, String> damagingPredCol = new TableColumn<TableDataNew, String>(HeaderNamings.DAMAGING_PREDICTIONS_COL);
+		TableColumn<TableDataNew, String> damagingPredCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.DAMAGING_PREDICTIONS_COL);
 		damagingPredCol.setPrefWidth(100);
 		damagingPredCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getDamagingPredictions()));
-		columnMap.put(HeaderNamings.DAMAGING_PREDICTIONS_COL, damagingPredCol);
+		columnMap.put(InputHeaderNamings.DAMAGING_PREDICTIONS_COL, damagingPredCol);
 		
-		TableColumn<TableDataNew, String> siftPredCol = new TableColumn<TableDataNew, String>(HeaderNamings.SIFT_PRED_COL);
+		TableColumn<TableDataNew, String> siftPredCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.SIFT_PRED_COL);
 		siftPredCol.setPrefWidth(100);
 		siftPredCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getSiftPred()));
-		columnMap.put(HeaderNamings.SIFT_PRED_COL, siftPredCol);
+		columnMap.put(InputHeaderNamings.SIFT_PRED_COL, siftPredCol);
 		
-		TableColumn<TableDataNew, String> polyPhenPredCol = new TableColumn<TableDataNew, String>(HeaderNamings.POLYPHEN_PRED_COL);
+		TableColumn<TableDataNew, String> polyPhenPredCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.POLYPHEN_PRED_COL);
 		polyPhenPredCol.setPrefWidth(100);
 		polyPhenPredCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getPolyphenPred()));
-		columnMap.put(HeaderNamings.POLYPHEN_PRED_COL, polyPhenPredCol);
+		columnMap.put(InputHeaderNamings.POLYPHEN_PRED_COL, polyPhenPredCol);
 		
-		TableColumn<TableDataNew, String> fathmmPredCol = new TableColumn<TableDataNew, String>(HeaderNamings.FATHMM_PRED_COL);
+		TableColumn<TableDataNew, String> fathmmPredCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.FATHMM_PRED_COL);
 		fathmmPredCol.setPrefWidth(100);
 		fathmmPredCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getVepFathmmPred()));
-		columnMap.put(HeaderNamings.FATHMM_PRED_COL, fathmmPredCol);
+		columnMap.put(InputHeaderNamings.FATHMM_PRED_COL, fathmmPredCol);
 		
-		TableColumn<TableDataNew, String> metaLrPredCol = new TableColumn<TableDataNew, String>(HeaderNamings.VEP_METALR_PRED_COL);
+		TableColumn<TableDataNew, String> metaLrPredCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.VEP_METALR_PRED_COL);
 		metaLrPredCol.setPrefWidth(100);
 		metaLrPredCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getVepMetalrPred()));
-		columnMap.put(HeaderNamings.VEP_METALR_PRED_COL, metaLrPredCol);
+		columnMap.put(InputHeaderNamings.VEP_METALR_PRED_COL, metaLrPredCol);
 		
-		TableColumn<TableDataNew, String> metaSvnPredCol = new TableColumn<TableDataNew, String>(HeaderNamings.VEP_METASVN_PRED_COL);
+		TableColumn<TableDataNew, String> metaSvnPredCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.VEP_METASVN_PRED_COL);
 		metaSvnPredCol.setPrefWidth(100);
 		metaSvnPredCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getVepMetasvmPred()));
-		columnMap.put(HeaderNamings.VEP_METASVN_PRED_COL, metaSvnPredCol);
+		columnMap.put(InputHeaderNamings.VEP_METASVN_PRED_COL, metaSvnPredCol);
 		
-		TableColumn<TableDataNew, String> revelPredCol = new TableColumn<TableDataNew, String>(HeaderNamings.REVEL_SCORE_PRED_COL);
+		TableColumn<TableDataNew, String> revelPredCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.REVEL_SCORE_PRED_COL);
 		revelPredCol.setPrefWidth(100);
 		revelPredCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getRevelScorePred()));
-		columnMap.put(HeaderNamings.REVEL_SCORE_PRED_COL, revelPredCol);
+		columnMap.put(InputHeaderNamings.REVEL_SCORE_PRED_COL, revelPredCol);
 		
-		TableColumn<TableDataNew, String> caddpredCol = new TableColumn<TableDataNew, String>(HeaderNamings.CADD_PRED_COL);
+		TableColumn<TableDataNew, String> caddpredCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.CADD_PRED_COL);
 		caddpredCol.setPrefWidth(100);
 		caddpredCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getCadd_pred()));
-		columnMap.put(HeaderNamings.CADD_PRED_COL, caddpredCol);
+		columnMap.put(InputHeaderNamings.CADD_PRED_COL, caddpredCol);
 		
-		TableColumn<TableDataNew, String> ssPred15Col = new TableColumn<TableDataNew, String>(HeaderNamings.SSPRED15_COL);
+		TableColumn<TableDataNew, String> ssPred15Col = new TableColumn<TableDataNew, String>(InputHeaderNamings.SSPRED15_COL);
 		ssPred15Col.setPrefWidth(100);
 		ssPred15Col.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getSSPred15()));
-		columnMap.put(HeaderNamings.SSPRED15_COL, ssPred15Col);
+		columnMap.put(InputHeaderNamings.SSPRED15_COL, ssPred15Col);
 		
-		TableColumn<TableDataNew, String> ssPred45Col = new TableColumn<TableDataNew, String>(HeaderNamings.SSPRED45_COL);
+		TableColumn<TableDataNew, String> ssPred45Col = new TableColumn<TableDataNew, String>(InputHeaderNamings.SSPRED45_COL);
 		ssPred45Col.setPrefWidth(100);
 		ssPred45Col.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getSSPred45()));
-		columnMap.put(HeaderNamings.SSPRED45_COL, ssPred45Col);
+		columnMap.put(InputHeaderNamings.SSPRED45_COL, ssPred45Col);
 		
-		TableColumn<TableDataNew, String> allPredCol = new TableColumn<TableDataNew, String>(HeaderNamings.ALLSSPRED_COL);
+		TableColumn<TableDataNew, String> allPredCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.ALLSSPRED_COL);
 		allPredCol.setPrefWidth(100);
 		allPredCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getAllSSPred()));
-		columnMap.put(HeaderNamings.ALLSSPRED_COL, allPredCol);
+		columnMap.put(InputHeaderNamings.ALLSSPRED_COL, allPredCol);
 		
-		TableColumn<TableDataNew, String> ssPred15DecCol = new TableColumn<TableDataNew, String>(HeaderNamings.SSPRED15_DEC_COL);
+		TableColumn<TableDataNew, String> ssPred15DecCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.SSPRED15_DEC_COL);
 		ssPred15DecCol.setPrefWidth(100);
 		ssPred15DecCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getSSPred15Dec()));
-		columnMap.put(HeaderNamings.SSPRED15_DEC_COL, ssPred15DecCol);
+		columnMap.put(InputHeaderNamings.SSPRED15_DEC_COL, ssPred15DecCol);
 		
-		TableColumn<TableDataNew, String> ssPred45DecCol = new TableColumn<TableDataNew, String>(HeaderNamings.SSPRED45_DEC_COL);
+		TableColumn<TableDataNew, String> ssPred45DecCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.SSPRED45_DEC_COL);
 		ssPred45DecCol.setPrefWidth(100);
 		ssPred45DecCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getSSPred45Dec()));
-		columnMap.put(HeaderNamings.SSPRED45_DEC_COL, ssPred45DecCol);
+		columnMap.put(InputHeaderNamings.SSPRED45_DEC_COL, ssPred45DecCol);
 		
-		TableColumn<TableDataNew, String> gnomadAllCol = new TableColumn<TableDataNew, String>(HeaderNamings.GNOMAD_ALL_COL);
+		TableColumn<TableDataNew, String> gnomadAllCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.GNOMAD_ALL_COL);
 		gnomadAllCol.setPrefWidth(100);
 		gnomadAllCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getGnomadAltFreqAll()));
-		columnMap.put(HeaderNamings.GNOMAD_ALL_COL, gnomadAllCol);
+		columnMap.put(InputHeaderNamings.GNOMAD_ALL_COL, gnomadAllCol);
 		
-		TableColumn<TableDataNew, String> gnomadNfeCol = new TableColumn<TableDataNew, String>(HeaderNamings.GNOMAD_NFE_COL);
+		TableColumn<TableDataNew, String> gnomadNfeCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.GNOMAD_NFE_COL);
 		gnomadNfeCol.setPrefWidth(100);
 		gnomadNfeCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getGnomadAltFreqNfe()));
-		columnMap.put(HeaderNamings.GNOMAD_NFE_COL, gnomadNfeCol);
+		columnMap.put(InputHeaderNamings.GNOMAD_NFE_COL, gnomadNfeCol);
 		
-		TableColumn<TableDataNew, String> gnomadAfrCol = new TableColumn<TableDataNew, String>(HeaderNamings.GNOMAD_AFR_COL);
+		TableColumn<TableDataNew, String> gnomadAfrCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.GNOMAD_AFR_COL);
 		gnomadAfrCol.setPrefWidth(100);
 		gnomadAfrCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getGnomadAltFreqAfr()));
-		columnMap.put(HeaderNamings.GNOMAD_AFR_COL, gnomadAfrCol);
+		columnMap.put(InputHeaderNamings.GNOMAD_AFR_COL, gnomadAfrCol);
 		
-		TableColumn<TableDataNew, String> gnomadEasCol = new TableColumn<TableDataNew, String>(HeaderNamings.GNOMAD_EAS_COL);
+		TableColumn<TableDataNew, String> gnomadEasCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.GNOMAD_EAS_COL);
 		gnomadEasCol.setPrefWidth(100);
 		gnomadEasCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getGnomadAltFreqEas()));
-		columnMap.put(HeaderNamings.GNOMAD_EAS_COL, gnomadEasCol);
+		columnMap.put(InputHeaderNamings.GNOMAD_EAS_COL, gnomadEasCol);
 		
-		TableColumn<TableDataNew, String> gnomadSasCol = new TableColumn<TableDataNew, String>(HeaderNamings.GNOMAD_SAS_COL);
+		TableColumn<TableDataNew, String> gnomadSasCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.GNOMAD_SAS_COL);
 		gnomadSasCol.setPrefWidth(100);
 		gnomadSasCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getGnomadAltFreqSas()));
-		columnMap.put(HeaderNamings.GNOMAD_SAS_COL, gnomadSasCol);
+		columnMap.put(InputHeaderNamings.GNOMAD_SAS_COL, gnomadSasCol);
 		
-		TableColumn<TableDataNew, String> startCol = new TableColumn<TableDataNew, String>(HeaderNamings.START_COL);
+		TableColumn<TableDataNew, String> startCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.START_COL);
 		startCol.setPrefWidth(100);
 		startCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getStart()));
-		columnMap.put(HeaderNamings.START_COL, startCol);
+		columnMap.put(InputHeaderNamings.START_COL, startCol);
 		
-		TableColumn<TableDataNew, String> endCol = new TableColumn<TableDataNew, String>(HeaderNamings.END_COL);
+		TableColumn<TableDataNew, String> endCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.END_COL);
 		endCol.setPrefWidth(100);
 		endCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getEnd()));
-		columnMap.put(HeaderNamings.END_COL, endCol);
+		columnMap.put(InputHeaderNamings.END_COL, endCol);
 		
-		TableColumn<TableDataNew, String> chrCol = new TableColumn<TableDataNew, String>(HeaderNamings.CHR_COL);
+		TableColumn<TableDataNew, String> chrCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.CHR_COL);
 		chrCol.setPrefWidth(100);
 		chrCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getChr()));
-		columnMap.put(HeaderNamings.CHR_COL, chrCol);
+		columnMap.put(InputHeaderNamings.CHR_COL, chrCol);
 		
-		TableColumn<TableDataNew, String> impactSeverityCol = new TableColumn<TableDataNew, String>(HeaderNamings.IMPACT_SEVERITY_COL);
+		TableColumn<TableDataNew, String> impactSeverityCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.IMPACT_SEVERITY_COL);
 		impactSeverityCol.setPrefWidth(100);
 		impactSeverityCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getImpactSeverity()));
-		columnMap.put(HeaderNamings.IMPACT_SEVERITY_COL, impactSeverityCol);
+		columnMap.put(InputHeaderNamings.IMPACT_SEVERITY_COL, impactSeverityCol);
 		
-		TableColumn<TableDataNew, String> impactCol = new TableColumn<TableDataNew, String>(HeaderNamings.IMPACT_COL);
+		TableColumn<TableDataNew, String> impactCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.IMPACT_COL);
 		impactCol.setPrefWidth(100);
 		impactCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getImpact()));
-		columnMap.put(HeaderNamings.IMPACT_COL, impactCol);
+		columnMap.put(InputHeaderNamings.IMPACT_COL, impactCol);
 		
-		TableColumn<TableDataNew, String> vartypeCol = new TableColumn<TableDataNew, String>(HeaderNamings.VARTYPE_COL);
+		TableColumn<TableDataNew, String> vartypeCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.VARTYPE_COL);
 		vartypeCol.setPrefWidth(100);
 		vartypeCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getVarType()));
-		columnMap.put(HeaderNamings.VARTYPE_COL, vartypeCol);
+		columnMap.put(InputHeaderNamings.VARTYPE_COL, vartypeCol);
 		
-		TableColumn<TableDataNew, String> codingEffectCol = new TableColumn<TableDataNew, String>(HeaderNamings.CODING_EFFECT_COL);
+		TableColumn<TableDataNew, String> codingEffectCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.CODING_EFFECT_COL);
 		codingEffectCol.setPrefWidth(100);
 		codingEffectCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getCodingEffect()));
-		columnMap.put(HeaderNamings.CODING_EFFECT_COL, codingEffectCol);
+		columnMap.put(InputHeaderNamings.CODING_EFFECT_COL, codingEffectCol);
 		
-		TableColumn<TableDataNew, String> exonCol = new TableColumn<TableDataNew, String>(HeaderNamings.EXON_COL);
+		TableColumn<TableDataNew, String> exonCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.EXON_COL);
 		exonCol.setPrefWidth(100);
 		exonCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getExon()));
-		columnMap.put(HeaderNamings.EXON_COL, exonCol);
+		columnMap.put(InputHeaderNamings.EXON_COL, exonCol);
 		
-		TableColumn<TableDataNew, String> intronCol = new TableColumn<TableDataNew, String>(HeaderNamings.INTRON_COL);
+		TableColumn<TableDataNew, String> intronCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.INTRON_COL);
 		intronCol.setPrefWidth(100);
 		intronCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getIntron()));
-		columnMap.put(HeaderNamings.INTRON_COL, intronCol);
+		columnMap.put(InputHeaderNamings.INTRON_COL, intronCol);
 		
-		TableColumn<TableDataNew, String> transcriptLengthCol = new TableColumn<TableDataNew, String>(HeaderNamings.TRANSCRIPT_LENGTH_COL);
+		TableColumn<TableDataNew, String> transcriptLengthCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.TRANSCRIPT_LENGTH_COL);
 		transcriptLengthCol.setPrefWidth(100);
 		transcriptLengthCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getTransLen()));
-		columnMap.put(HeaderNamings.TRANSCRIPT_LENGTH_COL, transcriptLengthCol);
+		columnMap.put(InputHeaderNamings.TRANSCRIPT_LENGTH_COL, transcriptLengthCol);
 		
-		TableColumn<TableDataNew, String> localSpliceEffectCol = new TableColumn<TableDataNew, String>(HeaderNamings.LOCAL_SPLICE_EFFECT_COL);
+		TableColumn<TableDataNew, String> localSpliceEffectCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.LOCAL_SPLICE_EFFECT_COL);
 		localSpliceEffectCol.setPrefWidth(100);
 		localSpliceEffectCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getLocalSpliceEffect()));
-		columnMap.put(HeaderNamings.LOCAL_SPLICE_EFFECT_COL, localSpliceEffectCol);
+		columnMap.put(InputHeaderNamings.LOCAL_SPLICE_EFFECT_COL, localSpliceEffectCol);
 		
-		TableColumn<TableDataNew, String> isConservedCol = new TableColumn<TableDataNew, String>(HeaderNamings.IS_CONSERVED_COL);
+		TableColumn<TableDataNew, String> isConservedCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.IS_CONSERVED_COL);
 		isConservedCol.setPrefWidth(100);
 		isConservedCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getIsConserved()));
-		columnMap.put(HeaderNamings.IS_CONSERVED_COL, isConservedCol);
+		columnMap.put(InputHeaderNamings.IS_CONSERVED_COL, isConservedCol);
 		
-		TableColumn<TableDataNew, String> pubmedCol = new TableColumn<TableDataNew, String>(HeaderNamings.PUBMED_COL);
+		TableColumn<TableDataNew, String> pubmedCol = new TableColumn<TableDataNew, String>(InputHeaderNamings.PUBMED_COL);
 		pubmedCol.setPrefWidth(100);
 		pubmedCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getVepPubmed()));
-		columnMap.put(HeaderNamings.PUBMED_COL, pubmedCol);
+		columnMap.put(InputHeaderNamings.PUBMED_COL, pubmedCol);
 		
 		
 		for (String curHeader : columnMap.keySet()) {

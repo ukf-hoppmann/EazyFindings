@@ -1,8 +1,8 @@
 package de.hoppmann.databases.dataDB.config;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.LinkedList;
 import java.util.List;
 
 import javax.persistence.Column;
@@ -97,9 +97,9 @@ public class User {
 	}
 	public List<String> getVisibleColumns() {
 		if (visibleColumns != null) {
-			return Arrays.asList(visibleColumns.split(";"));
+			return new LinkedList<String>(Arrays.asList(visibleColumns.split(";")));
 		} else {
-			return new ArrayList<String>();
+			return new LinkedList<String>();
 		}
 	}
 	public void setVisibleColumns(List<String> visibleColumns) {

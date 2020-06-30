@@ -5,6 +5,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ResourceBundle;
 
+import de.hoppmann.dataReadIn.TableHeaderNaming;
+import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableDataNew;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
@@ -100,6 +102,53 @@ public class InputTableViewController  implements Initializable {
 	
 	
 	
+	private void sortColumns () {
+		
+
+		List<String> sortOrder = DbConnectionHolder.getConfigDB().getUser().getVisibleColumns();
+		List<TableColumn<TableDataNew, ?>> sortedColumns = new LinkedList<TableColumn<TableDataNew,?>>();
+		List<TableColumn<TableDataNew, ?>> origOrder = inputTable.getColumns();
+		
+		addCol(TableHeaderNaming.STORE, sortedColumns);
+		addCol(TableHeaderNaming.NOTES, sortedColumns);
+		addCol(TableHeaderNaming.EVIDENCE, sortedColumns);
+		
+		for (String curSortOrderCol : sortOrder) {
+			addCol(curSortOrderCol, sortedColumns);
+		}
+		
+		sortOrder.add(TableHeaderNaming.STORE);
+		sortOrder.add(TableHeaderNaming.NOTES);
+		sortOrder.add(TableHeaderNaming.EVIDENCE);
+		
+		List<TableColumn<TableDataNew, ?>> remainingCol = new LinkedList<TableColumn<TableDataNew,?>>(origOrder);
+		remainingCol.removeAll(sortedColumns);
+		sortedColumns.addAll(remainingCol);
+
+		inputTable.getColumns().clear();
+		inputTable.getColumns().addAll(sortedColumns);
+
+		for (TableColumn<TableDataNew, ?> col : sortedColumns) {
+			if (!sortOrder.contains(col.getText())) {
+				col.setVisible(false);
+			}
+		}
+		
+	}
+	
+
+	
+	private void addCol (String colNameToAdd, List<TableColumn<TableDataNew, ?>> sortedColumns) {
+		
+		for (TableColumn<TableDataNew, ?> curOrigCol : inputTable.getColumns()) {
+			if (curOrigCol.getText().matches(colNameToAdd)) {
+				sortedColumns.add(curOrigCol);
+			}
+		}
+		
+	}
+	
+	
 	
 	
 	public int fillInputTable() {
@@ -119,6 +168,8 @@ public class InputTableViewController  implements Initializable {
 				 numberofVariants++;
 			 }
 		 }
+		 
+		 sortColumns();
 		
 		return numberofVariants;
 	}
@@ -147,6 +198,8 @@ public class InputTableViewController  implements Initializable {
 				numberOfVariants++;
 			}
 		}
+		
+		sortColumns();
 		
 		return numberOfVariants;
 		

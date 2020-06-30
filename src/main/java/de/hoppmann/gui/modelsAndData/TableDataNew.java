@@ -89,13 +89,13 @@ public class TableDataNew {
 	public String get(String varName) {
 		
 		switch (varName) {
-		case "gene" :
+		case "Gene" :
 			return gene;
 			
-		case "omim" :
+		case "OMIM" :
 			return omim;
 			
-		case "acmg" :
+		case "ACMG" :
 			return acmg;
 			
 		case "gNomen" :
@@ -110,13 +110,13 @@ public class TableDataNew {
 		case "rsId" :
 			return rsId;
 			
-		case "clinVarClinSignifs" :
+		case "clinVar ClinSignifs" :
 			return clinVarClinSignifs;
 			
-		case "clinVarPhenotypes" :
+		case "clinVar Phenotypes" :
 			return clinVarPhenotypes;
 			
-		case "percentDamagingPredictions" :
+		case "Percent Damaging Predictions" :
 			return percentDamagingPredictions;
 			
 		case "totalPredictions" :
