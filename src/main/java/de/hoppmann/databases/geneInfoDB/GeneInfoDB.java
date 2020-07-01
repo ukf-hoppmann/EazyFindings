@@ -17,7 +17,7 @@ import org.hibernate.service.ServiceRegistry;
  *
  */
 
-
+@SuppressWarnings("unchecked")
 public class GeneInfoDB {
 	
 	private Configuration configuration;
@@ -42,6 +42,7 @@ public class GeneInfoDB {
 
 
 
+	
 	
 	
 	
@@ -72,7 +73,7 @@ public class GeneInfoDB {
 		Session session = sf.openSession();
 		session.beginTransaction();
 		
-		Query q = session.createQuery("from HGMD where geneName = :geneName");
+		Query<HGMD> q = session.createQuery("from HGMD where geneName = :geneName");
 		q.setParameter("geneName", geneName);
 		
 		List<HGMD> hgmdResultList = q.getResultList();
@@ -94,7 +95,7 @@ public class GeneInfoDB {
 		Session session = sf.openSession();
 		session.beginTransaction();
 		
-		Query q = session.createQuery("from DbNSFP where geneName = :geneName");
+		Query<DbNSFP> q = session.createQuery("from DbNSFP where geneName = :geneName");
 		q.setParameter("geneName", geneName);
 		
 		List<DbNSFP> dbNsfpResultList = q.getResultList();
@@ -118,7 +119,7 @@ public class GeneInfoDB {
 		Session session = sf.openSession();
 		session.beginTransaction();
 		
-		Query q = session.createQuery("from OMIM where geneName = :geneName");
+		Query<OMIM> q = session.createQuery("from OMIM where geneName = :geneName");
 		q.setParameter("geneName", geneName);
 		
 		List<OMIM> omimResultList = q.getResultList();

@@ -9,7 +9,7 @@ package de.hoppmann.dataReadIn;
 import java.util.StringJoiner;
 
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableDataNew;
+import de.hoppmann.gui.modelsAndData.TableData;
 
 /**
  *
@@ -28,29 +28,24 @@ public class CheckCatagories {
 	
 	public CheckCatagories() {
 		
-		for (TableDataNew curRow : inputRepo.getRowData()) {
+		for (TableData curRow : inputRepo.getRowData()) {
 
 			StringJoiner catagoryString = new StringJoiner(";");
-			int numberOfEvidences = 0;
 			
 			if (checkAcmg(curRow)) {
 				catagoryString.add("ACMG");
-				numberOfEvidences++;
 			}
 		
 			if (checkClinVar(curRow)) {
 				catagoryString.add("ClinVar");
-				numberOfEvidences++;
 			}
 			
 			if (checkSplicePredictionScore(curRow)) {
 				catagoryString.add("Splicing");
-				numberOfEvidences++;
 			}
 			
 			// store pathogenic catagories 
 			curRow.setEvidences(catagoryString.toString());
-			curRow.setNumberOfEvidences(Integer.toString(numberOfEvidences));
 		
 		}
 		
@@ -70,7 +65,7 @@ public class CheckCatagories {
 	
 	
 	
-	private boolean checkSplicePredictionScore (TableDataNew curRow) {
+	private boolean checkSplicePredictionScore (TableData curRow) {
 		
 		boolean isSpliceReduction = false;
 		
@@ -100,7 +95,7 @@ public class CheckCatagories {
 	
 	
 	
-	private boolean checkClinVar (TableDataNew curRow) {
+	private boolean checkClinVar (TableData curRow) {
 		String filterValue = "Patho";
 
 		if (curRow.getClinVarClinSignifs().toLowerCase().contains(filterValue.toLowerCase()))
@@ -118,7 +113,7 @@ public class CheckCatagories {
 	
 	
 	
-	private boolean checkAcmg (TableDataNew curRow) {
+	private boolean checkAcmg (TableData curRow) {
 		String filterValue = "Patho";
 		
 		if (curRow.getACMG().toLowerCase().contains(filterValue.toLowerCase())) {

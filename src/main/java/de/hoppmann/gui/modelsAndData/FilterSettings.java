@@ -3,7 +3,6 @@
  */
 package de.hoppmann.gui.modelsAndData;
 
-import java.util.LinkedList;
 import java.util.List;
 
 import javafx.collections.FXCollections;

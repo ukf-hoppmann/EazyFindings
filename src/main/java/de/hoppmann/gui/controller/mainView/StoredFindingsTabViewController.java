@@ -18,7 +18,7 @@ import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
 import de.hoppmann.gui.controller.outputTableView.BillingTableViewController;
 import de.hoppmann.gui.controller.panel.PanelTabViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableDataNew;
+import de.hoppmann.gui.modelsAndData.TableData;
 import de.hoppmann.handleOutput.FileOutWriter;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -51,7 +51,7 @@ public class StoredFindingsTabViewController implements Initializable {
 	@FXML private Label varNumberLabel;
 	@FXML private DataTableTabViewController dataTableTabViewController;
 	
-	private TableView<TableDataNew> findingsTable;
+	private TableView<TableData> findingsTable;
 	
 	
 
@@ -150,7 +150,7 @@ public class StoredFindingsTabViewController implements Initializable {
 		try {
 
 			// get current selected line and the gene Names
-			TableDataNew selectedRow = findingsTable.getSelectionModel().getSelectedItem();
+			TableData selectedRow = findingsTable.getSelectionModel().getSelectedItem();
 			InputRepository input = InputRepository.getInstance();
 			if (selectedRow == null) {
 				return;

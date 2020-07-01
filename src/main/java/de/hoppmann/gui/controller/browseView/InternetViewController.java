@@ -23,7 +23,7 @@ import de.hoppmann.databases.geneInfoDB.DbNSFP;
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
 import de.hoppmann.databases.geneInfoDB.OMIM;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableDataNew;
+import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -162,7 +162,7 @@ public class InternetViewController implements Initializable {
     
     
     
-    private void getGeneInfos (Set<String> geneNameSet, InputRepository input, TableDataNew selectedRow) {
+    private void getGeneInfos (Set<String> geneNameSet, InputRepository input, TableData selectedRow) {
     	
     	
     	List<OMIM> omimList = new ArrayList<OMIM>();
@@ -235,7 +235,7 @@ public class InternetViewController implements Initializable {
     
     
     
-    public void init (Set<String> geneNameSet, InputRepository input, TableDataNew selectedRow) {
+    public void init (Set<String> geneNameSet, InputRepository input, TableData selectedRow) {
     	getGeneInfos(geneNameSet, input, selectedRow);
     	fillBoxes(geneNameSet);
     }

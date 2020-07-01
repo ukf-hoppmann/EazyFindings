@@ -5,10 +5,10 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ResourceBundle;
 
-import de.hoppmann.dataReadIn.TableHeaderNaming;
+import de.hoppmann.dataReadIn.HeaderNaming;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableDataNew;
+import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -30,66 +30,66 @@ import javafx.util.Callback;
 
 public class InputTableViewController  implements Initializable {
 	
-	@FXML private TableView<TableDataNew> inputTable;
-	@FXML private TableColumn<TableDataNew, Boolean> storeCol;
-	@FXML private TableColumn<TableDataNew, Boolean> notesCol;
-	@FXML private TableColumn<TableDataNew, String> evidenceCol;
-	@FXML private TableColumn<TableDataNew, String> geneCol;
-	@FXML private TableColumn<TableDataNew, String> omimCol;
-	@FXML private TableColumn<TableDataNew, String> acmgCol;
-	@FXML private TableColumn<TableDataNew, String> gNomenCol;
-	@FXML private TableColumn<TableDataNew, String> cNomenCol;
-	@FXML private TableColumn<TableDataNew, String> pNomenCol;
-	@FXML private TableColumn<TableDataNew, String> rsIdCol;
-	@FXML private TableColumn<TableDataNew, String> clinVarClinSignifsCol;
-	@FXML private TableColumn<TableDataNew, String> clinVarPhenotypesCol;
-	@FXML private TableColumn<TableDataNew, String> percentDamagingPredictionsCol;
-	@FXML private TableColumn<TableDataNew, String> totalPredictionsCol;
-	@FXML private TableColumn<TableDataNew, String> damagingPredictionsCol;
-	@FXML private TableColumn<TableDataNew, String> siftScoreCol;
-	@FXML private TableColumn<TableDataNew, String> siftPredCol;
-	@FXML private TableColumn<TableDataNew, String> polyPhenScoreCol;
-	@FXML private TableColumn<TableDataNew, String> polyPhenPredCol;
-	@FXML private TableColumn<TableDataNew, String> fathmmScoreCol;
-	@FXML private TableColumn<TableDataNew, String> fathmmPredCol;
-	@FXML private TableColumn<TableDataNew, String> metaLRScoreCol;
-	@FXML private TableColumn<TableDataNew, String> metaLRPredCol;
-	@FXML private TableColumn<TableDataNew, String> metaSVMScoreCol;
-	@FXML private TableColumn<TableDataNew, String> metaSVMPredCol;
-	@FXML private TableColumn<TableDataNew, String> revleScoreCol;
-	@FXML private TableColumn<TableDataNew, String> revelPredCol;
-	@FXML private TableColumn<TableDataNew, String> caddScoreCol;
-	@FXML private TableColumn<TableDataNew, String> caddPredCol;
-	@FXML private TableColumn<TableDataNew, String> ssPred15Col;
-	@FXML private TableColumn<TableDataNew, String> ssPred45Col;
-	@FXML private TableColumn<TableDataNew, String> allSsPredCol;
-	@FXML private TableColumn<TableDataNew, String> ssPred15DecCol;
-	@FXML private TableColumn<TableDataNew, String> ssPred45DecCol;
-	@FXML private TableColumn<TableDataNew, String> gnomadAllCol;
-	@FXML private TableColumn<TableDataNew, String> gnomadNFECol;
-	@FXML private TableColumn<TableDataNew, String> gnomadAFRCol;
-	@FXML private TableColumn<TableDataNew, String> gnomadEASCol;
-	@FXML private TableColumn<TableDataNew, String> gnomadSASCol;
-	@FXML private TableColumn<TableDataNew, String> startCol;
-	@FXML private TableColumn<TableDataNew, String> endCol;
-	@FXML private TableColumn<TableDataNew, String> chrCol;
-	@FXML private TableColumn<TableDataNew, String> impactSeverityCol;
-	@FXML private TableColumn<TableDataNew, String> impactCol;
-	@FXML private TableColumn<TableDataNew, String> varTypeCol;
-	@FXML private TableColumn<TableDataNew, String> codingEffectCol;
-	@FXML private TableColumn<TableDataNew, String> exonCol;
-	@FXML private TableColumn<TableDataNew, String> intronCol;
-	@FXML private TableColumn<TableDataNew, String> transcriptLengthCol;
-	@FXML private TableColumn<TableDataNew, String> localSpliceEffectCol;
-	@FXML private TableColumn<TableDataNew, String> rmskCol;
-	@FXML private TableColumn<TableDataNew, String> isConservedCol;
-	@FXML private TableColumn<TableDataNew, String> pubmedCol;
-	@FXML private TableColumn<TableDataNew, Number> arCol;
-	@FXML private TableColumn<TableDataNew, Number> adCol;
-	@FXML private TableColumn<TableDataNew, Number> xlrCol;
-	@FXML private TableColumn<TableDataNew, Number> xldCol;
+	@FXML private TableView<TableData> inputTable;
+	@FXML private TableColumn<TableData, Boolean> storeCol;
+	@FXML private TableColumn<TableData, Boolean> notesCol;
+	@FXML private TableColumn<TableData, String> evidenceCol;
+	@FXML private TableColumn<TableData, String> geneCol;
+	@FXML private TableColumn<TableData, String> omimCol;
+	@FXML private TableColumn<TableData, String> acmgCol;
+	@FXML private TableColumn<TableData, String> gNomenCol;
+	@FXML private TableColumn<TableData, String> cNomenCol;
+	@FXML private TableColumn<TableData, String> pNomenCol;
+	@FXML private TableColumn<TableData, String> rsIdCol;
+	@FXML private TableColumn<TableData, String> clinVarClinSignifsCol;
+	@FXML private TableColumn<TableData, String> clinVarPhenotypesCol;
+	@FXML private TableColumn<TableData, String> percentDamagingPredictionsCol;
+	@FXML private TableColumn<TableData, String> totalPredictionsCol;
+	@FXML private TableColumn<TableData, String> damagingPredictionsCol;
+	@FXML private TableColumn<TableData, String> siftScoreCol;
+	@FXML private TableColumn<TableData, String> siftPredCol;
+	@FXML private TableColumn<TableData, String> polyPhenScoreCol;
+	@FXML private TableColumn<TableData, String> polyPhenPredCol;
+	@FXML private TableColumn<TableData, String> fathmmScoreCol;
+	@FXML private TableColumn<TableData, String> fathmmPredCol;
+	@FXML private TableColumn<TableData, String> metaLRScoreCol;
+	@FXML private TableColumn<TableData, String> metaLRPredCol;
+	@FXML private TableColumn<TableData, String> metaSVMScoreCol;
+	@FXML private TableColumn<TableData, String> metaSVMPredCol;
+	@FXML private TableColumn<TableData, String> revleScoreCol;
+	@FXML private TableColumn<TableData, String> revelPredCol;
+	@FXML private TableColumn<TableData, String> caddScoreCol;
+	@FXML private TableColumn<TableData, String> caddPredCol;
+	@FXML private TableColumn<TableData, String> ssPred15Col;
+	@FXML private TableColumn<TableData, String> ssPred45Col;
+	@FXML private TableColumn<TableData, String> allSsPredCol;
+	@FXML private TableColumn<TableData, String> ssPred15DecCol;
+	@FXML private TableColumn<TableData, String> ssPred45DecCol;
+	@FXML private TableColumn<TableData, String> gnomadAllCol;
+	@FXML private TableColumn<TableData, String> gnomadNFECol;
+	@FXML private TableColumn<TableData, String> gnomadAFRCol;
+	@FXML private TableColumn<TableData, String> gnomadEASCol;
+	@FXML private TableColumn<TableData, String> gnomadSASCol;
+	@FXML private TableColumn<TableData, String> startCol;
+	@FXML private TableColumn<TableData, String> endCol;
+	@FXML private TableColumn<TableData, String> chrCol;
+	@FXML private TableColumn<TableData, String> impactSeverityCol;
+	@FXML private TableColumn<TableData, String> impactCol;
+	@FXML private TableColumn<TableData, String> varTypeCol;
+	@FXML private TableColumn<TableData, String> codingEffectCol;
+	@FXML private TableColumn<TableData, String> exonCol;
+	@FXML private TableColumn<TableData, String> intronCol;
+	@FXML private TableColumn<TableData, String> transcriptLengthCol;
+	@FXML private TableColumn<TableData, String> localSpliceEffectCol;
+	@FXML private TableColumn<TableData, String> rmskCol;
+	@FXML private TableColumn<TableData, String> isConservedCol;
+	@FXML private TableColumn<TableData, String> pubmedCol;
+	@FXML private TableColumn<TableData, Number> arCol;
+	@FXML private TableColumn<TableData, Number> adCol;
+	@FXML private TableColumn<TableData, Number> xlrCol;
+	@FXML private TableColumn<TableData, Number> xldCol;
 	
-	private List<TableColumn<TableDataNew, ?>> gtColList = new LinkedList<TableColumn<TableDataNew,?>>();
+	private List<TableColumn<TableData, ?>> gtColList = new LinkedList<TableColumn<TableData,?>>();
 	
 	
 	
@@ -106,29 +106,29 @@ public class InputTableViewController  implements Initializable {
 		
 
 		List<String> sortOrder = DbConnectionHolder.getConfigDB().getUser().getVisibleColumns();
-		List<TableColumn<TableDataNew, ?>> sortedColumns = new LinkedList<TableColumn<TableDataNew,?>>();
-		List<TableColumn<TableDataNew, ?>> origOrder = inputTable.getColumns();
+		List<TableColumn<TableData, ?>> sortedColumns = new LinkedList<TableColumn<TableData,?>>();
+		List<TableColumn<TableData, ?>> origOrder = inputTable.getColumns();
 		
-		addCol(TableHeaderNaming.STORE, sortedColumns);
-		addCol(TableHeaderNaming.NOTES, sortedColumns);
-		addCol(TableHeaderNaming.EVIDENCE, sortedColumns);
+		addCol(HeaderNaming.STORE, sortedColumns);
+		addCol(HeaderNaming.NOTES, sortedColumns);
+		addCol(HeaderNaming.EVIDENCE, sortedColumns);
 		
 		for (String curSortOrderCol : sortOrder) {
 			addCol(curSortOrderCol, sortedColumns);
 		}
 		
-		sortOrder.add(TableHeaderNaming.STORE);
-		sortOrder.add(TableHeaderNaming.NOTES);
-		sortOrder.add(TableHeaderNaming.EVIDENCE);
+		sortOrder.add(HeaderNaming.STORE);
+		sortOrder.add(HeaderNaming.NOTES);
+		sortOrder.add(HeaderNaming.EVIDENCE);
 		
-		List<TableColumn<TableDataNew, ?>> remainingCol = new LinkedList<TableColumn<TableDataNew,?>>(origOrder);
+		List<TableColumn<TableData, ?>> remainingCol = new LinkedList<TableColumn<TableData,?>>(origOrder);
 		remainingCol.removeAll(sortedColumns);
 		sortedColumns.addAll(remainingCol);
 
 		inputTable.getColumns().clear();
 		inputTable.getColumns().addAll(sortedColumns);
 
-		for (TableColumn<TableDataNew, ?> col : sortedColumns) {
+		for (TableColumn<TableData, ?> col : sortedColumns) {
 			if (!sortOrder.contains(col.getText())) {
 				col.setVisible(false);
 			}
@@ -138,9 +138,9 @@ public class InputTableViewController  implements Initializable {
 	
 
 	
-	private void addCol (String colNameToAdd, List<TableColumn<TableDataNew, ?>> sortedColumns) {
+	private void addCol (String colNameToAdd, List<TableColumn<TableData, ?>> sortedColumns) {
 		
-		for (TableColumn<TableDataNew, ?> curOrigCol : inputTable.getColumns()) {
+		for (TableColumn<TableData, ?> curOrigCol : inputTable.getColumns()) {
 			if (curOrigCol.getText().matches(colNameToAdd)) {
 				sortedColumns.add(curOrigCol);
 			}
@@ -162,7 +162,7 @@ public class InputTableViewController  implements Initializable {
 		 
 		 inputTable.getItems().clear();
 		 
-		 for (TableDataNew curRow : inputRepo.getRowData()) {
+		 for (TableData curRow : inputRepo.getRowData()) {
 			 if (curRow.getKeep()) {
 				 inputTable.getItems().add(curRow);
 				 numberofVariants++;
@@ -192,7 +192,7 @@ public class InputTableViewController  implements Initializable {
 		}
 		
 		
-		for (TableDataNew curRow : inputRepo.getRowData()) {
+		for (TableData curRow : inputRepo.getRowData()) {
 			if (curRow.getIsSelected()) {
 				inputTable.getItems().add(curRow);
 				numberOfVariants++;
@@ -252,10 +252,10 @@ public class InputTableViewController  implements Initializable {
 		
 		for (String patId : InputRepository.getInstance().getPatIds()) {
 			
-			TableColumn<TableDataNew, String> depthCol = new TableColumn<TableDataNew, String>("Depth " + patId);
+			TableColumn<TableData, String> depthCol = new TableColumn<TableData, String>("Depth " + patId);
 			depthCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getGtDepth(patId)));
 			
-			TableColumn<TableDataNew, String> typeCol = new TableColumn<TableDataNew, String>("Type " + patId);
+			TableColumn<TableData, String> typeCol = new TableColumn<TableData, String>("Type " + patId);
 			typeCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getGtType(patId)));
 
 			inputTable.getColumns().add(depthCol);
@@ -288,19 +288,19 @@ public class InputTableViewController  implements Initializable {
 		
 		
 		
-		notesCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<TableDataNew,Boolean>, ObservableValue<Boolean>>() {
+		notesCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<TableData,Boolean>, ObservableValue<Boolean>>() {
 			@Override
-			public ObservableValue<Boolean> call(CellDataFeatures<TableDataNew, Boolean> param) {
-				TableDataNew tableData = param.getValue();
+			public ObservableValue<Boolean> call(CellDataFeatures<TableData, Boolean> param) {
+				TableData tableData = param.getValue();
 				SimpleBooleanProperty  booleanProperty = new SimpleBooleanProperty(tableData.hasNotes());
 				return booleanProperty;
 			}
 		});
 		
-		notesCol.setCellFactory(new Callback<TableColumn<TableDataNew,Boolean>, TableCell<TableDataNew,Boolean>>() {
+		notesCol.setCellFactory(new Callback<TableColumn<TableData,Boolean>, TableCell<TableData,Boolean>>() {
 			@Override
-			public TableCell<TableDataNew, Boolean> call(TableColumn<TableDataNew, Boolean> param) {
-				return new TableCell<TableDataNew, Boolean>(){
+			public TableCell<TableData, Boolean> call(TableColumn<TableData, Boolean> param) {
+				return new TableCell<TableData, Boolean>(){
 					@Override
 					protected void updateItem(Boolean item, boolean empty) {
 						super.updateItem(item, empty);
@@ -320,10 +320,10 @@ public class InputTableViewController  implements Initializable {
 		
 		
 		
-		storeCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<TableDataNew,Boolean>, ObservableValue<Boolean>>() {
+		storeCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<TableData,Boolean>, ObservableValue<Boolean>>() {
 			@Override
-			public ObservableValue<Boolean> call(CellDataFeatures<TableDataNew, Boolean> param) {
-				TableDataNew tableData = param.getValue();
+			public ObservableValue<Boolean> call(CellDataFeatures<TableData, Boolean> param) {
+				TableData tableData = param.getValue();
 				SimpleBooleanProperty boolProp = new SimpleBooleanProperty(tableData.getIsSelected());
 				boolProp.addListener(new ChangeListener<Boolean>() {
 					@Override
@@ -336,7 +336,7 @@ public class InputTableViewController  implements Initializable {
 				return boolProp;
 			}
 		});
-		storeCol.setCellFactory(col -> new CheckBoxTableCell<TableDataNew, Boolean>());
+		storeCol.setCellFactory(col -> new CheckBoxTableCell<TableData, Boolean>());
 		storeCol.setEditable(true);
 		
 		
@@ -404,17 +404,17 @@ public class InputTableViewController  implements Initializable {
 
 
 
-	public TableView<TableDataNew> getInputTableView() {
+	public TableView<TableData> getInputTableView() {
 		return inputTable;
 	}
 
 
 
-	public void setInputTableView(TableView<TableDataNew> inputTableView) {
+	public void setInputTableView(TableView<TableData> inputTableView) {
 		this.inputTable = inputTableView;
 	}
 
-	public List<TableColumn<TableDataNew, ?>> getGtColList() {
+	public List<TableColumn<TableData, ?>> getGtColList() {
 		return gtColList;
 	}
 	

@@ -9,7 +9,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
-import de.hoppmann.dataReadIn.TableHeaderNaming;
+import de.hoppmann.dataReadIn.HeaderNaming;
 
 /**
  * @author hoppmann
@@ -22,7 +22,7 @@ public class InputRepository {
 	
 	private List<String> header = new LinkedList<String>();
 	private List<String> allVarList = new LinkedList<String>();
-	private List<TableDataNew> rowData = new ArrayList<TableDataNew>();
+	private List<TableData> rowData = new ArrayList<TableData>();
 	private Set<String> patIds = new HashSet<String>(); 
 	private static InputRepository instance;
 	
@@ -42,60 +42,60 @@ public class InputRepository {
 	private void prepareAllVarList() {
 		allVarList.clear();
 		
-    	allVarList.add(TableHeaderNaming.GENE);
-    	allVarList.add(TableHeaderNaming.OMIM);
-    	allVarList.add(TableHeaderNaming.ACMG);
-    	allVarList.add(TableHeaderNaming.GNOMEN);
-    	allVarList.add(TableHeaderNaming.CNOMEN);
-    	allVarList.add(TableHeaderNaming.PNOMEN);
-    	allVarList.add(TableHeaderNaming.RSID);
-    	allVarList.add(TableHeaderNaming.CLINVAR_CLINSIGNIFS);
-    	allVarList.add(TableHeaderNaming.CLINVAR_PHENOTYPES);
-    	allVarList.add(TableHeaderNaming.PERCENT_DAMAGING_PREDICTIONS);
-    	allVarList.add(TableHeaderNaming.TOTAL_PREDICTIONS);
-    	allVarList.add(TableHeaderNaming.DAMAGING_PREDICTIONS);
-    	allVarList.add(TableHeaderNaming.SIFT_SCORE);
-    	allVarList.add(TableHeaderNaming.SIFT_PRED);
-    	allVarList.add(TableHeaderNaming.POLYPHEN_SCORE);
-    	allVarList.add(TableHeaderNaming.POLYPHEN_PRED);
-    	allVarList.add(TableHeaderNaming.FATHMM_SCORE);
-    	allVarList.add(TableHeaderNaming.FATHMM_PRED);
-    	allVarList.add(TableHeaderNaming.METALR_SCORE);
-    	allVarList.add(TableHeaderNaming.METALR_PRED);
-    	allVarList.add(TableHeaderNaming.METASVM_SCORE);
-    	allVarList.add(TableHeaderNaming.METASVM_PRED);
-    	allVarList.add(TableHeaderNaming.REVEL_SCORE);
-    	allVarList.add(TableHeaderNaming.REVEL_PRED);
-    	allVarList.add(TableHeaderNaming.CADD_SCORE);
-    	allVarList.add(TableHeaderNaming.CADD_PRED);
-    	allVarList.add(TableHeaderNaming.SS_PRED_15);
-    	allVarList.add(TableHeaderNaming.SS_PRED_45);
-    	allVarList.add(TableHeaderNaming.ALL_SS_PRED);
-    	allVarList.add(TableHeaderNaming.SS_PRED_15_DEC);
-    	allVarList.add(TableHeaderNaming.SS_PRED_45_DEC);
-    	allVarList.add(TableHeaderNaming.GNOMAD_ALL);
-    	allVarList.add(TableHeaderNaming.GNOMAD_NFE);
-    	allVarList.add(TableHeaderNaming.GNOMAD_AFR);
-    	allVarList.add(TableHeaderNaming.GNOMAD_EAS);
-    	allVarList.add(TableHeaderNaming.GNOMAD_SAS);
-    	allVarList.add(TableHeaderNaming.START);
-    	allVarList.add(TableHeaderNaming.END);
-    	allVarList.add(TableHeaderNaming.CHR);
-    	allVarList.add(TableHeaderNaming.IMPACT_SEVERITY);
-    	allVarList.add(TableHeaderNaming.IMPACT);
-    	allVarList.add(TableHeaderNaming.VARTYPE);
-    	allVarList.add(TableHeaderNaming.CODING_EFFECT);
-    	allVarList.add(TableHeaderNaming.EXON);
-    	allVarList.add(TableHeaderNaming.INTRON);
-    	allVarList.add(TableHeaderNaming.TRANSCRIPT_LENGTH);
-    	allVarList.add(TableHeaderNaming.LOCAL_SPLICE_EFFECT);
-    	allVarList.add(TableHeaderNaming.RMSK);
-    	allVarList.add(TableHeaderNaming.IS_CONSERVED);
-    	allVarList.add(TableHeaderNaming.PUBMED);
-    	allVarList.add(TableHeaderNaming.AR);
-    	allVarList.add(TableHeaderNaming.AD);
-    	allVarList.add(TableHeaderNaming.XLR);
-    	allVarList.add(TableHeaderNaming.XLD);
+    	allVarList.add(HeaderNaming.GENE);
+    	allVarList.add(HeaderNaming.OMIM);
+    	allVarList.add(HeaderNaming.ACMG);
+    	allVarList.add(HeaderNaming.GNOMEN);
+    	allVarList.add(HeaderNaming.CNOMEN);
+    	allVarList.add(HeaderNaming.PNOMEN);
+    	allVarList.add(HeaderNaming.RSID);
+    	allVarList.add(HeaderNaming.CLINVAR_CLINSIGNIFS);
+    	allVarList.add(HeaderNaming.CLINVAR_PHENOTYPES);
+    	allVarList.add(HeaderNaming.PERCENT_DAMAGING_PREDICTIONS);
+    	allVarList.add(HeaderNaming.TOTAL_PREDICTIONS);
+    	allVarList.add(HeaderNaming.DAMAGING_PREDICTIONS);
+    	allVarList.add(HeaderNaming.SIFT_SCORE);
+    	allVarList.add(HeaderNaming.SIFT_PRED);
+    	allVarList.add(HeaderNaming.POLYPHEN_SCORE);
+    	allVarList.add(HeaderNaming.POLYPHEN_PRED);
+    	allVarList.add(HeaderNaming.FATHMM_SCORE);
+    	allVarList.add(HeaderNaming.FATHMM_PRED);
+    	allVarList.add(HeaderNaming.METALR_SCORE);
+    	allVarList.add(HeaderNaming.METALR_PRED);
+    	allVarList.add(HeaderNaming.METASVM_SCORE);
+    	allVarList.add(HeaderNaming.METASVM_PRED);
+    	allVarList.add(HeaderNaming.REVEL_SCORE);
+    	allVarList.add(HeaderNaming.REVEL_PRED);
+    	allVarList.add(HeaderNaming.CADD_SCORE);
+    	allVarList.add(HeaderNaming.CADD_PRED);
+    	allVarList.add(HeaderNaming.SS_PRED_15);
+    	allVarList.add(HeaderNaming.SS_PRED_45);
+    	allVarList.add(HeaderNaming.ALL_SS_PRED);
+    	allVarList.add(HeaderNaming.SS_PRED_15_DEC);
+    	allVarList.add(HeaderNaming.SS_PRED_45_DEC);
+    	allVarList.add(HeaderNaming.GNOMAD_ALL);
+    	allVarList.add(HeaderNaming.GNOMAD_NFE);
+    	allVarList.add(HeaderNaming.GNOMAD_AFR);
+    	allVarList.add(HeaderNaming.GNOMAD_EAS);
+    	allVarList.add(HeaderNaming.GNOMAD_SAS);
+    	allVarList.add(HeaderNaming.START);
+    	allVarList.add(HeaderNaming.END);
+    	allVarList.add(HeaderNaming.CHR);
+    	allVarList.add(HeaderNaming.IMPACT_SEVERITY);
+    	allVarList.add(HeaderNaming.IMPACT);
+    	allVarList.add(HeaderNaming.VARTYPE);
+    	allVarList.add(HeaderNaming.CODING_EFFECT);
+    	allVarList.add(HeaderNaming.EXON);
+    	allVarList.add(HeaderNaming.INTRON);
+    	allVarList.add(HeaderNaming.TRANSCRIPT_LENGTH);
+    	allVarList.add(HeaderNaming.LOCAL_SPLICE_EFFECT);
+    	allVarList.add(HeaderNaming.RMSK);
+    	allVarList.add(HeaderNaming.IS_CONSERVED);
+    	allVarList.add(HeaderNaming.PUBMED);
+    	allVarList.add(HeaderNaming.AR);
+    	allVarList.add(HeaderNaming.AD);
+    	allVarList.add(HeaderNaming.XLR);
+    	allVarList.add(HeaderNaming.XLD);
     	
     	
     	if (rowData.size() > 0) {
@@ -116,11 +116,11 @@ public class InputRepository {
 	}
 
 
-	public List<TableDataNew> getRowData() {
+	public List<TableData> getRowData() {
 		return rowData;
 	}
 
-	public void setRowData(List<TableDataNew> rowData) {
+	public void setRowData(List<TableData> rowData) {
 		this.rowData = rowData;
 	}
 

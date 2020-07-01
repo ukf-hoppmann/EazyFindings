@@ -5,7 +5,7 @@ package de.hoppmann.filterOperarions;
 
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableDataNew;
+import de.hoppmann.gui.modelsAndData.TableData;
 
 /**
  * @author hoppmann
@@ -114,7 +114,7 @@ public class CustomFilter {
 
 
 	
-	private String getGtValue(TableDataNew curRow, String colName) {
+	private String getGtValue(TableData curRow, String colName) {
 
 		String patId = colName.split(" ")[1];
 		String gtValue = "";
@@ -131,7 +131,7 @@ public class CustomFilter {
 
 	private void applyStringFilter (String filterType, String colName, String filterValue) {
 
-		for (TableDataNew curRow : input.getRowData()) {
+		for (TableData curRow : input.getRowData()) {
 			String colEntry = "";
 			if (colName.contains("gtDepth") || colName.contains("gtType")) {
 				colEntry = getGtValue(curRow, colName);
@@ -166,7 +166,7 @@ public class CustomFilter {
 	
 	
 	
-	private void filterContainsNot (String colEntry, String filterValue, TableDataNew curRow) {
+	private void filterContainsNot (String colEntry, String filterValue, TableData curRow) {
 		if (colEntry.toLowerCase().contains(filterValue.toLowerCase())) {
 			curRow.setKeep(false);
 		}
@@ -177,7 +177,7 @@ public class CustomFilter {
 	
 	
 	
-	private void filterMatchesNot (String colEntry, String filterValue, TableDataNew curRow) {
+	private void filterMatchesNot (String colEntry, String filterValue, TableData curRow) {
 		if (colEntry.equalsIgnoreCase(filterValue)) {
 			curRow.setKeep(false);
 		}
@@ -189,7 +189,7 @@ public class CustomFilter {
 	
 
 
-	private void filterContains (String colEntry, String filterValue, TableDataNew curRow) {
+	private void filterContains (String colEntry, String filterValue, TableData curRow) {
 
 		if (!colEntry.toLowerCase().contains(filterValue.toLowerCase())) {
 			curRow.setKeep(false);
@@ -201,7 +201,7 @@ public class CustomFilter {
 
 
 
-	private void filterMatches (String colEntry, String filterValue, TableDataNew curRow) {
+	private void filterMatches (String colEntry, String filterValue, TableData curRow) {
 
 		if (!colEntry.equalsIgnoreCase(filterValue)) {
 			curRow.setKeep(false);
@@ -227,7 +227,7 @@ public class CustomFilter {
 			return;
 		}
 
-		for (TableDataNew curRow : input.getRowData()) {
+		for (TableData curRow : input.getRowData()) {
 
 			String colEntry = "";
 			if (colName.contains("gtDepth") || colName.contains("gtType")) {
@@ -281,7 +281,7 @@ public class CustomFilter {
 
 
 
-	private void filterLess (Double colValueAsDouble , Double filterValueAsDouble, TableDataNew curRow) {
+	private void filterLess (Double colValueAsDouble , Double filterValueAsDouble, TableData curRow) {
 
 
 		if (!(colValueAsDouble < filterValueAsDouble)) {
@@ -292,7 +292,7 @@ public class CustomFilter {
 
 
 
-	private void filterLessEqual (Double colValueAsDouble , Double filterValueAsDouble, TableDataNew curRow) {
+	private void filterLessEqual (Double colValueAsDouble , Double filterValueAsDouble, TableData curRow) {
 
 		if (!(colValueAsDouble <= filterValueAsDouble)) {
 			curRow.setKeep(false);
@@ -303,7 +303,7 @@ public class CustomFilter {
 
 
 
-	private void filterGreater (Double colValueAsDouble , Double filterValueAsDouble, TableDataNew curRow) {
+	private void filterGreater (Double colValueAsDouble , Double filterValueAsDouble, TableData curRow) {
 
 		if (!(colValueAsDouble > filterValueAsDouble)) {
 			curRow.setKeep(false);
@@ -313,7 +313,7 @@ public class CustomFilter {
 
 
 
-	private void filterGreaterEqual (Double colValueAsDouble , Double filterValueAsDouble, TableDataNew curRow) {
+	private void filterGreaterEqual (Double colValueAsDouble , Double filterValueAsDouble, TableData curRow) {
 
 		if (!(colValueAsDouble >= filterValueAsDouble)) {
 			curRow.setKeep(false);

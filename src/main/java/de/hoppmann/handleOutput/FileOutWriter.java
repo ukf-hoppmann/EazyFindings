@@ -6,11 +6,11 @@ import java.io.FileWriter;
 import java.util.LinkedList;
 import java.util.List;
 
-import de.hoppmann.dataReadIn.InputHeaderNamings;
+import de.hoppmann.dataReadIn.HeaderNaming;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableDataNew;
+import de.hoppmann.gui.modelsAndData.TableData;
 
 public class FileOutWriter {
 
@@ -34,17 +34,16 @@ public class FileOutWriter {
 
 			// add additional columns
 			List<String> outHeader = new LinkedList<String>();
-			outHeader.add(InputHeaderNamings.STORE_COL);
-			outHeader.add(InputHeaderNamings.NOTES_COL);
-			outHeader.add(InputHeaderNamings.NUMBER_OF_EVIDENCE_COL);
-			outHeader.add(InputHeaderNamings.EVIDENCE_COL);
+			outHeader.add(HeaderNaming.STORE_COL);
+			outHeader.add(HeaderNaming.NOTES_COL);
+			outHeader.add(HeaderNaming.EVIDENCE_COL);
 			outHeader.addAll(findings.getHeader());
 
 			writer.write(String.join(user.getInputFileDelimiter(), outHeader));
 			writer.newLine();
 
 
-			for (TableDataNew curRow : findings.getRowData()) {
+			for (TableData curRow : findings.getRowData()) {
 				if (saveFullList) {
 					addToFile(curRow, writer, user);
 				} else {
@@ -68,7 +67,7 @@ public class FileOutWriter {
 	
 	
 	
-	private void addToFile (TableDataNew curRow, BufferedWriter writer, User user) throws Exception {
+	private void addToFile (TableData curRow, BufferedWriter writer, User user) throws Exception {
 		
 		List<String> outLine = new LinkedList<String>();
 		outLine.add(curRow.getIsSelected().toString());

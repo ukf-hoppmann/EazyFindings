@@ -17,7 +17,7 @@ import de.hoppmann.databases.dataDB.panels.Panel;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableDataNew;
+import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 
@@ -106,7 +106,7 @@ public class BasicFilter {
 			excludingIds.remove(filterSettings.getPaternalIdCol());
 		}
 		
-		for (TableDataNew curRow : input.getRowData()) {
+		for (TableData curRow : input.getRowData()) {
 			
 			if (!curRow.getKeep()) {
 				continue;
@@ -137,7 +137,7 @@ public class BasicFilter {
 	//// filter for MAF
 	private void filterMaf(InputRepository input) {
 
-		for (TableDataNew curRow : input.getRowData()) {
+		for (TableData curRow : input.getRowData()) {
 			if (!curRow.getKeep()) {
 				continue;
 			}
@@ -194,7 +194,7 @@ public class BasicFilter {
 		List<String> lookupGenes = filterSettings.getLookUpGenes();
 
 		// check each row for gene name
-		for (TableDataNew curRow : input.getRowData()) {
+		for (TableData curRow : input.getRowData()) {
 
 			String curGene = curRow.getGene();
 
@@ -217,7 +217,7 @@ public class BasicFilter {
 	private void filterImpact(InputRepository input) {
 
 
-		for (TableDataNew curRow : input.getRowData()) {
+		for (TableData curRow : input.getRowData()) {
 			if (!curRow.getKeep()) {
 				continue;
 			}
@@ -265,7 +265,7 @@ public class BasicFilter {
  		Set<String> duplicatedGeneSet = new HashSet<String>();
 		Set<String> uniqGeneSet = new HashSet<String>();
 
-		for (TableDataNew curRow : input.getRowData()) {
+		for (TableData curRow : input.getRowData()) {
 
 			if (!curRow.getKeep()) {
 				continue;
@@ -366,7 +366,7 @@ public class BasicFilter {
 		
 		// check if multiple genes are affected by COMP HET setting
 		if (filterSettings.isCompHet()) {
-			for (TableDataNew curRow : input.getRowData()) {
+			for (TableData curRow : input.getRowData()) {
 
 				if (!curRow.getKeep()) {
 					continue;
@@ -480,7 +480,7 @@ public class BasicFilter {
 		for (int index = 0; index < input.getRowData().size(); index++) {
 			
 			
-			TableDataNew curRow = input.getRowData().get(index);
+			TableData curRow = input.getRowData().get(index);
 
 
 			if (!curRow.getKeep() == true) {
@@ -590,7 +590,7 @@ public class BasicFilter {
 
 
 					// get comparison zygocity
-					TableDataNew outerRow = input.getRowData().get(compHetFilterMap.get(key).get(outerIndex));
+					TableData outerRow = input.getRowData().get(compHetFilterMap.get(key).get(outerIndex));
 					int outerParentalZygocity = Integer.valueOf(outerRow.getGtType(parentelIdCol));
 
 					boolean outerParentalInheritance = isPatInheritance(outerParentalZygocity, 0);
@@ -602,7 +602,7 @@ public class BasicFilter {
 							boolean toKeep = true;
 							
 							// get comparator zygocity
-							TableDataNew innerRow = input.getRowData().get(compHetFilterMap.get(key).get(innerIndex));
+							TableData innerRow = input.getRowData().get(compHetFilterMap.get(key).get(innerIndex));
 							int innerParentalZygocity = Integer.valueOf(innerRow.getGtType(parentelIdCol));
 
 							boolean innerParentalInheritance = isPatInheritance(innerParentalZygocity, 0);
@@ -625,7 +625,7 @@ public class BasicFilter {
 							boolean toKeep = true;
 
 							// get comparator zygocity
-							TableDataNew innerRow = input.getRowData().get(compHetFilterMap.get(key).get(innerIndex));
+							TableData innerRow = input.getRowData().get(compHetFilterMap.get(key).get(innerIndex));
 							int innerParentalZygocity = Integer.valueOf(innerRow.getGtType(parentelIdCol));
 
 							boolean innerParentalInheritance = isPatInheritance(innerParentalZygocity, 0);
@@ -696,7 +696,7 @@ public class BasicFilter {
 
 		for (int index = 0; index < input.getRowData().size(); index++) {
 
-			TableDataNew curRow = input.getRowData().get(index);
+			TableData curRow = input.getRowData().get(index);
 
 
 			if (!curRow.getKeep() == true) {
@@ -817,7 +817,7 @@ public class BasicFilter {
 
 
 					// get comparison zygocity
-					TableDataNew outerRow = input.getRowData().get(compHetFilterMap.get(key).get(outerIndex));
+					TableData outerRow = input.getRowData().get(compHetFilterMap.get(key).get(outerIndex));
 					int outerPaternalZygocity = Integer.valueOf(outerRow.getGtType(filterSettings.getPaternalIdCol()));
 					int outerMaternalZygocity = Integer.valueOf(outerRow.getGtType(filterSettings.getMaternalIdCol()));
 
@@ -832,7 +832,7 @@ public class BasicFilter {
 							boolean toKeep = true;
 							
 							// get comparator zygocity
-							TableDataNew innerRow = input.getRowData().get(compHetFilterMap.get(key).get(innerIndex));
+							TableData innerRow = input.getRowData().get(compHetFilterMap.get(key).get(innerIndex));
 							int innerPaternalZygocity = Integer.valueOf(innerRow.getGtType(filterSettings.getPaternalIdCol()));
 							int innerMaternalZygocity = Integer.valueOf(innerRow.getGtType(filterSettings.getMaternalIdCol()));
 
@@ -907,7 +907,7 @@ public class BasicFilter {
 			geneNameSet = panel.getGeneNamesAsSet();
 		}
 		
-		for (TableDataNew curRow : input.getRowData()) {
+		for (TableData curRow : input.getRowData()) {
 			if (!curRow.getKeep()) {
 				continue;
 			}
