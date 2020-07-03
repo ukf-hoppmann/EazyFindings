@@ -37,8 +37,8 @@ public class OpenFile {
 	
 	
 	public OpenFile(File fileIn, Boolean addToDb) {
+		
 		if (addToDb) {
-			
 		} else {
 			readInFile(fileIn);
 		}
@@ -145,8 +145,6 @@ public class OpenFile {
 		for (int index = 0; index < inputLine.size(); index++) {
 			
 
-			
-			
 			if (headerMap.get(index).matches(HeaderNaming.INPUT_CHROM))
 				tableData.setChr(inputLine.get(index).replace("chr", ""));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_START))
