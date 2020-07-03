@@ -1,5 +1,6 @@
 package de.hoppmann.databases.dataDB.config;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedList;
@@ -39,7 +40,6 @@ public class User {
 	
 	private String lastUsedFilePath;
 	private String lastSavedFilePath;
-	private String zygocityPrefix;
 	private String inputFileDelimiter = "\t";
 	private String fileMakerExportListCol;
 	private String visibleColumns;
@@ -68,12 +68,6 @@ public class User {
 	public void setLastUsedFilePath(String lastUsedFile) {
 		this.lastUsedFilePath = lastUsedFile;
 	}
-	public String getZygocityPrefix() {
-		return zygocityPrefix;
-	}
-	public void setZygocityPrefix(String zygocityPrefix) {
-		this.zygocityPrefix = zygocityPrefix;
-	}
 	public String getInputFileDelimiter() {
 		return inputFileDelimiter;
 	}
@@ -93,7 +87,11 @@ public class User {
 		this.fileMakerExportListCol = fileMakerExportListCol;
 	}
 	public List<String> getFileMakerExportListColAsList() {
-		return Arrays.asList(fileMakerExportListCol.split(","));
+		if (fileMakerExportListCol != null) {
+			return Arrays.asList(fileMakerExportListCol.split(","));
+		} else {
+			return new ArrayList<String>();
+		}
 	}
 	public List<String> getVisibleColumns() {
 		if (visibleColumns != null) {

@@ -9,20 +9,18 @@ import java.net.URL;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-
-import de.hoppmann.databases.dataDB.config.ConfigDB;
-import de.hoppmann.databases.dataDB.config.User;
-
 import java.util.ResourceBundle;
 import java.util.TreeMap;
 
+import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.dataDB.config.ConfigDB;
+import de.hoppmann.databases.dataDB.config.User;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.TextField;
 
 /**
  * FXML Controller class
@@ -32,7 +30,6 @@ import javafx.scene.control.TextField;
 public class ConfigViewController implements Initializable {
 
 	@FXML private ComboBox<String> userNameCBox;
-	@FXML private TextField zygotPrefixField;
 	@FXML private ComboBox<String> delimiterCBox;
 	
 	private ColumnSelectionViewController columnSelectionViewController;
@@ -53,7 +50,8 @@ public class ConfigViewController implements Initializable {
 	@FXML
 	private void newUserButtonAction (ActionEvent event) {
 		
-		user = new User();
+		DbConnectionHolder.getConfigDB().setUser(new User());
+		
 		updateBoxes();
 		columnSelectionViewController.init();
 		userNameCBox.getSelectionModel().select(null);
@@ -96,7 +94,6 @@ public class ConfigViewController implements Initializable {
 			ConfigDB.getInstance().setUser(user);
 		}
 		
-		user.setZygocityPrefix(zygotPrefixField.getText());
 		user.setUserName(userNameCBox.getValue());
 		
 		// check delimiter choice
@@ -123,8 +120,6 @@ public class ConfigViewController implements Initializable {
 	private void updateBoxes() {
 
 		if (user != null) {
-			zygotPrefixField.setText(user.getZygocityPrefix());
-
 			delimiterCBox.getItems().clear();
 			delimiterCBox.getItems().addAll(delimChoices.keySet());
 
@@ -199,7 +194,6 @@ public class ConfigViewController implements Initializable {
 	
 	private void clearFields() {
 		userNameCBox.getItems().clear();
-		zygotPrefixField.setText("");
 		delimiterCBox.getSelectionModel().select(null);;
 		
 		

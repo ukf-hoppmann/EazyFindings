@@ -45,9 +45,8 @@ import javafx.stage.Stage;
  */
 public class StoredFindingsTabViewController implements Initializable {
 
-//	@FXML private TableView<TableData> findingsTable = new TableView<TableData>();
-	@FXML private AnchorPane inputTableView;
 	@FXML private InputTableViewController inputTableViewController;
+	@FXML private AnchorPane inputTableView;
 	@FXML private Label varNumberLabel;
 	@FXML private DataTableTabViewController dataTableTabViewController;
 	
@@ -71,7 +70,7 @@ public class StoredFindingsTabViewController implements Initializable {
 		
 		try {
 			
-			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/panel/BillingTableView.fxml"));
+			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/panel/BillingTableView.fxml"));
 			
 			Parent root;	
 			root = fxmlLoader.load();

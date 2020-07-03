@@ -102,7 +102,7 @@ public class InputTableViewController  implements Initializable {
 	
 	
 	
-	private void sortColumns () {
+	private void sortColumns (Boolean isMainTable) {
 		
 
 		List<String> sortOrder = DbConnectionHolder.getConfigDB().getUser().getVisibleColumns();
@@ -117,9 +117,11 @@ public class InputTableViewController  implements Initializable {
 			addCol(curSortOrderCol, sortedColumns);
 		}
 		
-		sortOrder.add(HeaderNaming.STORE);
-		sortOrder.add(HeaderNaming.NOTES);
-		sortOrder.add(HeaderNaming.EVIDENCE);
+		if (isMainTable) {
+			sortOrder.add(HeaderNaming.STORE);
+			sortOrder.add(HeaderNaming.NOTES);
+			sortOrder.add(HeaderNaming.EVIDENCE);
+		}
 		
 		List<TableColumn<TableData, ?>> remainingCol = new LinkedList<TableColumn<TableData,?>>(origOrder);
 		remainingCol.removeAll(sortedColumns);
@@ -169,7 +171,7 @@ public class InputTableViewController  implements Initializable {
 			 }
 		 }
 		 
-		 sortColumns();
+		 sortColumns(true);
 		
 		return numberofVariants;
 	}
@@ -199,12 +201,33 @@ public class InputTableViewController  implements Initializable {
 			}
 		}
 		
-		sortColumns();
+		sortColumns(true);
 		
 		return numberOfVariants;
 		
 	}
 	
+	
+	
+	
+	
+	public void fillFileMakerTable () {
+		InputRepository inputRepo = InputRepository.getInstance();
+		
+		inputTable.getItems().clear();
+		
+		if (inputRepo.getRowData() == null) {
+			return;
+		}
+		
+		for (TableData curRow : inputRepo.getRowData()) {
+			if (curRow.getIsSelected()) {
+				inputTable.getItems().add(curRow);
+			}
+		}
+		
+		sortColumns(false);
+	}
 	
 	
 	

@@ -107,10 +107,11 @@ public class DataTableTabViewController implements Initializable {
 
 
     	File fileOut = chooser.showSaveDialog(new Stage());
-    	if (!fileOut.getName().endsWith(".ez")) {
-    		fileOut = new File(fileOut.getAbsoluteFile().toString() + ".ez");
+    	if (fileOut != null) {
+	    	if (!fileOut.getName().endsWith(".ez")) {
+	    		fileOut = new File(fileOut.getAbsoluteFile().toString() + ".ez");
+	    	}
     	}
-
 
 
     	try {

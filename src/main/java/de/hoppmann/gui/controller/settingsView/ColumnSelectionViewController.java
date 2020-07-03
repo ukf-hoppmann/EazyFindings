@@ -40,7 +40,10 @@ public class ColumnSelectionViewController implements Initializable {
 	
 	private void loadListViews () {
 		User user = DbConnectionHolder.getConfigDB().getUser();
+
 		List<String> visibleColumns = user.getVisibleColumns();
+		visibleColumnsListView.getItems().clear();
+		excludedColumnsView.getItems().clear();
 		
 		if (visibleColumns == null || visibleColumns.size() == 0) {
 			visibleColumnsListView.getItems().addAll(InputRepository.getInstance().getAllVarList());
@@ -79,21 +82,19 @@ public class ColumnSelectionViewController implements Initializable {
 	 
 	 @FXML
 	 private void upButtonAction() {
-		 String curSelection = visibleColumnsListView.getSelectionModel().getSelectedItem();
-		 int selectionIndex = visibleColumnsListView.getItems().indexOf(curSelection);
+		 int selectionIndex = visibleColumnsListView.getSelectionModel().getSelectedIndex();
 		 if (selectionIndex > 0) {
 			 Collections.swap(visibleColumnsListView.getItems(), selectionIndex, selectionIndex - 1);
-			 visibleColumnsListView.getSelectionModel().select(curSelection);
+			 visibleColumnsListView.getSelectionModel().select(selectionIndex - 1);
 		 }
 	 }
 	 
 	 @FXML
 	 private void downButtonAction () {
-		 String curSelection = visibleColumnsListView.getSelectionModel().getSelectedItem();
-		 int selectionIndex = visibleColumnsListView.getItems().indexOf(curSelection);
-		 if (selectionIndex < visibleColumnsListView.getItems().size()) {
+		 int selectionIndex = visibleColumnsListView.getSelectionModel().getSelectedIndex();
+		 if (selectionIndex < visibleColumnsListView.getItems().size() - 1) {
 			 Collections.swap(visibleColumnsListView.getItems(), selectionIndex, selectionIndex + 1);
-			 visibleColumnsListView.getSelectionModel().select(curSelection);
+			 visibleColumnsListView.getSelectionModel().select(selectionIndex + 1);
 		 }
 	 }
 
