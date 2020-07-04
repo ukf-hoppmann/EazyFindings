@@ -185,8 +185,6 @@ public class MainViewController implements Initializable {
     		userCBox.getSelectionModel().selectFirst();
     	}
     	
-//    	tabPane.getSelectionModel().select(seqManagerTab);
-    	
     }
     
     

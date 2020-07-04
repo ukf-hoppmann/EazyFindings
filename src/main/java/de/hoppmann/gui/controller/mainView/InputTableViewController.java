@@ -136,16 +136,20 @@ public class InputTableViewController  implements Initializable {
 			columnSortOrder.add(HeaderNaming.EVIDENCE);
 		}
 		
+		
 		List<TableColumn<TableData, ?>> remainingCol = new LinkedList<TableColumn<TableData,?>>(origOrder);
 		remainingCol.removeAll(sortedColumns);
 		sortedColumns.addAll(remainingCol);
-
+		
+		
 		inputTable.getColumns().clear();
 		inputTable.getColumns().addAll(sortedColumns);
 
 		for (TableColumn<TableData, ?> col : sortedColumns) {
 			if (!columnSortOrder.contains(col.getText())) {
 				col.setVisible(false);
+			} else {
+				col.setVisible(true);
 			}
 		}
 		
@@ -196,7 +200,6 @@ public class InputTableViewController  implements Initializable {
 	
 	
 	public int fillFindingsTable (List<String> columnSortOrder) {
-		
 		int numberOfVariants = 0;
 		InputRepository inputRepo = InputRepository.getInstance();
 		
