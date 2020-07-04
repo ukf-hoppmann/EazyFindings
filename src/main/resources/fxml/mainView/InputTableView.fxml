@@ -12,7 +12,7 @@
           <TableColumn fx:id="notesCol" prefWidth="100.0" text="Notes" />
             <TableColumn fx:id="evidenceCol" prefWidth="100.0" text="Evidence" />
             <TableColumn fx:id="geneCol" prefWidth="100.0" text="Gene" />
-            <TableColumn fx:id="omimCol" prefWidth="100.0" text="OMIM" />
+            <TableColumn fx:id="omimGeneIdCol" prefWidth="100.0" text="OMIM ID" />
             <TableColumn fx:id="acmgCol" prefWidth="100.0" text="ACMG" />
             <TableColumn fx:id="gNomenCol" prefWidth="100.0" text="gNomen" />
             <TableColumn fx:id="cNomenCol" prefWidth="100.0" text="cNomen" />
@@ -44,6 +44,7 @@
             <TableColumn fx:id="ssPred45DecCol" prefWidth="100.0" text="SS Pred 45 Dec" />
             <TableColumn fx:id="gnomadAllCol" prefWidth="100.0" text="GnomAD All" />
             <TableColumn fx:id="gnomadNFECol" prefWidth="100.0" text="GnomAD NFE" />
+            <TableColumn fx:id="fullOmimMoiCol" prefWidth="75.0" text="Full Omim MOI" />
             <TableColumn fx:id="gnomadAFRCol" prefWidth="100.0" text="GnomAD AFR" />
             <TableColumn fx:id="gnomadEASCol" prefWidth="100.0" text="GnomAD EAS" />
             <TableColumn fx:id="gnomadSASCol" prefWidth="100.0" text="GnomAD SAS" />
@@ -59,8 +60,12 @@
             <TableColumn fx:id="transcriptLengthCol" prefWidth="100.0" text="Transcript Length" />
             <TableColumn fx:id="localSpliceEffectCol" prefWidth="100.0" text="Local Splice Effect" />
             <TableColumn fx:id="rmskCol" prefWidth="100.0" text="RMSK" />
+            <TableColumn fx:id="multiplyerCol" prefWidth="75.0" text="Multiplyer" />
             <TableColumn fx:id="isConservedCol" prefWidth="100.0" text="Is Conserved" />
             <TableColumn fx:id="pubmedCol" prefWidth="100.0" text="Pubmed" />
+            <TableColumn fx:id="refSeqIdCol" prefWidth="75.0" text="RefSeq ID" />
+            <TableColumn fx:id="omimPhenotypesCol" prefWidth="75.0" text="OMIM Phenotypes" />
+            <TableColumn fx:id="omimPhneoIdCol" prefWidth="75.0" text="OMIM Pheno ID" />
             <TableColumn fx:id="arCol" prefWidth="100.0" text="AR" />
             <TableColumn fx:id="adCol" prefWidth="100.0" text="AD" />
             <TableColumn prefWidth="100.0" text="XLR" fx:id="xlrCol" />

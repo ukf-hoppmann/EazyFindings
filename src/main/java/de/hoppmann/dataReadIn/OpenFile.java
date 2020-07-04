@@ -233,8 +233,6 @@ public class OpenFile {
 					tableData.setExon(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_INTRON))					
 					tableData.setIntron(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_TRANSLEN))					
-					tableData.setTransLen(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_LOCALSPLICEEFFECT))					
 					tableData.setLocalSpliceEffect(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_RMSK))					

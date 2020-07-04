@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 import de.hoppmann.dataReadIn.HeaderNaming;
-import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
@@ -35,7 +34,6 @@ public class InputTableViewController  implements Initializable {
 	@FXML private TableColumn<TableData, Boolean> notesCol;
 	@FXML private TableColumn<TableData, String> evidenceCol;
 	@FXML private TableColumn<TableData, String> geneCol;
-	@FXML private TableColumn<TableData, String> omimCol;
 	@FXML private TableColumn<TableData, String> acmgCol;
 	@FXML private TableColumn<TableData, String> gNomenCol;
 	@FXML private TableColumn<TableData, String> cNomenCol;
@@ -79,15 +77,31 @@ public class InputTableViewController  implements Initializable {
 	@FXML private TableColumn<TableData, String> codingEffectCol;
 	@FXML private TableColumn<TableData, String> exonCol;
 	@FXML private TableColumn<TableData, String> intronCol;
-	@FXML private TableColumn<TableData, String> transcriptLengthCol;
 	@FXML private TableColumn<TableData, String> localSpliceEffectCol;
 	@FXML private TableColumn<TableData, String> rmskCol;
 	@FXML private TableColumn<TableData, String> isConservedCol;
 	@FXML private TableColumn<TableData, String> pubmedCol;
+	
+	
+	@FXML private TableColumn<TableData, String> omimGeneIdCol;
+	@FXML private TableColumn<TableData, String> omimPhenotypesCol;
+	@FXML private TableColumn<TableData, String> omimPhneoIdCol;
 	@FXML private TableColumn<TableData, Number> arCol;
 	@FXML private TableColumn<TableData, Number> adCol;
 	@FXML private TableColumn<TableData, Number> xlrCol;
 	@FXML private TableColumn<TableData, Number> xldCol;
+	@FXML private TableColumn<TableData, String> fullOmimMoiCol;
+
+	
+	@FXML private TableColumn<TableData, String> refSeqIdCol;
+	
+	
+	@FXML private TableColumn<TableData, Number> transcriptLengthCol;
+	
+	@FXML private TableColumn<TableData, Number> multiplyerCol;
+
+	
+	
 	
 	private List<TableColumn<TableData, ?>> gtColList = new LinkedList<TableColumn<TableData,?>>();
 	
@@ -102,10 +116,9 @@ public class InputTableViewController  implements Initializable {
 	
 	
 	
-	private void sortColumns (Boolean isMainTable) {
+	private void sortColumns (Boolean isMainTable, List<String> columnSortOrder) {
 		
 
-		List<String> sortOrder = DbConnectionHolder.getConfigDB().getUser().getVisibleColumns();
 		List<TableColumn<TableData, ?>> sortedColumns = new LinkedList<TableColumn<TableData,?>>();
 		List<TableColumn<TableData, ?>> origOrder = inputTable.getColumns();
 		
@@ -113,14 +126,14 @@ public class InputTableViewController  implements Initializable {
 		addCol(HeaderNaming.NOTES, sortedColumns);
 		addCol(HeaderNaming.EVIDENCE, sortedColumns);
 		
-		for (String curSortOrderCol : sortOrder) {
+		for (String curSortOrderCol : columnSortOrder) {
 			addCol(curSortOrderCol, sortedColumns);
 		}
 		
 		if (isMainTable) {
-			sortOrder.add(HeaderNaming.STORE);
-			sortOrder.add(HeaderNaming.NOTES);
-			sortOrder.add(HeaderNaming.EVIDENCE);
+			columnSortOrder.add(HeaderNaming.STORE);
+			columnSortOrder.add(HeaderNaming.NOTES);
+			columnSortOrder.add(HeaderNaming.EVIDENCE);
 		}
 		
 		List<TableColumn<TableData, ?>> remainingCol = new LinkedList<TableColumn<TableData,?>>(origOrder);
@@ -131,7 +144,7 @@ public class InputTableViewController  implements Initializable {
 		inputTable.getColumns().addAll(sortedColumns);
 
 		for (TableColumn<TableData, ?> col : sortedColumns) {
-			if (!sortOrder.contains(col.getText())) {
+			if (!columnSortOrder.contains(col.getText())) {
 				col.setVisible(false);
 			}
 		}
@@ -153,7 +166,7 @@ public class InputTableViewController  implements Initializable {
 	
 	
 	
-	public int fillInputTable() {
+	public int fillInputTable(List<String> columnSortOrder) {
 		
 		InputRepository inputRepo = InputRepository.getInstance();
 		int numberofVariants = 0;
@@ -171,7 +184,7 @@ public class InputTableViewController  implements Initializable {
 			 }
 		 }
 		 
-		 sortColumns(true);
+		 sortColumns(true, columnSortOrder);
 		
 		return numberofVariants;
 	}
@@ -182,7 +195,7 @@ public class InputTableViewController  implements Initializable {
 	
 	
 	
-	public int fillFindingsTable () {
+	public int fillFindingsTable (List<String> columnSortOrder) {
 		
 		int numberOfVariants = 0;
 		InputRepository inputRepo = InputRepository.getInstance();
@@ -201,7 +214,7 @@ public class InputTableViewController  implements Initializable {
 			}
 		}
 		
-		sortColumns(true);
+		sortColumns(true, columnSortOrder);
 		
 		return numberOfVariants;
 		
@@ -210,8 +223,17 @@ public class InputTableViewController  implements Initializable {
 	
 	
 	
+	public void fillBillingTable(List<String> columSortOrder, List<TableData> billingList) {
+		inputTable.getItems().clear();
+		sortColumns(false, columSortOrder);
+		billingList.stream().forEach(curRow -> inputTable.getItems().add(curRow));
+		
+	}
 	
-	public void fillFileMakerTable () {
+	
+	
+	
+	public void fillFileMakerTable (List<String> columnSortOrder) {
 		InputRepository inputRepo = InputRepository.getInstance();
 		
 		inputTable.getItems().clear();
@@ -226,7 +248,7 @@ public class InputTableViewController  implements Initializable {
 			}
 		}
 		
-		sortColumns(false);
+		sortColumns(false, columnSortOrder);
 	}
 	
 	
@@ -365,7 +387,6 @@ public class InputTableViewController  implements Initializable {
 		
 		evidenceCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getEvidences()));
 		geneCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getGene()));
-		omimCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getOMIM()));
 		acmgCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getACMG()));
 		gNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getgNomen()));
 		cNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getcNomen()));
@@ -409,19 +430,28 @@ public class InputTableViewController  implements Initializable {
 		codingEffectCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getCodingEffect()));
 		exonCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getExon()));
 		intronCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getIntron()));
-		transcriptLengthCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getTransLen()));
 		localSpliceEffectCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getLocalSpliceEffect()));
 		rmskCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getRmsk()));
 		isConservedCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getIsConserved()));
 		pubmedCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPubmed()));
 		
+		
+		
+		omimGeneIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getOmimGeneId()));
+		omimPhenotypesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getOmimPhenotypes()));
+		omimPhneoIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getOmimPhenoId()));
 		arCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAr()));
 		adCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAd()));
 		xlrCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getXlr()));
 		xldCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getXld()));
+		fullOmimMoiCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getFullMoiAsString()));
+		
+		transcriptLengthCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getTransLen()));
 		
 		
+		refSeqIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getRefSeqId()));
 		
+		multiplyerCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getGeneMultiplyer()));
 		
 	}
 

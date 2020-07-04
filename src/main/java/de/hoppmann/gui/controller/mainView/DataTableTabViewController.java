@@ -8,10 +8,12 @@ package de.hoppmann.gui.controller.mainView;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
@@ -219,7 +221,8 @@ public class DataTableTabViewController implements Initializable {
     
     public void refreshTable () {
 		inputTableViewController.addGtColumns();
-		int numberOfVariants = inputTableViewController.fillInputTable();
+		List<String> columnSortOrder = DbConnectionHolder.getConfigDB().getUser().getVisibleColumns();
+		int numberOfVariants = inputTableViewController.fillInputTable(columnSortOrder);
 		
 		varNumberLabel.setText(numberOfVariants + " Variants");
     }

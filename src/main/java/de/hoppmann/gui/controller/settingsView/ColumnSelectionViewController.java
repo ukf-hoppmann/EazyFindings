@@ -74,7 +74,9 @@ public class ColumnSelectionViewController implements Initializable {
 	 private void removeButtonAction() {
 		String curSelection = excludedColumnsView.getSelectionModel().getSelectedItem();
 		if (curSelection != null) {
+			Collections.reverse(visibleColumnsListView.getItems());
 			visibleColumnsListView.getItems().add(curSelection);
+			Collections.reverse(visibleColumnsListView.getItems());
 			excludedColumnsView.getItems().remove(curSelection);
 		}
 	 }

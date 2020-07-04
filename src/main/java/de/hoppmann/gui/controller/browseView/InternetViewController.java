@@ -186,7 +186,7 @@ public class InternetViewController implements Initializable {
     	
 
     	for (OMIM curOmimEntry : omimList) {
-    		omimMap.put(curOmimEntry.getGeneName(), curOmimEntry.getMimId());
+    		omimMap.put(curOmimEntry.getGeneName(), curOmimEntry.getOmimGeneId());
     	}
     	
     	

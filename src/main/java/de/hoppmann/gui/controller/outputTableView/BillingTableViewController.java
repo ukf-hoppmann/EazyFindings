@@ -6,25 +6,20 @@
 package de.hoppmann.gui.controller.outputTableView;
 
 import java.net.URL;
-import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.Set;
 
+import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.gui.controller.mainView.InputTableViewController;
-import de.hoppmann.gui.modelsAndData.BillingTableData;
-import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableData;
 import de.hoppmann.handleOutput.CreateBillingTables;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 /**
@@ -34,16 +29,13 @@ import javafx.stage.Stage;
  */
 
 public class BillingTableViewController implements Initializable {
-	@SuppressWarnings("rawtypes")
-	@FXML private TableView tableView;
+	@FXML private AnchorPane inputTableView;
+	@FXML private InputTableViewController inputTableViewController;;
 	@FXML private Button closeButton;
 	@FXML private TextField panelSizeTextField;
 	@FXML private TextField sumMultiplyerTextField;
 	@FXML private Label panelSizeLable;
 	@FXML private Label sumMultiplyerLabel;
-	
-    
-	
 	
 	
 	
@@ -56,29 +48,26 @@ public class BillingTableViewController implements Initializable {
 	
 	
 	
-    @SuppressWarnings("unchecked")
-	public void init (Set<String> geneSet) {
-    	
-    	panelSizeTextField.setEditable(false);
+	public void prepareBillingTable (Set<String> geneSet) {
+
+		panelSizeTextField.setEditable(false);
     	sumMultiplyerTextField.setEditable(false);
-    	CreateBillingTables.createBillingTable(tableView, geneSet, panelSizeTextField, sumMultiplyerTextField);
+    	CreateBillingTables.createBillingTable(inputTableViewController, geneSet, panelSizeTextField, sumMultiplyerTextField);
     	
     }
     
     
     
-	public void init (List<String> headerList) {
-    	
+	public void prepareFilemakerTable (List<String> headerList) {
     	panelSizeTextField.setVisible(false);
     	panelSizeLable.setVisible(false);
     	sumMultiplyerLabel.setVisible(false);
     	sumMultiplyerTextField.setVisible(false);
     	
+    	List<String> columnSortOrder = DbConnectionHolder.getConfigDB().getUser().getFileMakerExportListColAsList();
     	
+    	inputTableViewController.fillFileMakerTable(columnSortOrder);
     	
-    	System.out.println("NEED TO IMPLEMENT NEW TABLE WITH REDUCED HEADER");
-    	
-//		new CreateTable(tableView, headerList);
     }
 	
 	

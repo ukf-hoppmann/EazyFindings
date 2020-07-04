@@ -91,6 +91,9 @@ public class MainViewController implements Initializable {
             
             stage.showAndWait();
             
+            storedFindingsTabViewController.refreshTable();
+            dataTableTabViewController.refreshTable();
+            
         } catch (IOException ex) {
             Logger.getLogger(MainViewController.class.getName()).log(Level.SEVERE, null, ex);
         }

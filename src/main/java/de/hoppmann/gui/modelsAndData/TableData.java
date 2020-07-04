@@ -1,6 +1,7 @@
 package de.hoppmann.gui.modelsAndData;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -10,7 +11,9 @@ import java.util.Set;
 
 import de.hoppmann.dataReadIn.HeaderNaming;
 import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.geneInfoDB.CCDS;
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
+import de.hoppmann.databases.geneInfoDB.OMIM;
 
 public class TableData {
 
@@ -25,7 +28,6 @@ public class TableData {
 	private Map<String, GtData> gtInfo = new HashMap<String, TableData.GtData>();
 	
 	private String gene= "";
-	private String omim = "";
 	private String acmg= "";
 	private String gNomen= "";
 	private String cNomen= "";
@@ -69,18 +71,46 @@ public class TableData {
 	private String codingEffect= "";
 	private String exon= "";
 	private String intron= "";
-	private String transLen= "";
 	private String localSpliceEffect= "";
 	private String rmsk= "";
 	private String isConserved= "";
 	private String pubmed= "";
 	
 	
+	/*
+	 * Data extracted from OMIM DB
+	 */
 	private int ar = 0;
 	private int ad = 0;
 	private int xlr = 0;
 	private int xld = 0;
+	private String omimGeneId = "";
+	private String omimPhenotypes = "";
+	private String omimPhenoId = "";
+	
+	
+	/*
+	 * Data extracted from CCDS DB
+	 */
+	private Integer transLen;
 
+	
+	
+	
+	/*
+	 * Data extrated from dbNsfp
+	 */
+	private String refSeqId = "";
+
+	
+	
+	public TableData() {}
+	
+	public TableData(String geneName) {
+		setGene(geneName);
+	}
+	
+	
 	
 	
 	
@@ -93,14 +123,90 @@ public class TableData {
 	}
 	
 	
-	
+    private boolean checkForNotes() {
+    	if (notes.isEmpty() || notes.equals("")) {
+    		return false;
+    	} else {
+    		return true;
+    	}
+    	
+    }
+
+    
+    
+    private void retrieveOmimData () {
+    	
+    	GeneInfoDB geneInfoDb = DbConnectionHolder.getGeneInfoDB();
+    	Set<String> geneSet = new HashSet<String>(Arrays.asList(gene.split(",")));
+    	List<String> omimPhenoList = new LinkedList<String>();
+    	List<String> omimPhenoIdList = new LinkedList<String>();
+    	List<String> omimGeneIdList = new LinkedList<String>();
+    	for (String curGene : geneSet) {
+    		List<OMIM> omimList = geneInfoDb.getOmimInfoByGene(curGene);
+    		for (OMIM curOmim : omimList) {
+    			if (curOmim.getAD() == 1)
+    				ad = 1;
+    			if (curOmim.getAR() == 1)
+    				ar = 1;
+    			if (curOmim.getXLD() == 1)
+    				xld = 1;
+    			if (curOmim.getXLR() == 1)
+    				xlr = 1;
+    			
+    			if (curOmim.getPhenotypes() != null && !curOmim.getPhenotypes().equals(""))
+    				omimPhenoList.add(curOmim.getPhenotypes());
+    			
+    			if (curOmim.getPhenoMimId() != null && !curOmim.getPhenoMimId().equals(""))
+    				omimPhenoIdList.add(curOmim.getPhenoMimId());
+    			
+    			if (curOmim.getOmimGeneId() != null)
+    				omimGeneIdList.add(curOmim.getOmimGeneId().toString());
+    		}
+    	}
+
+    	omimPhenotypes = String.join(";", omimPhenoList);
+    	omimPhenoId = String.join(", ", omimPhenoIdList);
+    	omimGeneId = String.join(", ", omimGeneIdList);
+    	
+    }
+    
+    
+    
+    
+    
+    private void retrieveCcdsData () {
+    	GeneInfoDB geneInfoDB = DbConnectionHolder.getGeneInfoDB();
+    	Set<String> geneSet = new HashSet<String>(Arrays.asList(gene.split(",")));
+    	Set<Integer> geneLengthSet = new HashSet<Integer>();
+    	
+    	
+    	for (String curGene : geneSet) {
+    		List<CCDS> ccdsList = geneInfoDB.getCCDSinfoByGene(curGene);
+    		for (CCDS curCcds : ccdsList) {
+    			
+    			if (curCcds.getCds_length() != null)
+    				geneLengthSet.add(curCcds.getCds_length());
+    			
+    			
+    		}
+    	}
+    	
+    	if (geneLengthSet.size() > 0)
+    		transLen = Collections.max(geneLengthSet);
+    	
+    }
+    
+    
+    
+    
+    
+    
+
 	public String get(String varName) {
 		
 		
 	if (varName.matches(HeaderNaming.GENE))
 		return gene;
-	else if (varName.matches(HeaderNaming.OMIM))
-		return omim;
 	else if (varName.matches(HeaderNaming.ACMG))		
 		return acmg;
 	else if (varName.matches(HeaderNaming.GNOMEN))		
@@ -188,7 +294,7 @@ public class TableData {
 	else if (varName.matches(HeaderNaming.INTRON))	
 		return intron;
 	else if (varName.matches(HeaderNaming.TRANSCRIPT_LENGTH))
-		return transLen;
+		return String.valueOf(transLen);
 	else if (varName.matches(HeaderNaming.LOCAL_SPLICE_EFFECT))	
 		return localSpliceEffect;
 	else if (varName.matches(HeaderNaming.RMSK))
@@ -197,6 +303,7 @@ public class TableData {
 		return isConserved;
 	else if (varName.matches(HeaderNaming.PUBMED))
 		return pubmed;
+	
 	else if (varName.matches(HeaderNaming.AR))	
 		return String.valueOf(ar);
 	else if (varName.matches(HeaderNaming.AD))
@@ -205,48 +312,23 @@ public class TableData {
 		return String.valueOf(xlr);
 	else if (varName.matches(HeaderNaming.XLD))
 		return String.valueOf(xld);
+	else if (varName.matches(HeaderNaming.OMIM_GENE_ID))
+		return omimGeneId;
+	else if (varName.matches(HeaderNaming.OMIM_PHENOTYPES))
+		return omimPhenotypes;
+	else if (varName.matches(HeaderNaming.OMIM_PHENO_ID))
+		return omimPhenoId;
+	else if (varName.matches(HeaderNaming.REFSEQ_ID))
+		return refSeqId;
 	else return "";
 		
 		
 	}
 	
 	
-	
-	
-    private boolean checkForNotes() {
-    	if (notes.isEmpty() || notes.equals("")) {
-    		return false;
-    	} else {
-    		return true;
-    	}
-    	
-    }
-
     
     
-    private void getOmimData () {
-    	
-    	GeneInfoDB geneInfoDb = DbConnectionHolder.getGeneInfoDB();
-    	Set<String> geneSet = new HashSet<String>(Arrays.asList(gene.split(",")));
-    	List<String> omimPhenoList = new LinkedList<String>();
-    	for (String curGene : geneSet) {
-    		List<de.hoppmann.databases.geneInfoDB.OMIM> omimList = geneInfoDb.getOmimInfoByGene(curGene);
-    		for (de.hoppmann.databases.geneInfoDB.OMIM curOmim : omimList) {
-    			if (curOmim.getAD() == 1)
-    				ad = 1;
-    			if (curOmim.getAR() == 1)
-    				ar = 1;
-    			if (curOmim.getXLD() == 1)
-    				xld = 1;
-    			if (curOmim.getXLR() == 1)
-    				xlr = 1;
-    			
-    			if (curOmim.getPhenotypes() != null && !curOmim.getPhenotypes().equals(""))
-    			omimPhenoList.add(curOmim.getPhenotypes());
-    		}
-    	}
-    	omim = String.join(";", omimPhenoList);
-    }
+    
     
     
     
@@ -343,12 +425,8 @@ public class TableData {
 
 	public void setGene(String gene) {
 		this.gene = checkNull(gene);
-		getOmimData();
-	}
-
-
-	public String getOMIM() {
-		return omim;
+		retrieveOmimData();
+		retrieveCcdsData();
 	}
 
 
@@ -787,16 +865,6 @@ public class TableData {
 	}
 
 
-	public String getTransLen() {
-		return transLen;
-	}
-
-
-	public void setTransLen(String transLen) {
-		this.transLen = checkNull(transLen);
-	}
-
-
 	public String getLocalSpliceEffect() {
 		return localSpliceEffect;
 	}
@@ -845,6 +913,14 @@ public class TableData {
 		this.gtInfo = gtInfo;
 	}
 
+	
+	
+	
+	/*
+	 * data from OMIM DB
+	 */
+	
+	
 	public int getAr() {
 		return ar;
 	}
@@ -860,14 +936,67 @@ public class TableData {
 	public int getXld() {
 		return xld;
 	}
-
 	
+	public String getOmimPhenotypes() {
+		return omimPhenotypes;
+	}
+
+    public String getFullMoiAsString () {
+    	List<String> fullMoiList = new LinkedList<String>();    	
+    	
+    	if (ad == 1)
+    		fullMoiList.add("AD");
+    	if (ar == 1)
+    		fullMoiList.add("AR");
+    	if (xlr == 1)
+    		fullMoiList.add("XLR");
+    	if (xld == 1)
+    		fullMoiList.add("XLD");
+    	
+    	return String.join(", ", fullMoiList);
+    }
+    
+	public String getOmimGeneId() {
+		return omimGeneId;
+	}
+
+	public String getOmimPhenoId() {
+		return omimPhenoId;
+	}
 
 
 
 
+	/*
+	 * Data from CCDS DB
+	 */
+	public Integer getTransLen() {
+		if (transLen != null)
+			return transLen;
+		else 
+			return 0;
+	}
+	
+	/*
+	 * Data from DBnsfp
+	 */
+
+	public String getRefSeqId() {
+		return refSeqId;
+	}
 
 
+
+	/*
+	 * Own calculations
+	 */
+	
+	public Integer getGeneMultiplyer() {
+		if (transLen != null)
+			return transLen / 250;
+		else 
+			return 0;
+	}
 
 
 

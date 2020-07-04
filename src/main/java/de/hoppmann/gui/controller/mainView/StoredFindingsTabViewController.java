@@ -8,10 +8,12 @@ package de.hoppmann.gui.controller.mainView;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
@@ -80,7 +82,7 @@ public class StoredFindingsTabViewController implements Initializable {
 			stage.setScene(new Scene(root));
 			
 			BillingTableViewController billingTableViewController = fxmlLoader.getController();
-			billingTableViewController.init(user.getFileMakerExportListColAsList());
+			billingTableViewController.prepareFilemakerTable(user.getFileMakerExportListColAsList());
 			
 			stage.show();
 			
@@ -185,7 +187,8 @@ public class StoredFindingsTabViewController implements Initializable {
 	public void refreshTable () {
 		
 		inputTableViewController.addGtColumns();
-		int numberOfVariants = inputTableViewController.fillFindingsTable();
+		List<String> columnSortOrder = DbConnectionHolder.getConfigDB().getUser().getVisibleColumns();
+		int numberOfVariants = inputTableViewController.fillFindingsTable(columnSortOrder);
 		varNumberLabel.setText(numberOfVariants + " Variants");
 	}
 
@@ -198,10 +201,7 @@ public class StoredFindingsTabViewController implements Initializable {
 	
 	
 	protected void init() {
-		
 		refreshTable();
-		
-		
 	}
 	
 	
