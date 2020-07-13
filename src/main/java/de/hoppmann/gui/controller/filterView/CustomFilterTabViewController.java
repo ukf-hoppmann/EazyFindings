@@ -6,14 +6,16 @@
 package de.hoppmann.gui.controller.filterView;
 
 import java.net.URL;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.gui.modelsAndData.FilterSettings;
+import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
-import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -47,7 +49,8 @@ public class CustomFilterTabViewController implements Initializable {
     
     
     private FilterSettings filterSettings = FilterSettings.getInstance();
-    private ObservableList<String> possibleHeader = FXCollections.observableArrayList();
+//    private ObservableList<String> possibleHeader = FXCollections.observableArrayList();
+    private List<String> possibleHeader = new LinkedList<String>();
     
     
     
@@ -103,7 +106,7 @@ public class CustomFilterTabViewController implements Initializable {
     protected void fillBoxes() {
     	
     	ObservableList<String> choiceList = filterSettings.getFilterTypeChoiceList();
-    	preparePossibleHeader();
+    	possibleHeader = InputRepository.getInstance().getAllVarList();
     	
     	filterTypeChoiceBox1.setItems(choiceList);
         filterTypeChoiceBox2.setItems(choiceList);
@@ -158,6 +161,10 @@ public class CustomFilterTabViewController implements Initializable {
     
     
     public void preparePossibleHeader() {
+    	
+    	
+    	
+    	
     	
     }
     
