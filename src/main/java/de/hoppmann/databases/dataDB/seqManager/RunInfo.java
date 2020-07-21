@@ -50,7 +50,7 @@ public class RunInfo	 {
 	private PatientInfo patientInfo;
 	
 	
-	@OneToMany(mappedBy = "filterInfoId", cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "filterInfoId", cascade = CascadeType.PERSIST)
 	private List<FilterInfo> filterInfo = new ArrayList<FilterInfo>(); 
 
 	
@@ -177,15 +177,9 @@ public class RunInfo	 {
 	}
 
 
-//	public List<Variants> getVariants() {
-//		return variants;
-//	}
-//
-//
-//	public void setVariants(List<Variants> variants) {
-//		this.variants = variants;
-//	}
 
+
+	
 
 
 	

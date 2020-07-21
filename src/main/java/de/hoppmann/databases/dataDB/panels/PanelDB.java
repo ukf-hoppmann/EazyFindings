@@ -11,6 +11,7 @@ import java.util.Set;
 
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
@@ -260,7 +261,7 @@ public class PanelDB {
 	
 	
 	
-	public Panel getPanelByName (String panelName) {
+	public Panel getPanelByName (String panelName, Disease disease) {
 		
 		Session session = sf.openSession();
 		session.beginTransaction();
@@ -269,7 +270,11 @@ public class PanelDB {
 		CriteriaQuery<Panel> query = builder.createQuery(Panel.class);
 		Root<Panel> root = query.from(Panel.class);
 		
-		query.select(root).where(builder.equal(root.get("panelName"), panelName));
+		Predicate predicatePanelName =  builder.equal(root.get("panelName"), panelName);
+		Predicate predicateDiseaseId = builder.equal(root.get("disease"), disease);
+		Predicate predicateResult = builder.and(predicatePanelName, predicateDiseaseId);
+		
+		query.select(root).where(predicateResult);
 		
 		Panel panel = session.createQuery(query).getSingleResult();
 		

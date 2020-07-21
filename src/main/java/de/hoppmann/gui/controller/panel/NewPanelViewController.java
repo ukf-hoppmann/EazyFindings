@@ -37,6 +37,7 @@ public class NewPanelViewController extends PanelTabViewController implements In
 	
 	private List<String> diseaseNameList = panelDB.getDiseaseNameList();
 	private List<String> panelNameList;
+	private PanelTabViewController panelTabViewController;
 	
 	
 	
@@ -86,16 +87,19 @@ public class NewPanelViewController extends PanelTabViewController implements In
 		
 		
 		
-		// check if panel already exists
-		if (panelAlreadyExists()) {
-			return;
-		}
+//		// check if panel already exists
+//		if (panelAlreadyExists()) {
+//			return;
+//		}
 		
 		
 		panel.setGeneNamesAsSet(getGeneSetFromField());
 		panel.setDisease(disease);
 		
 		panelDB.persist(disease, panel);
+		
+		panelTabViewController.setDisease(disease);
+		panelTabViewController.setPanel(panel);
 		
 		
 		cancelButtonAction(new ActionEvent());
@@ -170,8 +174,8 @@ public class NewPanelViewController extends PanelTabViewController implements In
 	
 	
 	
-	public void init () {
-		
+	public void init (PanelTabViewController panelTabViewController) {
+		this.panelTabViewController = panelTabViewController;
 		diseaseNameList = panelDB.getDiseaseNameList();
 		prepareDiseaseCBox();
 		preparePanelCBox();
@@ -215,7 +219,7 @@ public class NewPanelViewController extends PanelTabViewController implements In
 				}
 				
 				if (panelNameList != null && panelNameList.contains(newValue)) {
-					panel = panelDB.getPanelByName(newValue);
+					panel = panelDB.getPanelByName(newValue, disease);
 					
 					geneTextArea.setText(String.join("\n", panel.getGeneNamesAsSet()));
 				} else {

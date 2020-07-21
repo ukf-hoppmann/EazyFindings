@@ -10,6 +10,7 @@ import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
+import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -24,7 +25,7 @@ import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 
-public class RunInfoViewController implements Initializable, IChosenView{
+public class RunInfoViewController implements Initializable{
 
     @FXML private TableView<RunInfo> runInfoTable = new TableView<>();
     @FXML private TableColumn<RunInfo, String> sequencerCol;
@@ -37,14 +38,16 @@ public class RunInfoViewController implements Initializable, IChosenView{
     @FXML private TableColumn<RunInfo, String> runDateCol;
     @FXML private TableColumn<RunInfo, String> runNotesCol;
 
-	private SeqManagerMainViewController seqManagerMainViewController;
 	private RunInfoEntryMaskController runInfoEntryMaskController;
 	private FilterInfoViewController filterInfoViewController;
 	private PatientInfo patInfo;
 	private RunInfo runInfo;
 	
 
-	public void removeEntry () {
+	
+	
+	@FXML
+	private void removeButtonAction(ActionEvent event) {
 		if (runInfo == null) {
 			return;
 		}
@@ -58,22 +61,26 @@ public class RunInfoViewController implements Initializable, IChosenView{
 		if (result.get() == ButtonType.OK) {
 			DbConnectionHolder.getSeqManagerDB().remove(runInfo);
 			refreshTable();
-		}
+		}		
 	}
 	
 	
 	
-	public void editEntry() {
+	@FXML
+	private void editButtonAction(ActionEvent event) {
 		if (runInfo != null) {
 			openEntryMask(false);
 		}
+		refreshTable();
 	}
 	
 	
-	public void newEntry() {
+	@FXML
+	private void newButtonAction(ActionEvent event) {
 		openEntryMask(true);
+		refreshTable();
 	}
-
+	
 	
 	
 	private void openEntryMask (Boolean newRun) {
@@ -117,6 +124,8 @@ public class RunInfoViewController implements Initializable, IChosenView{
 		runInfo = null;
 	}
 	
+	
+	
 	private void refreshTable() {
 		
 		runInfoTable.getItems().clear();
@@ -124,7 +133,22 @@ public class RunInfoViewController implements Initializable, IChosenView{
 		if (runInfoTable.getItems().size() == 0) {
 			runInfo = null;
 		}
-		if (runInfo != null) {
+		
+		
+		RunInfo runInfoOld = runInfo;
+		if (runInfoTable.getItems() != null && runInfoOld != null) {
+			for (RunInfo curRunInfo : runInfoTable.getItems()){
+				if (curRunInfo.getRunInfoId().equals(runInfoOld.getRunInfoId())) {
+					runInfo = curRunInfo;
+				}
+			}
+		} else {
+			runInfo = null;
+		}
+		
+		
+		
+		if (runInfo != null && runInfoTable.getItems().contains(runInfo)) {
 			runInfoTable.getSelectionModel().select(runInfo);
 		} else {
 			runInfoTable.getSelectionModel().selectFirst();
@@ -140,7 +164,6 @@ public class RunInfoViewController implements Initializable, IChosenView{
 	
 	
 	public void inject (SeqManagerMainViewController seqManagerMainViewController) {
-		this.seqManagerMainViewController = seqManagerMainViewController;
 		filterInfoViewController = seqManagerMainViewController.getFilterInfoViewController();
 	}
 	
@@ -156,7 +179,7 @@ public class RunInfoViewController implements Initializable, IChosenView{
 			public void handle(MouseEvent event) {
 				if (event.getButton().equals(MouseButton.PRIMARY)) {
 					if (event.getClickCount() == 2) {
-						editEntry();
+						editButtonAction(new ActionEvent());
 					}
 				}
 			}
@@ -164,14 +187,14 @@ public class RunInfoViewController implements Initializable, IChosenView{
 		
 		
 		
-		runInfoTable.focusedProperty().addListener(new ChangeListener<Boolean>() {
-			@Override
-			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-				if (newValue) {
-					seqManagerMainViewController.chosenView = RunInfoViewController.this;
-				}
-			}
-		});
+//		runInfoTable.focusedProperty().addListener(new ChangeListener<Boolean>() {
+//			@Override
+//			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+//				if (newValue) {
+//					seqManagerMainViewController.chosenView = RunInfoViewController.this;
+//				}
+//			}
+//		});
 		
 		runInfoTable.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<RunInfo>() {
 			@Override
@@ -189,10 +212,10 @@ public class RunInfoViewController implements Initializable, IChosenView{
 		runInfoTable.setOnKeyPressed(event -> {
 			switch (event.getCode()) {
 			case DELETE:
-				this.removeEntry();
+				this.removeButtonAction(new ActionEvent());
 				break;
 			case ENTER: 
-				this.editEntry();
+				this.editButtonAction(new ActionEvent());
 				break;
 			}
 		});

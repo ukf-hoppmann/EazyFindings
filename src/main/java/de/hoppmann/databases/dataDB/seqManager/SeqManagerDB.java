@@ -88,6 +88,10 @@ public class SeqManagerDB {
 	
 	
 	public void remove (PatientInfo patInfo) {
+		List<RunInfo> runInfoList = getRunInfoList(patInfo);
+		for (RunInfo curRunInfo : runInfoList) {
+			remove(curRunInfo);
+		}
 		Session s = sf.openSession();
 		s.beginTransaction();
 		s.remove(patInfo);
@@ -97,7 +101,10 @@ public class SeqManagerDB {
 	
 	
 	public void remove (RunInfo runInfo) {
-		runInfo.setPatientInfo(null);
+		List<FilterInfo> filterInfoList = getFilterInfoList(runInfo);
+		for (FilterInfo curFilterInfo : filterInfoList) {
+			remove(curFilterInfo);
+		}
 		Session s = sf.openSession();
 		s.beginTransaction();
 		s.remove(runInfo);
@@ -108,7 +115,6 @@ public class SeqManagerDB {
 	
 	
 	public void remove (FilterInfo filterInfo) {
-		filterInfo.setRunInfo(null);
 		Session s = sf.openSession();
 		s.beginTransaction();
 		s.remove(filterInfo);
@@ -141,7 +147,7 @@ public class SeqManagerDB {
 	
 	
 
-	public void persist ( RunInfo runInfo, FilterInfo filterInfo) {
+	public void persist (RunInfo runInfo, FilterInfo filterInfo) {
 		filterInfo.setRunInfo(runInfo);
 		Session s = sf.openSession();
 		s.beginTransaction();

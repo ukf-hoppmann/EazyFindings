@@ -903,7 +903,7 @@ public class BasicFilter {
 		if (filterSettings.getPanelName() == "ALL") {
 			geneNameSet = panelDB.getAllGenesOfDisease(filterSettings.getDiseaseName());
 		} else {
-			Panel panel = panelDB.getPanelByName(filterSettings.getPanelName());
+			Panel panel = panelDB.getPanelByName(filterSettings.getPanelName(), panelDB.getDiseaseByName(filterSettings.getDiseaseName()));
 			geneNameSet = panel.getGeneNamesAsSet();
 		}
 		

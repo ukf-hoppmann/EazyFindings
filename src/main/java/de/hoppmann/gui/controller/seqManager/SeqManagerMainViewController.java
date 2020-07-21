@@ -30,7 +30,7 @@ public class SeqManagerMainViewController implements Initializable {
     @FXML private TextField searchField;
 	
     protected String selectedTable;
-    protected IChosenView chosenView ;
+//    protected IChosenView chosenView ;
 	
 	@FXML
 	private void refreshButtonAction (ActionEvent event) {
@@ -39,32 +39,32 @@ public class SeqManagerMainViewController implements Initializable {
 		
 	}
 	
-	@FXML
-	private void newButtonAction (ActionEvent event) {
-		if (chosenView != null) {
-			chosenView.newEntry();
-			refreshButtonAction(new ActionEvent());
-		}
-	}
-	
-	@FXML
-	private void editButtonAction (ActionEvent event) {
-
-		if (chosenView != null) {
-			chosenView.editEntry();
-			refreshButtonAction(new ActionEvent());
-		}
-	}
-	
-	@FXML
-	protected void removeButtonAction (ActionEvent event) {
-		
-		if (chosenView != null) {
-			chosenView.removeEntry();
-            refreshButtonAction(new ActionEvent());
-        }
-
-	}
+//	@FXML
+//	private void newButtonAction (ActionEvent event) {
+//		if (chosenView != null) {
+//			chosenView.newEntry();
+//			refreshButtonAction(new ActionEvent());
+//		}
+//	}
+//	
+//	@FXML
+//	private void editButtonAction (ActionEvent event) {
+//
+//		if (chosenView != null) {
+//			chosenView.editEntry();
+//			refreshButtonAction(new ActionEvent());
+//		}
+//	}
+//	
+//	@FXML
+//	protected void removeButtonAction (ActionEvent event) {
+//		
+//		if (chosenView != null) {
+//			chosenView.removeEntry();
+//            refreshButtonAction(new ActionEvent());
+//        }
+//
+//	}
 	
 	
 	
@@ -106,7 +106,6 @@ public class SeqManagerMainViewController implements Initializable {
 	public void init() {
 		patInfoViewController.inject(this);
 		runInfoViewController.inject(this);
-		filterInfoViewController.inject(this);
 		patInfoViewController.refreshTable();
 	}
 

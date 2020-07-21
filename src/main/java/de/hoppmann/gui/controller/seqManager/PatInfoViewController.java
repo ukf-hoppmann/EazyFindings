@@ -15,6 +15,7 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -32,7 +33,7 @@ import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 
-public class PatInfoViewController implements Initializable, IChosenView{
+public class PatInfoViewController implements Initializable{
 
 	
 	@FXML private TableView<PatientInfo> patTable = new TableView<>();
@@ -47,6 +48,7 @@ public class PatInfoViewController implements Initializable, IChosenView{
     @FXML private TableColumn<PatientInfo, Boolean> reportedCol;
     @FXML private TableColumn<PatientInfo, Boolean> validationCol;
     @FXML private TableColumn<PatientInfo, Boolean> solvedCol;
+    @FXML private TableColumn<PatientInfo, String> pizCol;
     
     private SeqManagerMainViewController seqManagerMainViewController;
     private PatInfoEntryMaskViewController patInfoEntryMaskViewController;
@@ -68,6 +70,8 @@ public class PatInfoViewController implements Initializable, IChosenView{
 			stage.setScene(new Scene(root));
 
 			patInfoEntryMaskViewController = loader.getController();
+			patInfoEntryMaskViewController.init(this);
+			
 			if (newPat) {
 				stage.setTitle("Create new patient!");
 				patInfoEntryMaskViewController.init(new PatientInfo());
@@ -78,9 +82,6 @@ public class PatInfoViewController implements Initializable, IChosenView{
 
 			stage.showAndWait();
 
-			if (patInfoEntryMaskViewController.getPatInfo() != null) {
-				patInfo = patInfoEntryMaskViewController.getPatInfo();
-			}
 			refreshTable();
 
 		} catch (Exception e) {
@@ -89,23 +90,24 @@ public class PatInfoViewController implements Initializable, IChosenView{
     }
     
     
-    
-    public void editEntry() {
+    @FXML
+    private void editButtonAction(ActionEvent event) {
     	if (patInfo != null) {
     		openEntryMask(false);
     	}
+    	refreshTable();
     }
 	
     
-    
-	public void newEntry() {
+    @FXML
+	private void newButtonAction(ActionEvent event) {
 		openEntryMask(true);
+		refreshTable();
 	}
     
     
-    
-    @Override
-    public void removeEntry() {
+	@FXML
+    private void removeButtonAction(ActionEvent event) {
         if (patInfo == null) {
         	return;
         }
@@ -187,8 +189,18 @@ public class PatInfoViewController implements Initializable, IChosenView{
         	
         }
         
+        PatientInfo patInfoOld = patInfo;
+        if (patTable.getItems() != null && patInfoOld != null) {
+        	for (PatientInfo curPat : patTable.getItems()) {
+        		if (curPat.getPatientId().equals(patInfoOld.getPatientId())) {
+        			patInfo = curPat; 
+        		}
+        	}
+        } else {
+        	patInfo = null;
+        }
         
-        if (patInfo != null) {
+        if (patInfo != null && patTable.getItems().contains(patInfo)) {
         	patTable.getSelectionModel().select(patInfo);
         } else {
         	patTable.getSelectionModel().selectFirst();
@@ -209,16 +221,6 @@ public class PatInfoViewController implements Initializable, IChosenView{
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		patTable.setEditable(false);
-		
-		patTable.focusedProperty().addListener(new ChangeListener<Boolean>() {
-			@Override
-			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-				if (newValue) {
-					seqManagerMainViewController.chosenView = PatInfoViewController.this;
-				}
-			}
-		});
-		
 		
 		
 		patTable.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<PatientInfo>() {
@@ -255,7 +257,7 @@ public class PatInfoViewController implements Initializable, IChosenView{
 			public void handle(MouseEvent event) {
 				if (event.getButton().equals(MouseButton.PRIMARY)) {
 					if (event.getClickCount() == 2) {
-						editEntry();
+						editButtonAction(new ActionEvent());
 					}
 				}
 			}
@@ -265,10 +267,10 @@ public class PatInfoViewController implements Initializable, IChosenView{
 		patTable.setOnKeyPressed(event -> {
 			switch (event.getCode()) {
 			case DELETE:
-				this.removeEntry();
+				this.removeButtonAction(new ActionEvent());
 				break;
 			case ENTER:
-				this.editEntry();
+				this.editButtonAction(new ActionEvent());
 				break;
 			}
 		});
@@ -282,6 +284,7 @@ public class PatInfoViewController implements Initializable, IChosenView{
 		firstNameCol.setCellValueFactory(new PropertyValueFactory<PatientInfo, String>("firstName"));
 		lastNameCol.setCellValueFactory(new PropertyValueFactory<PatientInfo, String>("lastName"));
 		notesCol.setCellValueFactory(new PropertyValueFactory<PatientInfo, String>("notes"));
+		pizCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPiz()));
 
 		
 		sequencingCol.setCellFactory(col -> new CheckBoxTableCell<PatientInfo, Boolean>());
@@ -304,6 +307,14 @@ public class PatInfoViewController implements Initializable, IChosenView{
 		
     	
 	}
+
+
+	public void setPatInfo(PatientInfo patInfo) {
+		this.patInfo = patInfo;
+	}
+	
+	
+	
 	
 	
 	

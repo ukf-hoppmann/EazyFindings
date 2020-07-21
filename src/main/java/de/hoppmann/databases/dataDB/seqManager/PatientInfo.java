@@ -16,7 +16,7 @@ public class PatientInfo {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long patienId;
+	private Long patientId;
 	private String piz;
 	private String fid;
 	private String iid;
@@ -38,7 +38,7 @@ public class PatientInfo {
 	 * 
 	 */
 	
-	@OneToMany(mappedBy = "patientInfo", cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "patientInfo", cascade = CascadeType.PERSIST)
 	private List<RunInfo> runInfos = new ArrayList<RunInfo>();
 	
 	
@@ -146,13 +146,13 @@ public class PatientInfo {
 	}
 
 
-	public Long getPatienId() {
-		return patienId;
+	public Long getPatientId() {
+		return patientId;
 	}
 
 
-	public void setPatienId(Long patienId) {
-		this.patienId = patienId;
+	public void setPatientId(Long patienId) {
+		this.patientId = patienId;
 	}
 
 
