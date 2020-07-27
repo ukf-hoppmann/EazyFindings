@@ -399,7 +399,7 @@ public class InputTableViewController  implements Initializable {
 		clinVarPhenotypesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getClinVarPhenotypes()));
 		percentDamagingPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPercentDamagingPredictions()));
 		totalPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getTotalPredictions()));
-		damagingPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getTotalPredictions()));
+		damagingPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getDamagingPredictions()));
 		siftScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getSiftScore()));
 		siftPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getSiftPred()));
 		polyPhenScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPolyPhenScore()));

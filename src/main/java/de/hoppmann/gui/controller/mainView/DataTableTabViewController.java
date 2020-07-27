@@ -53,6 +53,7 @@ public class DataTableTabViewController implements Initializable {
 	
 	@FXML private InputTableViewController inputTableViewController;
 	private TableView<TableData> inputTable;
+	private Stage filterStage;
     
     
     
@@ -143,23 +144,27 @@ public class DataTableTabViewController implements Initializable {
     @FXML
     private void filterButtonAction (ActionEvent event) {
         
-        try {
-            FXMLLoader fXMLLoader = new FXMLLoader(getClass().getResource("/fxml/filterView/FilterMainView.fxml"));
-            
-            Parent root = fXMLLoader.load();
-            Stage stage = new Stage();
-            stage.setTitle("Choose filter settings");
-            stage.setScene(new Scene(root));
-            stage.setResizable(false);
-            
-            filterMainViewController = fXMLLoader.getController();
-            filterMainViewController.init(this);
-            
-            stage.show();
-        } catch (IOException ex) {
-            Logger.getLogger(DataTableTabViewController.class.getName()).log(Level.SEVERE, null, ex);
-        }
-        
+    	if (filterStage == null) {
+    		try {
+    			FXMLLoader fXMLLoader = new FXMLLoader(getClass().getResource("/fxml/filterView/FilterMainView.fxml"));
+
+    			Parent root = fXMLLoader.load();
+    			filterStage = new Stage();
+    			filterStage.setOnHiding(we -> filterStage = null);
+    			filterStage.setTitle("Choose filter settings");
+    			filterStage.setScene(new Scene(root));
+    			filterStage.setResizable(false);
+
+    			filterMainViewController = fXMLLoader.getController();
+    			filterMainViewController.init(this);
+
+    			filterStage.show();
+    		} catch (IOException ex) {
+    			Logger.getLogger(DataTableTabViewController.class.getName()).log(Level.SEVERE, null, ex);
+    		}
+    	} else {
+    		filterStage.toFront();
+    	}
     }
     
     
