@@ -8,9 +8,6 @@ package de.hoppmann.gui.controller.filterView;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import de.hoppmann.dataReadIn.CreateTable;
-import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.filterOperarions.Filter;
 import de.hoppmann.gui.controller.mainView.DataTableTabViewController;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
@@ -21,6 +18,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 /**
@@ -30,6 +28,7 @@ import javafx.stage.Stage;
  */
 public class FilterMainViewController implements Initializable {
 
+	@FXML private AnchorPane anchorPane;
     @FXML private Button closeButton;
     @FXML private BasicFilterTabViewController basicFilterTabViewController;
     @FXML private CustomFilterTabViewController customFilterTabViewController;
@@ -52,37 +51,34 @@ public class FilterMainViewController implements Initializable {
     
     
     
-    @FXML
+    @SuppressWarnings("rawtypes")
+	@FXML
     private void applyButtonAction (ActionEvent event) {
         
     	Filter filter = new Filter();
     	filter.applyFilter();
     	
-    	CreateTable createTable = new CreateTable(dataTableTabViewController.getInputTableView());
-    	int numberOfVariants = createTable.fillInputTable();
-    	dataTableTabViewController.getVarNumberLabel().setText(numberOfVariants + " Variants");
+    	dataTableTabViewController.refreshTable();
     	
     	
-    	User user = DbConnectionHolder.getConfigDB().getUser();
-    	String prefix = user.getZygocityPrefix();
     	String indexId = null;
     	String patId = null;
     	String matId = null;
     	
     	FilterSettings fs = FilterSettings.getInstance();
     	if (fs.getIndexIdCol() != null) {
-    		indexId = fs.getIndexIdCol().replace(prefix, "");
+    		indexId = fs.getIndexIdCol();
     	}
     	if (fs.getPaternalIdCol() != null) {
-    		patId = fs.getPaternalIdCol().replace(prefix, "");
+    		patId = fs.getPaternalIdCol();
     	}
     	if (fs.getMaternalIdCol() != null) {
-    		matId = fs.getMaternalIdCol().replace(prefix, "");
+    		matId = fs.getMaternalIdCol();
     	}
 
-    	for (TableColumn curCol : dataTableTabViewController.getInputTableView().getColumns()) {
+    	for (TableColumn curCol : dataTableTabViewController.getInputTableViewController().getGtColList()) {
     		
-    		if (curCol.getText().contains("gt_types") || curCol.getText().contains("gt_depth")) {
+    		if (curCol.getText().contains("Depth") || curCol.getText().contains("Type")) {
     			curCol.setVisible(false);
     		}
     		if (indexId != null &&  curCol.getText().contains(indexId)) {
@@ -96,6 +92,7 @@ public class FilterMainViewController implements Initializable {
     		}
     	}
     }
+    
     
     
     

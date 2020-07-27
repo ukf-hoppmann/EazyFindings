@@ -52,6 +52,8 @@
                <children>
                 <Button alignment="CENTER" contentDisplay="CENTER" layoutY="124.0" mnemonicParsing="false" onAction="#addButtonAction" prefHeight="25.0" prefWidth="50.0" text="&gt;" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" />
                   <Button alignment="CENTER" contentDisplay="CENTER" layoutY="160.0" mnemonicParsing="false" onAction="#removeButtonAction" prefHeight="25.0" prefWidth="50.0" text="&lt;" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" />
+                  <Button alignment="CENTER" contentDisplay="CENTER" layoutX="13.0" layoutY="89.0" mnemonicParsing="false" onAction="#upButtonAction" text="Up" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" />
+                  <Button alignment="CENTER" contentDisplay="CENTER" layoutX="13.0" layoutY="197.0" mnemonicParsing="false" onAction="#downButtonAction" text="Down" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" />
                </children>
             </AnchorPane>
          </center>

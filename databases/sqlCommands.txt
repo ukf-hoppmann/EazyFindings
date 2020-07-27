@@ -28,3 +28,51 @@ INSERT INTO FilterInfo
 SELECT
 filter_table_index, billed, editor_name, filter_note, panel_name, referral, referral_date, report_date, validation_date, run_table_index
 FROM p.filter_info;
+
+
+
+#####################
+######## New ########
+#####################
+
+
+INSERT INTO PatientInfo
+(patientId, fid, iid, firstName, lastName, notes, sequencing, filter, checks, reported, solved, validated, urgent)
+SELECT
+patienId, fid, iid, firstName, lastName, notes, sequencing, filter, checks, reported, solved, validated, urgent
+FROM data.PatientInfo;
+
+
+INSERT INTO
+RunInfo (runInfoId, barcode1Index, barcode1, barcode2Index, barcode2, runChemistry, runDate, runNotes, runNumber, sequencer, patientInfoId)
+SELECT
+runTableIndex, barcode1Index, barcode1, barcode2Index, barcode2, runChemistry, runDate, runNotes, runNumber, sequencer, patientInfoId
+FROM data.RunInfo;
+
+
+INSERT INTO FilterInfo
+(filterInfoId, billed, editorName, filterNotes, panelName, referral, referralDate, reportDate, validationDate, runInfoId)
+SELECT
+filterId, billed, editorName, filterNotes, panelName, referral, referralDate, reportDate, validationDate, runInfoId
+FROM data.FilterInfo;
+
+
+INSERT INTO Disease
+(diseaseId, diseaseName)
+SELECT
+diseaseId, diseaseName
+FROM data.Disease;
+
+
+INSERT INTO Panel
+(panelId, geneNames, lastUpdate, panelName, requiredGenes, diseaseId)
+SELECT
+panelId, geneNames, lastUpdate, panelName, requiredGenes, diseaseId
+FROM data.Panel;
+
+
+INSERT INTO User
+(userId, userName, lastUsedFilePath, lastSavedFilePath, inputFileDelimiter, fileMakerExportListCol)
+SELECT
+id, userName, lastUsedFilePath, lastSavedFilePath, inputFileDelimiter, fileMakerExportListCol
+FROM data.User;

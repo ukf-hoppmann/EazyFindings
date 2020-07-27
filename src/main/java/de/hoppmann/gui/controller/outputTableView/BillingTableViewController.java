@@ -10,15 +10,16 @@ import java.util.List;
 import java.util.ResourceBundle;
 import java.util.Set;
 
-import de.hoppmann.dataReadIn.CreateTable;
+import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.gui.controller.mainView.InputTableViewController;
 import de.hoppmann.handleOutput.CreateBillingTables;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 /**
@@ -28,16 +29,13 @@ import javafx.stage.Stage;
  */
 
 public class BillingTableViewController implements Initializable {
-	@SuppressWarnings("rawtypes")
-	@FXML private TableView tableView = new TableView<>();
+	@FXML private AnchorPane inputTableView;
+	@FXML private InputTableViewController inputTableViewController;;
 	@FXML private Button closeButton;
 	@FXML private TextField panelSizeTextField;
 	@FXML private TextField sumMultiplyerTextField;
 	@FXML private Label panelSizeLable;
 	@FXML private Label sumMultiplyerLabel;
-	
-    
-	
 	
 	
 	
@@ -50,27 +48,26 @@ public class BillingTableViewController implements Initializable {
 	
 	
 	
-    @SuppressWarnings("unchecked")
-	public void init (Set<String> geneSet) {
-    	
-    	panelSizeTextField.setEditable(false);
+	public void prepareBillingTable (Set<String> geneSet) {
+
+		panelSizeTextField.setEditable(false);
     	sumMultiplyerTextField.setEditable(false);
-    	CreateBillingTables.createBillingTable(tableView, geneSet, panelSizeTextField, sumMultiplyerTextField);
+    	CreateBillingTables.createBillingTable(inputTableViewController, geneSet, panelSizeTextField, sumMultiplyerTextField);
     	
     }
     
     
     
-	@SuppressWarnings("unchecked")
-	public void init (List<String> headerList) {
-    	
+	public void prepareFilemakerTable (List<String> headerList) {
     	panelSizeTextField.setVisible(false);
     	panelSizeLable.setVisible(false);
     	sumMultiplyerLabel.setVisible(false);
     	sumMultiplyerTextField.setVisible(false);
     	
+    	List<String> columnSortOrder = DbConnectionHolder.getConfigDB().getUser().getFileMakerExportListColAsList();
     	
-		new CreateTable(tableView, headerList);
+    	inputTableViewController.fillFileMakerTable(columnSortOrder);
+    	
     }
 	
 	
@@ -82,6 +79,8 @@ public class BillingTableViewController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+    	
+    	
         
     }    
     

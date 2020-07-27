@@ -4,10 +4,12 @@
 package de.hoppmann.gui.modelsAndData;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
+
+import de.hoppmann.dataReadIn.HeaderNaming;
 
 /**
  * @author hoppmann
@@ -19,10 +21,10 @@ public class InputRepository {
 	
 	
 	private List<String> header = new LinkedList<String>();
+	private List<String> allVarList = new LinkedList<String>();
 	private List<TableData> rowData = new ArrayList<TableData>();
-	private Map<String, Integer> headerMap;
-	
-	private static InputRepository instance; 
+	private Set<String> patIds = new HashSet<String>(); 
+	private static InputRepository instance;
 	
 	
 	
@@ -33,31 +35,20 @@ public class InputRepository {
 		 if (InputRepository.instance == null) {
 			 InputRepository.instance = new InputRepository();
 		 }
-		 
 		 return instance;
 		
 	}
 	
-	
-		
-	
-	
-	
-	private void createHeaderMap () {
-		
-		headerMap = new HashMap<String, Integer>();
-		
-		if (header != null && header.size() > 0) {
-			
-			for (int i = 0; i < header.size(); i++) {
-
-				headerMap.put(header.get(i), i);
-				
-			}
-		}
+	private void prepareAllVarList() {
+		allVarList = HeaderNaming.GET_ALL_VAR_LIST();
+    	
+    	if (rowData.size() > 0) {
+	    	for (String curPat : patIds) {
+	    		allVarList.add("gtType " + curPat);
+	    		allVarList.add("gtDepth " + curPat);
+	    	}
+    	}
 	}
-	
-	
 	
 	
 	public List<String> getHeader() {
@@ -67,7 +58,8 @@ public class InputRepository {
 	public void setHeader(List<String> header) {
 		this.header = header;
 	}
-	
+
+
 	public List<TableData> getRowData() {
 		return rowData;
 	}
@@ -76,11 +68,18 @@ public class InputRepository {
 		this.rowData = rowData;
 	}
 
-	public Map<String, Integer> getHeaderMap() {
-		createHeaderMap();
-		return headerMap;
+	public Set<String> getPatIds() {
+		return patIds;
 	}
 
+	public void setPatIds(Set<String> patIds) {
+		this.patIds = patIds;
+	}
+
+	public List<String> getAllVarList() {
+		prepareAllVarList();
+		return allVarList;
+	}
 	
 	
 	

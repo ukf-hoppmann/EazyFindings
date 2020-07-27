@@ -3,6 +3,7 @@
  */
 package de.hoppmann.filterOperarions;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -12,8 +13,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import de.hoppmann.databases.dataDB.config.ConfigDB;
-import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.databases.dataDB.panels.Panel;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
@@ -29,14 +28,7 @@ import javafx.scene.control.Alert.AlertType;
 public class BasicFilter {
 
 
-	private User user = ConfigDB.getInstance().getUser();
 	private FilterSettings filterSettings = FilterSettings.getInstance();
-
-
-
-
-
-
 
 
 
@@ -91,17 +83,6 @@ public class BasicFilter {
 	
 	
 	
-	private void missingColumnsAlert () {
-		Alert alert = new Alert(AlertType.WARNING);
-		alert.setHeaderText(null);
-		alert.setTitle("WARINING");
-		alert.setContentText("Not all columns chosen correctly. This might lead to misfiltering. Check your settings.");
-		alert.showAndWait();
-	}
-	
-	
-	
-	
 	private void falseSettingsAlert () {
 		Alert alert = new Alert(AlertType.WARNING);
 		alert.setHeaderText(null);
@@ -118,39 +99,22 @@ public class BasicFilter {
 		
 		InputRepository input = InputRepository.getInstance();
 		
-		Map<String, Integer> headerMap = input.getHeaderMap();
-		String zygocityPrefix = ConfigDB.getInstance().getUser().getZygocityPrefix();
-		Map<String, Integer> otherPatientMap = new HashMap<String, Integer>();
-		
-		for (String curHeader : headerMap.keySet()) {
-			if (curHeader.contains(zygocityPrefix)) {
-
-				if (curHeader.equals(filterSettings.getIndexIdCol())) {
-					continue;
-				}
-				
-				if (filterSettings.isTrio()) {
-					if (curHeader.equals(filterSettings.getPaternalIdCol()) || curHeader.equals(filterSettings.getMaternalIdCol())) {
-						continue;
-					}
-				}
-				
-				otherPatientMap.put(curHeader, headerMap.get(curHeader));
-			}
+		List<String> excludingIds = new ArrayList<String>(input.getPatIds());
+		excludingIds.remove(filterSettings.getIndexIdCol());
+		if (filterSettings.isTrio()) {
+			excludingIds.remove(filterSettings.getMaternalIdCol());
+			excludingIds.remove(filterSettings.getPaternalIdCol());
 		}
-
-		
-		
 		
 		for (TableData curRow : input.getRowData()) {
 			
-			if (!curRow.isKeep()) {
+			if (!curRow.getKeep()) {
 				continue;
 			}
 			
 			
-			for (String curPat : otherPatientMap.keySet()) {
-				Integer compareZygocity = Integer.valueOf(curRow.getEntry(otherPatientMap.get(curPat)));
+			for (String curPat : excludingIds) {
+				Integer compareZygocity = Integer.valueOf(curRow.getGtType(curPat));
 				
 				if (compareZygocity == 1 || compareZygocity == 3) {
 					curRow.setKeep(false);
@@ -174,16 +138,16 @@ public class BasicFilter {
 	private void filterMaf(InputRepository input) {
 
 		for (TableData curRow : input.getRowData()) {
-			if (!curRow.isKeep() ) {
+			if (!curRow.getKeep()) {
 				continue;
 			}
 
 			Boolean keep = true;
-			if (!filterCurMafCol(user.getMafAllCol(), input.getHeaderMap(), curRow)) {keep = false;}
-			if (!filterCurMafCol(user.getMafAfrCol(), input.getHeaderMap(), curRow)) {keep = false;}
-			if (!filterCurMafCol(user.getMafEasCol(), input.getHeaderMap(), curRow)) {keep = false;}
-			if (!filterCurMafCol(user.getMafNfeCol(), input.getHeaderMap(), curRow)) {keep = false;}
-			if (!filterCurMafCol(user.getMafSasCol(), input.getHeaderMap(), curRow)) {keep = false;}
+			if (!filterCurMafCol(curRow.getGnomadAll())) {keep = false;}
+			if (!filterCurMafCol(curRow.getGnomadAfr())) {keep = false;}
+			if (!filterCurMafCol(curRow.getGnomadEas())) {keep = false;}
+			if (!filterCurMafCol(curRow.getGnomadNfe())) {keep = false;}
+			if (!filterCurMafCol(curRow.getGnomadSas())) {keep = false;}
 
 			if (keep == false) {
 				curRow.setKeep(keep);
@@ -194,20 +158,15 @@ public class BasicFilter {
 
 
 
-	private boolean filterCurMafCol (String mafCol, Map<String, Integer> headerMap, TableData curRow) {
+	private boolean filterCurMafCol (String mafAsString) {
 
-
-		if (headerMap.get(mafCol) == null) {
-			return true;
-		}
 
 
 		Double mafThreshold = filterSettings.getMafThreshold();
 		Double maf;
 
 		try {
-			int mafColIndex = headerMap.get(mafCol);
-			maf = Double.valueOf(curRow.getEntry(mafColIndex));
+			maf = Double.valueOf(mafAsString);
 
 			if (maf <= mafThreshold) {
 				return true;
@@ -232,19 +191,12 @@ public class BasicFilter {
 	//// filter for single genes
 	private void lookupGene (InputRepository input) {
 
-		// get gene name column
-		if (input.getHeaderMap().get(user.getGeneCol()) == null) {
-			return;
-		}
-
-
-		int colIndex = input.getHeaderMap().get(user.getGeneCol());
 		List<String> lookupGenes = filterSettings.getLookUpGenes();
 
 		// check each row for gene name
 		for (TableData curRow : input.getRowData()) {
 
-			String curGene = curRow.getEntry(colIndex);
+			String curGene = curRow.getGene();
 
 			if (!lookupGenes.parallelStream().anyMatch(curGene::contains)) {
 				curRow.setKeep(false);
@@ -264,26 +216,19 @@ public class BasicFilter {
 	//// filter for impact severity
 	private void filterImpact(InputRepository input) {
 
-		if (input.getHeaderMap().get(user.getImpactCol()) == null) {
-			return;
-		}
-
-
-		int colIndex = input.getHeaderMap().get(user.getImpactCol());
-
 
 		for (TableData curRow : input.getRowData()) {
-			if (!curRow.isKeep()) {
+			if (!curRow.getKeep()) {
 				continue;
 			}
 
 
-			String impactSeverity = curRow.getEntry(colIndex);
+			String impactSeverity = curRow.getImpactSeverity();
 
 
 			boolean toKeep = false;
 			// check for HIGH impact
-			if (filterSettings.isHighImpact() && impactSeverity.equals("HIGH")) {
+			if (filterSettings.isHighImpact() && impactSeverity.equalsIgnoreCase("HIGH")) {
 				toKeep = true;
 			}
 
@@ -317,56 +262,29 @@ public class BasicFilter {
 
 	private void filterSingleMOI(InputRepository input) {
 		
-		Set<String> duplicatedGeneSet = new HashSet<String>();
+ 		Set<String> duplicatedGeneSet = new HashSet<String>();
 		Set<String> uniqGeneSet = new HashSet<String>();
 
-		if ( input.getHeaderMap() == null || user.getAdMoiCol() == null || user.getArMoiCol() == null
-				|| user.getGeneCol() == null || input.getHeaderMap().get(user.getGeneCol()) == null
-				|| input.getHeaderMap().get(user.getArMoiCol()) == null || input.getHeaderMap().get(user.getAdMoiCol()) == null) {
-			
-			missingColumnsAlert();
-		}
-
-		
-		
-		int indexZygocityColIndex = input.getHeaderMap().get(filterSettings.getIndexIdCol());
-		int geneColIndex = -1;
-		int adMoiColIndex = -1;
-		int arMoiColIndex = -1;
-		
-		if (input.getHeaderMap().containsKey(user.getGeneCol()))
-			geneColIndex = input.getHeaderMap().get(user.getGeneCol());
-		
-		
-		if (input.getHeaderMap().containsKey(user.getAdMoiCol()))
-			adMoiColIndex = input.getHeaderMap().get(user.getAdMoiCol());
-		
-		if (input.getHeaderMap().containsKey(user.getArMoiCol()))
-			arMoiColIndex = input.getHeaderMap().get(user.getArMoiCol());
-
-		
 		for (TableData curRow : input.getRowData()) {
 
-			if (!curRow.isKeep()) {
+			if (!curRow.getKeep()) {
 				continue;
 			}
 			
 			
 
-			int indexPatientZygocity = Integer.valueOf(curRow.getEntry(indexZygocityColIndex));
+			int indexPatientZygocity = Integer.valueOf(curRow.getGtType(filterSettings.getIndexIdCol()));
 			
 			boolean isAdMoi = false;
-			if (curRow.getEntry(adMoiColIndex) != null && curRow.getEntry(adMoiColIndex).matches("[+-]?\\d+"))
-				if (Integer.valueOf(curRow.getEntry(adMoiColIndex)) == 1)
-					isAdMoi = true;
+			if (Integer.valueOf(curRow.getAd()) == 1)
+				isAdMoi = true;
 
 			
 			boolean isArMoi = false;
-			if (curRow.getEntry(arMoiColIndex) != null && curRow.getEntry(arMoiColIndex).matches("[+-]?\\d+"))
-				if (Integer.valueOf(curRow.getEntry(arMoiColIndex)) == 1)
+				if (Integer.valueOf(curRow.getAr()) == 1)
 					isArMoi = true;
 			
-			boolean isMoiKnown =false;
+			boolean isMoiKnown = false;
 			if (isArMoi || isAdMoi)
 				isMoiKnown = true;
 			
@@ -434,7 +352,7 @@ public class BasicFilter {
 			if (toKeep && filterSettings.isCompHet()) {
 
 				Set<String> splitGeneSet = new HashSet<String>(
-						Arrays.asList(curRow.getEntry(geneColIndex).split(";|\\s+|,|:|\t")));
+						Arrays.asList(curRow.getGene().split(";|\\s+|,|:|\t")));
 
 				for (String curGene : splitGeneSet) {
 					if (!uniqGeneSet.add(curGene)) {
@@ -450,11 +368,11 @@ public class BasicFilter {
 		if (filterSettings.isCompHet()) {
 			for (TableData curRow : input.getRowData()) {
 
-				if (!curRow.isKeep()) {
+				if (!curRow.getKeep()) {
 					continue;
 				}
 
-				if (!duplicatedGeneSet.parallelStream().anyMatch(curRow.getEntry(geneColIndex)::contains)) {
+				if (!duplicatedGeneSet.parallelStream().anyMatch(curRow.getGene()::contains)) {
 					curRow.setKeep(false);
 				}
 			}
@@ -514,13 +432,14 @@ public class BasicFilter {
 	
 	private void checkDuoOrTrio(InputRepository input) {
 		
-		if (filterSettings.getPaternalIdCol() != null && filterSettings.getMaternalIdCol() != null) {
+		if ((filterSettings.getPaternalIdCol() != null && input.getPatIds().contains(filterSettings.getPaternalIdCol())) 
+			&& (filterSettings.getMaternalIdCol() != null && input.getPatIds().contains(filterSettings.getMaternalIdCol()))) {
 			filterTrioMOI(input);
-		} else if (filterSettings.getPaternalIdCol() != null && filterSettings.getMaternalIdCol() == null) {
+		} else if ((filterSettings.getPaternalIdCol() != null && input.getPatIds().contains(filterSettings.getPaternalIdCol())) && filterSettings.getMaternalIdCol() == null) {
 			
 			filterDuoMOI(input, filterSettings.getPaternalIdCol());
 			
-		} else if (filterSettings.getPaternalIdCol() == null && filterSettings.getMaternalIdCol() != null) {
+		} else if (filterSettings.getPaternalIdCol() == null && (filterSettings.getMaternalIdCol() != null && input.getPatIds().contains(filterSettings.getMaternalIdCol()))) {
 			
 			filterDuoMOI(input, filterSettings.getMaternalIdCol());
 			
@@ -535,25 +454,14 @@ public class BasicFilter {
 
 	private void filterDuoMOI (InputRepository input, String parentelIdCol) {
 		
-		if (filterSettings.getIndexIdCol() == null || parentelIdCol == null || user.getGeneCol() == null) {
+		if (filterSettings.getIndexIdCol() == null || parentelIdCol == null) {
 			falseSettingsAlert();
 			return;
 		}
 		
 		
-		if (!input.getHeaderMap().containsKey(parentelIdCol) || !input.getHeaderMap().containsKey(user.getGeneCol())) {
-			return;
-		}
-		
-		
-		
 		// prefilter index
 		filterSingleMOI(input);
-		
-		
-		int parentalZygocityColIndex = input.getHeaderMap().get(parentelIdCol);
-		int geneColIndex = input.getHeaderMap().get(user.getGeneCol());
-		
 		
 		
 		Map<String, List<Integer>> compHetFilterMap = new HashMap<String, List<Integer>>();
@@ -575,13 +483,13 @@ public class BasicFilter {
 			TableData curRow = input.getRowData().get(index);
 
 
-			if (!curRow.isKeep() == true) {
+			if (!curRow.getKeep() == true) {
 				continue;
 			}
 			
 			
 			
-			int parentalZygocity = Integer.valueOf(curRow.getEntry(parentalZygocityColIndex)); 
+			int parentalZygocity = Integer.valueOf(curRow.getGtType(parentelIdCol)); 
 			
 			
 
@@ -635,7 +543,7 @@ public class BasicFilter {
 			 * prepare for comp_het filtering
 			 */
 			if (filterSettings.isCompHet()) {
-				Set<String> splitGeneSet = new HashSet<String>(Arrays.asList(curRow.getEntry(geneColIndex).split(";|\\s+|,|:|\t")));
+				Set<String> splitGeneSet = new HashSet<String>(Arrays.asList(curRow.getGene().split(";|\\s+|,|:|\t")));
 				for (String curGene : splitGeneSet) {
 					if (!compHetFilterMap.containsKey(curGene)) {
 						compHetFilterMap.put(curGene, new LinkedList<Integer>(Arrays.asList(index)));
@@ -683,7 +591,7 @@ public class BasicFilter {
 
 					// get comparison zygocity
 					TableData outerRow = input.getRowData().get(compHetFilterMap.get(key).get(outerIndex));
-					int outerParentalZygocity = Integer.valueOf(outerRow.getEntry(parentalZygocityColIndex));
+					int outerParentalZygocity = Integer.valueOf(outerRow.getGtType(parentelIdCol));
 
 					boolean outerParentalInheritance = isPatInheritance(outerParentalZygocity, 0);
 
@@ -695,7 +603,7 @@ public class BasicFilter {
 							
 							// get comparator zygocity
 							TableData innerRow = input.getRowData().get(compHetFilterMap.get(key).get(innerIndex));
-							int innerParentalZygocity = Integer.valueOf(innerRow.getEntry(parentalZygocityColIndex));
+							int innerParentalZygocity = Integer.valueOf(innerRow.getGtType(parentelIdCol));
 
 							boolean innerParentalInheritance = isPatInheritance(innerParentalZygocity, 0);
 							
@@ -718,7 +626,7 @@ public class BasicFilter {
 
 							// get comparator zygocity
 							TableData innerRow = input.getRowData().get(compHetFilterMap.get(key).get(innerIndex));
-							int innerParentalZygocity = Integer.valueOf(innerRow.getEntry(parentalZygocityColIndex));
+							int innerParentalZygocity = Integer.valueOf(innerRow.getGtType(parentelIdCol));
 
 							boolean innerParentalInheritance = isPatInheritance(innerParentalZygocity, 0);
 
@@ -762,7 +670,8 @@ public class BasicFilter {
 
 	private void filterTrioMOI (InputRepository input) {
 
-		if (filterSettings.getIndexIdCol() == null || filterSettings.getPaternalIdCol() == null || filterSettings.getMaternalIdCol() == null || user.getGeneCol() == null) {
+		
+		if (filterSettings.getIndexIdCol() == null || filterSettings.getPaternalIdCol() == null || filterSettings.getMaternalIdCol() == null) {
 			falseSettingsAlert();
 			return;
 		}
@@ -772,9 +681,9 @@ public class BasicFilter {
 		filterSingleMOI(input);
 
 
-		int paternalZygocityColIndex = input.getHeaderMap().get(filterSettings.getPaternalIdCol());
-		int maternalZygocityColIndex = input.getHeaderMap().get(filterSettings.getMaternalIdCol());
-		int geneColIndex = input.getHeaderMap().get(user.getGeneCol());
+//		int paternalZygocityColIndex = input.getHeaderMap().get(filterSettings.getPaternalIdCol());
+//		int maternalZygocityColIndex = input.getHeaderMap().get(filterSettings.getMaternalIdCol());
+//		int geneColIndex = input.getHeaderMap().get(user.getGeneCol());
 
 		Map<String, List<Integer>> compHetFilterMap = new HashMap<String, List<Integer>>();
 
@@ -790,12 +699,12 @@ public class BasicFilter {
 			TableData curRow = input.getRowData().get(index);
 
 
-			if (!curRow.isKeep() == true) {
+			if (!curRow.getKeep() == true) {
 				continue;
 			}
 
-			int paternalZygocity = Integer.valueOf(curRow.getEntry(paternalZygocityColIndex));
-			int maternalZygocity = Integer.valueOf(curRow.getEntry(maternalZygocityColIndex));
+			int paternalZygocity = Integer.valueOf(curRow.getGtType(filterSettings.getPaternalIdCol()));
+			int maternalZygocity = Integer.valueOf(curRow.getGtType(filterSettings.getMaternalIdCol()));
 
 
 			boolean patInheritance = isPatInheritance(paternalZygocity, maternalZygocity);
@@ -859,7 +768,7 @@ public class BasicFilter {
 			
 
 			if (filterSettings.isCompHet()) {
-				Set<String> splitGeneSet = new HashSet<String>(Arrays.asList(curRow.getEntry(geneColIndex).split(";|\\s+|,|:|\t")));
+				Set<String> splitGeneSet = new HashSet<String>(Arrays.asList(curRow.getGene().split(";|\\s+|,|:|\t")));
 				for (String curGene : splitGeneSet) {
 					if (!compHetFilterMap.containsKey(curGene)) {
 						compHetFilterMap.put(curGene, new LinkedList<Integer>(Arrays.asList(index)));
@@ -909,8 +818,8 @@ public class BasicFilter {
 
 					// get comparison zygocity
 					TableData outerRow = input.getRowData().get(compHetFilterMap.get(key).get(outerIndex));
-					int outerPaternalZygocity = Integer.valueOf(outerRow.getEntry(paternalZygocityColIndex));
-					int outerMaternalZygocity = Integer.valueOf(outerRow.getEntry(maternalZygocityColIndex));
+					int outerPaternalZygocity = Integer.valueOf(outerRow.getGtType(filterSettings.getPaternalIdCol()));
+					int outerMaternalZygocity = Integer.valueOf(outerRow.getGtType(filterSettings.getMaternalIdCol()));
 
 					boolean outerPaternalInheritance = isPatInheritance(outerPaternalZygocity, outerMaternalZygocity);
 					boolean outerMaternalInheritance = isMatInheritance(outerPaternalZygocity, outerMaternalZygocity);
@@ -924,8 +833,8 @@ public class BasicFilter {
 							
 							// get comparator zygocity
 							TableData innerRow = input.getRowData().get(compHetFilterMap.get(key).get(innerIndex));
-							int innerPaternalZygocity = Integer.valueOf(innerRow.getEntry(paternalZygocityColIndex));
-							int innerMaternalZygocity = Integer.valueOf(innerRow.getEntry(maternalZygocityColIndex));
+							int innerPaternalZygocity = Integer.valueOf(innerRow.getGtType(filterSettings.getPaternalIdCol()));
+							int innerMaternalZygocity = Integer.valueOf(innerRow.getGtType(filterSettings.getMaternalIdCol()));
 
 							boolean innerPaternalInheritance = isPatInheritance(innerPaternalZygocity, innerMaternalZygocity);
 							boolean innerMaternalInheritance = isMatInheritance(innerPaternalZygocity, innerMaternalZygocity);
@@ -984,14 +893,9 @@ public class BasicFilter {
 		
 		InputRepository input = InputRepository.getInstance();
 
-		
-		if (filterSettings.getDiseaseName() == null || filterSettings.getPanelName() == null 
-				|| !input.getHeaderMap().containsKey(user.getGeneCol())) {
+		if (filterSettings.getDiseaseName() == null || filterSettings.getPanelName() == null) {
 			return;
 		}
-		
-		
-		int geneColIndex = input.getHeaderMap().get(user.getGeneCol());
 		
 		
 		PanelDB panelDB = new PanelDB();
@@ -999,16 +903,16 @@ public class BasicFilter {
 		if (filterSettings.getPanelName() == "ALL") {
 			geneNameSet = panelDB.getAllGenesOfDisease(filterSettings.getDiseaseName());
 		} else {
-			Panel panel = panelDB.getPanelByName(filterSettings.getPanelName());
+			Panel panel = panelDB.getPanelByName(filterSettings.getPanelName(), panelDB.getDiseaseByName(filterSettings.getDiseaseName()));
 			geneNameSet = panel.getGeneNamesAsSet();
 		}
 		
 		for (TableData curRow : input.getRowData()) {
-			if (!curRow.isKeep()) {
+			if (!curRow.getKeep()) {
 				continue;
 			}
 			
-			String curGene = curRow.getEntry(geneColIndex);
+			String curGene = curRow.getGene();
 			Set<String> curGeneSet = new HashSet<String>(Arrays.asList(curGene.split(",")));
 			
 			if (Collections.disjoint(curGeneSet, geneNameSet)) {

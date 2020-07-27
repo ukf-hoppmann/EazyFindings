@@ -12,7 +12,6 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
 import java.util.ResourceBundle;
 import java.util.Set;
 import java.util.logging.Level;
@@ -67,7 +66,7 @@ public class PanelTabViewController implements Initializable {
 	private void removePanelButtonAction (ActionEvent event) {
 
 		if (panelCBox.getValue() != null && checkIfPanelInPanelList(diseaseCBox.getValue(), panelCBox.getValue())) {
-			panel = panelDB.getPanelByName(panelCBox.getValue());
+			panel = panelDB.getPanelByName(panelCBox.getValue(), panelDB.getDiseaseByName(diseaseCBox.getValue()));
 			panelDB.deletePanel(panel);
 			panel = new Panel();
 			geneTextArea.clear();
@@ -141,9 +140,9 @@ public class PanelTabViewController implements Initializable {
 			
 			panel.setPanelName(panelCBox.getValue());
 			
-			if (panelAlreadyExists()) {
-				return;
-			}
+//			if (panelAlreadyExists()) {
+//				return;
+//			}
 
 			panel.setGeneNamesAsSet(getGeneSetFromField());
 			panel.setDisease(disease);
@@ -158,21 +157,21 @@ public class PanelTabViewController implements Initializable {
 	
 	
 	
-	protected boolean panelAlreadyExists() {
-		// check if panelname allready exists
-		Map<String, Long> allPanelsMap = panelDB.getAllPanelsAsMap();
-		
-		if (allPanelsMap.containsKey(panel.getPanelName()) && allPanelsMap.get(panel.getPanelName()) != panel.getPanelId()) {
-			Alert alert = new Alert(AlertType.WARNING);
-			alert.setHeaderText(null);
-			alert.setContentText("Panel name allready exists.");
-			alert.showAndWait();
-			fillDiseaseBox();
-			return true;
-		}
-		
-		return false;
-	}
+//	protected boolean panelAlreadyExists() {
+//		// check if panelname allready exists
+//		Map<String, Long> allPanelsMap = panelDB.getAllPanelsAsMap();
+//		
+//		if (allPanelsMap.containsKey(panel.getPanelName()) && allPanelsMap.get(panel.getPanelName()) != panel.getPanelId()) {
+//			Alert alert = new Alert(AlertType.WARNING);
+//			alert.setHeaderText(null);
+//			alert.setContentText("Panel name allready exists.");
+//			alert.showAndWait();
+//			fillDiseaseBox();
+//			return true;
+//		}
+//		
+//		return false;
+//	}
 
 
 
@@ -193,9 +192,11 @@ public class PanelTabViewController implements Initializable {
 			stage.setScene(new Scene(root));
 			
 			NewPanelViewController newPanelViewController = fxmlLoader.getController();
-			newPanelViewController.init();
+			newPanelViewController.init(this);
 			
 			stage.showAndWait();
+			
+			
 			
 			fillDiseaseBox();
 
@@ -255,6 +256,7 @@ public class PanelTabViewController implements Initializable {
 	private void fillPanelBox () {
 
 		List<String> panelNameList = panelDB.getPanelNameList(disease);
+		Collections.sort(panelNameList, String.CASE_INSENSITIVE_ORDER);
 		if (panel == null) {
 			return;
 		}
@@ -285,7 +287,7 @@ public class PanelTabViewController implements Initializable {
 
 	public void fillDiseaseBox () {
 		List<String> diseaseNameList = panelDB.getDiseaseNameList();
-
+		Collections.sort(diseaseNameList, String.CASE_INSENSITIVE_ORDER);
 		diseaseCBox.setEditable(true);
 		diseaseCBox.getItems().clear();
 		diseaseCBox.getItems().addAll(diseaseNameList);
@@ -307,7 +309,7 @@ public class PanelTabViewController implements Initializable {
 	private void fillGeneTextArea () {
 		geneTextArea.clear();
 		List<String> sortedPanel = panel.getGeneNamesAsSet().stream().collect(Collectors.toList());
-		Collections.sort(sortedPanel);
+		Collections.sort(sortedPanel, String.CASE_INSENSITIVE_ORDER);
 		geneTextArea.setText(String.join(System.lineSeparator(), sortedPanel));
 		lastModLable.setText("Last modified: " + panel.getLastUpdate());
 	}
@@ -385,7 +387,7 @@ public class PanelTabViewController implements Initializable {
 				geneTextArea.clear();
 				if (newValue != null) {
 					if (checkIfPanelInPanelList(diseaseCBox.getValue(), newValue)) {
-						panel = panelDB.getPanelByName(newValue);
+						panel = panelDB.getPanelByName(newValue, panelDB.getDiseaseByName(diseaseCBox.getValue()));
 						fillGeneTextArea();
 					} 
 				} 

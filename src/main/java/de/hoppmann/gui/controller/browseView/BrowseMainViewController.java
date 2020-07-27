@@ -6,6 +6,8 @@
 package de.hoppmann.gui.controller.browseView;
 
 import java.net.URL;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.ResourceBundle;
 import java.util.Set;
 
@@ -73,8 +75,9 @@ public class BrowseMainViewController implements Initializable {
 	
 	
 	
-	public void init(Set<String> geneNameSet, InputRepository input, TableData selectedRow) {
+	public void init(InputRepository input, TableData selectedRow) {
 		
+		Set<String> geneNameSet = new HashSet<String>(Arrays.asList(selectedRow.getGene().split(",")));
 		notesViewController.init(selectedRow);
 		internetViewController.init(geneNameSet, input, selectedRow);
 		dbnsfpViewController.fillTable(geneNameSet);

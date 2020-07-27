@@ -4,8 +4,8 @@ public interface IChosenView {
 	
 	
 	
-	public void removeEntry ();
-	public void editEntry();	
-	public void newEntry();
+	public void removeButtonAction ();
+	public void editButtonAction();	
+	public void newButtonAction();
 
 }

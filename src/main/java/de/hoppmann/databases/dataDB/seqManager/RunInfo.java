@@ -1,5 +1,6 @@
 package de.hoppmann.databases.dataDB.seqManager;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.persistence.CascadeType;
@@ -20,7 +21,7 @@ public class RunInfo	 {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long runTableIndex;
+	private Long runInfoId;
 	
 	private String sequencer;
 	private String runNumber;
@@ -32,22 +33,40 @@ public class RunInfo	 {
 	private String runDate;
 	private String runNotes;
 	
-	@ManyToOne (fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+	/*
+	 * associations
+	 * 
+	 * many runInfos one patient info
+	 * 
+	 * one runInfo many filterInfos
+	 * 
+	 * many runInfos many variants
+	 * 
+	 * many runInfos many patientAnnotations
+	 */
+	
+	@ManyToOne (fetch = FetchType.LAZY)
 	@JoinColumn(name = "patientInfoId")
 	private PatientInfo patientInfo;
 	
 	
-	@OneToMany(mappedBy = "runInfo", cascade = CascadeType.ALL)
-	private List<FilterInfo> filterInfos; 
+	@OneToMany(mappedBy = "filterInfoId", cascade = CascadeType.PERSIST)
+	private List<FilterInfo> filterInfo = new ArrayList<FilterInfo>(); 
+
+	
+//	@OneToMany(mappedBy = "variantId")
+//	private List<Variants> variants = new ArrayList<Variants>();
+	
+	
 
 
-	public Long getRunTableIndex() {
-		return runTableIndex;
+	public Long getRunInfoId() {
+		return runInfoId;
 	}
 
 
-	public void setRunTableIndex(Long runTableIndex) {
-		this.runTableIndex = runTableIndex;
+	public void setRunInfoId(Long runInfoId) {
+		this.runInfoId = runInfoId;
 	}
 
 
@@ -148,16 +167,21 @@ public class RunInfo	 {
 	}
 
 
-	public List<FilterInfo> getFilterInfos() {
-		return filterInfos;
+	public List<FilterInfo> getFilterInfo() {
+		return filterInfo;
 	}
 
 
-	public void setFilterInfos(List<FilterInfo> filterInfos) {
-		this.filterInfos = filterInfos;
+	public void setFilterInfo(List<FilterInfo> filterInfo) {
+		this.filterInfo = filterInfo;
 	}
+
+
+
 
 	
+
+
 	
 	
 	

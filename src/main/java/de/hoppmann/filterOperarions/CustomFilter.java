@@ -93,29 +93,6 @@ public class CustomFilter {
 
 
 
-	private Integer getColIndex (String colName) {
-
-		if (colName == null || input == null) {
-			return null;
-		}
-
-
-		Integer i = input.getHeaderMap().get(colName);
-
-		if (i != null) {
-			return i;
-		} else {
-			return null;
-		}
-
-	}
-
-
-
-
-
-
-
 
 
 	private Double stringToDouble (String numericString) {
@@ -136,20 +113,31 @@ public class CustomFilter {
 
 
 
+	
+	private String getGtValue(TableData curRow, String colName) {
+
+		String patId = colName.split(" ")[1];
+		String gtValue = "";
+		if (colName.contains("gtDepth")) {
+			gtValue = curRow.getGtDepth(patId);
+		} else if (colName.contains("gtType")) {
+			gtValue = curRow.getGtType(patId);
+		}
+		return gtValue;
+		
+	}
 
 
 
 	private void applyStringFilter (String filterType, String colName, String filterValue) {
 
-
-		Integer colIndex = getColIndex(colName);
-
-		if (colIndex == null) {
-			return;
-		}
-
 		for (TableData curRow : input.getRowData()) {
-			String colEntry = curRow.getEntry(colIndex); 
+			String colEntry = "";
+			if (colName.contains("gtDepth") || colName.contains("gtType")) {
+				colEntry = getGtValue(curRow, colName);
+			} else {
+				colEntry = curRow.get(colName); 
+			}
 
 
 			switch (filterType) {
@@ -232,18 +220,23 @@ public class CustomFilter {
 
 	private void applyNuericFilter(String filterType, String colName, String filterValue) {
 
-		Integer colIndex = getColIndex(colName);
 
 		Double filterValueAsDouble = stringToDouble(filterValue);
 
-		if (filterValueAsDouble == null || colIndex == null) {
+		if (filterValueAsDouble == null || colName == null) {
 			return;
 		}
 
 		for (TableData curRow : input.getRowData()) {
 
+			String colEntry = "";
+			if (colName.contains("gtDepth") || colName.contains("gtType")) {
+				colEntry = getGtValue(curRow, colName);
+			} else {
+				colEntry = curRow.get(colName); 
+			}
 
-			Double colValueAsDouble = stringToDouble(curRow.getEntry(colIndex));
+			Double colValueAsDouble = stringToDouble(colEntry);
 
 			if (colValueAsDouble == null) {
 				continue;

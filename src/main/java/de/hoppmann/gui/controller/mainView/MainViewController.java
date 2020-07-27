@@ -91,6 +91,9 @@ public class MainViewController implements Initializable {
             
             stage.showAndWait();
             
+            storedFindingsTabViewController.refreshTable();
+            dataTableTabViewController.refreshTable();
+            
         } catch (IOException ex) {
             Logger.getLogger(MainViewController.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -140,7 +143,7 @@ public class MainViewController implements Initializable {
 			ConfigDB.getInstance().getUser().setLastUsedFilePath(fileIn.getAbsoluteFile().getParent());
 			ConfigDB.getInstance().persistFileInPath();
 			
-			new OpenFile(fileIn);
+			new OpenFile(fileIn, false);
 			new CheckCatagories();
 			
 			dataTableTabViewController.refreshTable();
@@ -181,8 +184,6 @@ public class MainViewController implements Initializable {
     	} else {
     		userCBox.getSelectionModel().selectFirst();
     	}
-    	
-//    	tabPane.getSelectionModel().select(seqManagerTab);
     	
     }
     

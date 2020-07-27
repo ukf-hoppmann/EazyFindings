@@ -8,13 +8,12 @@ package de.hoppmann.gui.controller.mainView;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
-import java.util.HashSet;
+import java.util.List;
 import java.util.ResourceBundle;
-import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import de.hoppmann.dataReadIn.CreateTable;
+import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
@@ -36,6 +35,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
 import javafx.stage.Stage;
@@ -47,10 +47,12 @@ import javafx.stage.Stage;
  */
 public class StoredFindingsTabViewController implements Initializable {
 
-	@FXML private TableView<TableData> findingsTable = new TableView<TableData>();
+	@FXML private InputTableViewController inputTableViewController;
+	@FXML private AnchorPane inputTableView;
 	@FXML private Label varNumberLabel;
 	@FXML private DataTableTabViewController dataTableTabViewController;
 	
+	private TableView<TableData> findingsTable;
 	
 	
 
@@ -70,7 +72,7 @@ public class StoredFindingsTabViewController implements Initializable {
 		
 		try {
 			
-			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/panel/BillingTableView.fxml"));
+			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/panel/BillingTableView.fxml"));
 			
 			Parent root;	
 			root = fxmlLoader.load();
@@ -80,7 +82,7 @@ public class StoredFindingsTabViewController implements Initializable {
 			stage.setScene(new Scene(root));
 			
 			BillingTableViewController billingTableViewController = fxmlLoader.getController();
-			billingTableViewController.init(user.getFileMakerExportListColAsList());
+			billingTableViewController.prepareFilemakerTable(user.getFileMakerExportListColAsList());
 			
 			stage.show();
 			
@@ -150,17 +152,10 @@ public class StoredFindingsTabViewController implements Initializable {
 
 			// get current selected line and the gene Names
 			TableData selectedRow = findingsTable.getSelectionModel().getSelectedItem();
-			User user = ConfigDB.getInstance().getUser();
 			InputRepository input = InputRepository.getInstance();
-			if (user.getGeneCol() == null || input.getHeader() == null || input.getHeaderMap().get(user.getGeneCol()) == null || selectedRow == null) {
+			if (selectedRow == null) {
 				return;
 			}
-
-			int geneColIndex = input.getHeaderMap().get(user.getGeneCol());
-			Set<String> geneNameSet = new HashSet<String>(selectedRow.getSplitEntry(geneColIndex, ","));
-
-
-
 
 			// load browser view
 			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/browseView/BrowseMainView.fxml"));
@@ -171,7 +166,7 @@ public class StoredFindingsTabViewController implements Initializable {
 			stage.setScene(new Scene(root));
 
 			BrowseMainViewController browseMainViewController = fxmlLoader.getController();
-			browseMainViewController.init(geneNameSet, input, selectedRow);
+			browseMainViewController.init(input, selectedRow);
 
 			stage.showAndWait();
 			
@@ -190,11 +185,11 @@ public class StoredFindingsTabViewController implements Initializable {
 	
 
 	public void refreshTable () {
-		if (InputRepository.getInstance().getHeader() != null) {
-			CreateTable createTable = new CreateTable(findingsTable);
-			int numberOfVariants = createTable.fillFindingsTable();
-			varNumberLabel.setText(numberOfVariants + " Variants");
-		}
+		
+		inputTableViewController.addGtColumns();
+		List<String> columnSortOrder = DbConnectionHolder.getConfigDB().getUser().getVisibleColumns();
+		int numberOfVariants = inputTableViewController.fillFindingsTable(columnSortOrder);
+		varNumberLabel.setText(numberOfVariants + " Variants");
 	}
 
 
@@ -206,10 +201,7 @@ public class StoredFindingsTabViewController implements Initializable {
 	
 	
 	protected void init() {
-		
 		refreshTable();
-		
-		
 	}
 	
 	
@@ -220,6 +212,8 @@ public class StoredFindingsTabViewController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
     	
+    	
+    	findingsTable = inputTableViewController.getInputTableView();
     	
     	findingsTable.setOnMouseClicked(new EventHandler<MouseEvent>() {
     		@Override

@@ -84,7 +84,7 @@ public class ConfigDB {
 		
 		Query q = session.createQuery("update User set lastUsedFilePath = :newPath where id = :id");
 		q.setParameter("newPath", user.getLastUsedFilePath());
-		q.setParameter("id", user.getId());
+		q.setParameter("id", user.getUserId());
 		q.executeUpdate();
 		
 		session.close();
@@ -104,7 +104,7 @@ public class ConfigDB {
 		
 		Query q = session.createQuery("update User set lastSavedFilePath = :newPath where id = :id");
 		q.setParameter("newPath", user.getLastSavedFilePath());
-		q.setParameter("id", user.getId());
+		q.setParameter("id", user.getUserId());
 		q.executeUpdate();
 		
 		session.close();

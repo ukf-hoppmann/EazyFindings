@@ -105,6 +105,7 @@ public class FilterInfoEntryMaskViewController implements Initializable{
 		filterInfo.setPanelName(panelCBox.getValue());
 		filterInfo.setBilled(billedBox.isSelected());
 		filterInfo.setFilterNotes(filterNotesArea.getText());
+		
 	}
 	
 	

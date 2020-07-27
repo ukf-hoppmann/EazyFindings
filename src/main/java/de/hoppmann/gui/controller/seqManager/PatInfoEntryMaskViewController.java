@@ -19,6 +19,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
     @FXML private TextField patIdField = new TextField();
     @FXML private TextField firstNameField = new TextField();
     @FXML private TextField lastNameField = new TextField();
+    @FXML private TextField pizField;
     @FXML private TextArea notesTextArea = new TextArea();
     @FXML private CheckBox seqBox = new CheckBox();
     @FXML private CheckBox filterBox = new CheckBox();
@@ -27,8 +28,10 @@ public class PatInfoEntryMaskViewController implements Initializable {
     @FXML private CheckBox validationBox = new CheckBox();
     @FXML private CheckBox solvedBox = new CheckBox();
     @FXML private CheckBox urgentBox = new CheckBox();
+    
 	
 	private PatientInfo patInfo;
+	private PatInfoViewController patInfoViewController;
 	
 	@FXML
 	private void saveButtonAction (ActionEvent event) {
@@ -36,7 +39,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		retrievFieldEntries();
 		DbConnectionHolder.getSeqManagerDB().persist(patInfo);
 		cancelButtonAction(new ActionEvent());
-
+		patInfoViewController.setPatInfo(patInfo);
 
 	}
 	
@@ -49,6 +52,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 
 	
 	private void fillFields () {
+		pizField.setText(patInfo.getPiz());
 		famIdField.setText(patInfo.getFid());
 		patIdField.setText(patInfo.getIid());
 		firstNameField.setText(patInfo.getFirstName());
@@ -66,6 +70,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	
 	
 	private void retrievFieldEntries() {
+		patInfo.setPiz(pizField.getText());
 		patInfo.setFid(famIdField.getText());
 		patInfo.setIid(patIdField.getText());
 		patInfo.setFirstName(checkNull(firstNameField.getText()));
@@ -99,13 +104,17 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	
 	
 	public PatientInfo getPatInfo() {
-		if (patInfo.getPatienId() != null) {
+		if (patInfo.getPatientId() != null) {
 			return patInfo;
 		} else {
 			return null;
 		}
 	}
 
+	
+	public void init(PatInfoViewController patInfoViewController) {
+		this.patInfoViewController = patInfoViewController;
+	}
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {

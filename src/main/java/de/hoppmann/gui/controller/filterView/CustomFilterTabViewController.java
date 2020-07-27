@@ -6,6 +6,7 @@
 package de.hoppmann.gui.controller.filterView;
 
 import java.net.URL;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.ResourceBundle;
 
@@ -47,20 +48,22 @@ public class CustomFilterTabViewController implements Initializable {
     @FXML private TextField valueField4;
     
     
-    FilterSettings filterSettings = FilterSettings.getInstance();
+    private FilterSettings filterSettings = FilterSettings.getInstance();
+//    private ObservableList<String> possibleHeader = FXCollections.observableArrayList();
+    private List<String> possibleHeader = new LinkedList<String>();
     
     
     
     
     
     
-    private void prepareBox(ComboBox<String> cBox, List<String> list, String selection) {
+    private void prepareBox(ComboBox<String> cBox, String selection) {
     	
-    	cBox.getItems().addAll(list);
+    	cBox.getItems().addAll(possibleHeader);
     	cBox.setEditable(true);
-    	TextFields.bindAutoCompletion(cBox.getEditor(), list);
+    	TextFields.bindAutoCompletion(cBox.getEditor(), possibleHeader);
     	
-    	if (list.contains(selection)) {
+    	if (possibleHeader.contains(selection)) {
     		cBox.getSelectionModel().select(selection);
     	} else {
     		cBox.getSelectionModel().clearSelection();
@@ -102,24 +105,18 @@ public class CustomFilterTabViewController implements Initializable {
     
     protected void fillBoxes() {
     	
-    	
-    	
     	ObservableList<String> choiceList = filterSettings.getFilterTypeChoiceList();
+    	possibleHeader = InputRepository.getInstance().getAllVarList();
+    	
     	filterTypeChoiceBox1.setItems(choiceList);
         filterTypeChoiceBox2.setItems(choiceList);
         filterTypeChoiceBox3.setItems(choiceList);
         filterTypeChoiceBox4.setItems(choiceList);
         
-        InputRepository input = InputRepository.getInstance();
-
-        if (input.getHeader() == null) {
-        	return;
-        }
-        
-        prepareBox(colCBox1, input.getHeader(), filterSettings.getCustomCol1());
-        prepareBox(colCBox2, input.getHeader(), filterSettings.getCustomCol2());
-        prepareBox(colCBox3, input.getHeader(), filterSettings.getCustomCol3());
-        prepareBox(colCBox3, input.getHeader(), filterSettings.getCustomCol4());
+        prepareBox(colCBox1, filterSettings.getCustomCol1());
+        prepareBox(colCBox2, filterSettings.getCustomCol2());
+        prepareBox(colCBox3, filterSettings.getCustomCol3());
+        prepareBox(colCBox3, filterSettings.getCustomCol4());
         
         
         prepareFilterType(filterTypeChoiceBox1, filterSettings.getFilterType1());
@@ -132,7 +129,6 @@ public class CustomFilterTabViewController implements Initializable {
         prepareValueField(valueField2, filterSettings.getFilterValue2());
         prepareValueField(valueField3, filterSettings.getFilterValue3());
         prepareValueField(valueField4, filterSettings.getFilterValue4());
-
         
     }
     
@@ -142,7 +138,6 @@ public class CustomFilterTabViewController implements Initializable {
     
     
     protected void clearAllFields () {
-    	
     	filterSettings.setCustomCol1(null);
     	filterSettings.setCustomCol2(null);
     	filterSettings.setCustomCol3(null);
@@ -165,6 +160,13 @@ public class CustomFilterTabViewController implements Initializable {
     
     
     
+    public void preparePossibleHeader() {
+    	
+    	
+    	
+    	
+    	
+    }
     
     
     
@@ -179,8 +181,6 @@ public class CustomFilterTabViewController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         
-    	
-
     	
     	// add listener to comboboxes
     	colCBox1.setEditable(true);
@@ -318,6 +318,9 @@ public class CustomFilterTabViewController implements Initializable {
     			}
     		}
 		});
+    	
+    	
+    	
     	
     	
     	

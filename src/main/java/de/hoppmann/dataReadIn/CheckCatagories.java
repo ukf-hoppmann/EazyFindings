@@ -8,8 +8,6 @@ package de.hoppmann.dataReadIn;
 
 import java.util.StringJoiner;
 
-import de.hoppmann.databases.dataDB.config.ConfigDB;
-import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
 
@@ -21,7 +19,6 @@ public class CheckCatagories {
 
 	
 	
-	private User user = ConfigDB.getInstance().getUser();
 	private InputRepository inputRepo = InputRepository.getInstance();
 	
 	
@@ -34,31 +31,21 @@ public class CheckCatagories {
 		for (TableData curRow : inputRepo.getRowData()) {
 
 			StringJoiner catagoryString = new StringJoiner(";");
-			int numberOfEvidences = 0;
 			
 			if (checkAcmg(curRow)) {
 				catagoryString.add("ACMG");
-				numberOfEvidences++;
 			}
 		
 			if (checkClinVar(curRow)) {
 				catagoryString.add("ClinVar");
-				numberOfEvidences++;
 			}
-			
-//			if (checkPredScore(curRow)) {
-//				catagoryString.add("PredScores");
-//				numberOfEvidences++;
-//			}
 			
 			if (checkSplicePredictionScore(curRow)) {
 				catagoryString.add("Splicing");
-				numberOfEvidences++;
 			}
 			
 			// store pathogenic catagories 
 			curRow.setEvidences(catagoryString.toString());
-			curRow.setNumberOfEvidences(Integer.toString(numberOfEvidences));
 		
 		}
 		
@@ -82,24 +69,16 @@ public class CheckCatagories {
 		
 		boolean isSpliceReduction = false;
 		
-		if (user == null) {
-			return isSpliceReduction;
-		}
-		
-		
-		Integer totalSplicePredictionsIndex = inputRepo.getHeaderMap().get(user.getTotSpliceCol());
-		Integer splice45ReductionIndex = inputRepo.getHeaderMap().get(user.getSplice45Col());
-		
 		
 		int totPredictions = 0;
 		try {
-			totPredictions = Integer.valueOf(curRow.getEntry(totalSplicePredictionsIndex));
+			totPredictions = Integer.valueOf(curRow.getAllSSPred());
 		} catch (Exception e) {
 		}
 		
 		
 		if (totPredictions >= 3) {
-			double splice45Pred = Double.valueOf(curRow.getEntry(splice45ReductionIndex));
+			double splice45Pred = Double.valueOf(curRow.getSSPred45Dec());
 			if (splice45Pred >= 0.5) {
 				isSpliceReduction = true;
 			}
@@ -116,65 +95,13 @@ public class CheckCatagories {
 	
 	
 	
-	
-	
-	
-	
-	
-	
-	
-	private boolean checkPredScore (TableData curRow) {
-		
-		boolean isDamaging = false;
-		
-		if (user == null) {
-			return isDamaging;
-		}
-		
-		Integer totalPredictionsIndex = inputRepo.getHeaderMap().get(user.getTotPredCol());
-		Integer predectionScoreDecIndex = inputRepo.getHeaderMap().get(user.getPredScoreCol());
-		
-		int totalPredictions = 0;
-		try {
-			totalPredictions = Integer.valueOf(curRow.getEntry(totalPredictionsIndex));
-		} catch (Exception e) {
-		}
-		
-		
-		if (totalPredictions >= 3) {
-			double predScore = Double.valueOf(curRow.getEntry(predectionScoreDecIndex));
-			if (predScore >= 0.5) {
-				isDamaging = true;
-			}
-		}
-		
-		return isDamaging;
-	}
-	
-	
-	
-	
-	
 	private boolean checkClinVar (TableData curRow) {
-		
-		boolean isPatho = false;
 		String filterValue = "Patho";
 
-		
-		if (user == null) {
-			return isPatho;
-		}
-		
-		Integer clinVarIndex = inputRepo.getHeaderMap().get(user.getClinVarCol());
-		
-		if (clinVarIndex != null) {
-			if (curRow.getEntry(clinVarIndex).toLowerCase().contains(filterValue.toLowerCase())) {
-				isPatho = true;
-			}
-		}
-		
-		return isPatho;
-		
+		if (curRow.getClinVarClinSignifs().toLowerCase().contains(filterValue.toLowerCase()))
+			return true;
+		else
+			return false;
 	}
 	
 	
@@ -187,27 +114,12 @@ public class CheckCatagories {
 	
 	
 	private boolean checkAcmg (TableData curRow) {
-				
-		boolean isAcmg = false;
 		String filterValue = "Patho";
 		
-		if (user == null) {
-			return false;
+		if (curRow.getACMG().toLowerCase().contains(filterValue.toLowerCase())) {
+			return true;
 		}
-		
-		Integer acmgIndex = inputRepo.getHeaderMap().get(user.getAcmgCol());
-		
-		
-		if (acmgIndex != null) {
-			
-			
-			if (curRow.getEntry(acmgIndex).toLowerCase().contains(filterValue.toLowerCase())) {
-				return true;
-			}
-		}
-		return isAcmg;
-		
-		
+		return false;
 	}
 	
 

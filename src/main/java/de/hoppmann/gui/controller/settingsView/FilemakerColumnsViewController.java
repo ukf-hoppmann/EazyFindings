@@ -6,21 +6,19 @@
 package de.hoppmann.gui.controller.settingsView;
 
 import java.net.URL;
-import java.util.Arrays;
-import java.util.HashSet;
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.ResourceBundle;
-import java.util.Set;
 
+import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
-import javafx.util.Callback;
 
 /**
  * FXML Controller class
@@ -33,47 +31,64 @@ public class FilemakerColumnsViewController implements Initializable {
 
 	@FXML private ListView<String> headerColumns;
 	@FXML private ListView<String> chosenColumns;
-	private Set<String> selectedItemsSet = new HashSet<String>();
 
 
 
-
-
-	private void loadHeaderColumn() {
-
-		InputRepository input = InputRepository.getInstance();
-
-		ObservableList<String> headerList = FXCollections.observableArrayList(input.getHeader());
-		headerColumns.setItems(headerList);
-
+	private void fillTables() {
+		
+		chosenColumns.getItems().clear();
+		headerColumns.getItems().clear();
+		
+		User user = DbConnectionHolder.getConfigDB().getUser();
+		if (user != null) {
+			List<String> headerList = new LinkedList<String>(InputRepository.getInstance().getAllVarList()); 
+			List<String> selectedHeaderList = new LinkedList<String>(user.getFileMakerExportListColAsList());
+			
+			headerList.removeAll(selectedHeaderList);
+			Collections.sort(headerList);
+			
+			chosenColumns.getItems().addAll(selectedHeaderList);
+			chosenColumns.getItems().removeIf(item -> item.isEmpty());
+			headerColumns.getItems().addAll(headerList);
+		}
 	}
 
-
-
-
-
-
-	private void loadChosenColumn() {
-		chosenColumns.setItems(FXCollections.observableArrayList(selectedItemsSet));
-	}
-
-
+	
+	
 
 
 
 
 
 	@FXML
-	private void addButtonAction () {
+	private void upButtonAction (ActionEvent event) {
+		int selectionIndex = chosenColumns.getSelectionModel().getSelectedIndex();
+		if (selectionIndex > 0) {
+			Collections.swap(chosenColumns.getItems(), selectionIndex, selectionIndex - 1);
+			chosenColumns.getSelectionModel().select(selectionIndex - 1); 
+		}
+	}
+	
+	
+	
+	@FXML
+	private void downButtonAction (ActionEvent event) {
+		int selectionIndex = chosenColumns.getSelectionModel().getSelectedIndex();
+		if (selectionIndex < chosenColumns.getItems().size() - 1) {
+			Collections.swap(chosenColumns.getItems(), selectionIndex, selectionIndex + 1);
+			chosenColumns.getSelectionModel().select(selectionIndex + 1);
+		}
+	}
 
+
+
+	@FXML
+	private void addButtonAction (ActionEvent event) {
 		String curSelection = headerColumns.getSelectionModel().getSelectedItem();
 		if (curSelection != null) {
-			selectedItemsSet.add(curSelection);
+			chosenColumns.getItems().add(curSelection);
+			headerColumns.getItems().remove(curSelection);
 		}
-
-		loadChosenColumn();
-		checkIfChosenEntriesInHeader();
-
 	}
 
 
@@ -82,90 +97,25 @@ public class FilemakerColumnsViewController implements Initializable {
 
 
 	@FXML
-	private void removeButtonAction () {
-
+	private void removeButtonAction (ActionEvent event) {
 		
 		String curSelection = chosenColumns.getSelectionModel().getSelectedItem();
-		selectedItemsSet.remove(curSelection);
-		loadChosenColumn();
-		checkIfChosenEntriesInHeader();
-
-	}
-
-
-
-
-
-
-	private void checkIfChosenEntriesInHeader () {
-
-		String goodEntriesTextColor = "-fx-text-fill: black;";
-		String falseEntriesTextColor = "-fx-text-fill: red";
-		
-		Set<String> headerSet = new HashSet<String>(InputRepository.getInstance().getHeader());
-		Set<String> falseEntries = new HashSet<String>(selectedItemsSet); 
-
-		falseEntries.removeAll(headerSet);
-
-
-		chosenColumns.setCellFactory(new Callback<ListView<String>, ListCell<String>>() {
-
-			@Override
-			public ListCell<String> call(ListView<String> arg0) {
-				return new ListCell<String>() {
-					@Override
-					protected void updateItem(String item, boolean empty) {
-						super.updateItem(item, empty);
-
-						if (falseEntries.contains(item)) {
-							setStyle(falseEntriesTextColor);
-							setText(item);
-						} else {
-							setStyle(goodEntriesTextColor);
-							setText(item);
-						}
-					}
-				};
-			}
-		});
-	}
-
-
-
-	
-	
-	
-	private void fillSelectedItemSet () {
-		
-		User user = ConfigDB.getInstance().getUser();
-		if (user.getFileMakerExportListCol() != null) {
-			selectedItemsSet = new HashSet<String>(Arrays.asList(user.getFileMakerExportListCol().split(",")));
+		if (curSelection != null) {
+			headerColumns.getItems().add(curSelection);
+			Collections.sort(headerColumns.getItems());
+			chosenColumns.getItems().remove(curSelection);
+			
 		}
 	}
-
-
-
-	private void initChosenColumn() {
-
-		fillSelectedItemSet();
-		loadChosenColumn();
-		checkIfChosenEntriesInHeader();
-	}
-
-
 
 
 
 
 
 	protected void storeSettings() {
-
 		User user = ConfigDB.getInstance().getUser();
-
-		String columListString = String.join(",", selectedItemsSet);
-
+		String columListString = String.join(",", chosenColumns.getItems());
 		user.setFileMakerExportListCol(columListString);
-
 	}
 
 
@@ -176,10 +126,7 @@ public class FilemakerColumnsViewController implements Initializable {
 
 
 	protected void init() {
-		loadHeaderColumn();
-		initChosenColumn();
-
-
+		fillTables();
 	}
 
 

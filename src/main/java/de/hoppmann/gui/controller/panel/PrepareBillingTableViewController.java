@@ -15,6 +15,7 @@ import java.util.stream.Collectors;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.panels.Panel;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
+import de.hoppmann.gui.controller.mainView.InputTableViewController;
 import de.hoppmann.gui.controller.outputTableView.BillingTableViewController;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -40,6 +41,7 @@ import javafx.util.Callback;
 public class PrepareBillingTableViewController implements Initializable {
 	
 
+	@FXML private InputTableViewController inputTableViewController;
 	@FXML private TextField maxPanelSizeField;
 	@FXML private TextField maxMultiplyerField;
 	@FXML private TextField searchGeneField;
@@ -126,7 +128,7 @@ public class PrepareBillingTableViewController implements Initializable {
 				stage.setScene(new Scene(root));
 
 				BillingTableViewController billingTableViewController = loader.getController();
-				billingTableViewController.init(bestGenSet);
+				billingTableViewController.prepareBillingTable(bestGenSet);
 				stage.show();
 
 			} catch (IOException e) {

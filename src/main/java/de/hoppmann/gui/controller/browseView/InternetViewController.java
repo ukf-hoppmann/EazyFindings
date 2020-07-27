@@ -19,8 +19,6 @@ import java.util.Map;
 import java.util.ResourceBundle;
 import java.util.Set;
 
-import de.hoppmann.databases.dataDB.config.ConfigDB;
-import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.databases.geneInfoDB.DbNSFP;
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
 import de.hoppmann.databases.geneInfoDB.OMIM;
@@ -179,9 +177,8 @@ public class InternetViewController implements Initializable {
     		
     		
         	// add rsId (from) for dbSNP if available
-    		User user = ConfigDB.getInstance().getUser();
-    		if (user.getRsIdCol() != null && input.getHeaderMap().get(user.getRsIdCol()) != null) {
-    			rsIdSet.addAll(selectedRow.getSplitEntry(input.getHeaderMap().get(user.getRsIdCol()), ","));
+    		if (selectedRow.getRsId() != null) {
+    			rsIdSet.addAll(Arrays.asList(selectedRow.getRsId().split(",")));
     		}
     		
     		
@@ -189,7 +186,7 @@ public class InternetViewController implements Initializable {
     	
 
     	for (OMIM curOmimEntry : omimList) {
-    		omimMap.put(curOmimEntry.getGeneName(), curOmimEntry.getMimId());
+    		omimMap.put(curOmimEntry.getGeneName(), curOmimEntry.getOmimGeneId());
     	}
     	
     	

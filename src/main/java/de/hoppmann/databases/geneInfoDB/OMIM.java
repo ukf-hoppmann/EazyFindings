@@ -19,7 +19,8 @@ public class OMIM {
 	private Integer chr;
 	private Integer start;
 	private Integer end;
-	private Integer mimId;
+	@Column(name = "mimId")
+	private Integer omimGeneId;
 	@Column(name = "gene")
 	private String geneName;
 	private String geneAlias;
@@ -88,14 +89,14 @@ public class OMIM {
 	/**
 	 * @return the mimId
 	 */
-	public Integer getMimId() {
-		return mimId;
+	public Integer getOmimGeneId() {
+		return omimGeneId;
 	}
 	/**
 	 * @param mimId the mimId to set
 	 */
-	public void setMimId(Integer mimId) {
-		this.mimId = mimId;
+	public void setOmimGeneId(Integer mimId) {
+		this.omimGeneId = mimId;
 	}
 	/**
 	 * @return the geneName

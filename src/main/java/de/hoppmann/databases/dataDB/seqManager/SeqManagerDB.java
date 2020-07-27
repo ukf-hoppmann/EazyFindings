@@ -12,6 +12,9 @@ import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.service.ServiceRegistry;
 
+import de.hoppmann.databases.dataDB.variants.Annotations;
+import de.hoppmann.databases.dataDB.variants.Variants;
+
 public class SeqManagerDB {
 	
 	private Configuration configuration;
@@ -23,7 +26,9 @@ public class SeqManagerDB {
 		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
 				.addAnnotatedClass(PatientInfo.class)
 				.addAnnotatedClass(RunInfo.class)
-				.addAnnotatedClass(FilterInfo.class);
+				.addAnnotatedClass(FilterInfo.class)
+				.addAnnotatedClass(Variants.class)
+				.addAnnotatedClass(Annotations.class);
 		
 		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
 		
@@ -83,6 +88,10 @@ public class SeqManagerDB {
 	
 	
 	public void remove (PatientInfo patInfo) {
+		List<RunInfo> runInfoList = getRunInfoList(patInfo);
+		for (RunInfo curRunInfo : runInfoList) {
+			remove(curRunInfo);
+		}
 		Session s = sf.openSession();
 		s.beginTransaction();
 		s.remove(patInfo);
@@ -92,7 +101,10 @@ public class SeqManagerDB {
 	
 	
 	public void remove (RunInfo runInfo) {
-		runInfo.setPatientInfo(null);
+		List<FilterInfo> filterInfoList = getFilterInfoList(runInfo);
+		for (FilterInfo curFilterInfo : filterInfoList) {
+			remove(curFilterInfo);
+		}
 		Session s = sf.openSession();
 		s.beginTransaction();
 		s.remove(runInfo);
@@ -103,7 +115,6 @@ public class SeqManagerDB {
 	
 	
 	public void remove (FilterInfo filterInfo) {
-		filterInfo.setRunInfo(null);
 		Session s = sf.openSession();
 		s.beginTransaction();
 		s.remove(filterInfo);
@@ -136,7 +147,7 @@ public class SeqManagerDB {
 	
 	
 
-	public void persist ( RunInfo runInfo, FilterInfo filterInfo) {
+	public void persist (RunInfo runInfo, FilterInfo filterInfo) {
 		filterInfo.setRunInfo(runInfo);
 		Session s = sf.openSession();
 		s.beginTransaction();

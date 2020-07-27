@@ -10,6 +10,7 @@ import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
+import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -26,7 +27,7 @@ import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 
-public class FilterInfoViewController implements Initializable, IChosenView {
+public class FilterInfoViewController implements Initializable {
 
 	
     @FXML private TableView<FilterInfo> filterTable = new TableView<FilterInfo>();
@@ -43,11 +44,10 @@ public class FilterInfoViewController implements Initializable, IChosenView {
     
     private RunInfo runInfo;
     private FilterInfo filterInfo;
-    private SeqManagerMainViewController seqManagerMainViewController;
     private FilterInfoEntryMaskViewController filterInfoEntryMaskViewController;
 
-	
-	public void removeEntry () {
+	@FXML
+	private void removeButtonAction (ActionEvent event) {
 		if (filterInfo == null) {
 			return;
 		}
@@ -65,15 +65,19 @@ public class FilterInfoViewController implements Initializable, IChosenView {
 	}
 	
 	
-	public void editEntry() {
+	@FXML
+	private void editButtonAction(ActionEvent event) {
 		
 		if (filterInfo != null) {
 			openEntryMask (false);
 		}
+		refreshTable();
 	}
 	
-	public void newEntry() {
+	@FXML
+	private void newButtonAction(ActionEvent event) {
 		openEntryMask(true);
+		refreshTable();
 	}
 	
 	
@@ -120,7 +124,22 @@ public class FilterInfoViewController implements Initializable, IChosenView {
 			filterInfo = null;
 		}
 		
-		if (filterInfo != null) {
+		
+		// get filter info by Id, due to reload of DB entries, else not matching. 
+		FilterInfo filterInfoOld = filterInfo;
+		if (filterTable.getItems() != null && filterInfoOld != null) {
+			for (FilterInfo curFilter : filterTable.getItems()) {
+				if (curFilter.getFilterInfoId().equals(filterInfoOld.getFilterInfoId())) {
+					filterInfo = curFilter;
+				}
+			}
+		} else {
+			filterInfo = null;
+		}
+			
+			
+		
+		if (filterInfo != null && filterTable.getItems().contains(filterInfo)) {
 			filterTable.getSelectionModel().select(filterInfo);
 		} else {
 			filterTable.getSelectionModel().selectFirst();
@@ -152,28 +171,11 @@ public class FilterInfoViewController implements Initializable, IChosenView {
 	
 	
 	
-	public void inject(SeqManagerMainViewController seqManagerMainViewController) {
-		this.seqManagerMainViewController = seqManagerMainViewController;
-	}
-	
-	
-	
-	
 	
 	@SuppressWarnings("incomplete-switch")
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 
-		filterTable.focusedProperty().addListener(new ChangeListener<Boolean>() {
-			@Override
-			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-				if (newValue) {
-					seqManagerMainViewController.chosenView = FilterInfoViewController.this;
-				}
-			}
-		});
-		
-		
 		filterTable.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<FilterInfo>() {
 			@Override
 			public void changed(ObservableValue<? extends FilterInfo> observable, FilterInfo oldValue,
@@ -190,7 +192,7 @@ public class FilterInfoViewController implements Initializable, IChosenView {
 			public void handle(MouseEvent event) {
 				if (event.getButton() == MouseButton.PRIMARY) {
 					if (event.getClickCount() == 2) {
-						editEntry();
+						editButtonAction(new ActionEvent());
 					}
 				}
 			}
@@ -201,10 +203,10 @@ public class FilterInfoViewController implements Initializable, IChosenView {
 		filterTable.setOnKeyPressed(event -> {
 			switch (event.getCode()) {
 			case DELETE:
-				this.removeEntry();
+				this.removeButtonAction(new ActionEvent());
 				break;
 			case ENTER:
-				this.editEntry();
+				this.editButtonAction(new ActionEvent());
 				break;
 			}
 		});

@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane id="AnchorPane" fx:id="runInfoView" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.RunInfoViewController">
+<AnchorPane id="AnchorPane" fx:id="runInfoView" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.RunInfoViewController">
    <children>
-      <TableView fx:id="runInfoTable" editable="true" layoutX="209.0" layoutY="78.0" prefHeight="400.0" prefWidth="600.0" tableMenuButtonVisible="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <TableView fx:id="runInfoTable" editable="true" layoutX="209.0" layoutY="78.0" prefHeight="400.0" prefWidth="600.0" tableMenuButtonVisible="true" AnchorPane.bottomAnchor="35.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columns>
           <TableColumn fx:id="sequencerCol" prefWidth="75.0" text="Sequencer" />
             <TableColumn fx:id="runNumberCol" prefWidth="75.0" text="Run #" />
@@ -22,5 +23,8 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
+      <Button layoutX="24.0" layoutY="370.0" mnemonicParsing="false" onAction="#newButtonAction" prefHeight="15.0" prefWidth="50.0" text="+" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="10.0" />
+      <Button layoutX="142.0" layoutY="375.0" maxHeight="15.0" mnemonicParsing="false" onAction="#editButtonAction" prefHeight="15.0" prefWidth="50.0" text="Edit" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="70.0" />
+      <Button layoutX="284.0" layoutY="375.0" mnemonicParsing="false" onAction="#removeButtonAction" prefHeight="25.0" prefWidth="50.0" text="-" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="130.0" />
    </children>
 </AnchorPane>
