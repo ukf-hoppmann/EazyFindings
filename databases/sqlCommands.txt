@@ -69,3 +69,10 @@ INSERT INTO Panel
 SELECT
 panelId, geneNames, lastUpdate, panelName, requiredGenes, diseaseId
 FROM data.Panel;
+
+
+INSERT INTO User
+(userId, userName, lastUsedFilePath, lastSavedFilePath, inputFileDelimiter, fileMakerExportListCol)
+SELECT
+id, userName, lastUsedFilePath, lastSavedFilePath, inputFileDelimiter, fileMakerExportListCol
+FROM data.User;

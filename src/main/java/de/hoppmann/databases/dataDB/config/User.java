@@ -31,7 +31,7 @@ public class User {
 //	private int idCol;
 	@Id
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
-	private long id;
+	private long userId;
 	
 	@Column(name = "userName", unique = true)
 	@NotNull
@@ -50,11 +50,11 @@ public class User {
 	
 	
 	
-	public long getId() {
-		return id;
+	public long getUserId() {
+		return userId;
 	}
-	public void setId(long id) {
-		this.id = id;
+	public void setUserId(long userId) {
+		this.userId = userId;
 	}
 	public String getUserName() {
 		return userName;
