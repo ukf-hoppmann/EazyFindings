@@ -32,7 +32,7 @@ public class DbConnectionHolder {
 	
 	public static ConfigDB getConfigDB () {
 		if (configDB == null) {
-			configDB = ConfigDB.getInstance();
+			configDB = new ConfigDB();
 		}
 		return configDB;
 	}

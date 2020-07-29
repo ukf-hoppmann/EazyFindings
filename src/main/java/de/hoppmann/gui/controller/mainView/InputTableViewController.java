@@ -23,6 +23,8 @@ import javafx.scene.control.TableColumn.CellDataFeatures;
 import javafx.scene.control.TablePosition;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.CheckBoxTableCell;
+import javafx.scene.input.Clipboard;
+import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.util.Callback;
@@ -282,10 +284,11 @@ public class InputTableViewController  implements Initializable {
 				clipboardString.append('\n');
 			
 			clipboardString.append(cell);
-			
 			oldRow = row;
 		}
-		
+		final ClipboardContent content = new ClipboardContent();
+		content.putString(clipboardString.toString());
+		Clipboard.getSystemClipboard().setContent(content);
 	}
 	
 	

@@ -14,7 +14,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
 import de.hoppmann.gui.controller.filterView.FilterMainViewController;
@@ -98,7 +97,7 @@ public class DataTableTabViewController implements Initializable {
     private void exportButtonAction (ActionEvent event) {
 
 
-    	User user = ConfigDB.getInstance().getUser();
+    	User user = DbConnectionHolder.getConfigDB().getUser();
 
     	FileChooser chooser = new FileChooser();
     	if (user.getLastSavedFilePath() != null && new File(user.getLastSavedFilePath()).exists()) {

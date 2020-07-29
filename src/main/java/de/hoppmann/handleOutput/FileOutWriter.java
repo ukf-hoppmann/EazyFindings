@@ -7,7 +7,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 import de.hoppmann.dataReadIn.HeaderNaming;
-import de.hoppmann.databases.dataDB.config.ConfigDB;
+import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.TableData;
@@ -26,7 +26,7 @@ public class FileOutWriter {
 	
 		
 		InputRepository findings = InputRepository.getInstance();
-		User user = ConfigDB.getInstance().getUser();
+		User user = DbConnectionHolder.getConfigDB().getUser();
 
 		
 		if (fileOut != null ) {
@@ -57,8 +57,8 @@ public class FileOutWriter {
 
 
 			// remember folder
-			ConfigDB.getInstance().getUser().setLastSavedFilePath(fileOut.getAbsoluteFile().getParent());
-			ConfigDB.getInstance().persistFileOutPath();
+			DbConnectionHolder.getConfigDB().getUser().setLastSavedFilePath(fileOut.getAbsoluteFile().getParent());
+			DbConnectionHolder.getConfigDB().persistFileOutPath();
 
 		}
 

@@ -8,7 +8,7 @@ package de.hoppmann.gui.controller.settingsView;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import de.hoppmann.databases.dataDB.config.ConfigDB;
+import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.gui.controller.mainView.MainViewController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -53,7 +53,7 @@ public class SettingMainViewController implements Initializable {
 
 	@FXML
 	private void cancelButtonAction (ActionEvent event) {
-		mainViewController.perpareUserNameCBox(ConfigDB.getInstance().getUser().getUserName());
+		mainViewController.perpareUserNameCBox(DbConnectionHolder.getConfigDB().getUser().getUserName());
 		Stage stage = (Stage) cancelButton.getScene().getWindow();
 		stage.close();
 	}
@@ -65,23 +65,22 @@ public class SettingMainViewController implements Initializable {
 
 
 	private void storeSettings () {
-
 		configViewController.storeSettings();
 		columnSelectionViewController.storeSettings();
 		filemakerColumnsViewController.storeSettings();
 
 		try {
-			ConfigDB.getInstance().persist();
+			DbConnectionHolder.getConfigDB().persist();
 			configViewController.updateNameList();
 		} catch (Exception e) {
 			Alert alert = new Alert(AlertType.WARNING);
 			alert.setTitle("WARNING");
 			alert.setHeaderText(null);
-			alert.setContentText("Name " + ConfigDB.getInstance().getUser().getUserName() + " allready exists!" );
+			alert.setContentText("Name " + DbConnectionHolder.getConfigDB().getUser().getUserName() + " allready exists!" );
 			alert.showAndWait();
 		}
 
-		mainViewController.perpareUserNameCBox(ConfigDB.getInstance().getUser().getUserName());
+		mainViewController.perpareUserNameCBox(DbConnectionHolder.getConfigDB().getUser().getUserName());
 
 	}
 
@@ -92,7 +91,7 @@ public class SettingMainViewController implements Initializable {
 
 
 	public void init() {
-		configViewController.init(columnSelectionViewController);
+		configViewController.init(columnSelectionViewController, filemakerColumnsViewController);
 		columnSelectionViewController.init(	);
 		filemakerColumnsViewController.init();
 

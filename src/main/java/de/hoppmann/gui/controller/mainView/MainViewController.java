@@ -14,7 +14,7 @@ import java.util.logging.Logger;
 
 import de.hoppmann.dataReadIn.CheckCatagories;
 import de.hoppmann.dataReadIn.OpenFile;
-import de.hoppmann.databases.dataDB.config.ConfigDB;
+import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.gui.controller.panel.PanelTabViewController;
 import de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
@@ -122,7 +122,7 @@ public class MainViewController implements Initializable {
         chooser.setTitle("Choose file to open");
         
         // open previous directory if available
-        String lastUsedDir = ConfigDB.getInstance().getUser().getLastUsedFilePath();
+        String lastUsedDir = DbConnectionHolder.getConfigDB().getUser().getLastUsedFilePath(); 
         
         // choose last used directory
         if (lastUsedDir != null ) {
@@ -140,8 +140,8 @@ public class MainViewController implements Initializable {
 		if (fileIn != null) {
 			
 			// remember folder
-			ConfigDB.getInstance().getUser().setLastUsedFilePath(fileIn.getAbsoluteFile().getParent());
-			ConfigDB.getInstance().persistFileInPath();
+			DbConnectionHolder.getConfigDB().getUser().setLastUsedFilePath(fileIn.getAbsoluteFile().getParent());
+			DbConnectionHolder.getConfigDB().persistFileInPath();
 			
 			new OpenFile(fileIn, false);
 			new CheckCatagories();
@@ -178,7 +178,7 @@ public class MainViewController implements Initializable {
     
     
     public void perpareUserNameCBox(String userName) {
-    	userCBox.getItems().setAll(ConfigDB.getInstance().getNameList());
+    	userCBox.getItems().setAll(DbConnectionHolder.getConfigDB().getNameList());
     	if (userName != null) {
     		userCBox.getSelectionModel().select(userName);
     	} else {
@@ -209,7 +209,7 @@ public class MainViewController implements Initializable {
     	userCBox.valueProperty().addListener(new ChangeListener<String>() {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			ConfigDB.getInstance().getData(newValue);
+    			DbConnectionHolder.getConfigDB().getData(newValue);
     		}
 		});
     
