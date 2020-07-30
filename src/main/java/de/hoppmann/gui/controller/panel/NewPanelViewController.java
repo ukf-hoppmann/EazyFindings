@@ -2,6 +2,7 @@ package de.hoppmann.gui.controller.panel;
 
 import java.net.URL;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -87,12 +88,6 @@ public class NewPanelViewController extends PanelTabViewController implements In
 		
 		
 		
-//		// check if panel already exists
-//		if (panelAlreadyExists()) {
-//			return;
-//		}
-		
-		
 		panel.setGeneNamesAsSet(getGeneSetFromField());
 		panel.setDisease(disease);
 		
@@ -124,13 +119,11 @@ public class NewPanelViewController extends PanelTabViewController implements In
 	
 	
 	private void prepareDiseaseCBox () {
-		
 		diseaseNameList = panelDB.getDiseaseNameList();
-		
 		diseaseCBox.setEditable(true);
 		diseaseCBox.getItems().clear();
+		Collections.sort(diseaseNameList);
 		diseaseCBox.getItems().addAll(diseaseNameList);
-
 		TextFields.bindAutoCompletion(diseaseCBox.getEditor(), diseaseNameList);
 	}
 	
@@ -144,15 +137,11 @@ public class NewPanelViewController extends PanelTabViewController implements In
 		panelCBox.getItems().clear();
 		
 		if (disease != null && diseaseNameList.contains(disease.getDiseaseName())) {
-			
 			panelNameList = panelDB.getPanelNameList(disease);
-			
+			Collections.sort(panelNameList);
 			panelCBox.getItems().addAll(panelNameList);
-			
 			TextFields.bindAutoCompletion(panelCBox.getEditor(), panelNameList);
-
 		}
-		
 	}
 	
 	
@@ -179,7 +168,6 @@ public class NewPanelViewController extends PanelTabViewController implements In
 		diseaseNameList = panelDB.getDiseaseNameList();
 		prepareDiseaseCBox();
 		preparePanelCBox();
-		
 	}
 	
 
