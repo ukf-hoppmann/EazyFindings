@@ -213,7 +213,7 @@ public class BasicFilterTabViewController implements Initializable {
 		
 		// check for potential index patient
 		List<String> colNames = new ArrayList<String>(inputRepo.getPatIds());
-
+		Collections.sort(colNames);
 		
 		// fill index combobox
 		indexCBox.getItems().clear();
