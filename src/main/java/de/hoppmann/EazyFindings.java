@@ -65,7 +65,7 @@ public class EazyFindings extends Application {
     public void start(Stage stage) throws Exception {
 	
     	
-    	redirectToLog();
+//    	redirectToLog();
     	
     	
     	String databaseDir = "databases";
@@ -86,7 +86,7 @@ public class EazyFindings extends Application {
         mainViewController.perpareUserNameCBox(null);
         stage.show();
 	
-        
+      
     }
 
     

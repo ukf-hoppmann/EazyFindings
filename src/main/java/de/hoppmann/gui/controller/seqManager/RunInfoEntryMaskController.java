@@ -165,7 +165,6 @@ public class RunInfoEntryMaskController implements Initializable{
 		
 		protected static Map<String, List<String>> barcodeIndexMap = new HashMap<String, List<String>>();
 		
-//		protected static Map<String, String> barcode2IndexMap = new HashMap<String, String>();
 		
 		static {
 			barcodeIndexMap.put("UDI_A_A01", new LinkedList<String>(Arrays.asList("TATCTTCAGC", "CGAATATTGG")));
