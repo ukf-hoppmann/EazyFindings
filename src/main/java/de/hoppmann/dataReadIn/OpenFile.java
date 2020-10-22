@@ -53,6 +53,7 @@ public class OpenFile {
 		InputRepository inputRepo = InputRepository.getInstance();
 		inputRepo.getHeader().clear();
 		inputRepo.getRowData().clear();
+		inputRepo.getPatIds().clear();
 		
 		String line;
 		

@@ -150,6 +150,7 @@ public class MainViewController implements Initializable {
 			dataTableTabViewController.reInitFilterMainView();
 			
 			openedFileLable.setText(fileIn.getName());
+			
 		}
     }
     

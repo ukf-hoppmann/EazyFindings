@@ -72,9 +72,9 @@ public class InputRepository {
 		return patIds;
 	}
 
-	public void setPatIds(Set<String> patIds) {
-		this.patIds = patIds;
-	}
+//	public void setPatIds(Set<String> patIds) {
+//		this.patIds = patIds;
+//	}
 
 	public List<String> getAllVarList() {
 		prepareAllVarList();
