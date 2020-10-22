@@ -112,9 +112,9 @@ public final class HeaderNaming {
 	public static String INPUT_VEP_METALR_PRED = "vep_metalr_pred";
 	public static String INPUT_VEP_METASVM_SCORE = "vep_metasvm_score";
 	public static String INPUT_VEP_METASVM_PRED = "vep_metasvm_pred";
-	public static String INPUT_REVEL_SCORE = "revel_score";
+	public static String INPUT_REVEL_SCORE = "vep_revel_score";
 	public static String INPUT_REVEL_SCORE_PRED = "revel_score_pred";
-	public static String INPUT_CADD_SCORE = "cadd_score";
+	public static String INPUT_CADD_SCORE = "cadd_scaled";
 	public static String INPUT_CADD_PRED = "cadd_pred";
 	public static String INPUT_SSPRED15 = "SSPred15";
 	public static String INPUT_SSPRED45 = "SSPred45";

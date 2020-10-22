@@ -199,7 +199,7 @@ public class OpenFile {
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_REVEL_SCORE_PRED))					
 					tableData.setRevelPred(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_CADD_SCORE))
-					tableData.setRevelScore(inputLine.get(index));
+					tableData.setCaddScore(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_CADD_PRED))					
 					tableData.setCaddPred(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED15))					
