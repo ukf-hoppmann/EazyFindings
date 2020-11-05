@@ -121,7 +121,7 @@ public class StoredFindingsTabViewController implements Initializable {
 		
 		
 		File fileOut = chooser.showSaveDialog(new Stage());
-		if (!fileOut.getName().endsWith(".ez")) {
+		if (fileOut != null && !fileOut.getName().endsWith(".ez")) {
 			fileOut = new File(fileOut.getAbsoluteFile().toString() + ".ez");
 		}
 		

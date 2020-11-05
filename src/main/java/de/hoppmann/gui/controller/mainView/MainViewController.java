@@ -15,6 +15,7 @@ import java.util.logging.Logger;
 import de.hoppmann.dataReadIn.CheckCatagories;
 import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.addVarToDb.TableDataDBConversion;
 import de.hoppmann.gui.controller.panel.PanelTabViewController;
 import de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
@@ -66,6 +67,40 @@ public class MainViewController implements Initializable {
     @FXML private Tab seqManagerTab;
     @FXML private Label openedFileLable;
     
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    @FXML
+    private void addToDbButtonAction (ActionEvent event) {
+//    	TableDataDBConversion.rowDataToDb();
+    	
+    	try {
+	    	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/AddToDb.fxml"));
+	    	
+	    	Parent root = fxmlLoader.load();
+	    	Stage stage = new Stage();
+	    	stage.setTitle("Add variants to database");
+	    	stage.setScene(new Scene(root));
+	    	
+	    	AddToDbController addToDbController = fxmlLoader.getController();
+	    	addToDbController.init();
+	    	
+	    	
+	    	stage.showAndWait();
+	    	
+	    	
+	//    	System.out.println(InputRepository.getInstance().getAllVarList());
+	    	TableDataDBConversion.rowDataToDb();
+	    } catch (IOException ex) {
+	    	Logger.getLogger(MainViewController.class.getName()).log(Level.SEVERE, null, ex);
+	    }
+    }
     
     
     
