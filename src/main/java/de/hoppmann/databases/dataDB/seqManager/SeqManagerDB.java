@@ -1,6 +1,9 @@
 package de.hoppmann.databases.dataDB.seqManager;
 
+import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -84,6 +87,18 @@ public class SeqManagerDB {
 		return patList;
 	}
 	
+	
+	
+	public Map<String, PatientInfo> getAllPatIds () {
+		
+		Map<String, PatientInfo> fullPatIdMap = new HashMap<String, PatientInfo>();
+		
+		for (PatientInfo curPat : getPatientInfoList()) {
+			fullPatIdMap.put(curPat.getFid() + "_" + curPat.getIid(), curPat);
+		}
+		
+		return fullPatIdMap;
+	}
 	
 	
 	

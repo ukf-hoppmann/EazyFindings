@@ -96,7 +96,7 @@ public class MainViewController implements Initializable {
 	    	
 	    	
 	//    	System.out.println(InputRepository.getInstance().getAllVarList());
-	    	TableDataDBConversion.rowDataToDb();
+//	    	TableDataDBConversion.rowDataToDb();
 	    } catch (IOException ex) {
 	    	Logger.getLogger(MainViewController.class.getName()).log(Level.SEVERE, null, ex);
 	    }
