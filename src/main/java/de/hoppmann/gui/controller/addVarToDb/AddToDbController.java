@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.ResourceBundle;
 
 import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.addVarToDb.AddToDb;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import javafx.collections.FXCollections;
@@ -48,7 +49,7 @@ public class AddToDbController implements Initializable {
 	@FXML
 	private void addToDbButtonAction () {
 		
-		
+		new AddToDb(tableColumnList);
 		
 	}
 	
@@ -88,7 +89,6 @@ public class AddToDbController implements Initializable {
 		
 		tableView.getItems().clear();
 		tableView.getItems().addAll(tableColumnList);
-		tableView.refresh();
 		
 	}
 	

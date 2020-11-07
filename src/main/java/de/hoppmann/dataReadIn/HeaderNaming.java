@@ -5,6 +5,10 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
+import org.dom4j.io.STAXEventReader;
+
+import de.hoppmann.gui.modelsAndData.InputRepository;
+
 public final class HeaderNaming {
 	
 	
@@ -53,6 +57,8 @@ public final class HeaderNaming {
 	public static String START = "Start";
 	public static String END = "End";
 	public static String CHR = "Chr";
+	public static String REF = "Ref";
+	public static String ALT = "alt";
 	public static String IMPACT_SEVERITY = "Impact Severity";
 	public static String IMPACT = "Impact";
 	public static String VARTYPE = "VarType";
@@ -91,6 +97,8 @@ public final class HeaderNaming {
 	public static String INPUT_CHROM = "chrom";
 	public static String INPUT_START = "start";
 	public static String INPUT_END = "end";
+	public static String INPUT_REF = "ref";
+	public static String INPUT_ALT = "alt";
 	public static String INPUT_ALAMUT_GENE = "alamut_gene";
 	public static String INPUT_ACMG = "ACMG";
 	public static String INPUT_ALAMUT_GNOMEN = "alamut_gNomen";
@@ -180,6 +188,8 @@ public final class HeaderNaming {
     	ALL_VAR_LIST.add(START);
     	ALL_VAR_LIST.add(END);
     	ALL_VAR_LIST.add(CHR);
+    	ALL_VAR_LIST.add(REF);
+    	ALL_VAR_LIST.add(ALT);
     	ALL_VAR_LIST.add(IMPACT_SEVERITY);
     	ALL_VAR_LIST.add(IMPACT);
     	ALL_VAR_LIST.add(VARTYPE);
@@ -222,6 +232,8 @@ public final class HeaderNaming {
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_CHROM, CHR);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_START, START);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_END, END);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_REF, REF);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALT, ALT);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALAMUT_GENE, GENE);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ACMG, ACMG);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALAMUT_GNOMEN, GNOMEN);
@@ -283,6 +295,8 @@ public final class HeaderNaming {
 		TABLE_TO_INPUT_HEADER_MAP.put(CHR, INPUT_CHROM);
 		TABLE_TO_INPUT_HEADER_MAP.put(START, INPUT_START);
 		TABLE_TO_INPUT_HEADER_MAP.put(END, INPUT_END);
+		TABLE_TO_INPUT_HEADER_MAP.put(REF, INPUT_REF);
+		TABLE_TO_INPUT_HEADER_MAP.put(ALT, INPUT_ALT);
 		TABLE_TO_INPUT_HEADER_MAP.put(GENE, INPUT_ALAMUT_GENE);
 		TABLE_TO_INPUT_HEADER_MAP.put(ACMG, INPUT_ACMG);
 		TABLE_TO_INPUT_HEADER_MAP.put(GNOMEN, INPUT_ALAMUT_GNOMEN);

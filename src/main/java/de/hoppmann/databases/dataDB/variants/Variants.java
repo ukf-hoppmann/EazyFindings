@@ -17,7 +17,6 @@ public class Variants {
 	@EmbeddedId
 	private VariantId variantId;
 	
-	
 	private Integer gtType;
 	private Integer gtDepth;
 	private String notes;
@@ -55,7 +54,13 @@ public class Variants {
 //		@JoinColumn(name = "alt", referencedColumnName = "alt")
 //})
 	
+
 	
+	public Variants () {
+		if (variantId == null) {
+			variantId = new VariantId();
+		}
+	}
 
 
 	public Integer getGtType() {

@@ -23,10 +23,21 @@ public class TableData {
 	private String numberOfEvidences;
 	private Boolean keep = true;
 	private Boolean isSelected = false;
+	private Boolean isCausal = false;
+	private Boolean isArtifact = false;
 	private String notes = "";
 	
-	private Map<String, GtData> gtInfo = new HashMap<String, TableData.GtData>();
 	
+	// Variants DB
+	private Map<String, GtData> gtInfo = new HashMap<String, TableData.GtData>();
+	private String start= "";
+	private String end= "";
+	private String chr= "";
+	private String ref= "";
+	private String alt= "";
+	
+	
+	// Annotations
 	private String gene= "";
 	private String acmg= "";
 	private String gNomen= "";
@@ -62,9 +73,6 @@ public class TableData {
 	private String gnomadAfr= "";
 	private String gnomadEas= "";
 	private String gnomadSas= "";
-	private String start= "";
-	private String end= "";
-	private String chr= "";
 	private String impactSeverity= "";
 	private String impact= "";
 	private String varType= "";
@@ -281,6 +289,10 @@ public class TableData {
 		return end;
 	else if (varName.matches(HeaderNaming.CHR))	
 		return chr;
+	else if (varName.matches(HeaderNaming.REF))
+		return ref;
+	else if (varName.matches(HeaderNaming.ALT))
+		return alt;
 	else if (varName.matches(HeaderNaming.IMPACT_SEVERITY))
 		return impactSeverity;
 	else if (varName.matches(HeaderNaming.IMPACT))	
@@ -303,7 +315,6 @@ public class TableData {
 		return isConserved;
 	else if (varName.matches(HeaderNaming.PUBMED))
 		return pubmed;
-	
 	else if (varName.matches(HeaderNaming.AR))	
 		return String.valueOf(ar);
 	else if (varName.matches(HeaderNaming.AD))
@@ -418,8 +429,21 @@ public class TableData {
 	}
 
 
-	public String getGene() {
-		return gene;
+	
+	public Boolean getIsCausal() {
+		return isCausal;
+	}
+
+	public void setIsCausal(Boolean isCausal) {
+		this.isCausal = isCausal;
+	}
+
+	public Boolean getIsArtifact() {
+		return isArtifact;
+	}
+
+	public void setIsArtifact(Boolean isArtifact) {
+		this.isArtifact = isArtifact;
 	}
 
 
@@ -430,6 +454,26 @@ public class TableData {
 	}
 
 
+	public String getRef() {
+		return ref;
+	}
+
+	public void setRef(String ref) {
+		this.ref = ref;
+	}
+
+	public String getAlt() {
+		return alt;
+	}
+
+	public void setAlt(String alt) {
+		this.alt = alt;
+	}
+	
+	public String getGene() {
+		return gene;
+	}
+	
 	public void setOMIM(String omim) {
 		omim = checkNull(omim);
 	}
@@ -913,6 +957,33 @@ public class TableData {
 		this.gtInfo = gtInfo;
 	}
 
+
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	
@@ -920,7 +991,7 @@ public class TableData {
 	 * data from OMIM DB
 	 */
 	
-	
+
 	public int getAr() {
 		return ar;
 	}

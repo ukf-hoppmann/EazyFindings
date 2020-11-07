@@ -151,6 +151,17 @@ public class AddToDbPrepareColumns {
 	public void setAddToDbBox(CheckBox addToDbBox) {
 		this.addToDbBox = addToDbBox;
 	}
+
+
+	public AddToDbTableData getTableData() {
+		return tableData;
+	}
+
+
+
+
+
+	
 	
 	
 }

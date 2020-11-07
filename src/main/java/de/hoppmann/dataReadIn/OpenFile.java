@@ -152,6 +152,13 @@ public class OpenFile {
 					tableData.setStart(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_END))					
 					tableData.setEnd(inputLine.get(index));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_REF))
+				tableData.setRef(inputLine.get(index));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALT))
+				tableData.get(inputLine.get(index));
+			
+			
+			
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GENE))
 					tableData.setGene(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ACMG))				
