@@ -15,6 +15,7 @@ import java.util.logging.Logger;
 import de.hoppmann.dataReadIn.CheckCatagories;
 import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.gui.controller.addVarToDb.AddToDbController;
 import de.hoppmann.gui.controller.panel.PanelTabViewController;
 import de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
