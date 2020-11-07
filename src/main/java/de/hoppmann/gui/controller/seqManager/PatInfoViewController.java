@@ -55,7 +55,7 @@ public class PatInfoViewController implements Initializable{
     private RunInfoViewController runInfoViewController;
     private FilterInfoViewController filterInfoViewController;
     
-    private SeqManagerDB seqManagerDB = DbConnectionHolder.getSeqManagerDB();
+    private SeqManagerDB seqManagerDB = DbConnectionHolder.getInstance().getSeqManagerDB();
 	private ObservableList<PatientInfo> patInfoList = FXCollections.observableArrayList();
 	private PatientInfo patInfo;
 	

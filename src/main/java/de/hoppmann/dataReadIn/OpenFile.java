@@ -68,8 +68,8 @@ public class OpenFile {
 			while ((line = br.readLine()) != null) {
 				
 				String delim = "\t";
-				if (DbConnectionHolder.getConfigDB().getUser().getInputFileDelimiter() != null) {
-					delim = DbConnectionHolder.getConfigDB().getUser().getInputFileDelimiter();
+				if (DbConnectionHolder.getInstance().getConfigDB().getUser().getInputFileDelimiter() != null) {
+					delim = DbConnectionHolder.getInstance().getConfigDB().getUser().getInputFileDelimiter();
 				}
 				
 				if (isHeader) {

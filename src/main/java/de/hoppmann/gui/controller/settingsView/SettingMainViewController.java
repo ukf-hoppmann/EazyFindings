@@ -53,7 +53,7 @@ public class SettingMainViewController implements Initializable {
 
 	@FXML
 	private void cancelButtonAction (ActionEvent event) {
-		mainViewController.perpareUserNameCBox(DbConnectionHolder.getConfigDB().getUser().getUserName());
+		mainViewController.perpareUserNameCBox(DbConnectionHolder.getInstance().getConfigDB().getUser().getUserName());
 		Stage stage = (Stage) cancelButton.getScene().getWindow();
 		stage.close();
 	}
@@ -70,17 +70,17 @@ public class SettingMainViewController implements Initializable {
 		filemakerColumnsViewController.storeSettings();
 
 		try {
-			DbConnectionHolder.getConfigDB().persist();
+			DbConnectionHolder.getInstance().getConfigDB().persist();
 			configViewController.updateNameList();
 		} catch (Exception e) {
 			Alert alert = new Alert(AlertType.WARNING);
 			alert.setTitle("WARNING");
 			alert.setHeaderText(null);
-			alert.setContentText("Name " + DbConnectionHolder.getConfigDB().getUser().getUserName() + " allready exists!" );
+			alert.setContentText("Name " + DbConnectionHolder.getInstance().getConfigDB().getUser().getUserName() + " allready exists!" );
 			alert.showAndWait();
 		}
 
-		mainViewController.perpareUserNameCBox(DbConnectionHolder.getConfigDB().getUser().getUserName());
+		mainViewController.perpareUserNameCBox(DbConnectionHolder.getInstance().getConfigDB().getUser().getUserName());
 
 	}
 

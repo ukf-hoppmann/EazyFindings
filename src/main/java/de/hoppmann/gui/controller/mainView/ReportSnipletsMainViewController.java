@@ -32,7 +32,7 @@ public class ReportSnipletsMainViewController implements Initializable{
 	@FXML private ComboBox<String> phenotypeComboBox;
 	@FXML private TextArea snipletTextArea;
 	
-	SnipletsDB snipletsDB = DbConnectionHolder.getSnipletsDB();
+	SnipletsDB snipletsDB = DbConnectionHolder.getInstance().getSnipletsDB();
 	GeneSniplets sniplet;
 
 	

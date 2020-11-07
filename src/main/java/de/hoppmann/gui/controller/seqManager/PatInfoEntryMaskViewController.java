@@ -37,7 +37,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	private void saveButtonAction (ActionEvent event) {
 		
 		retrievFieldEntries();
-		DbConnectionHolder.getSeqManagerDB().persist(patInfo);
+		DbConnectionHolder.getInstance().getSeqManagerDB().persist(patInfo);
 		cancelButtonAction(new ActionEvent());
 		patInfoViewController.setPatInfo(patInfo);
 

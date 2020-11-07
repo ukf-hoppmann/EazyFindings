@@ -26,7 +26,7 @@ public class FileOutWriter {
 	
 		
 		InputRepository findings = InputRepository.getInstance();
-		User user = DbConnectionHolder.getConfigDB().getUser();
+		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
 
 		
 		if (fileOut != null ) {
@@ -57,8 +57,8 @@ public class FileOutWriter {
 
 
 			// remember folder
-			DbConnectionHolder.getConfigDB().getUser().setLastSavedFilePath(fileOut.getAbsoluteFile().getParent());
-			DbConnectionHolder.getConfigDB().persistFileOutPath();
+			DbConnectionHolder.getInstance().getConfigDB().getUser().setLastSavedFilePath(fileOut.getAbsoluteFile().getParent());
+			DbConnectionHolder.getInstance().getConfigDB().persistFileOutPath();
 
 		}
 

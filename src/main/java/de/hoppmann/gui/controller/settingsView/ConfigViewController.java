@@ -48,7 +48,7 @@ public class ConfigViewController implements Initializable {
 	
 	@FXML
 	private void newUserButtonAction (ActionEvent event) {
-		DbConnectionHolder.getConfigDB().setUser(new User());
+		DbConnectionHolder.getInstance().getConfigDB().setUser(new User());
 		updateBoxes();
 		columnSelectionViewController.init();
 		filemakerColumnsViewController.init();
@@ -68,8 +68,8 @@ public class ConfigViewController implements Initializable {
 	
 	@FXML
 	private void removeUserButtonAction(ActionEvent event) {
-		User user = DbConnectionHolder.getConfigDB().getUser();
-		DbConnectionHolder.getConfigDB().removeUser(user);
+		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
+		DbConnectionHolder.getInstance().getConfigDB().removeUser(user);
 		user = null;
 		userNameCBox.setValue(null);
 		updateNameList();
@@ -88,7 +88,7 @@ public class ConfigViewController implements Initializable {
 	
 	
 	protected void storeSettings () {
-		User user = DbConnectionHolder.getConfigDB().getUser();
+		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
 		user.setUserName(userNameCBox.getValue());
 		// check delimiter choice
 		if (delimChoices.containsKey(delimiterCBox.getValue())) {
@@ -96,7 +96,7 @@ public class ConfigViewController implements Initializable {
 		} else {
 			user.setInputFileDelimiter(delimiterCBox.getValue());
 		}
-		DbConnectionHolder.getConfigDB().setUser(user);
+		DbConnectionHolder.getInstance().getConfigDB().setUser(user);
 	}
 	
 	
@@ -112,7 +112,7 @@ public class ConfigViewController implements Initializable {
 	
 	private void updateBoxes() {
 
-		User user = DbConnectionHolder.getConfigDB().getUser();
+		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
 		if (user != null) {
 			delimiterCBox.getItems().clear();
 			delimiterCBox.getItems().addAll(delimChoices.keySet());
@@ -147,9 +147,9 @@ public class ConfigViewController implements Initializable {
 	
 	protected void updateNameList() {
 
-		User user = DbConnectionHolder.getConfigDB().getUser();
+		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
 		// prepare combobox for choosing user
-		List<String> nameList = DbConnectionHolder.getConfigDB().getNameList();
+		List<String> nameList = DbConnectionHolder.getInstance().getConfigDB().getNameList();
 		userNameCBox.setEditable(true);
 		
 		if (nameList.size() > 0) {
@@ -207,7 +207,7 @@ public class ConfigViewController implements Initializable {
 	
 	
 	private void loadConfig(String userName) {
-		DbConnectionHolder.getConfigDB().getData(userName);
+		DbConnectionHolder.getInstance().getConfigDB().getData(userName);
 		updateBoxes();
 	}
 	
@@ -254,12 +254,12 @@ public class ConfigViewController implements Initializable {
                     public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
                     	if (oldValue != null && newValue != null && !oldValue.equals(newValue)) {
                     		
-                    		if (DbConnectionHolder.getConfigDB().getNameList().contains(newValue)) {
+                    		if (DbConnectionHolder.getInstance().getConfigDB().getNameList().contains(newValue)) {
                     			loadConfig(newValue);
                     			columnSelectionViewController.init();
                     			filemakerColumnsViewController.init();
                     		} else {
-                    			DbConnectionHolder.getConfigDB().getUser().setUserName(newValue);
+                    			DbConnectionHolder.getInstance().getConfigDB().getUser().setUserName(newValue);
                     		}
 
                     	}

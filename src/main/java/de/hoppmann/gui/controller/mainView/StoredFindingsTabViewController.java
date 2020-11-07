@@ -61,7 +61,7 @@ public class StoredFindingsTabViewController implements Initializable {
 	private void fileMakerButtonAction(ActionEvent event) {
 
 		InputRepository findings = InputRepository.getInstance();
-		User user = DbConnectionHolder.getConfigDB().getUser();
+		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
 		
 		if (findings.getRowData() == null) {
 			return;
@@ -109,7 +109,7 @@ public class StoredFindingsTabViewController implements Initializable {
 	@FXML
 	private void exportButtonAction(ActionEvent event) {
 		
-		User user = DbConnectionHolder.getConfigDB().getUser();
+		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
 		
 		FileChooser chooser = new FileChooser();
 		if (user.getLastSavedFilePath() != null && new File(user.getLastSavedFilePath()).exists()) {
@@ -186,7 +186,7 @@ public class StoredFindingsTabViewController implements Initializable {
 	public void refreshTable () {
 		
 		inputTableViewController.addGtColumns();
-		List<String> columnSortOrder = DbConnectionHolder.getConfigDB().getUser().getVisibleColumns();
+		List<String> columnSortOrder = DbConnectionHolder.getInstance().getConfigDB().getUser().getVisibleColumns();
 		int numberOfVariants = inputTableViewController.fillFindingsTable(columnSortOrder);
 		varNumberLabel.setText(numberOfVariants + " Variants");
 	}

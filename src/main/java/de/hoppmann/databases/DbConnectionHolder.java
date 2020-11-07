@@ -30,7 +30,7 @@ public class DbConnectionHolder {
 	}
 
 	
-	public static ConfigDB getConfigDB () {
+	public ConfigDB getConfigDB () {
 		if (configDB == null) {
 			configDB = new ConfigDB();
 		}
@@ -38,7 +38,7 @@ public class DbConnectionHolder {
 	}
 	
 
-	public static PanelDB getPanelDB() {
+	public PanelDB getPanelDB() {
 
 		if (panelDB == null) {
 			panelDB = new PanelDB();
@@ -49,7 +49,7 @@ public class DbConnectionHolder {
 
 	
 
-	public static SnipletsDB getSnipletsDB() {
+	public SnipletsDB getSnipletsDB() {
 		
 		if (snipletsDB == null) {
 			snipletsDB = new SnipletsDB();
@@ -58,7 +58,7 @@ public class DbConnectionHolder {
 	}
 
 	
-	public static GeneInfoDB getGeneInfoDB() {
+	public GeneInfoDB getGeneInfoDB() {
 		
 		if (geneInfoDB == null) {
 			geneInfoDB = new GeneInfoDB();
@@ -68,7 +68,7 @@ public class DbConnectionHolder {
 	
 	
 	
-	public static SeqManagerDB getSeqManagerDB() {
+	public SeqManagerDB getSeqManagerDB() {
 		
 		if (seqManagerDB == null) {
 			seqManagerDB = new SeqManagerDB();
@@ -77,7 +77,7 @@ public class DbConnectionHolder {
 	}
 	
 	
-	public static VariantsDB getVariantsDB() {
+	public VariantsDB getVariantsDB() {
 		
 		if (variantsDB == null) {
 			variantsDB = new VariantsDB();

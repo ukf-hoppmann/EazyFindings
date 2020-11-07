@@ -39,7 +39,7 @@ public class ColumnSelectionViewController implements Initializable {
 	
 	
 	private void loadListViews () {
-		User user = DbConnectionHolder.getConfigDB().getUser();
+		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
 
 		List<String> visibleColumns = user.getVisibleColumns();
 		visibleColumnsListView.getItems().clear();
@@ -102,7 +102,7 @@ public class ColumnSelectionViewController implements Initializable {
 
 	 
 	 protected void storeSettings() {
-		 User user = DbConnectionHolder.getConfigDB().getUser();
+		 User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
 		 user.setVisibleColumns(new LinkedList<String>(visibleColumnsListView.getItems()));
 	 }
 	 

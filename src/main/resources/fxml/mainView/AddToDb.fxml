@@ -12,9 +12,10 @@
           <TableColumn fx:id="patIdInputCol" prefWidth="75.0" text="Patient ID Input" />
             <TableColumn fx:id="patIdDbCol" prefWidth="75.0" text="Patient ID DB" />
           <TableColumn fx:id="runNumberCol" prefWidth="75.0" text="Run Number" />
+            <TableColumn fx:id="addToDbCol" prefWidth="75.0" text="Add to DB" />
         </columns>
       </TableView>
-      <Button layoutX="24.0" layoutY="347.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="110.0" text="Add to DB" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" />
+      <Button layoutX="24.0" layoutY="347.0" mnemonicParsing="false" onAction="#addToDbButtonAction" prefHeight="25.0" prefWidth="110.0" text="Add to DB" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" />
       <Button fx:id="cancelButton" layoutX="122.0" layoutY="347.0" mnemonicParsing="false" onAction="#cancelButtonAction" prefHeight="25.0" prefWidth="110.0" text="Cancel" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="130.0" />
    </children>
 </AnchorPane>

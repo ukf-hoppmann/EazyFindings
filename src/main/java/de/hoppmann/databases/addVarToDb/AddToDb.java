@@ -9,8 +9,14 @@ public class AddToDb {
 	
 	
 	
+	public void addVar () {
+		
+	}
 	
 	
+	public void addAnnotations () {
+		
+	}
 	
 	
 	

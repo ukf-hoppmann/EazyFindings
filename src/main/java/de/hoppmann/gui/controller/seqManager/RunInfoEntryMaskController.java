@@ -52,7 +52,7 @@ public class RunInfoEntryMaskController implements Initializable{
     private void saveButtonAction (ActionEvent event) {
     	
     	retrieveEntries();
-    	DbConnectionHolder.getSeqManagerDB().persist(patInfo, runInfo);
+    	DbConnectionHolder.getInstance().getSeqManagerDB().persist(patInfo, runInfo);
     	Stage stage = (Stage) runNotesArea.getScene().getWindow();
     	stage.close();
     }

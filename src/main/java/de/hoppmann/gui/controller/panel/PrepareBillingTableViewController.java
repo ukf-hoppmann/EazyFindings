@@ -54,7 +54,7 @@ public class PrepareBillingTableViewController implements Initializable {
 	@FXML private RadioButton findingsGeneListRadioB;
 	@FXML private CheckBox bothRestrictions;
 	
-	private PanelDB panelDB = DbConnectionHolder.getPanelDB();
+	private PanelDB panelDB = DbConnectionHolder.getInstance().getPanelDB();
 	private Panel panel;
 	private List<String> optimizationRulePossiblities = Arrays.asList("Panel Size", "Multiplyer");
 	private Integer maxPanelSize = 25000;

@@ -38,7 +38,7 @@ public class FilemakerColumnsViewController implements Initializable {
 		chosenColumns.getItems().clear();
 		headerColumns.getItems().clear();
 		
-		User user = DbConnectionHolder.getConfigDB().getUser();
+		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
 		if (user != null && user.getFileMakerExportListCol() != null && user.getFileMakerExportListColAsList().size() > 0) {
 			List<String> headerList = new LinkedList<String>(InputRepository.getInstance().getAllVarList()); 
 			List<String> selectedHeaderList = new LinkedList<String>(user.getFileMakerExportListColAsList());
@@ -114,7 +114,7 @@ public class FilemakerColumnsViewController implements Initializable {
 
 
 	protected void storeSettings() {
-		User user = DbConnectionHolder.getConfigDB().getUser();
+		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
 		String columListString = String.join(",", chosenColumns.getItems());
 		user.setFileMakerExportListCol(columListString);
 	}

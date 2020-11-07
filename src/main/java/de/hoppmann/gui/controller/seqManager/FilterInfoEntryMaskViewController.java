@@ -41,7 +41,7 @@ public class FilterInfoEntryMaskViewController implements Initializable{
 	@FXML
 	private void saveButtonAction () {
 		retrieveFileds();
-		DbConnectionHolder.getSeqManagerDB().persist(runInfo, filterInfo);
+		DbConnectionHolder.getInstance().getSeqManagerDB().persist(runInfo, filterInfo);
 		Stage stage = (Stage) editorField.getScene().getWindow();
 		stage.close();
 	}
@@ -121,7 +121,7 @@ public class FilterInfoEntryMaskViewController implements Initializable{
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		
-		List<String> panelNameList = new LinkedList<String>(DbConnectionHolder.getPanelDB().getAllPanelsAsSet());
+		List<String> panelNameList = new LinkedList<String>(DbConnectionHolder.getInstance().getPanelDB().getAllPanelsAsSet());
 		Collections.sort(panelNameList);
 		
 		panelCBox.setEditable(true);

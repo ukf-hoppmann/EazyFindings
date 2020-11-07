@@ -59,7 +59,7 @@ public class RunInfoViewController implements Initializable{
 		Optional<ButtonType> result = alert.showAndWait();
 		
 		if (result.get() == ButtonType.OK) {
-			DbConnectionHolder.getSeqManagerDB().remove(runInfo);
+			DbConnectionHolder.getInstance().getSeqManagerDB().remove(runInfo);
 			refreshTable();
 		}		
 	}
@@ -129,7 +129,7 @@ public class RunInfoViewController implements Initializable{
 	private void refreshTable() {
 		
 		runInfoTable.getItems().clear();
-		runInfoTable.getItems().addAll(DbConnectionHolder.getSeqManagerDB().getRunInfoList(patInfo));
+		runInfoTable.getItems().addAll(DbConnectionHolder.getInstance().getSeqManagerDB().getRunInfoList(patInfo));
 		if (runInfoTable.getItems().size() == 0) {
 			runInfo = null;
 		}

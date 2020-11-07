@@ -59,7 +59,7 @@ public class FilterInfoViewController implements Initializable {
 		Optional<ButtonType> result = alert.showAndWait();
 		
 		if (result.get() == ButtonType.OK) {
-			DbConnectionHolder.getSeqManagerDB().remove(filterInfo);
+			DbConnectionHolder.getInstance().getSeqManagerDB().remove(filterInfo);
 			refreshTable();
 		}
 	}
@@ -118,7 +118,7 @@ public class FilterInfoViewController implements Initializable {
 	private void refreshTable () {
 	
 		filterTable.getItems().clear();
-		filterTable.getItems().addAll(DbConnectionHolder.getSeqManagerDB().getFilterInfoList(runInfo));
+		filterTable.getItems().addAll(DbConnectionHolder.getInstance().getSeqManagerDB().getFilterInfoList(runInfo));
 		
 		if (filterTable.getItems().size() == 0) {
 			filterInfo = null;

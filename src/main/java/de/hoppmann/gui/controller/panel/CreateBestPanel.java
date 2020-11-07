@@ -23,7 +23,7 @@ public class CreateBestPanel {
 	private Set<String> requiredSet = new HashSet<String>();
 	private Map<String, Integer> fullMap = new HashMap<String, Integer>();
 	private Map<Integer, String> sizeMap = new HashMap<Integer, String>();
-	private GeneInfoDB geneInfoDB = DbConnectionHolder.getGeneInfoDB();
+	private GeneInfoDB geneInfoDB = DbConnectionHolder.getInstance().getGeneInfoDB();
 	private Boolean bothRestrictions;
 	
 	

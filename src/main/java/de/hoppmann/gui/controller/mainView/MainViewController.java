@@ -15,7 +15,6 @@ import java.util.logging.Logger;
 import de.hoppmann.dataReadIn.CheckCatagories;
 import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.addVarToDb.TableDataDBConversion;
 import de.hoppmann.gui.controller.panel.PanelTabViewController;
 import de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
@@ -157,7 +156,7 @@ public class MainViewController implements Initializable {
         chooser.setTitle("Choose file to open");
         
         // open previous directory if available
-        String lastUsedDir = DbConnectionHolder.getConfigDB().getUser().getLastUsedFilePath(); 
+        String lastUsedDir = DbConnectionHolder.getInstance().getConfigDB().getUser().getLastUsedFilePath(); 
         
         // choose last used directory
         if (lastUsedDir != null ) {
@@ -175,8 +174,8 @@ public class MainViewController implements Initializable {
 		if (fileIn != null) {
 			
 			// remember folder
-			DbConnectionHolder.getConfigDB().getUser().setLastUsedFilePath(fileIn.getAbsoluteFile().getParent());
-			DbConnectionHolder.getConfigDB().persistFileInPath();
+			DbConnectionHolder.getInstance().getConfigDB().getUser().setLastUsedFilePath(fileIn.getAbsoluteFile().getParent());
+			DbConnectionHolder.getInstance().getConfigDB().persistFileInPath();
 			
 			new OpenFile(fileIn, false);
 			new CheckCatagories();
@@ -214,7 +213,7 @@ public class MainViewController implements Initializable {
     
     
     public void perpareUserNameCBox(String userName) {
-    	userCBox.getItems().setAll(DbConnectionHolder.getConfigDB().getNameList());
+    	userCBox.getItems().setAll(DbConnectionHolder.getInstance().getConfigDB().getNameList());
     	if (userName != null) {
     		userCBox.getSelectionModel().select(userName);
     	} else {
@@ -245,7 +244,7 @@ public class MainViewController implements Initializable {
     	userCBox.valueProperty().addListener(new ChangeListener<String>() {
     		@Override
     		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			DbConnectionHolder.getConfigDB().getData(newValue);
+    			DbConnectionHolder.getInstance().getConfigDB().getData(newValue);
     		}
 		});
     

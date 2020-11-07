@@ -136,7 +136,7 @@ public class TableData {
     
     private void retrieveOmimData () {
     	
-    	GeneInfoDB geneInfoDb = DbConnectionHolder.getGeneInfoDB();
+    	GeneInfoDB geneInfoDb = DbConnectionHolder.getInstance().getGeneInfoDB();
     	Set<String> geneSet = new HashSet<String>(Arrays.asList(gene.split(",")));
     	List<String> omimPhenoList = new LinkedList<String>();
     	List<String> omimPhenoIdList = new LinkedList<String>();
@@ -175,7 +175,7 @@ public class TableData {
     
     
     private void retrieveCcdsData () {
-    	GeneInfoDB geneInfoDB = DbConnectionHolder.getGeneInfoDB();
+    	GeneInfoDB geneInfoDB = DbConnectionHolder.getInstance().getGeneInfoDB();
     	Set<String> geneSet = new HashSet<String>(Arrays.asList(gene.split(",")));
     	Set<Integer> geneLengthSet = new HashSet<Integer>();
     	
