@@ -5,10 +5,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
-import org.dom4j.io.STAXEventReader;
-
-import de.hoppmann.gui.modelsAndData.InputRepository;
-
 public final class HeaderNaming {
 	
 	

@@ -18,7 +18,7 @@ import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
 import de.hoppmann.gui.controller.filterView.FilterMainViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableData;
+import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 import de.hoppmann.handleOutput.FileOutWriter;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -51,7 +51,7 @@ public class DataTableTabViewController implements Initializable {
 	
 	
 	@FXML private InputTableViewController inputTableViewController;
-	private TableView<TableData> inputTable;
+	private TableView<InputRepositoryData> inputTable;
 	private Stage filterStage;
     
     
@@ -187,10 +187,10 @@ public class DataTableTabViewController implements Initializable {
         try {
         	
         	// get current selected line and the gene Names
-        	TableData selectedRow = inputTable.getSelectionModel().getSelectedItem();
+        	InputRepositoryData selectedRow = inputTable.getSelectionModel().getSelectedItem();
         	InputRepository inputRepo = InputRepository.getInstance();
 
-        	if (selectedRow == null || selectedRow.getGene() == null ) {
+        	if (selectedRow == null || selectedRow.getAnnotations().getGeneName() == null ) {
         		return;
         	}
 
@@ -277,11 +277,11 @@ public class DataTableTabViewController implements Initializable {
     
     
 
-	public TableView<TableData> getInputTableView() {
+	public TableView<InputRepositoryData> getInputTableView() {
 		return inputTable;
 	}
 
-	public void setInputTableView(TableView<TableData> inputTableView) {
+	public void setInputTableView(TableView<InputRepositoryData> inputTableView) {
 		this.inputTable = inputTableView;
 	}
 

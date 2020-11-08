@@ -15,7 +15,7 @@ import de.hoppmann.databases.geneInfoDB.CCDS;
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
 import de.hoppmann.databases.geneInfoDB.OMIM;
 
-public class TableData {
+public class TableDatas {
 
 
 

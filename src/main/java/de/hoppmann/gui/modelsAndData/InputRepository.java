@@ -10,6 +10,8 @@ import java.util.List;
 import java.util.Set;
 
 import de.hoppmann.dataReadIn.HeaderNaming;
+import de.hoppmann.databases.dataDB.variants.Annotations;
+import de.hoppmann.databases.dataDB.variants.Variants;
 
 /**
  * @author hoppmann
@@ -22,7 +24,7 @@ public class InputRepository {
 	
 	private List<String> header = new LinkedList<String>();
 	private List<String> allVarList = new LinkedList<String>();
-	private List<TableData> rowData = new ArrayList<TableData>();
+	private List<InputRepositoryData> rowDataList = new ArrayList<InputRepositoryData>();
 	private Set<String> patIds = new HashSet<String>(); 
 	private static InputRepository instance;
 	
@@ -42,12 +44,18 @@ public class InputRepository {
 	private void prepareAllVarList() {
 		allVarList = HeaderNaming.GET_ALL_VAR_LIST();
     	
-    	if (rowData.size() > 0) {
+    	if (rowDataList.size() > 0) {
 	    	for (String curPat : patIds) {
 	    		allVarList.add("gtType " + curPat);
 	    		allVarList.add("gtDepth " + curPat);
 	    	}
     	}
+	}
+
+	
+	
+	public void addRow (Variants variant, Annotations annotations) {
+		rowDataList.add(new InputRepositoryData(variant, annotations));
 	}
 	
 	
@@ -60,12 +68,12 @@ public class InputRepository {
 	}
 
 
-	public List<TableData> getRowData() {
-		return rowData;
+	public List<InputRepositoryData> getRowDataList() {
+		return rowDataList;
 	}
 
-	public void setRowData(List<TableData> rowData) {
-		this.rowData = rowData;
+	public void setRowDataList(List<InputRepositoryData> rowDataList) {
+		this.rowDataList = rowDataList;
 	}
 
 	public Set<String> getPatIds() {
@@ -78,11 +86,9 @@ public class InputRepository {
 		return allVarList;
 	}
 	
+
 	
 	
-	
-	
-		
 	
 	
 

@@ -23,7 +23,7 @@ import de.hoppmann.databases.geneInfoDB.DbNSFP;
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
 import de.hoppmann.databases.geneInfoDB.OMIM;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableData;
+import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -162,7 +162,7 @@ public class InternetViewController implements Initializable {
     
     
     
-    private void getGeneInfos (Set<String> geneNameSet, InputRepository input, TableData selectedRow) {
+    private void getGeneInfos (Set<String> geneNameSet, InputRepository input, InputRepositoryData selectedRow) {
     	
     	
     	List<OMIM> omimList = new ArrayList<OMIM>();
@@ -177,8 +177,8 @@ public class InternetViewController implements Initializable {
     		
     		
         	// add rsId (from) for dbSNP if available
-    		if (selectedRow.getRsId() != null) {
-    			rsIdSet.addAll(Arrays.asList(selectedRow.getRsId().split(",")));
+    		if (selectedRow.getAnnotations().getRsId() != null) {
+    			rsIdSet.addAll(Arrays.asList(selectedRow.getAnnotations().getRsId().split(",")));
     		}
     		
     		
@@ -234,8 +234,7 @@ public class InternetViewController implements Initializable {
     
     
     
-    
-    public void init (Set<String> geneNameSet, InputRepository input, TableData selectedRow) {
+    public void init (Set<String> geneNameSet, InputRepository input, InputRepositoryData selectedRow) {
     	getGeneInfos(geneNameSet, input, selectedRow);
     	fillBoxes(geneNameSet);
     }

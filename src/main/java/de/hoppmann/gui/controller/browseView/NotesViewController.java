@@ -9,7 +9,7 @@ package de.hoppmann.gui.controller.browseView;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import de.hoppmann.gui.modelsAndData.TableData;
+import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.TextArea;
@@ -22,7 +22,7 @@ import javafx.scene.control.TextArea;
 public class NotesViewController implements Initializable {
 
 	@FXML private TextArea notesTextArea;
-	private TableData selectedRow; 
+	private InputRepositoryData selectedRow; 
 	
 	
 	
@@ -30,11 +30,11 @@ public class NotesViewController implements Initializable {
 	
 	
 	
-	protected void init (TableData selectedRow) {
+	protected void init (InputRepositoryData selectedRow) {
 		this.selectedRow = selectedRow;
 		
-		if (selectedRow.hasNotes()) {
-			notesTextArea.setText(selectedRow.getNotes().replaceAll(";", "\n"));
+		if (selectedRow.getVariant().hasNotes()) {
+			notesTextArea.setText(selectedRow.getVariant().getNotes().replaceAll(";", "\n"));
 		}
 		
 	}
@@ -51,7 +51,7 @@ public class NotesViewController implements Initializable {
     	notesTextArea.focusedProperty().addListener((obs,lostFocus,gainedFocus) -> {
 
     		if (lostFocus) {
-    			selectedRow.setNotes(notesTextArea.getText().replaceAll("\n", ";").replace("\t", " "));
+    			selectedRow.getVariant().setNotes(notesTextArea.getText().replaceAll("\n", ";").replace("\t", " "));
     		}
     		
     	});

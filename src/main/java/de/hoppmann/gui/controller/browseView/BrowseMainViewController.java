@@ -12,7 +12,7 @@ import java.util.ResourceBundle;
 import java.util.Set;
 
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableData;
+import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -75,9 +75,9 @@ public class BrowseMainViewController implements Initializable {
 	
 	
 	
-	public void init(InputRepository input, TableData selectedRow) {
+	public void init(InputRepository input, InputRepositoryData selectedRow) {
 		
-		Set<String> geneNameSet = new HashSet<String>(Arrays.asList(selectedRow.getGene().split(",")));
+		Set<String> geneNameSet = new HashSet<String>(Arrays.asList(selectedRow.getAnnotations().getGeneName().split(",")));
 		notesViewController.init(selectedRow);
 		internetViewController.init(geneNameSet, input, selectedRow);
 		dbnsfpViewController.fillTable(geneNameSet);

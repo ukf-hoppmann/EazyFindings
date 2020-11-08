@@ -20,6 +20,7 @@ public class Variants {
 	private Integer gtType;
 	private Integer gtDepth;
 	private String notes;
+	private Boolean selected;
 	
 
 	
@@ -55,6 +56,21 @@ public class Variants {
 //})
 	
 
+	
+	
+
+	private boolean checkForNotes() {
+		if (notes.isEmpty() || notes.equals("")) {
+			return false;
+		} else {
+			return true;
+		}
+
+	}
+
+	public Boolean hasNotes() {
+		return checkForNotes();
+	}
 	
 	public Variants () {
 		if (variantId == null) {
@@ -121,6 +137,17 @@ public class Variants {
 	public void setNotes(String notes) {
 		this.notes = notes;
 	}
+
+	public Boolean getSelected() {
+		return selected;
+	}
+
+	public void setSelected(Boolean selected) {
+		this.selected = selected;
+	}
+
+
+
 
 	@Embeddable
 	public static class VariantId implements Serializable{

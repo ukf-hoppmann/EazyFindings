@@ -51,6 +51,8 @@ public class Annotations {
 	private String localSpliceEffect;
 	private String isConserved;
 	private String pubmedId;
+	private String rmsk;
+	private String refSeqId;
 	
 	
 	//// variant impact prediction scores
@@ -101,6 +103,24 @@ public class Annotations {
 	
 	
 	
+	public String getRefSeqId() {
+		return refSeqId;
+	}
+	public void setRefSeqId(String refSeqId) {
+		this.refSeqId = refSeqId;
+	}
+	public List<Variants> getVariants() {
+		return variants;
+	}
+	public void setVariants(List<Variants> variants) {
+		this.variants = variants;
+	}
+	public String getRmsk() {
+		return rmsk;
+	}
+	public void setRmsk(String rmsk) {
+		this.rmsk = rmsk;
+	}
 	public Long getAnnotationId() {
 		return annotationId;
 	}
