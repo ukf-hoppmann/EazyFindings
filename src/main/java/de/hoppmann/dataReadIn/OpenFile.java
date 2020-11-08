@@ -93,10 +93,13 @@ public class OpenFile {
 					
 				} else {
 					List <String> inputLine = new LinkedList<String>(Arrays.asList(line.split(delim)));
-					Variants variant = new Variants();
 					Annotations annotations = new Annotations();
-					sortToEntity(inputLine, headerMap, variant, annotations);
-					inputRepo.addRow(variant, annotations);
+					Map<String, Variants> patIdVariantsMap = new HashMap<String, Variants>();
+					for (String patId : InputRepository.getInstance().getPatIds()) {
+						patIdVariantsMap.put(patId, new Variants());
+					}
+					sortToEntity(inputLine, headerMap, annotations, patIdVariantsMap);
+					inputRepo.addRow(patIdVariantsMap, annotations);
 				}
 				
 			}
@@ -128,59 +131,83 @@ public class OpenFile {
 	
 	
 	
-	private void sortGtEntries (Variants variant, List<String> inputLine, Map<Integer, String> headerMap, int index) {
-		
-//		String patId = headerMap.get(index).replace("gt_types.", "").replace("gt_depths.", "");
-		if (headerMap.get(index).contains("gt_type")) {
-			variant.setGtType(Integer.valueOf(inputLine.get(index)));
-		} else if (headerMap.get(index).contains("gt_depth")) {
-			variant.setGtDepth(Integer.valueOf(inputLine.get(index)));
+	
+	
+	
+	
+	
+	private Double checkDoubelConversion (String input) {
+		try {
+			return Double.valueOf(input);
+		} catch (Exception e) {
+			return null;
 		}
 	}
 	
 	
 	
 	
+	private void sortGtEntries (Map<String, Variants> patIdVariantMap, List<String> inputLine, Map<Integer, String> headerMap, int index) {
+		
+		String patId = headerMap.get(index).replace("gt_types.", "").replace("gt_depths.", "");
+		if (headerMap.get(index).contains("gt_type")) {
+			patIdVariantMap.get(patId).setGtType(Integer.valueOf(inputLine.get(index)));
+		} else if (headerMap.get(index).contains("gt_depth")) {
+			patIdVariantMap.get(patId).setGtDepth(Integer.valueOf(inputLine.get(index)));
+		}
+	}
+	
+	
+
 	
 	
 	
-	private void sortToEntity (List<String> inputLine, Map<Integer, String> headerMap, Variants variant, Annotations annotations) {
+	
+	private void sortToEntity (List<String> inputLine, Map<Integer, String> headerMap, Annotations annotations, Map<String, Variants> patIdVariantMap) {
 
-		for (int index = 0; index < inputLine.size(); index++) {
+			
+			for (int index = 0; index < inputLine.size(); index++) {
+			
+				
 
-
-			if (headerMap.get(index).matches(HeaderNaming.INPUT_CHROM))
-				variant.getVariantId().setChr(inputLine.get(index).replace("chr", ""));
-
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_START))
-				variant.getVariantId().setStart(Integer.valueOf(inputLine.get(index)));
-
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_END))					
-				variant.getVariantId().setEnd(Integer.valueOf(inputLine.get(index)));
-
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_REF))
-				variant.getVariantId().setRef(inputLine.get(index));
-
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALT))
-				variant.getVariantId().setRef((inputLine.get(index)));
-			
-			
-			
-			
-			
-			
-			
-			//////// NEEDS CHECKS IF STILL WORK
-			
-			
-			eelse if (headerMap.get(index).contains("gt_type") || headerMap.get(index).contains("gt_depth"))
-				sortGtEntries (variant, inputLine, headerMap, index);
+				if (headerMap.get(index).contains("gt_type") || headerMap.get(index).contains("gt_depth"))
+					sortGtEntries (patIdVariantMap, inputLine, headerMap, index);
 
 
 
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_CHROM)) {
+					for (String patId : patIdVariantMap.keySet()) {
+						patIdVariantMap.get(patId).getVariantId().setChr(inputLine.get(index).replace("chr", ""));
+					}
+				}
 
-			
-			
+
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_START)) {
+					for (String patId : patIdVariantMap.keySet()) {
+						patIdVariantMap.get(patId).getVariantId().setStart(Integer.valueOf(inputLine.get(index)));
+					}
+				}
+
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_END)) {
+					for (String patId : patIdVariantMap.keySet()) {
+						patIdVariantMap.get(patId).getVariantId().setEnd(Integer.valueOf(inputLine.get(index)));
+					}
+				}
+
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_REF)) {
+					for (String patId : patIdVariantMap.keySet()) {
+						patIdVariantMap.get(patId).getVariantId().setRef(inputLine.get(index));
+					}
+				}
+
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALT)) {
+					for (String patId : patIdVariantMap.keySet()) {
+						patIdVariantMap.get(patId).getVariantId().setRef((inputLine.get(index)));{
+						}
+					}
+				}
+				
+				
 	//////// MUSS IN EAZY FINDINGS BERECHNET WERDEN ////////
 
 
@@ -213,82 +240,81 @@ public class OpenFile {
 
 
 
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GENE))
-				annotations.setGeneName(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ACMG))				
-				annotations.setAcmg(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMEN))				
-				annotations.setgNomen(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_CNOMEN))				
-				annotations.setcNomen(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_PNOMEN))				
-				annotations.setpNomen(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_RSID))				
-				annotations.setRsId(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_CLINVARCLINSIGNIFS))				
-				annotations.setClinVarSIgnificance(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_CLINVARPHENOTYPES))				
-				annotations.setClinVarPhenotypes(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_PERCENTDAMAGINGPREDICTIONS))				
-				annotations.setPercentDamagingPredictions(Double.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_TOTALPREDICTIONS))					
-				annotations.setTotalVariantPredictions(Integer.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_DAMAGINGPREDICTIONS))				
-				annotations.setDamagingVariantsPredictions(Integer.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SIFT_SCORE))
-				annotations.setSiftScore(Double.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_POLYPHEN_SCORE))					
-				annotations.setPolyPhenScore(Double.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_VEP_FATHMM_SCORE))				
-				annotations.setFathmmScore(Double.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_VEP_METALR_SCORE))				
-				annotations.setMetalrScore(Double.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_VEP_METASVM_SCORE))					
-				annotations.setMetaSvmScore(Double.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_REVEL_SCORE))					
-				annotations.setRevelScore(Double.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_CADD_SCORE))
-				annotations.setCaddScaledScore(Double.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED15))					
-				annotations.setSsPred15(Integer.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED45))					
-				annotations.setSsPred45(Integer.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALLSSPRED))					
-				annotations.setAllSSPredictions(Integer.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_ALL))					
-				annotations.setGnomadAltFreqAll(Double.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_NFE))					
-				annotations.setGnomadAltFreqNfe(Double.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_AFR))					
-				annotations.setGnomadAltFreqAfr(Double.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_EAS))					
-				annotations.setGnomadAltFreqEas(Double.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_SAS))					
-				annotations.setGnomadAltFreqSas(Double.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_IMPACT_SEVERITY))					
-				annotations.setImpactSeverity(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_IMPACT))					
-				annotations.setImpact(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_VARTYPE))					
-				annotations.setVarType(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_CODINGEFFECT))					
-				annotations.setCodingEffect(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_EXON))					
-				annotations.setExon(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_INTRON))					
-				annotations.setIntron(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_LOCALSPLICEEFFECT))					
-				annotations.setLocalSpliceEffect(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_RMSK))					
-				annotations.setRmsk(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_IS_CONSERVED))					
-				annotations.setIsConserved(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_VEP_PUBMED))					
-				annotations.setPubmedId(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GENE))
+					annotations.setGeneName(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ACMG))				
+					annotations.setAcmg(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMEN))				
+					annotations.setgNomen(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_CNOMEN))				
+					annotations.setcNomen(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_PNOMEN))				
+					annotations.setpNomen(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_RSID))				
+					annotations.setRsId(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_CLINVARCLINSIGNIFS))				
+					annotations.setClinVarSIgnificance(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_CLINVARPHENOTYPES))				
+					annotations.setClinVarPhenotypes(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_PERCENTDAMAGINGPREDICTIONS))				
+					annotations.setPercentDamagingPredictions(checkDoubelConversion(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_TOTALPREDICTIONS))					
+					annotations.setTotalVariantPredictions(Integer.valueOf(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_DAMAGINGPREDICTIONS))				
+					annotations.setDamagingVariantsPredictions(Integer.valueOf(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_SIFT_SCORE))
+					annotations.setSiftScore(checkDoubelConversion(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_POLYPHEN_SCORE))					
+					annotations.setPolyPhenScore(checkDoubelConversion(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_VEP_FATHMM_SCORE))				
+					annotations.setFathmmScore(checkDoubelConversion(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_VEP_METALR_SCORE))				
+					annotations.setMetalrScore(checkDoubelConversion(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_VEP_METASVM_SCORE))					
+					annotations.setMetaSvmScore(checkDoubelConversion(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_REVEL_SCORE))					
+					annotations.setRevelScore(checkDoubelConversion(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_CADD_SCORE))
+					annotations.setCaddScaledScore(checkDoubelConversion(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED15))					
+					annotations.setSsPred15(Integer.valueOf(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED45))					
+					annotations.setSsPred45(Integer.valueOf(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALLSSPRED))					
+					annotations.setAllSSPredictions(Integer.valueOf(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_ALL))					
+					annotations.setGnomadAltFreqAll(checkDoubelConversion(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_NFE))					
+					annotations.setGnomadAltFreqNfe(checkDoubelConversion(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_AFR))					
+					annotations.setGnomadAltFreqAfr(checkDoubelConversion(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_EAS))					
+					annotations.setGnomadAltFreqEas(checkDoubelConversion(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_SAS))					
+					annotations.setGnomadAltFreqSas(checkDoubelConversion(inputLine.get(index)));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_IMPACT_SEVERITY))					
+					annotations.setImpactSeverity(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_IMPACT))					
+					annotations.setImpact(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_VARTYPE))					
+					annotations.setVarType(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_CODINGEFFECT))					
+					annotations.setCodingEffect(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_EXON))					
+					annotations.setExon(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_INTRON))					
+					annotations.setIntron(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_LOCALSPLICEEFFECT))					
+					annotations.setLocalSpliceEffect(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_RMSK))					
+					annotations.setRmsk(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_IS_CONSERVED))					
+					annotations.setIsConserved(inputLine.get(index));
+				else if (headerMap.get(index).matches(HeaderNaming.INPUT_VEP_PUBMED))					
+					annotations.setPubmedId(inputLine.get(index));
 
-
-		}
 	}
 	
 
+}
 }

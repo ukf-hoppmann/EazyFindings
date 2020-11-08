@@ -187,6 +187,7 @@ public class MainViewController implements Initializable {
 			openedFileLable.setText(fileIn.getName());
 			
 		}
+		
     }
     
     

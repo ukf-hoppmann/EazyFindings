@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import de.hoppmann.databases.DbConnectionHolder;
@@ -17,7 +18,7 @@ import de.hoppmann.databases.geneInfoDB.OMIM;
 public class InputRepositoryData {
 	
 	
-	private Variants variant;
+	private Map<String, Variants> patIdVariantsMap;
 	private Annotations annotations;
 	private Integer multiplyer;
 	private String evidences;
@@ -38,8 +39,8 @@ public class InputRepositoryData {
 	
 	
 
-	public InputRepositoryData (Variants variant, Annotations annotations) {
-		this.variant = variant;
+	public InputRepositoryData (Map<String, Variants> patIdVariantsMap, Annotations annotations) {
+		this.patIdVariantsMap = patIdVariantsMap;
 		this.annotations = annotations;
 		
 		retrieveOmimData();
@@ -228,14 +229,6 @@ public class InputRepositoryData {
 		this.transLen = transLen;
 	}
 
-	public Variants getVariant() {
-		return variant;
-	}
-
-	public void setVariant(Variants variant) {
-		this.variant = variant;
-	}
-
 	public Annotations getAnnotations() {
 		return annotations;
 	}
@@ -260,6 +253,15 @@ public class InputRepositoryData {
 		this.evidences = evidences;
 	}
 
+	public Map<String, Variants> getPatIdVariantsMap() {
+		return patIdVariantsMap;
+	}
+
+	public void setPatIdVariantsMap(Map<String, Variants> patIdVariantsMap) {
+		this.patIdVariantsMap = patIdVariantsMap;
+	}
+	
+	
 	
 	
 }

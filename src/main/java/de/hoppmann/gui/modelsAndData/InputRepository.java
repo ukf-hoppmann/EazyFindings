@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import de.hoppmann.dataReadIn.HeaderNaming;
@@ -54,8 +55,8 @@ public class InputRepository {
 
 	
 	
-	public void addRow (Variants variant, Annotations annotations) {
-		rowDataList.add(new InputRepositoryData(variant, annotations));
+	public void addRow (Map<String, Variants> mapIdVariantsMap, Annotations annotations) {
+		rowDataList.add(new InputRepositoryData(mapIdVariantsMap, annotations));
 	}
 	
 	

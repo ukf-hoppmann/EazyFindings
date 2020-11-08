@@ -11,16 +11,12 @@ import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 import javafx.beans.property.ReadOnlyDoubleWrapper;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
-import javafx.beans.property.SimpleBooleanProperty;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableColumn.CellDataFeatures;
 import javafx.scene.control.TablePosition;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.CheckBoxTableCell;
@@ -240,12 +236,12 @@ public class InputTableViewController  implements Initializable {
 		}
 		
 		
-		for (InputRepositoryData curRow : inputRepo.getRowDataList()) {
-			if (curRow.getVariant().getSelected()) {
-				inputTable.getItems().add(curRow);
-				numberOfVariants++;
-			}
-		}
+//		for (InputRepositoryData curRow : inputRepo.getRowDataList()) {
+//			if (curRow.getVariantList().getSelected()) {
+//				inputTable.getItems().add(curRow);
+//				numberOfVariants++;
+//			}
+//		}
 		
 		sortColumns(true, columnSortOrder);
 		
@@ -267,21 +263,21 @@ public class InputTableViewController  implements Initializable {
 	
 	
 	public void fillFileMakerTable (List<String> columnSortOrder) {
-		InputRepository inputRepo = InputRepository.getInstance();
-		
-		inputTable.getItems().clear();
-		
-		if (inputRepo.getRowDataList() == null) {
-			return;
-		}
-		
-		for (InputRepositoryData curRow : inputRepo.getRowDataList()) {
-			if (curRow.getVariant().getSelected()) {
-				inputTable.getItems().add(curRow);
-			}
-		}
-		
-		sortColumns(false, columnSortOrder);
+//		InputRepository inputRepo = InputRepository.getInstance();
+//		
+//		inputTable.getItems().clear();
+//		
+//		if (inputRepo.getRowDataList() == null) {
+//			return;
+//		}
+//		
+//		for (InputRepositoryData curRow : inputRepo.getRowDataList()) {
+//			if (curRow.getVariantList().getSelected()) {
+//				inputTable.getItems().add(curRow);
+//			}
+//		}
+//		
+//		sortColumns(false, columnSortOrder);
 	}
 	
 	
@@ -331,11 +327,11 @@ public class InputTableViewController  implements Initializable {
 		
 		for (String patId : InputRepository.getInstance().getPatIds()) {
 			
-			TableColumn<InputRepositoryData, String> depthCol = new TableColumn<InputRepositoryData, String>("Depth " + patId);
-			depthCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getVariant().getGtDepth(patId)));
+			TableColumn<InputRepositoryData, Number> depthCol = new TableColumn<InputRepositoryData, Number>("Depth " + patId);
+			depthCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getPatIdVariantsMap().get(patId).getGtDepth())); 
 			
-			TableColumn<InputRepositoryData, String> typeCol = new TableColumn<InputRepositoryData, String>("Type " + patId);
-			typeCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getGtType(patId)));
+			TableColumn<InputRepositoryData, Number> typeCol = new TableColumn<InputRepositoryData, Number>("Type " + patId);
+			typeCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getPatIdVariantsMap().get(patId).getGtType()));
 
 			inputTable.getColumns().add(depthCol);
 			gtColList.add(depthCol);
@@ -367,14 +363,14 @@ public class InputTableViewController  implements Initializable {
 		
 		
 		
-		notesCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Boolean>, ObservableValue<Boolean>>() {
-			@Override
-			public ObservableValue<Boolean> call(CellDataFeatures<InputRepositoryData, Boolean> param) {
-				InputRepositoryData tableData = param.getValue();
-				SimpleBooleanProperty  booleanProperty = new SimpleBooleanProperty(tableData.getVariant().hasNotes());
-				return booleanProperty;
-			}
-		});
+//		notesCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Boolean>, ObservableValue<Boolean>>() {
+//			@Override
+//			public ObservableValue<Boolean> call(CellDataFeatures<InputRepositoryData, Boolean> param) {
+//				InputRepositoryData tableData = param.getValue();
+//				SimpleBooleanProperty  booleanProperty = new SimpleBooleanProperty(tableData.getVariantList().hasNotes());
+//				return booleanProperty;
+//			}
+//		});
 		
 		notesCol.setCellFactory(new Callback<TableColumn<InputRepositoryData,Boolean>, TableCell<InputRepositoryData,Boolean>>() {
 			@Override
@@ -399,22 +395,22 @@ public class InputTableViewController  implements Initializable {
 		
 		
 		
-		storeCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Boolean>, ObservableValue<Boolean>>() {
-			@Override
-			public ObservableValue<Boolean> call(CellDataFeatures<InputRepositoryData, Boolean> param) {
-				InputRepositoryData data = param.getValue();
-				SimpleBooleanProperty boolProp = new SimpleBooleanProperty(data.getVariant().getSelected());
-				boolProp.addListener(new ChangeListener<Boolean>() {
-					@Override
-					public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue,
-							Boolean newValue) {
-						data.getVariant().setSelected(newValue);
-					}
-				});
-				
-				return boolProp;
-			}
-		});
+//		storeCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Boolean>, ObservableValue<Boolean>>() {
+//			@Override
+//			public ObservableValue<Boolean> call(CellDataFeatures<InputRepositoryData, Boolean> param) {
+//				InputRepositoryData data = param.getValue();
+//				SimpleBooleanProperty boolProp = new SimpleBooleanProperty(data.getVariantList().getSelected());
+//				boolProp.addListener(new ChangeListener<Boolean>() {
+//					@Override
+//					public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue,
+//							Boolean newValue) {
+//						data.getVariantList().setSelected(newValue);
+//					}
+//				});
+//				
+//				return boolProp;
+//			}
+//		});
 		storeCol.setCellFactory(col -> new CheckBoxTableCell<InputRepositoryData, Boolean>());
 		storeCol.setEditable(true);
 		
@@ -422,11 +418,11 @@ public class InputTableViewController  implements Initializable {
 		
 		
 		// Variant DB
-		startCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getVariant().getVariantId().getStart()));
-		endCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getVariant().getVariantId().getEnd()));
-		chrCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getVariant().getVariantId().getChr()));
-		refCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getVariant().getVariantId().getRef()));
-		altCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getVariant().getVariantId().getAlt()));
+//		startCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getVariantList().getVariantId().getStart()));
+//		endCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getVariantList().getVariantId().getEnd()));
+//		chrCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getVariantList().getVariantId().getChr()));
+//		refCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getVariantList().getVariantId().getRef()));
+//		altCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getVariantList().getVariantId().getAlt()));
 
 		
 		

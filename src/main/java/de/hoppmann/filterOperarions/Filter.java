@@ -4,7 +4,7 @@
 package de.hoppmann.filterOperarions;
 
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableData;
+import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 
 /**
  * @author hoppmann
@@ -17,12 +17,12 @@ public class Filter {
 		
 		InputRepository input = InputRepository.getInstance();
 		
-		if (input == null || input.getRowData() == null || input.getRowData().isEmpty()) {
+		if (input == null || input.getRowDataList() == null || input.getRowDataList().isEmpty()) {
 			return;
 		}
 		
 		
-		for (TableData curRow : input.getRowData()) {
+		for (InputRepositoryData curRow : input.getRowDataList()) {
 			curRow.setKeep(true);
 		}
 		
