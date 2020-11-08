@@ -6,7 +6,6 @@ package de.hoppmann.filterOperarions;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
-import de.hoppmann.gui.modelsAndData.TableData;
 
 /**
  * @author hoppmann
@@ -118,11 +117,11 @@ public class CustomFilter {
 	private String getGtValue(InputRepositoryData curRow, String colName) {
 
 		String patId = colName.split(" ")[1];
-		String gtValue = "";
+		String gtValue = null;
 		if (colName.contains("gtDepth")) {
-			gtValue = curRow.getGtDepth(patId);
+			gtValue = curRow.getPatIdVariantsMap().get(patId).getGtDepth().toString();
 		} else if (colName.contains("gtType")) {
-			gtValue = curRow.getGtType(patId);
+			gtValue = curRow.getPatIdVariantsMap().get(patId).getGtType().toString();
 		}
 		return gtValue;
 		

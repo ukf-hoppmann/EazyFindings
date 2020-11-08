@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import de.hoppmann.dataReadIn.HeaderNaming;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.variants.Annotations;
 import de.hoppmann.databases.dataDB.variants.Variants;
@@ -22,7 +23,9 @@ public class InputRepositoryData {
 	private Annotations annotations;
 	private Integer multiplyer;
 	private String evidences;
-	private Boolean keep = false;
+	private Boolean keep = true;
+	private Boolean selected = false;
+	private String indexPat;
 	
 	
 	private Integer AD;
@@ -52,6 +55,16 @@ public class InputRepositoryData {
 	
 	
 	
+	public Boolean hasNotes () {
+		boolean hasNotes = false;
+		for (String curPat : patIdVariantsMap.keySet()) {
+			if (patIdVariantsMap.get(curPat).hasNotes())
+				hasNotes = true;
+		}
+		return hasNotes;
+	}
+	
+	
 	
 	
 	public Integer getGeneMultiplyer() {
@@ -68,14 +81,14 @@ public class InputRepositoryData {
 	
 	public String getFullMoiAsString () {
     	List<String> fullMoiList = new LinkedList<String>();    	
-    	
-    	if (AD == 1)
+
+    	if (AD != null && AD == 1)
     		fullMoiList.add("AD");
-    	if (AR == 1)
+    	if (AR != null && AR == 1)
     		fullMoiList.add("AR");
-    	if (XLR == 1)
+    	if (XLR != null && XLR == 1)
     		fullMoiList.add("XLR");
-    	if (XLD == 1)
+    	if (XLD != null && XLD == 1)
     		fullMoiList.add("XLD");
     	
     	return String.join(", ", fullMoiList);
@@ -150,6 +163,133 @@ public class InputRepositoryData {
 	
 	
 	
+    
+    
+	public String get(String varName) {
+		
+		
+	if (varName.matches(HeaderNaming.GENE))
+		return annotations.getGeneName();
+	else if (varName.matches(HeaderNaming.ACMG))		
+		return annotations.getAcmg();
+	else if (varName.matches(HeaderNaming.GNOMEN))		
+		return annotations.getgNomen();
+	else if (varName.matches(HeaderNaming.CNOMEN))		
+		return annotations.getcNomen();
+	else if (varName.matches(HeaderNaming.PNOMEN))		
+		return annotations.getpNomen();
+	else if (varName.matches(HeaderNaming.RSID))		
+		return annotations.getRsId();
+	else if (varName.matches(HeaderNaming.CLINVAR_CLINSIGNIFS))		
+		return annotations.getClinVarSIgnificance();
+	else if (varName.matches(HeaderNaming.CLINVAR_PHENOTYPES))		
+		return annotations.getClinVarPhenotypes();
+	else if (varName.matches(HeaderNaming.PERCENT_DAMAGING_PREDICTIONS))		
+		return annotations.getPercentDamagingPredictions().toString();
+	else if (varName.matches(HeaderNaming.TOTAL_PREDICTIONS))		
+		return annotations.getTotalVariantPredictions().toString();
+	else if (varName.matches(HeaderNaming.DAMAGING_PREDICTIONS))		
+		return annotations.getDamagingVariantsPredictions().toString();
+	else if (varName.matches(HeaderNaming.SIFT_SCORE))		
+		return annotations.getSiftScore().toString();
+	else if (varName.matches(HeaderNaming.SIFT_PRED))		
+		return annotations.getSiftPred();
+	else if (varName.matches(HeaderNaming.POLYPHEN_SCORE))		
+		return annotations.getPolyPhenScore().toString();
+	else if (varName.matches(HeaderNaming.POLYPHEN_PRED))		
+		return annotations.getPolyPhenPred();
+	else if (varName.matches(HeaderNaming.FATHMM_SCORE))		
+		return annotations.getFathmmScore().toString();
+	else if (varName.matches(HeaderNaming.FATHMM_PRED))		
+		return annotations.getFathmmPred();
+	else if (varName.matches(HeaderNaming.METALR_SCORE))		
+		return annotations.getMetaLrScore().toString();
+	else if (varName.matches(HeaderNaming.METALR_PRED))		
+		return annotations.getMetaLrPred();
+	else if (varName.matches(HeaderNaming.METASVM_SCORE))		
+		return annotations.getMetaSvmScore().toString();
+	else if (varName.matches(HeaderNaming.METASVM_PRED))		
+		return annotations.getMetaSvmPred();
+	else if (varName.matches(HeaderNaming.REVEL_SCORE))		
+		return annotations.getRevelScore().toString();
+	else if (varName.matches(HeaderNaming.REVEL_PRED))		
+		return annotations.getRevelPred();
+	else if (varName.matches(HeaderNaming.CADD_SCORE))		
+		return annotations.getCaddScaledScore().toString();
+	else if (varName.matches(HeaderNaming.CADD_PRED))		
+		return annotations.getCaddPred();
+	else if (varName.matches(HeaderNaming.SS_PRED_15))		
+		return annotations.getSsPred15().toString();
+	else if (varName.matches(HeaderNaming.SS_PRED_45))		
+		return annotations.getSsPred45().toString();
+	else if (varName.matches(HeaderNaming.ALL_SS_PRED))		
+		return annotations.getAllSSPredictions().toString();
+	else if (varName.matches(HeaderNaming.SS_PRED_15_DEC))		
+		return annotations.getSsPred15Dec().toString();
+	else if (varName.matches(HeaderNaming.SS_PRED_45_DEC))
+		return annotations.getSsPred45Dec().toString();
+	else if (varName.matches(HeaderNaming.GNOMAD_ALL))
+		return annotations.getGnomadAltFreqAll().toString();
+	else if (varName.matches(HeaderNaming.GNOMAD_NFE))	
+		return annotations.getGnomadAltFreqNfe().toString();
+	else if (varName.matches(HeaderNaming.GNOMAD_AFR))
+		return annotations.getGnomadAltFreqAfr().toString();
+	else if (varName.matches(HeaderNaming.GNOMAD_EAS))	
+		return annotations.getGnomadAltFreqEas().toString();
+	else if (varName.matches(HeaderNaming.GNOMAD_SAS))
+		return annotations.getGnomadAltFreqSas().toString();
+	else if (varName.matches(HeaderNaming.START))	
+		return start;
+	else if (varName.matches(HeaderNaming.END))
+		return end;
+	else if (varName.matches(HeaderNaming.CHR))	
+		return chr;
+	else if (varName.matches(HeaderNaming.REF))
+		return ref;
+	else if (varName.matches(HeaderNaming.ALT))
+		return alt;
+	else if (varName.matches(HeaderNaming.IMPACT_SEVERITY))
+		return annotations.getImpactSeverity();
+	else if (varName.matches(HeaderNaming.IMPACT))	
+		return annotations.getImpact();
+	else if (varName.matches(HeaderNaming.CODING_EFFECT))		
+		return annotations.getCodingEffect();
+	else if (varName.matches(HeaderNaming.EXON))
+		return annotations.getExon();
+	else if (varName.matches(HeaderNaming.INTRON))	
+		return annotations.getIntron();
+	else if (varName.matches(HeaderNaming.TRANSCRIPT_LENGTH))
+		return transLen.toString();
+	else if (varName.matches(HeaderNaming.LOCAL_SPLICE_EFFECT))	
+		return annotations.getLocalSpliceEffect();
+	else if (varName.matches(HeaderNaming.RMSK))
+		return annotations.getRmsk();
+	else if (varName.matches(HeaderNaming.IS_CONSERVED))	
+		return annotations.getIsConserved();
+	else if (varName.matches(HeaderNaming.PUBMED))
+		return annotations.getPubmedId();
+	else if (varName.matches(HeaderNaming.AR))	
+		return String.valueOf(AR);
+	else if (varName.matches(HeaderNaming.AD))
+		return String.valueOf(AD);
+	else if (varName.matches(HeaderNaming.XLR))
+		return String.valueOf(XLR);
+	else if (varName.matches(HeaderNaming.XLD))
+		return String.valueOf(XLD);
+	else if (varName.matches(HeaderNaming.OMIM_GENE_ID))
+		return omimGeneId;
+	else if (varName.matches(HeaderNaming.OMIM_PHENOTYPES))
+		return omimPhenotypes;
+	else if (varName.matches(HeaderNaming.OMIM_PHENO_ID))
+		return omimPhenoId;
+	else if (varName.matches(HeaderNaming.REFSEQ_ID))
+		return String.valueOf(annotations.getRefSeqId());
+	else return "";
+		
+		
+	}
+    
+    
 	
 	
 	
@@ -157,6 +297,23 @@ public class InputRepositoryData {
 	
 	
 	
+
+	public String getIndexPat() {
+		return indexPat;
+	}
+
+	public void setIndexPat(String indexPat) {
+		this.indexPat = indexPat;
+	}
+
+	public Boolean getSelected() {
+		return selected;
+	}
+
+	public void setSelected(Boolean selected) {
+		this.selected = selected;
+	}
+
 	public Boolean getKeep() {
 		return keep;
 	}

@@ -18,7 +18,6 @@ import de.hoppmann.databases.dataDB.panels.PanelDB;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
-import de.hoppmann.gui.modelsAndData.TableData;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 
@@ -115,7 +114,7 @@ public class BasicFilter {
 			
 			
 			for (String curPat : excludingIds) {
-				Integer compareZygocity = Integer.valueOf(curRow.getGtType(curPat));
+				Integer compareZygocity = curRow.getPatIdVariantsMap().get(curPat).getGtType();
 				
 				if (compareZygocity == 1 || compareZygocity == 3) {
 					curRow.setKeep(false);
@@ -274,15 +273,15 @@ public class BasicFilter {
 			
 			
 
-			int indexPatientZygocity = Integer.valueOf(curRow.getGtType(filterSettings.getIndexIdCol()));
+			int indexPatientZygocity = curRow.getPatIdVariantsMap().get(filterSettings.getIndexIdCol()).getGtType();
 			
 			boolean isAdMoi = false;
-			if (Integer.valueOf(curRow.getAD()) == 1)
+			if (curRow.getAD() == 1)
 				isAdMoi = true;
 
 			
 			boolean isArMoi = false;
-				if (Integer.valueOf(curRow.getAR()) == 1)
+				if (curRow.getAR() == 1)
 					isArMoi = true;
 			
 			boolean isMoiKnown = false;
@@ -490,7 +489,7 @@ public class BasicFilter {
 			
 			
 			
-			int parentalZygocity = Integer.valueOf(curRow.getGtType(parentelIdCol)); 
+			int parentalZygocity = curRow.getPatIdVariantsMap().get(parentelIdCol).getGtType(); 
 			
 			
 
@@ -592,7 +591,7 @@ public class BasicFilter {
 
 					// get comparison zygocity
 					InputRepositoryData outerRow = input.getRowDataList().get(compHetFilterMap.get(key).get(outerIndex));
-					int outerParentalZygocity = Integer.valueOf(outerRow.getGtType(parentelIdCol));
+					int outerParentalZygocity = outerRow.getPatIdVariantsMap().get(parentelIdCol).getGtType();
 
 					boolean outerParentalInheritance = isPatInheritance(outerParentalZygocity, 0);
 
@@ -604,7 +603,7 @@ public class BasicFilter {
 							
 							// get comparator zygocity
 							InputRepositoryData innerRow = input.getRowDataList().get(compHetFilterMap.get(key).get(innerIndex));
-							int innerParentalZygocity = Integer.valueOf(innerRow.getGtType(parentelIdCol));
+							int innerParentalZygocity = innerRow.getPatIdVariantsMap().get(parentelIdCol).getGtType();
 
 							boolean innerParentalInheritance = isPatInheritance(innerParentalZygocity, 0);
 							
@@ -626,8 +625,8 @@ public class BasicFilter {
 							boolean toKeep = true;
 
 							// get comparator zygocity
-							InputRepository innerRow = input.getRowDataList().get(compHetFilterMap.get(key).get(innerIndex));
-							int innerParentalZygocity = Integer.valueOf(innerRow.getGtType(parentelIdCol));
+							InputRepositoryData innerRow = input.getRowDataList().get(compHetFilterMap.get(key).get(innerIndex));
+							int innerParentalZygocity = innerRow.getPatIdVariantsMap().get(parentelIdCol).getGtType();
 
 							boolean innerParentalInheritance = isPatInheritance(innerParentalZygocity, 0);
 
@@ -704,8 +703,8 @@ public class BasicFilter {
 				continue;
 			}
 
-			int paternalZygocity = Integer.valueOf(curRow.getGtType(filterSettings.getPaternalIdCol()));
-			int maternalZygocity = Integer.valueOf(curRow.getGtType(filterSettings.getMaternalIdCol()));
+			int paternalZygocity = curRow.getPatIdVariantsMap().get(filterSettings.getPaternalIdCol()).getGtType();
+			int maternalZygocity = curRow.getPatIdVariantsMap().get(filterSettings.getMaternalIdCol()).getGtType();
 
 
 			boolean patInheritance = isPatInheritance(paternalZygocity, maternalZygocity);
@@ -819,8 +818,8 @@ public class BasicFilter {
 
 					// get comparison zygocity
 					InputRepositoryData outerRow = input.getRowDataList().get(compHetFilterMap.get(key).get(outerIndex));
-					int outerPaternalZygocity = Integer.valueOf(outerRow.getGtType(filterSettings.getPaternalIdCol()));
-					int outerMaternalZygocity = Integer.valueOf(outerRow.getGtType(filterSettings.getMaternalIdCol()));
+					int outerPaternalZygocity = outerRow.getPatIdVariantsMap().get(filterSettings.getPaternalIdCol()).getGtType();
+					int outerMaternalZygocity = outerRow.getPatIdVariantsMap().get(filterSettings.getMaternalIdCol()).getGtType();
 
 					boolean outerPaternalInheritance = isPatInheritance(outerPaternalZygocity, outerMaternalZygocity);
 					boolean outerMaternalInheritance = isMatInheritance(outerPaternalZygocity, outerMaternalZygocity);
@@ -834,8 +833,8 @@ public class BasicFilter {
 							
 							// get comparator zygocity
 							InputRepositoryData innerRow = input.getRowDataList().get(compHetFilterMap.get(key).get(innerIndex));
-							int innerPaternalZygocity = Integer.valueOf(innerRow.getGtType(filterSettings.getPaternalIdCol()));
-							int innerMaternalZygocity = Integer.valueOf(innerRow.getGtType(filterSettings.getMaternalIdCol()));
+							int innerPaternalZygocity = innerRow.getPatIdVariantsMap().get(filterSettings.getPaternalIdCol()).getGtType();
+							int innerMaternalZygocity = innerRow.getPatIdVariantsMap().get(filterSettings.getMaternalIdCol()).getGtType();
 
 							boolean innerPaternalInheritance = isPatInheritance(innerPaternalZygocity, innerMaternalZygocity);
 							boolean innerMaternalInheritance = isMatInheritance(innerPaternalZygocity, innerMaternalZygocity);

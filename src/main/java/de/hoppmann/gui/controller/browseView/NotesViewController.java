@@ -33,10 +33,9 @@ public class NotesViewController implements Initializable {
 	protected void init (InputRepositoryData selectedRow) {
 		this.selectedRow = selectedRow;
 		
-		if (selectedRow.getVariantList().hasNotes()) {
+		if (selectedRow.hasNotes()) {
 			notesTextArea.setText(selectedRow.getVariantList().getNotes().replaceAll(";", "\n"));
 		}
-		
 	}
 	
 	

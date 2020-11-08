@@ -19,9 +19,10 @@ public class Variants {
 	
 	private Integer gtType;
 	private Integer gtDepth;
-	private String notes;
+	private String notes = "";
 	private Boolean selected;
-	
+	private Boolean artifact;
+	private Boolean causal;
 
 	
 	/*
@@ -59,6 +60,17 @@ public class Variants {
 	
 	
 
+	
+	public Variants () {
+		if (variantId == null) {
+			variantId = new VariantId();
+		}
+	}
+
+
+	
+	
+	
 	private boolean checkForNotes() {
 		if (notes.isEmpty() || notes.equals("")) {
 			return false;
@@ -71,13 +83,31 @@ public class Variants {
 	public Boolean hasNotes() {
 		return checkForNotes();
 	}
+
 	
-	public Variants () {
-		if (variantId == null) {
-			variantId = new VariantId();
-		}
+	
+	
+	
+	
+	
+	
+	
+	
+	public Boolean getArtifact() {
+		return artifact;
 	}
 
+	public void setArtifact(Boolean artifact) {
+		this.artifact = artifact;
+	}
+
+	public Boolean getCausal() {
+		return causal;
+	}
+
+	public void setCausal(Boolean causal) {
+		this.causal = causal;
+	}
 
 	public Integer getGtType() {
 		return gtType;

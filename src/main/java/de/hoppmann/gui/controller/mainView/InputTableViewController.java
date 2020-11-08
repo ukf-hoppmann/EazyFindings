@@ -8,15 +8,18 @@ import java.util.ResourceBundle;
 import de.hoppmann.dataReadIn.HeaderNaming;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
-import javafx.beans.property.ReadOnlyDoubleWrapper;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableColumn.CellDataFeatures;
 import javafx.scene.control.TablePosition;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.CheckBoxTableCell;
@@ -42,8 +45,8 @@ public class InputTableViewController  implements Initializable {
 	
 	// Variants Table
 	@FXML private TableColumn<InputRepositoryData, String> chrCol;
-	@FXML private TableColumn<InputRepositoryData, Number> startCol;
-	@FXML private TableColumn<InputRepositoryData, Number> endCol;
+	@FXML private TableColumn<InputRepositoryData, String> startCol;
+	@FXML private TableColumn<InputRepositoryData, String> endCol;
 	@FXML private TableColumn<InputRepositoryData, String> refCol;
 	@FXML private TableColumn<InputRepositoryData, String> altCol;
 	@FXML private TableColumn<InputRepositoryData, Boolean> storeCol;
@@ -59,33 +62,33 @@ public class InputTableViewController  implements Initializable {
 	
 	// InputRepositoryData
 	
-	@FXML private TableColumn<InputRepositoryData, Number> percentDamagingPredictionsCol;
-	@FXML private TableColumn<InputRepositoryData, Number> totalPredictionsCol;
-	@FXML private TableColumn<InputRepositoryData, Number> damagingPredictionsCol;
-	@FXML private TableColumn<InputRepositoryData, Number> siftScoreCol;
-	@FXML private TableColumn<InputRepositoryData, Number> siftPredCol;
-	@FXML private TableColumn<InputRepositoryData, Number> polyPhenScoreCol;
-	@FXML private TableColumn<InputRepositoryData, Number> polyPhenPredCol;
-	@FXML private TableColumn<InputRepositoryData, Number> fathmmScoreCol;
-	@FXML private TableColumn<InputRepositoryData, Number> fathmmPredCol;
-	@FXML private TableColumn<InputRepositoryData, Number> metaLRScoreCol;
-	@FXML private TableColumn<InputRepositoryData, Number> metaLRPredCol;
-	@FXML private TableColumn<InputRepositoryData, Number> metaSVMScoreCol;
-	@FXML private TableColumn<InputRepositoryData, Number> metaSVMPredCol;
-	@FXML private TableColumn<InputRepositoryData, Number> revleScoreCol;
-	@FXML private TableColumn<InputRepositoryData, Number> revelPredCol;
-	@FXML private TableColumn<InputRepositoryData, Number> caddScoreCol;
-	@FXML private TableColumn<InputRepositoryData, Number> caddPredCol;
-	@FXML private TableColumn<InputRepositoryData, Number> ssPred15Col;
-	@FXML private TableColumn<InputRepositoryData, Number> ssPred45Col;
-	@FXML private TableColumn<InputRepositoryData, Number> allSsPredCol;
-	@FXML private TableColumn<InputRepositoryData, Number> ssPred15DecCol;
-	@FXML private TableColumn<InputRepositoryData, Number> ssPred45DecCol;
-	@FXML private TableColumn<InputRepositoryData, Number> gnomadAllCol;
-	@FXML private TableColumn<InputRepositoryData, Number> gnomadNFECol;
-	@FXML private TableColumn<InputRepositoryData, Number> gnomadAFRCol;
-	@FXML private TableColumn<InputRepositoryData, Number> gnomadEASCol;
-	@FXML private TableColumn<InputRepositoryData, Number> gnomadSASCol;
+	@FXML private TableColumn<InputRepositoryData, String> percentDamagingPredictionsCol;
+	@FXML private TableColumn<InputRepositoryData, String> totalPredictionsCol;
+	@FXML private TableColumn<InputRepositoryData, String> damagingPredictionsCol;
+	@FXML private TableColumn<InputRepositoryData, String> siftScoreCol;
+	@FXML private TableColumn<InputRepositoryData, String> siftPredCol;
+	@FXML private TableColumn<InputRepositoryData, String> polyPhenScoreCol;
+	@FXML private TableColumn<InputRepositoryData, String> polyPhenPredCol;
+	@FXML private TableColumn<InputRepositoryData, String> fathmmScoreCol;
+	@FXML private TableColumn<InputRepositoryData, String> fathmmPredCol;
+	@FXML private TableColumn<InputRepositoryData, String> metaLRScoreCol;
+	@FXML private TableColumn<InputRepositoryData, String> metaLRPredCol;
+	@FXML private TableColumn<InputRepositoryData, String> metaSVMScoreCol;
+	@FXML private TableColumn<InputRepositoryData, String> metaSVMPredCol;
+	@FXML private TableColumn<InputRepositoryData, String> revleScoreCol;
+	@FXML private TableColumn<InputRepositoryData, String> revelPredCol;
+	@FXML private TableColumn<InputRepositoryData, String> caddScoreCol;
+	@FXML private TableColumn<InputRepositoryData, String> caddPredCol;
+	@FXML private TableColumn<InputRepositoryData, String> ssPred15Col;
+	@FXML private TableColumn<InputRepositoryData, String> ssPred45Col;
+	@FXML private TableColumn<InputRepositoryData, String> allSsPredCol;
+	@FXML private TableColumn<InputRepositoryData, String> ssPred15DecCol;
+	@FXML private TableColumn<InputRepositoryData, String> ssPred45DecCol;
+	@FXML private TableColumn<InputRepositoryData, String> gnomadAllCol;
+	@FXML private TableColumn<InputRepositoryData, String> gnomadNFECol;
+	@FXML private TableColumn<InputRepositoryData, String> gnomadAFRCol;
+	@FXML private TableColumn<InputRepositoryData, String> gnomadEASCol;
+	@FXML private TableColumn<InputRepositoryData, String> gnomadSASCol;
 
 	
 	@FXML private TableColumn<InputRepositoryData, String> geneCol;
@@ -108,26 +111,25 @@ public class InputTableViewController  implements Initializable {
 	@FXML private TableColumn<InputRepositoryData, String> pubmedCol;
 	
 	
-	@FXML private TableColumn<InputRepositoryData, Number> omimGeneIdCol;
+	@FXML private TableColumn<InputRepositoryData, String> omimGeneIdCol;
 	@FXML private TableColumn<InputRepositoryData, String> omimPhenotypesCol;
 	@FXML private TableColumn<InputRepositoryData, String> omimPhneoIdCol;
-	@FXML private TableColumn<InputRepositoryData, Number> arCol;
-	@FXML private TableColumn<InputRepositoryData, Number> adCol;
-	@FXML private TableColumn<InputRepositoryData, Number> xlrCol;
-	@FXML private TableColumn<InputRepositoryData, Number> xldCol;
+	@FXML private TableColumn<InputRepositoryData, String> arCol;
+	@FXML private TableColumn<InputRepositoryData, String> adCol;
+	@FXML private TableColumn<InputRepositoryData, String> xlrCol;
+	@FXML private TableColumn<InputRepositoryData, String> xldCol;
 	@FXML private TableColumn<InputRepositoryData, String> fullOmimMoiCol;
 
 	
 	@FXML private TableColumn<InputRepositoryData, String> refSeqIdCol;
 	
 	
-	@FXML private TableColumn<InputRepositoryData, Number> transcriptLengthCol;
+	@FXML private TableColumn<InputRepositoryData, String> transcriptLengthCol;
 	
 	
-	@FXML private TableColumn<InputRepositoryData, Number> multiplyerCol;
+	@FXML private TableColumn<InputRepositoryData, String> multiplyerCol;
 
-	
-	
+
 	
 	
 	
@@ -166,6 +168,9 @@ public class InputTableViewController  implements Initializable {
 		List<TableColumn<InputRepositoryData, ?>> remainingCol = new LinkedList<TableColumn<InputRepositoryData,?>>(origOrder);
 		remainingCol.removeAll(sortedColumns);
 		sortedColumns.addAll(remainingCol);
+//		for (TableColumn curCol : sortedColumns) {
+//			System.out.println(curCol.getId());
+//		}
 		
 		
 		inputTable.getColumns().clear();
@@ -206,7 +211,7 @@ public class InputTableViewController  implements Initializable {
 		
 		 
 		 inputTable.getItems().clear();
-		 
+
 		 for (InputRepositoryData curRow : inputRepo.getRowDataList()) {
 			 if (curRow.getKeep()) {
 				 inputTable.getItems().add(curRow);
@@ -215,7 +220,6 @@ public class InputTableViewController  implements Initializable {
 		 }
 		 
 		 sortColumns(true, columnSortOrder);
-		
 		return numberofVariants;
 	}
 	
@@ -345,6 +349,26 @@ public class InputTableViewController  implements Initializable {
 	
 	
 	
+	private String doubleToString (Double d) {
+		if (d == null)
+			return "";
+		else 
+			return d.toString();
+	}
+	
+	
+	private String intToString (Integer i) {
+		if (i == null)
+			return "";
+		else
+			return i.toString();
+	}
+	
+	
+	
+	
+	
+	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 
@@ -363,14 +387,14 @@ public class InputTableViewController  implements Initializable {
 		
 		
 		
-//		notesCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Boolean>, ObservableValue<Boolean>>() {
-//			@Override
-//			public ObservableValue<Boolean> call(CellDataFeatures<InputRepositoryData, Boolean> param) {
-//				InputRepositoryData tableData = param.getValue();
-//				SimpleBooleanProperty  booleanProperty = new SimpleBooleanProperty(tableData.getVariantList().hasNotes());
-//				return booleanProperty;
-//			}
-//		});
+		notesCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Boolean>, ObservableValue<Boolean>>() {
+			@Override
+			public ObservableValue<Boolean> call(CellDataFeatures<InputRepositoryData, Boolean> param) {
+				InputRepositoryData tableData = param.getValue();
+				SimpleBooleanProperty  booleanProperty = new SimpleBooleanProperty(tableData.hasNotes());
+				return booleanProperty;
+			}
+		});
 		
 		notesCol.setCellFactory(new Callback<TableColumn<InputRepositoryData,Boolean>, TableCell<InputRepositoryData,Boolean>>() {
 			@Override
@@ -394,23 +418,21 @@ public class InputTableViewController  implements Initializable {
 		
 		
 		
-		
-//		storeCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Boolean>, ObservableValue<Boolean>>() {
-//			@Override
-//			public ObservableValue<Boolean> call(CellDataFeatures<InputRepositoryData, Boolean> param) {
-//				InputRepositoryData data = param.getValue();
-//				SimpleBooleanProperty boolProp = new SimpleBooleanProperty(data.getVariantList().getSelected());
-//				boolProp.addListener(new ChangeListener<Boolean>() {
-//					@Override
-//					public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue,
-//							Boolean newValue) {
-//						data.getVariantList().setSelected(newValue);
-//					}
-//				});
-//				
-//				return boolProp;
-//			}
-//		});
+		storeCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Boolean>, ObservableValue<Boolean>>() {
+			@Override
+			public ObservableValue<Boolean> call(CellDataFeatures<InputRepositoryData, Boolean> param) {
+				InputRepositoryData data = param.getValue();
+				SimpleBooleanProperty boolProp = new SimpleBooleanProperty(data.getSelected());
+				boolProp.addListener(new ChangeListener<Boolean>() {
+					@Override
+					public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue,
+							Boolean newValue) {
+						data.setSelected(newValue);
+					}
+				});
+				return boolProp;
+			}
+		});
 		storeCol.setCellFactory(col -> new CheckBoxTableCell<InputRepositoryData, Boolean>());
 		storeCol.setEditable(true);
 		
@@ -418,47 +440,49 @@ public class InputTableViewController  implements Initializable {
 		
 		
 		// Variant DB
-//		startCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getVariantList().getVariantId().getStart()));
-//		endCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getVariantList().getVariantId().getEnd()));
-//		chrCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getVariantList().getVariantId().getChr()));
-//		refCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getVariantList().getVariantId().getRef()));
-//		altCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getVariantList().getVariantId().getAlt()));
+		startCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getPatIdVariantsMap().entrySet().iterator().next().getValue().getVariantId().getStart())));
+		endCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getPatIdVariantsMap().entrySet().iterator().next().getValue().getVariantId().getEnd())));
+		chrCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPatIdVariantsMap().entrySet().iterator().next().getValue().getVariantId().getChr()));
+		refCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPatIdVariantsMap().entrySet().iterator().next().getValue().getVariantId().getRef()));
+		altCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPatIdVariantsMap().entrySet().iterator().next().getValue().getVariantId().getAlt()));
 
 		
 		
 		
-		
-//		polyPhenPredCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAnnotations().getPolyphenPred()));
-//		fathmmPredCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAnnotations().getFathmmPred()));
-//		metaLRPredCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAnnotations().getMetalrPred()));
-//		metaSVMPredCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAnnotations().getMetasvmPred()));
-//		revelPredCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAnnotations().getRevelPred()));
-//		caddPredCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAnnotations().getCaddPred()));
+		siftPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getSiftPred()));
+		polyPhenPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getPolyPhenPred()));
+		fathmmPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getFathmmPred()));
+		metaLRPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getMetaLrPred()));
+		metaSVMPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getMetaSvmPred()));
+		revelPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getRevelPred()));
+		caddPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getCaddPred()));
 
 		
 		
 		// Annotation DB
 		
-		percentDamagingPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyDoubleWrapper (cellData.getValue().getAnnotations().getPercentDamagingPredictions()));
-		totalPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAnnotations().getTotalVariantPredictions()));
-		damagingPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAnnotations().getDamagingVariantsPredictions()));
-		siftScoreCol.setCellValueFactory(cellData -> new ReadOnlyDoubleWrapper(cellData.getValue().getAnnotations().getSiftScore()));
-		polyPhenScoreCol.setCellValueFactory(cellData -> new ReadOnlyDoubleWrapper(cellData.getValue().getAnnotations().getPolyPhenScore()));
-		fathmmScoreCol.setCellValueFactory(cellData -> new ReadOnlyDoubleWrapper(cellData.getValue().getAnnotations().getFathmmScore()));
-		metaLRScoreCol.setCellValueFactory(cellData -> new ReadOnlyDoubleWrapper(cellData.getValue().getAnnotations().getMetalrScore()));
-		metaSVMScoreCol.setCellValueFactory(cellData -> new ReadOnlyDoubleWrapper(cellData.getValue().getAnnotations().getMetaSvmScore()));
-		revleScoreCol.setCellValueFactory(cellData -> new ReadOnlyDoubleWrapper(cellData.getValue().getAnnotations().getRevelScore()));
-		caddScoreCol.setCellValueFactory(cellData -> new ReadOnlyDoubleWrapper(cellData.getValue().getAnnotations().getCaddScaledScore()));
-		ssPred15Col.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAnnotations().getSsPred15()));
-		ssPred45Col.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAnnotations().getSsPred45()));
-		allSsPredCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAnnotations().getAllSSPredictions()));
-		ssPred15DecCol.setCellValueFactory(cellData -> new ReadOnlyDoubleWrapper(cellData.getValue().getAnnotations().getSsPred15()));
-		ssPred45DecCol.setCellValueFactory(cellData -> new ReadOnlyDoubleWrapper(cellData.getValue().getAnnotations().getSsPred45()));
-		gnomadAllCol.setCellValueFactory(cellData -> new ReadOnlyDoubleWrapper(cellData.getValue().getAnnotations().getGnomadAltFreqAll()));
-		gnomadNFECol.setCellValueFactory(cellData -> new ReadOnlyDoubleWrapper(cellData.getValue().getAnnotations().getGnomadAltFreqNfe()));
-		gnomadAFRCol.setCellValueFactory(cellData -> new ReadOnlyDoubleWrapper(cellData.getValue().getAnnotations().getGnomadAltFreqAfr()));
-		gnomadEASCol.setCellValueFactory(cellData -> new ReadOnlyDoubleWrapper(cellData.getValue().getAnnotations().getGnomadAltFreqEas()));
-		gnomadSASCol.setCellValueFactory(cellData -> new ReadOnlyDoubleWrapper(cellData.getValue().getAnnotations().getGnomadAltFreqSas()));
+		percentDamagingPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getPercentDamagingPredictions())));
+		percentDamagingPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getPercentDamagingPredictions())));
+		totalPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getTotalVariantPredictions())));
+		damagingPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getDamagingVariantsPredictions())));
+		siftScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getSiftScore())));
+		polyPhenScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getPolyPhenScore())));
+		fathmmScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getFathmmScore())));
+		metaLRScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getMetalrScore())));
+		metaSVMScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getMetaSvmScore())));
+		revleScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getRevelScore())));
+		caddScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getCaddScaledScore())));
+		ssPred15Col.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getSsPred15())));
+		ssPred45Col.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getSsPred45())));
+		allSsPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getAllSSPredictions())));
+		ssPred15DecCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getSsPred15Dec())));
+		ssPred45DecCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getSsPred45Dec())));
+		gnomadAllCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getGnomadAltFreqAll())));
+		gnomadAllCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getGnomadAltFreqAll())));
+		gnomadNFECol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getGnomadAltFreqNfe())));
+		gnomadAFRCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getGnomadAltFreqAfr())));
+		gnomadEASCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getGnomadAltFreqEas())));
+		gnomadSASCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getGnomadAltFreqSas())));
 		
 		
 		
@@ -485,23 +509,23 @@ public class InputTableViewController  implements Initializable {
 
 		
 		// OMIM
-		omimGeneIdCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(Integer.valueOf(cellData.getValue().getOmimGeneId())));
+		omimGeneIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getOmimGeneId()));
 		omimPhenotypesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getOmimPhenotypes()));
 		omimPhneoIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getOmimPhenoId()));
-		arCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAR()));
-		adCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getAD()));
-		xlrCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getXLR()));
-		xldCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getXLD()));
+		arCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAR())));
+		adCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAD())));
+		xlrCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getXLR())));
+		xldCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getXLD())));
 		fullOmimMoiCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getFullMoiAsString()));
 		
 		
 		
 		//CCDS
-		transcriptLengthCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getTransLen()));
+		transcriptLengthCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getTransLen())));
 		
 		
 		// Calculated
-		multiplyerCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getGeneMultiplyer()));
+		multiplyerCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getGeneMultiplyer())));
 		
 	}
 

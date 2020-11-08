@@ -61,12 +61,19 @@ public class Annotations {
 	private Integer damagingVariantsPredictions;
 	
 	private Double siftScore;
+	private String siftPred;
 	private Double polyPhenScore;
+	private String polyPhenPred;
 	private Double fathmmScore;
-	private Double metalrScore;
+	private String fathmmPred;
+	private Double metaLrScore;
+	private String metaLrPred;
 	private Double metaSvmScore;
+	private String metaSvmPred;
 	private Double revelScore;
+	private String revelPred;
 	private Double caddScaledScore;
+	private String caddPred;
 	
 	//// Splice side prediction scores
 	private Double wtMaxEntScore;
@@ -80,6 +87,8 @@ public class Annotations {
 	private Integer allSSPredictions;
 	private Integer ssPred15;
 	private Integer ssPred45;
+	private Double ssPred15Dec;
+	private Double ssPred45Dec;
 	
 	//// alleleFrequencies
 	private Double gnomadAltFreqAll;
@@ -97,12 +106,120 @@ public class Annotations {
 	
 	
 	
+//	public Double getSsPred15Dec() {
+//		return ssPred15 / (double) allSSPredictions; 
+//	}
+//	
+//	
+//	public Double getSsPred45Dec() {
+//		return ssPred45 / (double) allSSPredictions;
+//	}
+	
+	
+	
+	
+	public String getSiftPred() {
+		return siftPred;
+	}
+	public Double getSsPred15Dec() {
+		return ssPred15Dec;
+	}
+	public void setSsPred15Dec(Double ssPred15Dec) {
+		this.ssPred15Dec = ssPred15Dec;
+	}
+	public Double getSsPred45Dec() {
+		return ssPred45Dec;
+	}
+	public void setSsPred45Dec(Double ssPred45Dec) {
+		this.ssPred45Dec = ssPred45Dec;
+	}
+	public void setSiftPred(String siftPred) {
+		this.siftPred = siftPred;
+	}
+	public String getPolyPhenPred() {
+		return polyPhenPred;
+	}
+	public void setPolyPhenPred(String polyPhenPred) {
+		this.polyPhenPred = polyPhenPred;
+	}
+	public String getFathmmPred() {
+		return fathmmPred;
+	}
+	public void setFathmmPred(String fathmmPred) {
+		this.fathmmPred = fathmmPred;
+	}
+	public Double getPercentDamagingPredictions() {
+		return percentDamagingPredictions;
+	}
+	public void setPercentDamagingPredictions(Double percentDamagingPredictions) {
+		this.percentDamagingPredictions = percentDamagingPredictions;
+	}
+	public Integer getTotalVariantPredictions() {
+		return totalVariantPredictions;
+	}
+	public void setTotalVariantPredictions(Integer totalVariantPredictions) {
+		this.totalVariantPredictions = totalVariantPredictions;
+	}
+	public Integer getDamagingVariantsPredictions() {
+		return damagingVariantsPredictions;
+	}
+	public void setDamagingVariantsPredictions(Integer damagingVariantsPredictions) {
+		this.damagingVariantsPredictions = damagingVariantsPredictions;
+	}
+	public Integer getAllSSPredictions() {
+		return allSSPredictions;
+	}
+	public void setAllSSPredictions(Integer allSSPredictions) {
+		this.allSSPredictions = allSSPredictions;
+	}
+	public Integer getSsPred15() {
+		return ssPred15;
+	}
+	public void setSsPred15(Integer ssPred15) {
+		this.ssPred15 = ssPred15;
+	}
+	public Integer getSsPred45() {
+		return ssPred45;
+	}
+	public void setSsPred45(Integer ssPred45) {
+		this.ssPred45 = ssPred45;
+	}
+
 	
 	
 	
 	
 	
-	
+	public Double getMetaLrScore() {
+		return metaLrScore;
+	}
+	public void setMetaLrScore(Double metaLrScore) {
+		this.metaLrScore = metaLrScore;
+	}
+	public String getMetaLrPred() {
+		return metaLrPred;
+	}
+	public void setMetaLrPred(String metaLrPred) {
+		this.metaLrPred = metaLrPred;
+	}
+	public String getMetaSvmPred() {
+		return metaSvmPred;
+	}
+	public void setMetaSvmPred(String metaSvmPred) {
+		this.metaSvmPred = metaSvmPred;
+	}
+	public String getRevelPred() {
+		return revelPred;
+	}
+	public void setRevelPred(String revelPred) {
+		this.revelPred = revelPred;
+	}
+	public String getCaddPred() {
+		return caddPred;
+	}
+	public void setCaddPred(String caddPred) {
+		this.caddPred = caddPred;
+	}
 	public String getRefSeqId() {
 		return refSeqId;
 	}
@@ -241,24 +358,6 @@ public class Annotations {
 	public void setPubmedId(String pubmedId) {
 		this.pubmedId = pubmedId;
 	}
-	public Double getPercentDamagingPredictions() {
-		return percentDamagingPredictions;
-	}
-	public void setPercentDamagingPredictions(Double percentDamagingPredictions) {
-		this.percentDamagingPredictions = percentDamagingPredictions;
-	}
-	public Integer getTotalVariantPredictions() {
-		return totalVariantPredictions;
-	}
-	public void setTotalVariantPredictions(Integer totalVariantPredictions) {
-		this.totalVariantPredictions = totalVariantPredictions;
-	}
-	public Integer getDamagingVariantsPredictions() {
-		return damagingVariantsPredictions;
-	}
-	public void setDamagingVariantsPredictions(Integer damagingVariantsPredictions) {
-		this.damagingVariantsPredictions = damagingVariantsPredictions;
-	}
 	public Double getSiftScore() {
 		return siftScore;
 	}
@@ -276,12 +375,6 @@ public class Annotations {
 	}
 	public void setFathmmScore(Double fathmmScore) {
 		this.fathmmScore = fathmmScore;
-	}
-	public Double getMetalrScore() {
-		return metalrScore;
-	}
-	public void setMetalrScore(Double metalrScore) {
-		this.metalrScore = metalrScore;
 	}
 	public Double getMetaSvmScore() {
 		return metaSvmScore;
@@ -348,24 +441,6 @@ public class Annotations {
 	}
 	public void setVarSsfScore(Double varSsfScore) {
 		this.varSsfScore = varSsfScore;
-	}
-	public Integer getAllSSPredictions() {
-		return allSSPredictions;
-	}
-	public void setAllSSPredictions(Integer allSSPredictions) {
-		this.allSSPredictions = allSSPredictions;
-	}
-	public Integer getSsPred15() {
-		return ssPred15;
-	}
-	public void setSsPred15(Integer ssPred15) {
-		this.ssPred15 = ssPred15;
-	}
-	public Integer getSsPred45() {
-		return ssPred45;
-	}
-	public void setSsPred45(Integer ssPred45) {
-		this.ssPred45 = ssPred45;
 	}
 	public Double getGnomadAltFreqAll() {
 		return gnomadAltFreqAll;
