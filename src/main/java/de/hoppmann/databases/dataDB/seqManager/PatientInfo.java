@@ -43,7 +43,7 @@ public class PatientInfo {
 	@OneToMany(mappedBy = "patientInfo", cascade = CascadeType.PERSIST)
 	private List<RunInfo> runInfos = new ArrayList<RunInfo>();
 	
-	@OneToMany (mappedBy = "patientInfo", cascade = CascadeType.PERSIST)
+	@OneToMany (mappedBy = "variantId.patientInfo", cascade = CascadeType.PERSIST)
 	private List<Variants> variants;
 	
 	

@@ -11,6 +11,8 @@
           <TableColumn fx:id="storeCol" prefWidth="100.0" text="Store" />
           <TableColumn fx:id="notesCol" prefWidth="100.0" text="Notes" />
             <TableColumn fx:id="evidenceCol" prefWidth="100.0" text="Evidence" />
+            <TableColumn fx:id="causalCol" prefWidth="75.0" text="Causal" />
+            <TableColumn fx:id="artifactCol" prefWidth="75.0" text="Artifact" />
             <TableColumn fx:id="geneCol" prefWidth="100.0" text="Gene" />
             <TableColumn fx:id="refCol" prefWidth="75.0" text="Ref" />
             <TableColumn fx:id="altCol" prefWidth="75.0" text="Alt" />

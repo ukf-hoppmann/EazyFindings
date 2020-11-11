@@ -255,6 +255,22 @@ public class OpenFile {
 				annotations.setRevelScore(checkDoubelConversion(inputLine.get(index)));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_CADD_SCORE))
 				annotations.setCaddScaledScore(checkDoubelConversion(inputLine.get(index)));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_VAR_GS_SCORE))
+				annotations.setVarGsScore(checkDoubelConversion(inputLine.get(index)));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_WT_VAR_GS_SCORE))
+				annotations.setWtGsScore(checkDoubelConversion(inputLine.get(index)));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_VAR_MAXENT_SCORE))
+				annotations.setVarMaxEntScore(checkDoubelConversion(inputLine.get(index)));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_WT_VAR_MAXENT_SCORE))
+				annotations.setWtMaxEntScore(checkDoubelConversion(inputLine.get(index)));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_VAR_NNS_SCORE))
+				annotations.setVarNnsScore(checkDoubelConversion(inputLine.get(index)));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_WT_VAR_NNS_SCORE))
+				annotations.setWtNnsScore(checkDoubelConversion(inputLine.get(index)));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_VAR_SSF_SCORE))
+				annotations.setVarSsfScore(checkDoubelConversion(inputLine.get(index)));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_WT_VAR_SSF_SCORE))
+				annotations.setWtSsfScore(checkDoubelConversion(inputLine.get(index)));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED15))					
 				annotations.setSsPred15(Integer.valueOf(inputLine.get(index)));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED45))					

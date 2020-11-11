@@ -15,6 +15,8 @@ public final class HeaderNaming {
 	public static String STORE = "Store";
 	public static String NOTES = "Notes";
 	public static String EVIDENCE = "Evidence";
+	public static String ARTIFACT = "Artifact";
+	public static String CAUSAL = "Causal";
 	public static String GENE = "Gene";
 	public static String ACMG = "ACMG";
 	public static String GNOMEN = "gNomen";
@@ -40,9 +42,17 @@ public final class HeaderNaming {
 	public static String REVEL_PRED = "REVEL Pred";
 	public static String CADD_SCORE = "CADD Score";
 	public static String CADD_PRED = "CADD Pred";
+	public static String VAR_GS_SCORE = "GS Score";
+	public static String WT_VAR_GS_SCORE = "wt GS Score";
+	public static String VAR_MAXENT_SCORE = "MaxEnt Score";
+	public static String WT_VAR_MAXENT_SCORE = "wt MaxEnt Score";
+	public static String VAR_NNS_SCORE = "NNS Score";
+	public static String WT_VAR_NNS_SCORE = "wt NNS Score";
+	public static String VAR_SSF_SCORE = "SSF Score";
+	public static String WT_VAR_SSF_SCORE = "wt NNS Score";
+	public static String ALL_SS_PRED = "All SS Pred";
 	public static String SS_PRED_15 = "SS Pred 15";
 	public static String SS_PRED_45 = "SS Pred 45";
-	public static String ALL_SS_PRED = "All SS Pred";
 	public static String SS_PRED_15_DEC = "SS Pred 15 Dec";
 	public static String SS_PRED_45_DEC = "SS Pred 45 Dec";
 	public static String GNOMAD_ALL = "GnomAD All";
@@ -90,6 +100,8 @@ public final class HeaderNaming {
 	public static String STORE_COL = "Store";
 	public static String NOTES_COL = "Notes";
 	public static String EVIDENCE_COL = "Evidence";
+	public static String ARTIFACT_COL = "Artifact";
+	public static String CAUSAL_COL = "Causal";
 	public static String INPUT_CHROM = "chrom";
 	public static String INPUT_START = "start";
 	public static String INPUT_END = "end";
@@ -120,6 +132,14 @@ public final class HeaderNaming {
 	public static String INPUT_REVEL_SCORE_PRED = "revel_score_pred";
 	public static String INPUT_CADD_SCORE = "cadd_scaled";
 	public static String INPUT_CADD_PRED = "cadd_pred";
+	public static String INPUT_VAR_GS_SCORE = "alamut_varGSScore";
+	public static String INPUT_WT_VAR_GS_SCORE = "alamut_wtGSScore";
+	public static String INPUT_VAR_MAXENT_SCORE = "alamut_varMaxEntScore";
+	public static String INPUT_WT_VAR_MAXENT_SCORE = "alamut_wtMaxEntScore";
+	public static String INPUT_VAR_NNS_SCORE = "alamut_varNNSScore";
+	public static String INPUT_WT_VAR_NNS_SCORE = "alamut_wtNNSScore";
+	public static String INPUT_VAR_SSF_SCORE = "alamut_varSSFScore";
+	public static String INPUT_WT_VAR_SSF_SCORE = "alamut_wtSSFScore";
 	public static String INPUT_SSPRED15 = "SSPred15";
 	public static String INPUT_SSPRED45 = "SSPred45";
 	public static String INPUT_ALLSSPRED = "allSSPred";
@@ -171,6 +191,14 @@ public final class HeaderNaming {
     	ALL_VAR_LIST.add(REVEL_PRED);
     	ALL_VAR_LIST.add(CADD_SCORE);
     	ALL_VAR_LIST.add(CADD_PRED);
+    	ALL_VAR_LIST.add(VAR_GS_SCORE);
+    	ALL_VAR_LIST.add(WT_VAR_GS_SCORE);
+    	ALL_VAR_LIST.add(VAR_MAXENT_SCORE);
+    	ALL_VAR_LIST.add(WT_VAR_MAXENT_SCORE);
+    	ALL_VAR_LIST.add(VAR_NNS_SCORE);
+    	ALL_VAR_LIST.add(WT_VAR_NNS_SCORE);
+    	ALL_VAR_LIST.add(VAR_SSF_SCORE);
+    	ALL_VAR_LIST.add(WT_VAR_SSF_SCORE);
     	ALL_VAR_LIST.add(SS_PRED_15);
     	ALL_VAR_LIST.add(SS_PRED_45);
     	ALL_VAR_LIST.add(ALL_SS_PRED);
@@ -255,6 +283,16 @@ public final class HeaderNaming {
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_REVEL_SCORE_PRED, REVEL_PRED);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_CADD_SCORE, CADD_SCORE);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_CADD_PRED, CADD_PRED);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_VAR_GS_SCORE, VAR_GS_SCORE);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_WT_VAR_GS_SCORE, WT_VAR_GS_SCORE);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_VAR_MAXENT_SCORE, VAR_MAXENT_SCORE);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_WT_VAR_MAXENT_SCORE, WT_VAR_MAXENT_SCORE);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_VAR_NNS_SCORE, VAR_NNS_SCORE);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_WT_VAR_NNS_SCORE, WT_VAR_NNS_SCORE);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_VAR_SSF_SCORE, VAR_SSF_SCORE);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_WT_VAR_SSF_SCORE, WT_VAR_SSF_SCORE);
+
+
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_SSPRED15, SS_PRED_15);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_SSPRED45, SS_PRED_45);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALLSSPRED, ALL_SS_PRED);
@@ -318,6 +356,16 @@ public final class HeaderNaming {
 		TABLE_TO_INPUT_HEADER_MAP.put(REVEL_PRED, INPUT_REVEL_SCORE_PRED);
 		TABLE_TO_INPUT_HEADER_MAP.put(CADD_SCORE, INPUT_CADD_SCORE);
 		TABLE_TO_INPUT_HEADER_MAP.put(CADD_PRED, INPUT_CADD_PRED);
+    	TABLE_TO_INPUT_HEADER_MAP.put(VAR_GS_SCORE, INPUT_VAR_GS_SCORE);
+    	TABLE_TO_INPUT_HEADER_MAP.put(WT_VAR_GS_SCORE, INPUT_WT_VAR_GS_SCORE);
+    	TABLE_TO_INPUT_HEADER_MAP.put(VAR_MAXENT_SCORE, INPUT_VAR_MAXENT_SCORE);
+    	TABLE_TO_INPUT_HEADER_MAP.put(WT_VAR_MAXENT_SCORE, INPUT_WT_VAR_MAXENT_SCORE);
+    	TABLE_TO_INPUT_HEADER_MAP.put(VAR_NNS_SCORE, INPUT_VAR_NNS_SCORE);
+    	TABLE_TO_INPUT_HEADER_MAP.put(WT_VAR_NNS_SCORE, INPUT_WT_VAR_NNS_SCORE);
+    	TABLE_TO_INPUT_HEADER_MAP.put(VAR_SSF_SCORE, INPUT_VAR_SSF_SCORE);
+    	TABLE_TO_INPUT_HEADER_MAP.put(WT_VAR_SSF_SCORE, INPUT_WT_VAR_SSF_SCORE);
+    	
+    	
 		TABLE_TO_INPUT_HEADER_MAP.put(SS_PRED_15, INPUT_SSPRED15);
 		TABLE_TO_INPUT_HEADER_MAP.put(SS_PRED_45, INPUT_SSPRED45);
 		TABLE_TO_INPUT_HEADER_MAP.put(ALL_SS_PRED, INPUT_ALLSSPRED);

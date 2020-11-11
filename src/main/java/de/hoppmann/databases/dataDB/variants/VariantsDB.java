@@ -1,5 +1,12 @@
 package de.hoppmann.databases.dataDB.variants;
 
+import java.util.List;
+import java.util.function.Predicate;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
+
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
@@ -9,6 +16,7 @@ import org.hibernate.service.ServiceRegistry;
 import de.hoppmann.databases.dataDB.seqManager.FilterInfo;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
+import de.hoppmann.databases.dataDB.variants.Variants.VariantId;
 
 public class VariantsDB {
 
@@ -36,27 +44,10 @@ public class VariantsDB {
 	
 	
 	
-//	public void persistAnnotation (Annotations annotation) {
-//		Session s = sf.openSession();
-//		s.beginTransaction();
-//		s.saveOrUpdate(annotation);
-//		s.getTransaction().commit();
-//		s.close();
-//	}
-	
-	
-	
 	public void persistVariant(Variants variant) {
-		
-		System.out.println("CHECK IF ANNOTATION EXISTS OR NOT THEN SAVE CORRESPONDINGLY");
-	}
-	
-	
-	
-	private void persistVariantAndAnnotation (Variants variant) {
 		Session s = sf.openSession();
 		s.beginTransaction();
-		s.saveOrUpdate(variant.getAnnotations());
+		s.saveOrUpdate(variant.getVariantId().getAnnotations());
 		s.saveOrUpdate(variant);
 		s.getTransaction().commit();
 		s.close();
@@ -64,13 +55,34 @@ public class VariantsDB {
 	}
 	
 	
-	private void persistVariantOnly (Variants variant) {
+	public List<Variants> retrieveVariantByAnnotation (VariantId varId) {
 		Session s = sf.openSession();
 		s.beginTransaction();
-		s.saveOrUpdate(variant.getAnnotations());
-		s.saveOrUpdate(variant);
-		s.getTransaction().commit();
+		CriteriaBuilder builder = s.getCriteriaBuilder();
+		CriteriaQuery<Variants> query = builder.createQuery(Variants.class);
+		Root<Variants> root = query.from(Variants.class);
+		
+		query.select(root).where(builder.equal(root.get("variantId"), varId));
+		
+		List<Variants> varList = s.createQuery(query).getResultList();
 		s.close();
+		
+		return varList;
+	}
+	
+	
+	public List<Variants> retrieveVariantByPosition (String chr, Integer start, Integer end, String ref, String alt) {
+		Session s = sf.openSession();
+		s.beginTransaction();
+		CriteriaBuilder builder = s.getCriteriaBuilder();
+		CriteriaQuery<Variants> query = builder.createQuery(Variants.class);
+		Root<Variants> root = query.from(Variants.class);
+		query.select(root).where(builder.equal(root.get("start"), start));
+		
+		List<Variants> varList = s.createQuery(query).getResultList();
+		s.close();
+		
+		return varList;
 	}
 	
 	

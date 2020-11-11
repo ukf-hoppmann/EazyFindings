@@ -44,14 +44,11 @@ public class InputTableViewController  implements Initializable {
 	
 	
 	// Variants Table
-	@FXML private TableColumn<InputRepositoryData, String> chrCol;
-	@FXML private TableColumn<InputRepositoryData, String> startCol;
-	@FXML private TableColumn<InputRepositoryData, String> endCol;
-	@FXML private TableColumn<InputRepositoryData, String> refCol;
-	@FXML private TableColumn<InputRepositoryData, String> altCol;
 	@FXML private TableColumn<InputRepositoryData, Boolean> storeCol;
 	@FXML private TableColumn<InputRepositoryData, Boolean> notesCol;
 	@FXML private TableColumn<InputRepositoryData, String> evidenceCol;
+	@FXML private TableColumn<InputRepositoryData, Boolean> causalCol;
+	@FXML private TableColumn<InputRepositoryData, Boolean> artifactCol;
 	
 	
 	
@@ -61,7 +58,11 @@ public class InputTableViewController  implements Initializable {
 	
 	
 	// InputRepositoryData
-	
+	@FXML private TableColumn<InputRepositoryData, String> chrCol;
+	@FXML private TableColumn<InputRepositoryData, String> startCol;
+	@FXML private TableColumn<InputRepositoryData, String> endCol;
+	@FXML private TableColumn<InputRepositoryData, String> refCol;
+	@FXML private TableColumn<InputRepositoryData, String> altCol;
 	@FXML private TableColumn<InputRepositoryData, String> percentDamagingPredictionsCol;
 	@FXML private TableColumn<InputRepositoryData, String> totalPredictionsCol;
 	@FXML private TableColumn<InputRepositoryData, String> damagingPredictionsCol;
@@ -150,9 +151,12 @@ public class InputTableViewController  implements Initializable {
 		List<TableColumn<InputRepositoryData, ?>> sortedColumns = new LinkedList<TableColumn<InputRepositoryData,?>>();
 		List<TableColumn<InputRepositoryData, ?>> origOrder = inputTable.getColumns();
 		
+		
 		addCol(HeaderNaming.STORE, sortedColumns);
 		addCol(HeaderNaming.NOTES, sortedColumns);
 		addCol(HeaderNaming.EVIDENCE, sortedColumns);
+		addCol(HeaderNaming.CAUSAL, sortedColumns);
+		addCol(HeaderNaming.ARTIFACT, sortedColumns);
 		
 		for (String curSortOrderCol : columnSortOrder) {
 			addCol(curSortOrderCol, sortedColumns);
@@ -162,6 +166,8 @@ public class InputTableViewController  implements Initializable {
 			columnSortOrder.add(HeaderNaming.STORE);
 			columnSortOrder.add(HeaderNaming.NOTES);
 			columnSortOrder.add(HeaderNaming.EVIDENCE);
+			columnSortOrder.add(HeaderNaming.ARTIFACT);
+			columnSortOrder.add(HeaderNaming.CAUSAL);
 		}
 		
 		
@@ -240,12 +246,12 @@ public class InputTableViewController  implements Initializable {
 		}
 		
 		
-//		for (InputRepositoryData curRow : inputRepo.getRowDataList()) {
-//			if (curRow.getVariantList().getSelected()) {
-//				inputTable.getItems().add(curRow);
-//				numberOfVariants++;
-//			}
-//		}
+		for (InputRepositoryData curRow : inputRepo.getRowDataList()) {
+			if (curRow.getSelected()) {
+				inputTable.getItems().add(curRow);
+				numberOfVariants++;
+			}
+		}
 		
 		sortColumns(true, columnSortOrder);
 		
@@ -435,6 +441,50 @@ public class InputTableViewController  implements Initializable {
 		});
 		storeCol.setCellFactory(col -> new CheckBoxTableCell<InputRepositoryData, Boolean>());
 		storeCol.setEditable(true);
+		
+		
+		
+		
+		artifactCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Boolean>, ObservableValue<Boolean>>() {
+			@Override
+			public ObservableValue<Boolean> call(CellDataFeatures<InputRepositoryData, Boolean> param) {
+				InputRepositoryData data = param.getValue();
+				SimpleBooleanProperty boolProp = new SimpleBooleanProperty(data.getAnnotations().getArtifact());
+				boolProp.addListener(new ChangeListener<Boolean>() {
+					@Override
+					public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue,
+							Boolean newValue) {
+						data.getAnnotations().setArtifact(newValue);
+					}
+				});
+				return boolProp;
+			}
+		});
+		artifactCol.setCellFactory(col -> new CheckBoxTableCell<InputRepositoryData, Boolean>());
+		artifactCol.setEditable(true);
+		
+		
+		
+		
+		
+		causalCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Boolean>, ObservableValue<Boolean>>() {
+			@Override
+			public ObservableValue<Boolean> call(CellDataFeatures<InputRepositoryData, Boolean> param) {
+				InputRepositoryData data = param.getValue();
+				SimpleBooleanProperty boolProp = new SimpleBooleanProperty(data.getAnnotations().getCausal());
+				boolProp.addListener(new ChangeListener<Boolean>() {
+					@Override
+					public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue,
+							Boolean newValue) {
+						data.getAnnotations().setCausal(newValue);
+					}
+				});
+				return boolProp;
+			}
+		});
+		causalCol.setCellFactory(col -> new CheckBoxTableCell<InputRepositoryData, Boolean>());
+		causalCol.setEditable(true);
+		
 		
 		
 		

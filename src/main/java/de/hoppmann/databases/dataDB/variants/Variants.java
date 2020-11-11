@@ -1,10 +1,11 @@
 package de.hoppmann.databases.dataDB.variants;
 
+import java.io.Serializable;
+
+import javax.persistence.Embeddable;
+import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.JoinColumns;
 import javax.persistence.ManyToOne;
@@ -15,16 +16,18 @@ import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 @Entity
 public class Variants {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long varId;
+//	@Id
+//	@GeneratedValue(strategy = GenerationType.IDENTITY)
+//	private Long varId;
+	
+	@EmbeddedId
+	VariantId variantId;
+	
 	
 	private Integer gtType;
 	private Integer gtDepth;
 	private String notes = "";
-	private Boolean selected;
-	private Boolean artifact;
-	private Boolean causal;
+	private Integer selected = 0;
 
 	
 	/*
@@ -37,31 +40,6 @@ public class Variants {
 	 * associate with patient annotations
 	 * 	one variant one patient annotation
 	 */
-	
-
-	
-	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumns({
-		@JoinColumn(name = "chr", referencedColumnName = "chr"),
-		@JoinColumn(name = "start", referencedColumnName = "start"),
-		@JoinColumn(name = "end", referencedColumnName = "end"),
-		@JoinColumn(name = "ref", referencedColumnName = "ref"),
-		@JoinColumn(name = "alt", referencedColumnName = "alt")
-	})
-	private Annotations annotations;
-
-
-	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "patientInfoId")
-	private PatientInfo patientInfo;
-	
-	
-	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "runInfoId")
-	private RunInfo runInfo;
-	
-
-	
 	
 	private boolean checkForNotes() {
 		if (notes.isEmpty() || notes.equals("")) {
@@ -78,6 +56,24 @@ public class Variants {
 
 	
 	
+	private Boolean intToBool (Integer i) {
+		if (i != null && i == 1) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	
+	private Integer boolToInt (Boolean b) {
+		
+		if (b != null && b) {
+			return 1;
+		} else {
+			return 0;
+		}
+	}
+
 	
 	
 	
@@ -85,45 +81,15 @@ public class Variants {
 	
 	
 	
-	
-	public RunInfo getRunInfo() {
-		return runInfo;
+	public VariantId getVariantId() {
+		if (variantId == null) {
+			variantId = new VariantId();
+		}
+		return variantId;
 	}
 
-	public void setRunInfo(RunInfo runInfo) {
-		this.runInfo = runInfo;
-	}
-
-	public Long getVarId() {
-		return varId;
-	}
-
-	public void setVarId(Long varId) {
-		this.varId = varId;
-	}
-
-	public PatientInfo getPatientInfo() {
-		return patientInfo;
-	}
-
-	public void setPatientInfo(PatientInfo patientInfo) {
-		this.patientInfo = patientInfo;
-	}
-
-	public Boolean getArtifact() {
-		return artifact;
-	}
-
-	public void setArtifact(Boolean artifact) {
-		this.artifact = artifact;
-	}
-
-	public Boolean getCausal() {
-		return causal;
-	}
-
-	public void setCausal(Boolean causal) {
-		this.causal = causal;
+	public void setVariantId(VariantId variantId) {
+		this.variantId = variantId;
 	}
 
 	public Integer getGtType() {
@@ -145,18 +111,6 @@ public class Variants {
 		this.gtDepth = gtDepth;
 	}
 
-
-	public Annotations getAnnotations() {
-		return annotations;
-	}
-
-
-	public void setAnnotations(Annotations annotations) {
-		this.annotations = annotations;
-	}
-
-
-
 	public String getNotes() {
 		return notes;
 	}
@@ -167,13 +121,83 @@ public class Variants {
 	}
 
 	public Boolean getSelected() {
-		return selected;
+		return intToBool(selected);
 	}
 
 	public void setSelected(Boolean selected) {
-		this.selected = selected;
+		this.selected = boolToInt(selected);
 	}
 
 
+	
+	@Embeddable
+	public class VariantId implements Serializable {
+		
+
+		/**
+		 * 
+		 */
+		private static final long serialVersionUID = -7286365996422036838L;
+
+
+		@ManyToOne(fetch = FetchType.LAZY, optional = false)
+		@JoinColumns({
+			@JoinColumn(name = "chr", referencedColumnName = "chr"),
+			@JoinColumn(name = "start", referencedColumnName = "start"),
+			@JoinColumn(name = "end", referencedColumnName = "end"),
+			@JoinColumn(name = "ref", referencedColumnName = "ref"),
+			@JoinColumn(name = "alt", referencedColumnName = "alt")
+		})
+		private Annotations annotations;
+
+
+		@ManyToOne(fetch = FetchType.LAZY, optional = false)
+		@JoinColumn(name = "patientInfoId")
+		private PatientInfo patientInfo;
+		
+		
+		@ManyToOne(fetch = FetchType.LAZY, optional = false)
+		@JoinColumn(name = "runInfoId")
+		private RunInfo runInfo;
+		
+		
+		public VariantId() {}
+
+
+
+
+		public VariantId(Annotations annotations, PatientInfo patInfo, RunInfo runInfo) {
+			this.annotations = annotations;
+			this.patientInfo = patInfo;
+			this.runInfo = runInfo;
+		}
+
+
+
+
+		public Annotations getAnnotations() {
+			return annotations;
+		}
+		public void setAnnotations(Annotations annotations) {
+			this.annotations = annotations;
+		}
+		public PatientInfo getPatientInfo() {
+			return patientInfo;
+		}
+		public void setPatientInfo(PatientInfo patientInfo) {
+			this.patientInfo = patientInfo;
+		}
+		public RunInfo getRunInfo() {
+			return runInfo;
+		}
+		public void setRunInfo(RunInfo runInfo) {
+			this.runInfo = runInfo;
+		}
+
+	}
+	
+	
+	
+	
 	
 }

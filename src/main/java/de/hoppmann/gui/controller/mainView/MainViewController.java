@@ -81,7 +81,7 @@ public class MainViewController implements Initializable {
 //    	TableDataDBConversion.rowDataToDb();
     	
     	try {
-	    	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/AddToDb.fxml"));
+	    	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/AddToDbView.fxml"));
 	    	
 	    	Parent root = fxmlLoader.load();
 	    	Stage stage = new Stage();

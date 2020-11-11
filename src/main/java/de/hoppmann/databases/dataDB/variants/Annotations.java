@@ -23,34 +23,36 @@ public class Annotations {
 	 */
 	
 	
-	@OneToMany (mappedBy = "annotations", cascade = CascadeType.PERSIST)
+	@OneToMany (mappedBy = "variantId.annotations", cascade = CascadeType.PERSIST)
 	private List<Variants> variants;
 	
 	
 	
+	private Integer artifact = 0;
+	private Integer causal = 0;
+
 	
-	
-	private String geneName;
-	private String acmg;
-	private String acmgEvidence;
-	private String gNomen;
-	private String cNomen;
-	private String pNomen;
-	private String rsId;
-	private String clinVarSIgnificance;
-	private String clinVarPhenotypes;
-	private String impactSeverity;
-	private String impact;
-	private String varType;
-	private String codingEffect;
-	private String exon;
-	private String intron;
-	private String transcriptLength;
-	private String localSpliceEffect;
-	private String isConserved;
-	private String pubmedId;
-	private String rmsk;
-	private String refSeqId;
+	private String geneName = "";
+	private String acmg = "";
+	private String acmgEvidence = "";
+	private String gNomen = "";
+	private String cNomen = "";
+	private String pNomen = "";
+	private String rsId = "";
+	private String clinVarSIgnificance = "";
+	private String clinVarPhenotypes = "";
+	private String impactSeverity = "";
+	private String impact = "";
+	private String varType = "";
+	private String codingEffect = "";
+	private String exon = "";
+	private String intron = "";
+	private String transcriptLength = "";
+	private String localSpliceEffect = "";
+	private String isConserved = "";
+	private String pubmedId = "";
+	private String rmsk = "";
+	private String refSeqId = "";
 	
 	
 	//// variant impact prediction scores
@@ -59,19 +61,19 @@ public class Annotations {
 	private Integer damagingVariantsPredictions;
 	
 	private Double siftScore;
-	private String siftPred;
+	private String siftPred = "";
 	private Double polyPhenScore;
-	private String polyPhenPred;
+	private String polyPhenPred = "";
 	private Double fathmmScore;
-	private String fathmmPred;
+	private String fathmmPred = "";
 	private Double metaLrScore;
-	private String metaLrPred;
+	private String metaLrPred = "";
 	private Double metaSvmScore;
-	private String metaSvmPred;
+	private String metaSvmPred = "";
 	private Double revelScore;
-	private String revelPred;
+	private String revelPred = "";
 	private Double caddScaledScore;
-	private String caddPred;
+	private String caddPred = "";
 	
 	//// Splice side prediction scores
 	private Double wtMaxEntScore;
@@ -104,6 +106,28 @@ public class Annotations {
 	
 	
 	
+	private Boolean intToBool (Integer i) {
+		if (i != null && i == 1) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	
+	private Integer boolToInt (Boolean b) {
+		
+		if (b != null && b) {
+			return 1;
+		} else {
+			return 0;
+		}
+	}
+
+	
+	
+	
+	
 //	public Double getSsPred15Dec() {
 //		return ssPred15 / (double) allSSPredictions; 
 //	}
@@ -127,6 +151,20 @@ public class Annotations {
 
 	
 	
+	
+	
+	public Boolean getArtifact() {
+		return intToBool(artifact);
+	}
+	public void setArtifact(Boolean artifact) {
+		this.artifact = boolToInt(artifact);
+	}
+	public Boolean getCausal() {
+		return intToBool(causal);
+	}
+	public void setCausal(Boolean causal) {
+		this.causal = boolToInt(causal);
+	}
 	public String getSiftPred() {
 		return siftPred;
 	}

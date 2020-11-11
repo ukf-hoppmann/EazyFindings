@@ -56,7 +56,7 @@ public class RunInfo	 {
 	private List<FilterInfo> filterInfo = new ArrayList<FilterInfo>(); 
 
 	
-	@OneToMany(mappedBy = "runInfo", cascade = CascadeType.PERSIST)
+	@OneToMany(mappedBy = "variantId.runInfo", cascade = CascadeType.PERSIST)
 	private List<Variants> variants = new ArrayList<Variants>();
 	
 	
