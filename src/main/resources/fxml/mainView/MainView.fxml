@@ -1,17 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.AnchorPane?>
 
 <AnchorPane id="AnchorPane" prefWidth="700.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.MainViewController">
    <children>
-      <Label layoutX="14.0" layoutY="337.0" text="Processing:" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
-      <Label fx:id="openedFileLable" layoutX="92.0" layoutY="337.0" prefHeight="17.0" prefWidth="513.0" AnchorPane.leftAnchor="90.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0" />
-      <TabPane fx:id="tabPane" layoutY="35.0" prefHeight="337.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="45.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="30.0">
+      <MenuBar layoutX="-1.0" layoutY="2.0" maxHeight="25.0" prefHeight="25.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <menus>
+          <Menu mnemonicParsing="false" text="File">
+            <items>
+                  <MenuItem mnemonicParsing="false" onAction="#openFileItemAction" text="Open File" />
+                  <MenuItem mnemonicParsing="false" onAction="#loadFromDbItemAction" text="Load from DB" />
+                  <MenuItem mnemonicParsing="false" onAction="#exportItemAction" text="Export" />
+              <MenuItem mnemonicParsing="false" onAction="#closeItemAction" text="Close" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="Help">
+            <items>
+                  <MenuItem mnemonicParsing="false" onAction="#settingsItemAction" text="Settings" />
+              <MenuItem mnemonicParsing="false" onAction="#remarksItemAction" text="Remarks" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+      <Label layoutX="395.0" layoutY="10.0" prefHeight="25.0" text="Processing:" AnchorPane.leftAnchor="390.0" AnchorPane.topAnchor="0.0" />
+      <Label fx:id="openedFileLable" layoutX="461.0" layoutY="337.0" prefHeight="25.0" prefWidth="230.0" AnchorPane.leftAnchor="455.0" AnchorPane.topAnchor="0.0" />
+      <TabPane fx:id="tabPane" layoutY="35.0" prefHeight="337.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="25.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="25.0">
         <tabs>
           <Tab fx:id="dataTab" text="Data">
                <content>
@@ -38,11 +57,7 @@
             </Tab>
         </tabs>
       </TabPane>
-      <Button layoutX="14.0" layoutY="360.0" mnemonicParsing="false" onAction="#openButtonAction" prefHeight="25.0" prefWidth="110.0" text="Open" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" />
-      <Button layoutX="128.0" layoutY="365.0" mnemonicParsing="false" onAction="#addToDbButtonAction" prefHeight="25.0" prefWidth="110.0" text="Add to DB" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="130.0" />
-      <Button fx:id="closeButton" layoutX="24.0" layoutY="370.0" mnemonicParsing="false" onAction="#closeButtonAction" prefHeight="25.0" prefWidth="110.0" text="Close" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="250.0" />
-      <Button layoutX="34.0" layoutY="380.0" mnemonicParsing="false" onAction="#settingsButtonAction" prefHeight="25.0" prefWidth="110.0" text="Settings" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="370.0" />
-      <Label layoutX="373.0" layoutY="369.0" prefHeight="25.0" text="User" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="490.0" />
-      <ComboBox fx:id="userCBox" layoutX="407.0" layoutY="365.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="520.0" />
+      <Label layoutX="373.0" layoutY="369.0" prefHeight="25.0" text="User:" AnchorPane.leftAnchor="150.0" AnchorPane.topAnchor="0.0" />
+      <Label fx:id="userLable" layoutX="502.0" layoutY="365.0" prefHeight="25.0" prefWidth="120.0" text="UserName" AnchorPane.leftAnchor="185.0" AnchorPane.topAnchor="0.0" />
    </children>
 </AnchorPane>

@@ -15,6 +15,7 @@ import java.util.logging.Logger;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.User;
+import de.hoppmann.gui.controller.addVarToDb.AddToDbController;
 import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
 import de.hoppmann.gui.controller.filterView.FilterMainViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
@@ -56,41 +57,41 @@ public class DataTableTabViewController implements Initializable {
     
     
     
-    
-    
-    
-    
-    
-    @FXML
-    private void remarksButton (ActionEvent event) {
-    	
-        String text = "Automatic classification by:\n"
-                + "-> percentDamagin by min 3 totalPredictions\n"
-                + "-> ClinVar \"Patho\""
-                + "-> Pred45Dec by min 2 total Predictions\n"
-                + "-> Pred15Dec by min 2 total Predictions\n"
-                + "-> ACMG (When annotated externally)\n"
-                + "\n\n"
-                + "0 = HOM_REF\n"
-                + "2 = missing (mostly HOM_REF)\n"
-                + "1 = HET\n"
-                + "3 = HOM_ALT\n";
-        
-        
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Information about classification");
-        alert.setHeaderText(null);
-        alert.setContentText(text);
-        alert.showAndWait();
-        
-    }
-    
-    
-    
-    
-    
-    
-    
+	
+	
+	
+	
+	
+	@FXML
+	private void addToDbButtonAction () {
+		try {
+	    	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/AddToDbView.fxml"));
+	    	
+	    	Parent root = fxmlLoader.load();
+	    	Stage stage = new Stage();
+	    	stage.setTitle("Add variants to database");
+	    	stage.setScene(new Scene(root));
+	    	
+	    	AddToDbController addToDbController = fxmlLoader.getController();
+	    	addToDbController.init();
+	    	
+	    	
+	    	stage.showAndWait();
+	    	
+	    	
+	    } catch (IOException ex) {
+	    	Logger.getLogger(MainViewController.class.getName()).log(Level.SEVERE, null, ex);
+	    }
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
     
     
     @FXML

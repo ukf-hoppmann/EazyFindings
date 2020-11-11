@@ -12,11 +12,16 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.gui.controller.mainView.MainViewController;
 import javafx.application.Application;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.ChoiceDialog;
 import javafx.stage.Stage;
 
 /**
@@ -106,6 +111,24 @@ public class EazyFindings extends Application {
     	
 //    	redirectToLog();
     	
+    	ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
+//    	ObservableList<String> choices = FXCollections.observableArrayList(config.getNameList());
+//    	ChoiceDialog<String> dialog = new ChoiceDialog<String>();
+//    	dialog.getItems().addAll(choices);
+//    	dialog.setTitle("Choose User");
+//    	dialog.setHeaderText(null);
+//    	dialog.setContentText("BLUB");
+//    	
+//    	dialog.showAndWait();
+//    	
+//    	if (dialog.getSelectedItem() != null) {
+//    		config.getData(dialog.getSelectedItem());
+//    	}
+    	
+    	config.getData(config.getNameList().iterator().next());
+    	
+    	
+    	
     	
     	String databaseDir = "databases";
     	File file = new File(databaseDir);
@@ -121,9 +144,10 @@ public class EazyFindings extends Application {
         stage.setTitle("EazyFindings");
         stage.setScene(scene);
         
-        MainViewController mainViewController = fxmlLoader.getController();
-        mainViewController.perpareUserNameCBox(null);
         stage.show();
+    
+        
+        
         
 	
       
