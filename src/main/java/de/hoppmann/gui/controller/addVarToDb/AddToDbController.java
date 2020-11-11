@@ -11,6 +11,7 @@ import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.addVarToDb.AddToDb;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
+import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -48,8 +49,17 @@ public class AddToDbController implements Initializable {
 	
 	@FXML
 	private void addToDbButtonAction () {
+		List<AddToDbTableData> tableDataList = new LinkedList<AddToDbTableData>();
+		for (AddToDbPrepareColumns curCol : tableColumnList) {
+			if (curCol.getTableData().getAddToDb()) {
+				curCol.getTableData().setPatIdInDb(curCol.getPatIdInDbBox().getValue());
+				tableDataList.add(curCol.getTableData());
+			}
+		}
 		
-		new AddToDb(tableColumnList);
+		
+		
+		new AddToDb(tableDataList);
 		
 	}
 	
@@ -73,8 +83,7 @@ public class AddToDbController implements Initializable {
 		}
 
 		
-		
-		for (String curPatId : patIdsPatInfoMap.keySet()) {
+		for (String curPatId : InputRepository.getInstance().getPatIds()) {
 			
 			AddToDbTableData tableData = new AddToDbTableData();
 			tableData.setPatIdInTable(curPatId);

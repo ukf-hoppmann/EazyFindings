@@ -65,6 +65,45 @@ public class EazyFindings extends Application {
     public void start(Stage stage) throws Exception {
 	
     	
+    	
+    	
+    	
+    	
+    	
+//    	PatientInfo patInfo = new PatientInfo();
+//    	patInfo.setFid("555");
+//    	patInfo.setIid("333");
+////    	patInfo.setPatientId(new Long(1));
+//    	
+//    	DbConnectionHolder.getInstance().getSeqManagerDB().persist(patInfo);
+//    	RunInfo runInfo = new RunInfo();
+//    	runInfo.setRunNumber("111");
+////    	runInfo.setRunInfoId(new Long(1));
+//    	
+//    	DbConnectionHolder.getInstance().getSeqManagerDB().persist(patInfo, runInfo);
+//    	
+//    	
+//    	Annotations anno = new Annotations();
+//    	anno.setGeneName("HALLO");
+//    	anno.getAnnotationId().setChr("1");
+//    	anno.getAnnotationId().setStart(1);
+//    	anno.getAnnotationId().setEnd(2);
+//    	anno.getAnnotationId().setRef("A");
+//    	anno.getAnnotationId().setAlt("B");
+//
+//    	
+//    	Variants variant = new Variants();
+//    	variant.setAnnotations(anno);
+//    	variant.setPatientInfo(patInfo);
+//    	variant.setRunInfo(runInfo);
+////    	variant.setVarId(new Long(1));
+//    	
+//    	DbConnectionHolder.getInstance().getVariantsDB().persistVariant(variant);
+//    	
+//    	Platform.exit();
+    	
+    	
+    	
 //    	redirectToLog();
     	
     	
@@ -85,6 +124,7 @@ public class EazyFindings extends Application {
         MainViewController mainViewController = fxmlLoader.getController();
         mainViewController.perpareUserNameCBox(null);
         stage.show();
+        
 	
       
     }

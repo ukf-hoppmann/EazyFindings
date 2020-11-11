@@ -1,11 +1,12 @@
 package de.hoppmann.databases.dataDB.variants;
 
+import java.io.Serializable;
 import java.util.List;
 
+import javax.persistence.CascadeType;
+import javax.persistence.Embeddable;
+import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
 import javax.persistence.OneToMany;
 
 @Entity
@@ -13,10 +14,8 @@ public class Annotations {
 
 	
 	
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long annotationId;
-	
+	@EmbeddedId
+	private AnnotationId annotationId;
 	
 	/*
 	 * associate with variants table
@@ -24,8 +23,7 @@ public class Annotations {
 	 */
 	
 	
-	@OneToMany
-//	@JoinColumn(name = "variantsId")
+	@OneToMany (mappedBy = "annotations", cascade = CascadeType.PERSIST)
 	private List<Variants> variants;
 	
 	
@@ -116,6 +114,17 @@ public class Annotations {
 //	}
 	
 	
+	
+	public AnnotationId getAnnotationId() {
+		if (annotationId == null) {
+			annotationId = new AnnotationId();
+		}
+		return annotationId;
+	}
+	public void setAnnotationId(AnnotationId annotationId) {
+		this.annotationId = annotationId;
+	}
+
 	
 	
 	public String getSiftPred() {
@@ -237,12 +246,6 @@ public class Annotations {
 	}
 	public void setRmsk(String rmsk) {
 		this.rmsk = rmsk;
-	}
-	public Long getAnnotationId() {
-		return annotationId;
-	}
-	public void setAnnotationId(Long annotationId) {
-		this.annotationId = annotationId;
 	}
 	public String getGeneName() {
 		return geneName;
@@ -503,6 +506,77 @@ public class Annotations {
 		this.exacSas = exacSas;
 	}
 	
+	
+	
+	
+	@Embeddable
+	public static class AnnotationId implements Serializable{
+
+		
+		
+		/**
+		 * 
+		 */
+		private static final long serialVersionUID = -3734928631771824706L;
+		private String chr;
+		private Integer start;
+		private Integer end;
+		private String ref;
+		private String alt;
+		
+		public AnnotationId() {}
+		
+		public AnnotationId(String chr, Integer start, Integer end, String ref, String alt) {
+			this.chr = chr;
+			this.start = start;
+			this.end = end;
+			this.ref = ref;
+			this.alt = alt;
+		}
+		
+		
+
+		public Integer getStart() {
+			return start;
+		}
+
+		public void setStart(Integer start) {
+			this.start = start;
+		}
+
+		public Integer getEnd() {
+			return end;
+		}
+
+		public void setEnd(Integer end) {
+			this.end = end;
+		}
+
+		public String getRef() {
+			return ref;
+		}
+
+		public void setRef(String ref) {
+			this.ref = ref;
+		}
+
+		public String getAlt() {
+			return alt;
+		}
+
+		public void setAlt(String alt) {
+			this.alt = alt;
+		}
+
+		public String getChr() {
+			return chr;
+		}
+
+		public void setChr(String chr) {
+			this.chr = chr;
+		}
+		
+}
 	
 	
 	

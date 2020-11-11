@@ -440,11 +440,11 @@ public class InputTableViewController  implements Initializable {
 		
 		
 		// Variant DB
-		startCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getPatIdVariantsMap().entrySet().iterator().next().getValue().getVariantId().getStart())));
-		endCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getPatIdVariantsMap().entrySet().iterator().next().getValue().getVariantId().getEnd())));
-		chrCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPatIdVariantsMap().entrySet().iterator().next().getValue().getVariantId().getChr()));
-		refCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPatIdVariantsMap().entrySet().iterator().next().getValue().getVariantId().getRef()));
-		altCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPatIdVariantsMap().entrySet().iterator().next().getValue().getVariantId().getAlt()));
+		startCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getAnnotationId().getStart())));
+		endCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getAnnotationId().getEnd())));
+		chrCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getAnnotationId().getChr()));
+		refCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getAnnotationId().getRef()));
+		altCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getAnnotationId().getAlt()));
 
 		
 		
@@ -468,7 +468,7 @@ public class InputTableViewController  implements Initializable {
 		siftScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getSiftScore())));
 		polyPhenScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getPolyPhenScore())));
 		fathmmScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getFathmmScore())));
-		metaLRScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getMetalrScore())));
+		metaLRScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getMetaLrScore())));
 		metaSVMScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getMetaSvmScore())));
 		revleScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getRevelScore())));
 		caddScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getCaddScaledScore())));

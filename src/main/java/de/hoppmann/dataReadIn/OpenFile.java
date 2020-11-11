@@ -175,63 +175,33 @@ public class OpenFile {
 
 
 
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_CHROM)) {
-				for (String patId : patIdVariantMap.keySet()) {
-					patIdVariantMap.get(patId).getVariantId().setChr(inputLine.get(index).replace("chr", ""));
-				}
-			}
 
-
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_START)) {
-				for (String patId : patIdVariantMap.keySet()) {
-					patIdVariantMap.get(patId).getVariantId().setStart(Integer.valueOf(inputLine.get(index)));
-				}
-			}
-
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_END)) {
-				for (String patId : patIdVariantMap.keySet()) {
-					patIdVariantMap.get(patId).getVariantId().setEnd(Integer.valueOf(inputLine.get(index)));
-				}
-			}
-
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_REF)) {
-				for (String patId : patIdVariantMap.keySet()) {
-					patIdVariantMap.get(patId).getVariantId().setRef(inputLine.get(index));
-				}
-			}
-
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALT)) {
-				for (String patId : patIdVariantMap.keySet()) {
-					patIdVariantMap.get(patId).getVariantId().setRef((inputLine.get(index)));{
-					}
-				}
-			}
 
 
 			//////// COULD BE CALCULATED IN EASYFINDINGS ////////
 
 
 
-				else if (headerMap.get(index).matches(HeaderNaming.INPUT_SIFT_PRED))					
-					annotations.setSiftPred(inputLine.get(index));
-				else if (headerMap.get(index).matches(HeaderNaming.INPUT_SIFT_PRED))					
-					annotations.setSiftPred(inputLine.get(index));
-				else if (headerMap.get(index).matches(HeaderNaming.INPUT_POLYPHEN_PRED))					
-					annotations.setPolyPhenPred(inputLine.get(index));
-				else if (headerMap.get(index).matches(HeaderNaming.INPUT_VEP_FATHMM_PRED))					
-					annotations.setFathmmPred(inputLine.get(index));
-				else if (headerMap.get(index).matches(HeaderNaming.INPUT_VEP_METALR_PRED))					
-					annotations.setMetaLrPred(inputLine.get(index));
-				else if (headerMap.get(index).matches(HeaderNaming.INPUT_VEP_METASVM_PRED))
-					annotations.setMetaSvmPred(inputLine.get(index));
-				else if (headerMap.get(index).matches(HeaderNaming.INPUT_REVEL_SCORE_PRED))					
-					annotations.setRevelPred(inputLine.get(index));
-				else if (headerMap.get(index).matches(HeaderNaming.INPUT_CADD_PRED))					
-					annotations.setCaddPred(inputLine.get(index));
-				else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED15DEC))					
-					annotations.setSsPred15Dec(checkDoubelConversion(inputLine.get(index)));
-				else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED45DEC))					
-					annotations.setSsPred45Dec(checkDoubelConversion(inputLine.get(index)));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SIFT_PRED))					
+				annotations.setSiftPred(inputLine.get(index));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SIFT_PRED))					
+				annotations.setSiftPred(inputLine.get(index));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_POLYPHEN_PRED))					
+				annotations.setPolyPhenPred(inputLine.get(index));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_VEP_FATHMM_PRED))					
+				annotations.setFathmmPred(inputLine.get(index));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_VEP_METALR_PRED))					
+				annotations.setMetaLrPred(inputLine.get(index));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_VEP_METASVM_PRED))
+				annotations.setMetaSvmPred(inputLine.get(index));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_REVEL_SCORE_PRED))					
+				annotations.setRevelPred(inputLine.get(index));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_CADD_PRED))					
+				annotations.setCaddPred(inputLine.get(index));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED15DEC))					
+				annotations.setSsPred15Dec(checkDoubelConversion(inputLine.get(index)));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED45DEC))					
+				annotations.setSsPred45Dec(checkDoubelConversion(inputLine.get(index)));
 
 
 
@@ -239,7 +209,16 @@ public class OpenFile {
 
 
 
-
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_CHROM))
+				annotations.getAnnotationId().setChr(inputLine.get(index).replace("chr", ""));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_START))
+				annotations.getAnnotationId().setStart(Integer.valueOf(inputLine.get(index)));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_END))
+				annotations.getAnnotationId().setEnd(Integer.valueOf(inputLine.get(index)));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_REF))
+				annotations.getAnnotationId().setRef(inputLine.get(index));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALT))
+				annotations.getAnnotationId().setAlt(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GENE))
 				annotations.setGeneName(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ACMG))				

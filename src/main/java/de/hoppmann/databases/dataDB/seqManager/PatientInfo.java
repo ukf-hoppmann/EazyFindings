@@ -10,6 +10,8 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
 
+import de.hoppmann.databases.dataDB.variants.Variants;
+
 
 @Entity
 public class PatientInfo {
@@ -40,6 +42,9 @@ public class PatientInfo {
 	
 	@OneToMany(mappedBy = "patientInfo", cascade = CascadeType.PERSIST)
 	private List<RunInfo> runInfos = new ArrayList<RunInfo>();
+	
+	@OneToMany (mappedBy = "patientInfo", cascade = CascadeType.PERSIST)
+	private List<Variants> variants;
 	
 	
 	private Boolean intToBool (Integer i) {

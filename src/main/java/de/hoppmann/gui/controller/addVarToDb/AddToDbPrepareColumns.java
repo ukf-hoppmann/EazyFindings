@@ -40,7 +40,6 @@ public class AddToDbPrepareColumns {
 		patIdInDbBox.valueProperty().addListener(new ChangeListener<String>() {
 			@Override
 			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-				tableData.setPatIdInTable(newValue);
 				tableData.setPatInfo(tableData.getPatIdPatInfoMap().get(newValue));
 				prepareRunNumberBox();
 				prepareAddToDbBox();
@@ -53,6 +52,14 @@ public class AddToDbPrepareColumns {
 			@Override
 			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
 				tableData.setRunInfo(tableData.getRunNumberRunInfoMap().get(newValue));
+			}
+		});
+		
+		
+		addToDbBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				tableData.setAddToDb(newValue);
 			}
 		});
 		
@@ -75,8 +82,8 @@ public class AddToDbPrepareColumns {
 	
 	private void preparePatIdInDbBox () {
 		patIdInDbBox.getItems().clear();
-		patIdInDbBox.getItems().addAll(tableData.getFullPatIdList());
-		if (tableData.getPatIdInTable() != null && tableData.getFullPatIdList().contains(tableData.getPatIdInTable())) {
+		patIdInDbBox.getItems().addAll(tableData.getFullPatIdInDbList());
+		if (tableData.getPatIdInTable() != null &&  tableData.getFullPatIdInDbList().contains(tableData.getPatIdInTable())) {
 			patIdInDbBox.getSelectionModel().select(tableData.getPatIdInTable());
 		}
 		patIdInDbBox.prefWidthProperty().bind(tableView.widthProperty().divide(4));

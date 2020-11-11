@@ -1,20 +1,24 @@
 package de.hoppmann.databases.addVarToDb;
 
-import de.hoppmann.gui.controller.addVarToDb.AddToDbPrepareColumns;
+import java.util.List;
+
+import de.hoppmann.gui.controller.addVarToDb.AddToDbTableData;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
-import javafx.collections.ObservableList;
 
 public class AddToDb {
 
 	
 	
-	private ObservableList<AddToDbPrepareColumns> dataMatchinList;
+	private List<AddToDbTableData> matichingDataList;
 	
 	
-	public AddToDb (ObservableList<AddToDbPrepareColumns> tableColumnList) {
+	public AddToDb (List<AddToDbTableData> tableColumnList) {
 
-		this.dataMatchinList = tableColumnList;
+		this.matichingDataList = tableColumnList;
+		for (AddToDbTableData col : matichingDataList) {
+			System.out.println(col.getPatIdInDb());
+		}
 		
 		for (InputRepositoryData curRow : InputRepository.getInstance().getRowDataList()) {
 		}

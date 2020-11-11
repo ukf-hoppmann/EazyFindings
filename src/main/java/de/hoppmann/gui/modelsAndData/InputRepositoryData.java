@@ -28,10 +28,10 @@ public class InputRepositoryData {
 	private String indexPat;
 	
 	
-	private Integer AD;
-	private Integer AR;
-	private Integer XLD;
-	private Integer XLR;
+	private Integer AD = 0;
+	private Integer AR = 0;
+	private Integer XLD = 0;
+	private Integer XLR = 0;
 	private String omimPhenotypes;
 	private String omimPhenoId;
 	private String omimGeneId;
@@ -185,69 +185,69 @@ public class InputRepositoryData {
 	else if (varName.matches(HeaderNaming.CLINVAR_PHENOTYPES))		
 		return annotations.getClinVarPhenotypes();
 	else if (varName.matches(HeaderNaming.PERCENT_DAMAGING_PREDICTIONS))		
-		return annotations.getPercentDamagingPredictions().toString();
+		return String.valueOf(annotations.getPercentDamagingPredictions());
 	else if (varName.matches(HeaderNaming.TOTAL_PREDICTIONS))		
-		return annotations.getTotalVariantPredictions().toString();
+		return String.valueOf(annotations.getTotalVariantPredictions());
 	else if (varName.matches(HeaderNaming.DAMAGING_PREDICTIONS))		
-		return annotations.getDamagingVariantsPredictions().toString();
+		return String.valueOf(annotations.getDamagingVariantsPredictions());
 	else if (varName.matches(HeaderNaming.SIFT_SCORE))		
-		return annotations.getSiftScore().toString();
+		return String.valueOf(annotations.getSiftScore());
 	else if (varName.matches(HeaderNaming.SIFT_PRED))		
 		return annotations.getSiftPred();
 	else if (varName.matches(HeaderNaming.POLYPHEN_SCORE))		
-		return annotations.getPolyPhenScore().toString();
+		return String.valueOf(annotations.getPolyPhenScore());
 	else if (varName.matches(HeaderNaming.POLYPHEN_PRED))		
 		return annotations.getPolyPhenPred();
 	else if (varName.matches(HeaderNaming.FATHMM_SCORE))		
-		return annotations.getFathmmScore().toString();
+		return String.valueOf(annotations.getFathmmScore());
 	else if (varName.matches(HeaderNaming.FATHMM_PRED))		
 		return annotations.getFathmmPred();
 	else if (varName.matches(HeaderNaming.METALR_SCORE))		
-		return annotations.getMetaLrScore().toString();
+		return String.valueOf(annotations.getMetaLrScore());
 	else if (varName.matches(HeaderNaming.METALR_PRED))		
 		return annotations.getMetaLrPred();
 	else if (varName.matches(HeaderNaming.METASVM_SCORE))		
-		return annotations.getMetaSvmScore().toString();
+		return String.valueOf(annotations.getMetaSvmScore());
 	else if (varName.matches(HeaderNaming.METASVM_PRED))		
 		return annotations.getMetaSvmPred();
 	else if (varName.matches(HeaderNaming.REVEL_SCORE))		
-		return annotations.getRevelScore().toString();
+		return String.valueOf(annotations.getRevelScore());
 	else if (varName.matches(HeaderNaming.REVEL_PRED))		
 		return annotations.getRevelPred();
 	else if (varName.matches(HeaderNaming.CADD_SCORE))		
-		return annotations.getCaddScaledScore().toString();
+		return String.valueOf(annotations.getCaddScaledScore());
 	else if (varName.matches(HeaderNaming.CADD_PRED))		
 		return annotations.getCaddPred();
 	else if (varName.matches(HeaderNaming.SS_PRED_15))		
-		return annotations.getSsPred15().toString();
+		return String.valueOf(annotations.getSsPred15());
 	else if (varName.matches(HeaderNaming.SS_PRED_45))		
-		return annotations.getSsPred45().toString();
+		return String.valueOf(annotations.getSsPred45());
 	else if (varName.matches(HeaderNaming.ALL_SS_PRED))		
-		return annotations.getAllSSPredictions().toString();
+		return String.valueOf(annotations.getAllSSPredictions());
 	else if (varName.matches(HeaderNaming.SS_PRED_15_DEC))		
-		return annotations.getSsPred15Dec().toString();
+		return String.valueOf(annotations.getSsPred15Dec());
 	else if (varName.matches(HeaderNaming.SS_PRED_45_DEC))
-		return annotations.getSsPred45Dec().toString();
+		return String.valueOf(annotations.getSsPred45Dec());
 	else if (varName.matches(HeaderNaming.GNOMAD_ALL))
-		return annotations.getGnomadAltFreqAll().toString();
+		return String.valueOf(annotations.getGnomadAltFreqAll());
 	else if (varName.matches(HeaderNaming.GNOMAD_NFE))	
-		return annotations.getGnomadAltFreqNfe().toString();
+		return String.valueOf(annotations.getGnomadAltFreqNfe());
 	else if (varName.matches(HeaderNaming.GNOMAD_AFR))
-		return annotations.getGnomadAltFreqAfr().toString();
+		return String.valueOf(annotations.getGnomadAltFreqAfr());
 	else if (varName.matches(HeaderNaming.GNOMAD_EAS))	
-		return annotations.getGnomadAltFreqEas().toString();
+		return String.valueOf(annotations.getGnomadAltFreqEas());
 	else if (varName.matches(HeaderNaming.GNOMAD_SAS))
-		return annotations.getGnomadAltFreqSas().toString();
+		return String.valueOf(annotations.getGnomadAltFreqSas());
 	else if (varName.matches(HeaderNaming.START))	
-		return start;
+		return String.valueOf(annotations.getAnnotationId().getStart());
 	else if (varName.matches(HeaderNaming.END))
-		return end;
+		return String.valueOf(annotations.getAnnotationId().getEnd());
 	else if (varName.matches(HeaderNaming.CHR))	
-		return chr;
+		return annotations.getAnnotationId().getChr();
 	else if (varName.matches(HeaderNaming.REF))
-		return ref;
+		return annotations.getAnnotationId().getRef();
 	else if (varName.matches(HeaderNaming.ALT))
-		return alt;
+		return annotations.getAnnotationId().getAlt();
 	else if (varName.matches(HeaderNaming.IMPACT_SEVERITY))
 		return annotations.getImpactSeverity();
 	else if (varName.matches(HeaderNaming.IMPACT))	
@@ -259,7 +259,7 @@ public class InputRepositoryData {
 	else if (varName.matches(HeaderNaming.INTRON))	
 		return annotations.getIntron();
 	else if (varName.matches(HeaderNaming.TRANSCRIPT_LENGTH))
-		return transLen.toString();
+		return String.valueOf(transLen);
 	else if (varName.matches(HeaderNaming.LOCAL_SPLICE_EFFECT))	
 		return annotations.getLocalSpliceEffect();
 	else if (varName.matches(HeaderNaming.RMSK))

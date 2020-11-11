@@ -1,21 +1,23 @@
 package de.hoppmann.databases.dataDB.variants;
 
-import java.io.Serializable;
-
-import javax.persistence.Embeddable;
-import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.JoinColumns;
 import javax.persistence.ManyToOne;
 
+import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 
 @Entity
 public class Variants {
 
-	@EmbeddedId
-	private VariantId variantId;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long varId;
 	
 	private Integer gtType;
 	private Integer gtDepth;
@@ -30,45 +32,35 @@ public class Variants {
 	 * many variants one run
 	 * 
 	 * associate with annotation table
-	 * one variant one annotation
+	 * many variants one annotation
 	 * 
 	 * associate with patient annotations
 	 * 	one variant one patient annotation
 	 */
 	
 
-	@ManyToOne(fetch = FetchType.LAZY)
+	
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumns({
+		@JoinColumn(name = "chr", referencedColumnName = "chr"),
+		@JoinColumn(name = "start", referencedColumnName = "start"),
+		@JoinColumn(name = "end", referencedColumnName = "end"),
+		@JoinColumn(name = "ref", referencedColumnName = "ref"),
+		@JoinColumn(name = "alt", referencedColumnName = "alt")
+	})
+	private Annotations annotations;
+
+
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "patientInfoId")
+	private PatientInfo patientInfo;
+	
+	
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "runInfoId")
 	private RunInfo runInfo;
 	
-	
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "annotationsId")
-	private Annotations annotations;
-	
-	
-	
-//	@JoinColumns({
-//		@JoinColumn(name = "chr", referencedColumnName = "variantId.chr"),
-//		@JoinColumn(name = "start", referencedColumnName = "start"),
-//		@JoinColumn(name = "end", referencedColumnName = "end"),
-//		@JoinColumn(name = "ref", referencedColumnName = "ref"),
-//		@JoinColumn(name = "alt", referencedColumnName = "alt")
-//})
-	
 
-	
-	
-
-	
-	public Variants () {
-		if (variantId == null) {
-			variantId = new VariantId();
-		}
-	}
-
-
-	
 	
 	
 	private boolean checkForNotes() {
@@ -93,6 +85,31 @@ public class Variants {
 	
 	
 	
+	
+	public RunInfo getRunInfo() {
+		return runInfo;
+	}
+
+	public void setRunInfo(RunInfo runInfo) {
+		this.runInfo = runInfo;
+	}
+
+	public Long getVarId() {
+		return varId;
+	}
+
+	public void setVarId(Long varId) {
+		this.varId = varId;
+	}
+
+	public PatientInfo getPatientInfo() {
+		return patientInfo;
+	}
+
+	public void setPatientInfo(PatientInfo patientInfo) {
+		this.patientInfo = patientInfo;
+	}
+
 	public Boolean getArtifact() {
 		return artifact;
 	}
@@ -129,16 +146,6 @@ public class Variants {
 	}
 
 
-	public RunInfo getRunInfo() {
-		return runInfo;
-	}
-
-
-	public void setRunInfo(RunInfo runInfo) {
-		this.runInfo = runInfo;
-	}
-
-
 	public Annotations getAnnotations() {
 		return annotations;
 	}
@@ -148,15 +155,6 @@ public class Variants {
 		this.annotations = annotations;
 	}
 
-
-	public VariantId getVariantId() {
-		return variantId;
-	}
-
-
-	public void setVariantId(VariantId variantId) {
-		this.variantId = variantId;
-	}
 
 
 	public String getNotes() {
@@ -176,79 +174,6 @@ public class Variants {
 		this.selected = selected;
 	}
 
-
-
-
-	@Embeddable
-	public static class VariantId implements Serializable{
-
-		
-		
-		/**
-		 * 
-		 */
-		private static final long serialVersionUID = -3734928631771824706L;
-		private String chr;
-		private Integer start;
-		private Integer end;
-		private String ref;
-		private String alt;
-		
-		public VariantId() {}
-		
-		public VariantId(String chr, Integer start, Integer end, String ref, String alt) {
-			this.chr = chr;
-			this.start = start;
-			this.end = end;
-			this.ref = ref;
-			this.alt = alt;
-		}
-		
-		
-
-		public Integer getStart() {
-			return start;
-		}
-
-		public void setStart(Integer start) {
-			this.start = start;
-		}
-
-		public Integer getEnd() {
-			return end;
-		}
-
-		public void setEnd(Integer end) {
-			this.end = end;
-		}
-
-		public String getRef() {
-			return ref;
-		}
-
-		public void setRef(String ref) {
-			this.ref = ref;
-		}
-
-		public String getAlt() {
-			return alt;
-		}
-
-		public void setAlt(String alt) {
-			this.alt = alt;
-		}
-
-		public String getChr() {
-			return chr;
-		}
-
-		public void setChr(String chr) {
-			this.chr = chr;
-		}
-		
-		
-		
-}
 
 	
 }

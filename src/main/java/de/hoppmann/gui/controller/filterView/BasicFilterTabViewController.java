@@ -479,6 +479,8 @@ public class BasicFilterTabViewController implements Initializable {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
     			settings.setApplyMoi(newValue);
+    			if (!newValue )
+    				stringentMoiCheckBox.setSelected(false);
     		}
 		});
     	applyMoiCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.APPLY_MOI_CHECKBOX_TIP));
@@ -490,6 +492,8 @@ public class BasicFilterTabViewController implements Initializable {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
     			settings.setStringentMoi(newValue);
+    			if (newValue)
+    				applyMoiCheckBox.setSelected(true);
     		}
 		});
     	stringentMoiCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.APPLY_MOI_STRINGENT_CHECKBOX_TIP));
