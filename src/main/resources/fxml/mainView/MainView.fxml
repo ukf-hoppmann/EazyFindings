@@ -8,7 +8,7 @@
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane id="AnchorPane" prefWidth="700.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.MainViewController">
+<AnchorPane id="AnchorPane" prefWidth="800.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.MainViewController">
    <children>
       <MenuBar layoutX="-1.0" layoutY="2.0" maxHeight="25.0" prefHeight="25.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <menus>
@@ -16,11 +16,12 @@
             <items>
                   <MenuItem mnemonicParsing="false" onAction="#openFileItemAction" text="Open File" />
                   <MenuItem mnemonicParsing="false" onAction="#loadFromDbItemAction" text="Load from DB" />
+                  <MenuItem mnemonicParsing="false" onAction="#saveItemAction" text="Save" />
                   <MenuItem mnemonicParsing="false" onAction="#exportItemAction" text="Export" />
               <MenuItem mnemonicParsing="false" onAction="#closeItemAction" text="Close" />
             </items>
           </Menu>
-          <Menu mnemonicParsing="false" text="Help">
+          <Menu mnemonicParsing="false" text="Settings">
             <items>
                   <MenuItem mnemonicParsing="false" onAction="#settingsItemAction" text="Settings" />
               <MenuItem mnemonicParsing="false" onAction="#remarksItemAction" text="Remarks" />
@@ -30,7 +31,7 @@
       </MenuBar>
       <Label layoutX="395.0" layoutY="10.0" prefHeight="25.0" text="Processing:" AnchorPane.leftAnchor="390.0" AnchorPane.topAnchor="0.0" />
       <Label fx:id="openedFileLable" layoutX="461.0" layoutY="337.0" prefHeight="25.0" prefWidth="230.0" AnchorPane.leftAnchor="455.0" AnchorPane.topAnchor="0.0" />
-      <TabPane fx:id="tabPane" layoutY="35.0" prefHeight="337.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="25.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="25.0">
+      <TabPane fx:id="tabPane" layoutY="35.0" prefHeight="337.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="25.0">
         <tabs>
           <Tab fx:id="dataTab" text="Data">
                <content>

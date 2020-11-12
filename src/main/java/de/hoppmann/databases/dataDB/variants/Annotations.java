@@ -30,6 +30,7 @@ public class Annotations {
 	
 	private Integer artifact = 0;
 	private Integer causal = 0;
+	private String notes = "";
 
 	
 	private String geneName = "";
@@ -153,6 +154,12 @@ public class Annotations {
 	
 	
 	
+	public String getNotes() {
+		return notes;
+	}
+	public void setNotes(String notes) {
+		this.notes = notes;
+	}
 	public Boolean getArtifact() {
 		return intToBool(artifact);
 	}

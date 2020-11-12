@@ -80,7 +80,6 @@ public class SettingMainViewController implements Initializable {
 			alert.showAndWait();
 		}
 
-//		mainViewController.perpareUserNameCBox(DbConnectionHolder.getInstance().getConfigDB().getUser().getUserName());
 		mainViewController.getUserLable().setText(DbConnectionHolder.getInstance().getConfigDB().getUser().getUserName());
 
 	}

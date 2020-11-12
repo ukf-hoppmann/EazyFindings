@@ -48,9 +48,21 @@ public class InputRepositoryData {
 		
 		retrieveOmimData();
 		retrieveCcdsData();
-		
+
+	}
+	
+	public InputRepositoryData(String geneName) {
+		if (geneName != null) {
+			annotations = new Annotations();
+			annotations.setGeneName(geneName);
+			
+			retrieveOmimData();
+			retrieveCcdsData();
+		}
 	}
 
+	
+	
 	
 	
 	
@@ -97,8 +109,7 @@ public class InputRepositoryData {
 	
 	
 	private void retrieveOmimData () {
-
-
+		
 		GeneInfoDB geneInfoDb = DbConnectionHolder.getInstance().getGeneInfoDB();
 		Set<String> geneSet = new HashSet<String>(Arrays.asList(annotations.getGeneName().split(",")));
 		List<String> omimPhenoList = new LinkedList<String>();
@@ -297,6 +308,7 @@ public class InputRepositoryData {
 	
 	
 	
+	
 
 	public String getIndexPat() {
 		return indexPat;
@@ -379,7 +391,11 @@ public class InputRepositoryData {
 	}
 
 	public Integer getTransLen() {
-		return transLen;
+		if (transLen == null) {
+			return 0;
+		} else {
+			return transLen;
+		}
 	}
 
 	public void setTransLen(Integer transLen) {

@@ -45,7 +45,6 @@ public class FilterSettings {
 	private boolean stringentMoi = false;
 	private String diseaseName;
 	private String panelName;
-//	private Map<String, MOI> panelMoiMap = new HashMap<String, FilterSettings.MOI>();
 	
 	private Double mafThreshold;
 	private List<String> lookUpGenes;

@@ -28,6 +28,8 @@ public class InputRepository {
 	private List<InputRepositoryData> rowDataList = new ArrayList<InputRepositoryData>();
 	private Set<String> patIds = new HashSet<String>(); 
 	private static InputRepository instance;
+	private boolean fromDB;
+	
 	
 	
 	
@@ -86,6 +88,15 @@ public class InputRepository {
 		prepareAllVarList();
 		return allVarList;
 	}
+
+	public boolean isFromDB() {
+		return fromDB;
+	}
+
+	public void setFromDB(boolean fromDB) {
+		this.fromDB = fromDB;
+	}
+	
 	
 
 	

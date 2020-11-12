@@ -1,4 +1,4 @@
-package de.hoppmann.gui.controller.addVarToDb;
+package de.hoppmann.gui.controller.tableToDbConnection;
 
 import java.net.URL;
 import java.util.HashMap;
@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.ResourceBundle;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.addVarToDb.AddToDb;
+import de.hoppmann.databases.addRetrieveVariantDB.AddRetrivePatientVariants;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.gui.modelsAndData.InputRepository;
@@ -59,7 +59,7 @@ public class AddToDbController implements Initializable {
 		
 		
 		
-		new AddToDb(tableDataList);
+		new AddRetrivePatientVariants().addVariants(tableDataList);;
 		
 	}
 	
@@ -120,14 +120,11 @@ public class AddToDbController implements Initializable {
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-
 		patIdInputCol.setCellValueFactory(new PropertyValueFactory<AddToDbPrepareColumns, String>("patIdInInputField"));
 		patIdDbCol.setCellValueFactory(new PropertyValueFactory<AddToDbPrepareColumns, String>("patIdInDbBox"));
 		runNumberCol.setCellValueFactory(new PropertyValueFactory<AddToDbPrepareColumns, String>("runNumberBox"));
 		addToDbCol.setCellValueFactory(new PropertyValueFactory<AddToDbPrepareColumns, Boolean>("addToDbBox"));
 		tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-		
-		
 	}
 
 		

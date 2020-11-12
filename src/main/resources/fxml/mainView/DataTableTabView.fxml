@@ -13,8 +13,6 @@
       <fx:include fx:id="inputTableView" source="InputTableView.fxml" AnchorPane.bottomAnchor="35.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
       <Button layoutX="14.0" layoutY="365.0" mnemonicParsing="false" onAction="#browseButtonAction" prefHeight="25.0" prefWidth="110.0" text="Browse" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="10.0" />
       <Button layoutX="252.0" layoutY="364.0" mnemonicParsing="false" onAction="#filterButtonAction" prefHeight="25.0" prefWidth="110.0" text="Filter" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="130.0" />
-      <Label fx:id="varNumberLabel" layoutX="373.0" layoutY="369.0" prefHeight="25.0" prefWidth="79.0" text="# of Variants" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="490.0" />
-      <Button layoutX="257.0" layoutY="365.0" mnemonicParsing="false" onAction="#exportButtonAction" prefHeight="25.0" prefWidth="110.0" text="Export" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="250.0" />
-      <Button layoutX="374.0" layoutY="415.0" mnemonicParsing="false" onAction="#addToDbButtonAction" prefHeight="25.0" prefWidth="110.0" text="Add To DB" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="370.0" />
+      <Label fx:id="varNumberLabel" layoutX="373.0" layoutY="369.0" prefHeight="25.0" prefWidth="180.0" text="# of Variants" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="250.0" />
    </children>
 </AnchorPane>

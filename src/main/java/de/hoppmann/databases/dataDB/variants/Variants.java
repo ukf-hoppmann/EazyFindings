@@ -24,8 +24,8 @@ public class Variants {
 	VariantId variantId;
 	
 	
-	private Integer gtType;
-	private Integer gtDepth;
+	private Integer gtType = 2;
+	private Integer gtDepth = -1;
 	private String notes = "";
 	private Integer selected = 0;
 

@@ -10,7 +10,7 @@ import de.hoppmann.dataReadIn.HeaderNaming;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableData;
+import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 
 public class FileOutWriter {
 
@@ -43,11 +43,11 @@ public class FileOutWriter {
 			writer.newLine();
 
 
-			for (TableData curRow : findings.getRowData()) {
+			for (InputRepositoryData curRow : findings.getRowDataList()) {
 				if (saveFullList) {
 					addToFile(curRow, writer, user);
 				} else {
-					if (curRow.getIsSelected()) {
+					if (curRow.getSelected()) {
 						addToFile(curRow, writer, user);
 					}
 				}
@@ -67,12 +67,11 @@ public class FileOutWriter {
 	
 	
 	
-	private void addToFile (TableData curRow, BufferedWriter writer, User user) throws Exception {
+	private void addToFile (InputRepositoryData curRow, BufferedWriter writer, User user) throws Exception {
 		
 		List<String> outLine = new LinkedList<String>();
-		outLine.add(curRow.getIsSelected().toString());
-		outLine.add(curRow.getNotes());
-		outLine.add(curRow.getNumberOfEvidences());
+		outLine.add(curRow.getSelected().toString());
+		outLine.add(curRow.getAnnotations().getNotes());
 		outLine.add(curRow.getEvidences());
 
 		for (String curEntry : InputRepository.getInstance().getAllVarList()) {

@@ -1,4 +1,4 @@
-package de.hoppmann.gui.controller.addVarToDb;
+package de.hoppmann.gui.controller.tableToDbConnection;
 
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;

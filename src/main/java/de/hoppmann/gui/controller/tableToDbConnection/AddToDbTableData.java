@@ -1,4 +1,4 @@
-package de.hoppmann.gui.controller.addVarToDb;
+package de.hoppmann.gui.controller.tableToDbConnection;
 
 import java.util.Collections;
 import java.util.HashMap;

@@ -37,13 +37,8 @@ public class OpenFile {
 	
 	
 	
-	public OpenFile(File fileIn, Boolean addToDb) {
-		
-		if (addToDb) {
-		} else {
+	public OpenFile(File fileIn) {
 			readInFile(fileIn);
-		}
-		
 	}
 
 	
@@ -55,6 +50,7 @@ public class OpenFile {
 		inputRepo.getHeader().clear();
 		inputRepo.getRowDataList().clear();
 		inputRepo.getPatIds().clear();
+		inputRepo.setFromDB(false);
 		
 		String line;
 		

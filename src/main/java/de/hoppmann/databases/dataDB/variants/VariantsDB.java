@@ -1,10 +1,10 @@
 package de.hoppmann.databases.dataDB.variants;
 
 import java.util.List;
-import java.util.function.Predicate;
 
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
@@ -55,6 +55,28 @@ public class VariantsDB {
 	}
 	
 	
+	
+	public List<Variants> retrieveVariantsByPatient (PatientInfo patInfo, RunInfo runInfo){
+		
+		Session s = sf.openSession();
+		s.beginTransaction();
+		CriteriaBuilder builder = s.getCriteriaBuilder();
+		CriteriaQuery<Variants> query = builder.createQuery(Variants.class);
+		Root<Variants> root = query.from(Variants.class);
+		
+		Predicate patPredicate = builder.equal(root.get("variantId.patientInfo"), patInfo);
+		Predicate runPredicate = builder.equal(root.get("variantId.runInfo"), runInfo);
+		
+		query.select(root).where(builder.and(patPredicate, runPredicate));
+		
+		List<Variants> varList = s.createQuery(query).getResultList();
+		
+		return varList;
+	}
+	
+	
+	
+	
 	public List<Variants> retrieveVariantByAnnotation (VariantId varId) {
 		Session s = sf.openSession();
 		s.beginTransaction();
@@ -85,23 +107,6 @@ public class VariantsDB {
 		return varList;
 	}
 	
-	
-	public Annotations retrieveAnnotation (Variants var) {
-		return null;
-	}
-	
-	
-	
-	
-	public void updateAnnotation() {
-		
-	}
-
-	
-	
-	public void deleteVariant() {
-		
-	}
 	
 	
 	

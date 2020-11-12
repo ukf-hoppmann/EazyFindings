@@ -5,12 +5,13 @@
  */
 package de.hoppmann.gui.controller.mainView;
 
+import java.io.File;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import antlr.DocBookCodeGenerator;
+import de.hoppmann.dataReadIn.CheckCatagories;
+import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.gui.controller.panel.PanelTabViewController;
 import de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController;
 import javafx.beans.value.ChangeListener;
@@ -37,7 +38,6 @@ public class MainViewController implements Initializable {
 
 	
     @FXML private Button closeButton;
-//    @FXML private ComboBox<String> userCBox = new ComboBox<String>();
     @FXML private Label userLable;
     @FXML private AnchorPane dataTableTabView;
     @FXML protected DataTableTabViewController dataTableTabViewController;
@@ -61,38 +61,10 @@ public class MainViewController implements Initializable {
     
     
     
-//    @FXML
-//    private void addToDbButtonAction (ActionEvent event) {
-//    	
-//    	try {
-//	    	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/AddToDbView.fxml"));
-//	    	
-//	    	Parent root = fxmlLoader.load();
-//	    	Stage stage = new Stage();
-//	    	stage.setTitle("Add variants to database");
-//	    	stage.setScene(new Scene(root));
-//	    	
-//	    	AddToDbController addToDbController = fxmlLoader.getController();
-//	    	addToDbController.init();
-//	    	
-//	    	
-//	    	stage.showAndWait();
-//	    	
-//	    	
-//	    } catch (IOException ex) {
-//	    	Logger.getLogger(MainViewController.class.getName()).log(Level.SEVERE, null, ex);
-//	    }
-//    }
-    
     @FXML
 	private void exportItemAction () {
-		
+		menuItemActions.fileExportItem();
 	}
-    
-    @FXML
-    private void remarksItemAction () {
-    	menuItemActions.helpRemarksItem();
-    }
     
     
     @FXML
@@ -109,16 +81,24 @@ public class MainViewController implements Initializable {
     
     @FXML
     private void loadFromDbItemAction () {
-    	
+    	menuItemActions.fileOpenFromDbItem();
     }
     
-    
+    @FXML
+    private void remarksItemAction () {
+    	menuItemActions.settingsRemarksItem();
+    }
     
     @FXML
     private void settingsItemAction () {
-    	menuItemActions.helpSettingsItem();
+    	menuItemActions.settingSettingsItem();
     }
     
+    
+    @FXML
+    private void saveItemAction () {
+    	menuItemActions.fileSaveItem();
+    }
     
     
     
@@ -159,6 +139,20 @@ public class MainViewController implements Initializable {
     			}
     		}
 		});
+    	
+    	
+    	
+    	
+    	File fileIn = new File("D:\\tmp\\test.out");
+    	new OpenFile(fileIn);
+		new CheckCatagories();
+		dataTableTabViewController.refreshTable();
+		dataTableTabViewController.reInitFilterMainView();
+		
+		openedFileLable.setText(fileIn.getName());
+    	
+    	
+    	
     	
     }
 
