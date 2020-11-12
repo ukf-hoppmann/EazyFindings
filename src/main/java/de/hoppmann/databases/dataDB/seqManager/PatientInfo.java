@@ -47,6 +47,13 @@ public class PatientInfo {
 	private List<Variants> variants;
 	
 	
+	
+	public PatientInfo() {}
+	
+	
+	
+	
+	
 	private Boolean intToBool (Integer i) {
 		if (i != null && i == 1) {
 			return true;

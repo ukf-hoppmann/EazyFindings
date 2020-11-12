@@ -60,7 +60,6 @@ public class MainViewController implements Initializable {
     
     
     
-    
     @FXML
 	private void exportItemAction () {
 		menuItemActions.fileExportItem();
@@ -144,6 +143,7 @@ public class MainViewController implements Initializable {
     	
     	
     	File fileIn = new File("D:\\tmp\\test.out");
+    	fileIn = new File("C:\\Data\\test\\test.out");
     	new OpenFile(fileIn);
 		new CheckCatagories();
 		dataTableTabViewController.refreshTable();

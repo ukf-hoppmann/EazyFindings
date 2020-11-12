@@ -16,9 +16,6 @@ import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 @Entity
 public class Variants {
 
-//	@Id
-//	@GeneratedValue(strategy = GenerationType.IDENTITY)
-//	private Long varId;
 	
 	@EmbeddedId
 	VariantId variantId;
@@ -30,16 +27,10 @@ public class Variants {
 	private Integer selected = 0;
 
 	
-	/*
-	 * associate with run table
-	 * many variants one run
-	 * 
-	 * associate with annotation table
-	 * many variants one annotation
-	 * 
-	 * associate with patient annotations
-	 * 	one variant one patient annotation
-	 */
+	public Variants() {}
+	
+	
+	
 	
 	private boolean checkForNotes() {
 		if (notes.isEmpty() || notes.equals("")) {
@@ -131,14 +122,22 @@ public class Variants {
 
 	
 	@Embeddable
-	public class VariantId implements Serializable {
+	public static class VariantId implements Serializable {
 		
 
-		/**
-		 * 
-		 */
 		private static final long serialVersionUID = -7286365996422036838L;
 
+		
+		/*
+		 * associate with run table
+		 * many variants one run
+		 * 
+		 * associate with annotation table
+		 * many variants one annotation
+		 * 
+		 * associate with patient annotations
+		 * 	one variant one patient annotation
+		 */
 
 		@ManyToOne(fetch = FetchType.LAZY, optional = false)
 		@JoinColumns({
@@ -163,14 +162,6 @@ public class Variants {
 		
 		public VariantId() {}
 
-
-
-
-		public VariantId(Annotations annotations, PatientInfo patInfo, RunInfo runInfo) {
-			this.annotations = annotations;
-			this.patientInfo = patInfo;
-			this.runInfo = runInfo;
-		}
 
 
 

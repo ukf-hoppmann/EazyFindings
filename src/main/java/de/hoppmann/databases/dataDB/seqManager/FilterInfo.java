@@ -31,9 +31,10 @@ public class FilterInfo {
 	private RunInfo runInfo;
 	
 	
-//	@ManyToMany(fetch = FetchType.LAZY, mappedBy = "filterInfos")
-//	private Set<Variants> variants = new HashSet<Variants>();
-
+	
+	
+	
+	public FilterInfo() {}
 
 
 

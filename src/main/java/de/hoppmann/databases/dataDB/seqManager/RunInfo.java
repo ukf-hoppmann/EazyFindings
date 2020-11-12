@@ -19,7 +19,7 @@ import de.hoppmann.databases.dataDB.variants.Variants;
 
 @Entity
 @Table(indexes = {@Index(columnList = "runNumber", name = "runNumberIndex")})
-public class RunInfo	 {
+public class RunInfo {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -59,6 +59,8 @@ public class RunInfo	 {
 	@OneToMany(mappedBy = "variantId.runInfo", cascade = CascadeType.PERSIST)
 	private List<Variants> variants = new ArrayList<Variants>();
 	
+	
+	public RunInfo() {}
 	
 
 

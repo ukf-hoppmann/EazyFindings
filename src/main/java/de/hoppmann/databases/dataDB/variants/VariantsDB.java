@@ -42,8 +42,6 @@ public class VariantsDB {
 
 	
 	
-	
-	
 	public void persistVariant(Variants variant) {
 		Session s = sf.openSession();
 		s.beginTransaction();
@@ -56,6 +54,8 @@ public class VariantsDB {
 	
 	
 	
+	
+	
 	public List<Variants> retrieveVariantsByPatient (PatientInfo patInfo, RunInfo runInfo){
 		
 		Session s = sf.openSession();
@@ -64,15 +64,21 @@ public class VariantsDB {
 		CriteriaQuery<Variants> query = builder.createQuery(Variants.class);
 		Root<Variants> root = query.from(Variants.class);
 		
-		Predicate patPredicate = builder.equal(root.get("variantId.patientInfo"), patInfo);
-		Predicate runPredicate = builder.equal(root.get("variantId.runInfo"), runInfo);
-		
-		query.select(root).where(builder.and(patPredicate, runPredicate));
+//		Predicate patPredicate = builder.equal(root.get("variantId").get("patientInfo"), patInfo);
+//		Predicate runPredicate = builder.equal(root.get("variantId").get("runInfo"), runInfo);
+//		query.select(root).where(builder.and(runPredicate));	
+		query.select(root).where(
+					builder.equal(root.get("variantId").get("patientInfo"), patInfo),
+					builder.equal(root.get("variantId").get("runInfo"), runInfo)
+				);
 		
 		List<Variants> varList = s.createQuery(query).getResultList();
 		
 		return varList;
 	}
+	
+	
+	
 	
 	
 	
@@ -91,6 +97,9 @@ public class VariantsDB {
 		
 		return varList;
 	}
+	
+	
+	
 	
 	
 	public List<Variants> retrieveVariantByPosition (String chr, Integer start, Integer end, String ref, String alt) {

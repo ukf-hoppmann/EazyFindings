@@ -105,6 +105,8 @@ public class Annotations {
 	private Double exacSas;
 	
 	
+	public Annotations() {}
+	
 	
 	
 	private Boolean intToBool (Integer i) {

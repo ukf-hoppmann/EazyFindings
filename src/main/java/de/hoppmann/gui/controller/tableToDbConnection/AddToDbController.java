@@ -14,7 +14,6 @@ import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -38,7 +37,7 @@ public class AddToDbController implements Initializable {
 	
 	
 	@FXML
-	private void cancelButtonAction (ActionEvent event) {
+	private void cancelButtonAction () {
 		Stage stage = (Stage) cancelButton.getScene().getWindow();
     	stage.close();
 	}
@@ -59,7 +58,8 @@ public class AddToDbController implements Initializable {
 		
 		
 		
-		new AddRetrivePatientVariants().addVariants(tableDataList);;
+		new AddRetrivePatientVariants().addVariants(tableDataList);
+		cancelButtonAction();
 		
 	}
 	

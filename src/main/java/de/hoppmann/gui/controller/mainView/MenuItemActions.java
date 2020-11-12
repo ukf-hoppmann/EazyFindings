@@ -77,7 +77,9 @@ public class MenuItemActions {
 			LoadFromDbViewController openFromDbViewController = fxmlLoader.getController();
 			openFromDbViewController.init();
 			
-			stage.showAndWait();
+//			stage.showAndWait();
+			stage.show();
+			
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

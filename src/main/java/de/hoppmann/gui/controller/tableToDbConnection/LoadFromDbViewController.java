@@ -3,7 +3,8 @@ package de.hoppmann.gui.controller.tableToDbConnection;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import de.hoppmann.dataReadIn.LoadDataFromDB;
+import de.hoppmann.databases.addRetrieveVariantDB.AddRetrivePatientVariants;
+import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -36,7 +37,8 @@ public class LoadFromDbViewController implements Initializable {
 	
 	@FXML
 	private void okButtonAction () {
-		new LoadDataFromDB(tableColumnList);
+		new AddRetrivePatientVariants().getVarList(tableColumnList);
+//		InputRepository.getInstance().setRowDataList(rowDataList);
 		cancelButtonAction();
 	}
 	
