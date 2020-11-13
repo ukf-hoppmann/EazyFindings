@@ -38,8 +38,8 @@ public class OpenFile {
 	
 	
 	public OpenFile(File fileIn) {
-		InputRepository.getInstance().getRowDataList().clear();
-		InputRepository.getInstance().getPatIds().clear();
+//		InputRepository.getInstance().getRowDataList().clear();
+//		InputRepository.getInstance().getInputPatIds().clear();
 		readInFile(fileIn);
 	}
 
@@ -51,7 +51,7 @@ public class OpenFile {
 		InputRepository inputRepo = InputRepository.getInstance();
 //		inputRepo.getHeader().clear();
 		inputRepo.getRowDataList().clear();
-		inputRepo.getPatIds().clear();
+		inputRepo.getInputPatIds().clear();
 		inputRepo.setFromDB(false);
 		
 		String line;
@@ -80,7 +80,7 @@ public class OpenFile {
 						
 						if (header.get(i).contains("gt_types") || header.get(i).contains("gt_depths")) {
 							String patId = header.get(i).replace("gt_types.", "").replace("gt_depths.", "");
-							inputRepo.getPatIds().add(patId);
+							inputRepo.getInputPatIds().add(patId);
 						}
 						
 					}
@@ -93,13 +93,13 @@ public class OpenFile {
 					List <String> inputLine = new LinkedList<String>(Arrays.asList(line.split(delim)));
 					Annotations annotations = new Annotations();
 					Map<String, Variants> patIdVariantsMap = new HashMap<String, Variants>();
-					for (String patId : InputRepository.getInstance().getPatIds()) {
+					for (String patId : InputRepository.getInstance().getInputPatIds()) {
 						patIdVariantsMap.put(patId, new Variants());
 					}
 					sortToEntity(inputLine, headerMap, annotations, patIdVariantsMap);
 					inputRepo.addRow(patIdVariantsMap, annotations);
 				}
-				
+				inputRepo.setFromDB(false);
 			}
 
 			br.close();
@@ -168,9 +168,9 @@ public class OpenFile {
 
 
 
-			if (headerMap.get(index).contains("gt_type") || headerMap.get(index).contains("gt_depth"))
+			if (headerMap.get(index).contains("gt_type") || headerMap.get(index).contains("gt_depth")) {
 				sortGtEntries (patIdVariantMap, inputLine, headerMap, index);
-
+			}
 
 
 

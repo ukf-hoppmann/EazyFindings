@@ -16,183 +16,82 @@ import javafx.scene.control.Alert.AlertType;
  */
 public class FilterSettings {
 
-	
+
 	private static FilterSettings instance;
-	
-	
+
+
 	// basic filter class
 	private boolean dominant = false;
 	private boolean recessive = false;
 	private boolean compHet = false;
-	
+
 	private boolean highImpact = true;
 	private boolean medImpact = true;
 	private boolean lowImpact = true;
-	
+
 	private boolean trio = false;
 	private boolean deNovo = false;
 	private boolean paternalInheritance = false;
 	private boolean maternalInheritance = false;
-	
+
 	private boolean variantInOtherPatients = false;
-	
+
 	private String indexIdCol;
 	private String paternalIdCol;
 	private String maternalIdCol;
-	
+
 	private boolean filterPanel = false;
 	private boolean applyMoi = false;
 	private boolean stringentMoi = false;
 	private String diseaseName;
 	private String panelName;
-	
+
 	private Double mafThreshold;
 	private List<String> lookUpGenes;
-	
-	
-	
+
+
+
 	// custom filter class
 	private String customCol1;
 	private String customCol2;
 	private String customCol3;
 	private String customCol4;
-	
+
 	private String filterType1;
 	private String filterType2;
 	private String filterType3;
 	private String filterType4;
-	
+
 	private String filterValue1;
 	private String filterValue2;
 	private String filterValue3;
 	private String filterValue4;
-	
-	
-	
+
+
+
 	private ObservableList<String> filterTypeChoiceList = FXCollections.observableArrayList(
 			"greater", "greater equal", "less", "less equal", 
 			"contains", "matches", "contains not", "matches not");
-	
-	
-	
-	
+
+
+
+
 	private FilterSettings () {}
-	
-	
+
+
 	public static synchronized FilterSettings getInstance () {
 		if (FilterSettings.instance == null) {
 			FilterSettings.instance = new FilterSettings();
 		}
-		
+
 		return FilterSettings.instance;
 	}
 
-	
-	
-	
-	
-	
-//	public void test() {
-//		
-//		for (Field field : this.getClass().getDeclaredFields()) {
-//			try {
-//				System.out.println(field.get(this));
-//			} catch (IllegalArgumentException | IllegalAccessException e) {
-//				// TODO Auto-generated catch block
-//				e.printStackTrace();
-//			}
-//		}
-//	}
 
-	
-	
-//	private void preparePanelMoiMap () {
-//
-//		panelMoiMap.clear();
-//		if (diseaseName == null || panelName == null) {
-//			return;
-//		}
-//		
-//		PanelDB panelDb = new PanelDB();
-//		GeneInfoDB geneInfoDB = new GeneInfoDB();
-//		Set<String> geneSet = null;
-//		if (panelName == "ALL") {
-//			geneSet = panelDb.getAllGenesOfDisease(diseaseName);
-//		} else {
-//			geneSet = panelDb.getPanelByName(panelName).getGeneNamesAsSet(); 
-//		}
-//		
-//		
-//		for (String curGene : geneSet) {
-//			MOI moi = new MOI();
-//			List<OMIM> omimList = geneInfoDB.getOmimInfoByGene(curGene);
-//			
-//			for (OMIM curOmim: omimList) {
-//				if (curOmim.getAD() == 1) {
-//					moi.setAd(true);
-//				}
-//				if (curOmim.getAR() == 1) {
-//					moi.setAr(true);
-//				}
-//				if (curOmim.getXLD() == 1) {
-//					moi.setXld(true);
-//				}
-//				if (curOmim.getXLR() == 1) {
-//					moi.setXlr(true);
-//				}
-//			}
-//			
-//			panelMoiMap.put(curGene, moi);
-//		}
-//	}
-	
-	
-	
-	
 
-//	
-//	private class MOI {
-//		
-//		private boolean ad = false;
-//		private boolean ar = false;
-//		private boolean xld = false;
-//		private boolean xlr = false;
-//
-//		
-//		public boolean isAd() {
-//			return ad;
-//		}
-//		public void setAd(boolean ad) {
-//			this.ad = ad;
-//		}
-//		public boolean isAr() {
-//			return ar;
-//		}
-//		public void setAr(boolean ar) {
-//			this.ar = ar;
-//		}
-//		public boolean isXld() {
-//			return xld;
-//		}
-//		public void setXld(boolean xld) {
-//			this.xld = xld;
-//		}
-//		public boolean isXlr() {
-//			return xlr;
-//		}
-//		public void setXlr(boolean xlr) {
-//			this.xlr = xlr;
-//		}
-//		
-//		
-//		
-//		
-//	}
-//	
-//	
-	
-	
-	
+
+
+
 
 	public boolean isDominant() {
 		return dominant;
@@ -307,26 +206,26 @@ public class FilterSettings {
 	}
 
 	public String getMafThresholdAsString() {
-		
+
 		if (mafThreshold != null) {
 			return String.valueOf(mafThreshold);
 		} else {
 			return "";
 		}
 	}
-	
+
 	public Double getMafThreshold() {
 		return mafThreshold;
 	}
 
 	public void setMafThresholdAsString(String mafThreshold) {
-		
+
 		if ( mafThreshold != null && !mafThreshold.isEmpty()) {
 			try {
 				this.mafThreshold = Double.valueOf(mafThreshold);
 			} catch (NumberFormatException e) {
 				this.mafThreshold = null;
-				
+
 				Alert alert = new Alert(AlertType.WARNING);
 				alert.setTitle("Warning");
 				alert.setHeaderText(null);
@@ -341,20 +240,20 @@ public class FilterSettings {
 	public void setMafThreshold(Double mafThreshold) {
 		this.mafThreshold = mafThreshold;
 	}
-	
+
 	public List<String> getLookUpGenes() {
 		return lookUpGenes;
 	}
 
 	public String getLookUpGenesAsString() {
-		
+
 		if (lookUpGenes != null) {
 			return String.join(";", lookUpGenes);
 		} else {
 			return "";
 		}
 	}
-	
+
 	public void setLookUpGenes(List<String> lookUpGenes) {
 		if (lookUpGenes != null) {
 			lookUpGenes.replaceAll(String::toUpperCase);
@@ -370,10 +269,10 @@ public class FilterSettings {
 
 
 
-	
-	
-	
-	
+
+
+
+
 	//////// custom filter settings
 
 
@@ -547,21 +446,21 @@ public class FilterSettings {
 
 
 
-	
 
 
 
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

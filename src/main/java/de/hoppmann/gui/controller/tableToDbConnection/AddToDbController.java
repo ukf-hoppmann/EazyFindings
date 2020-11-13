@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.ResourceBundle;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.addRetrieveVariantDB.AddRetrivePatientVariants;
+import de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.gui.modelsAndData.InputRepository;
@@ -56,9 +56,7 @@ public class AddToDbController implements Initializable {
 			}
 		}
 		
-		
-		
-		new AddRetrivePatientVariants().addVariants(tableDataList);
+		new AddOrRetrivePatientVariants().addVariants(tableDataList);
 		cancelButtonAction();
 		
 	}

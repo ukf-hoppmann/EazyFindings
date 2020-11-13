@@ -20,52 +20,56 @@ import de.hoppmann.databases.dataDB.variants.Variants;
  *	This class holds the input files read in
  */
 public class InputRepository {
-	
-	
-	
+
+
+
 	private List<String> header = new LinkedList<String>();
 	private List<String> allVarList = new LinkedList<String>();
+	private Set<String> inputPatIds = new HashSet<String>();
 	private List<InputRepositoryData> rowDataList = new ArrayList<InputRepositoryData>();
-	private Set<String> patIds = new HashSet<String>(); 
 	private static InputRepository instance;
 	private boolean fromDB;
-	
-	
-	
-	
+
+
+
+
 	private InputRepository () {}
-	
+
 	public static synchronized InputRepository getInstance () {
-		
-		 if (InputRepository.instance == null) {
-			 InputRepository.instance = new InputRepository();
-		 }
-		 return instance;
-		
-	}
-	
-	private void prepareAllVarList() {
-		allVarList = HeaderNaming.GET_ALL_VAR_LIST();
-    	
-    	if (rowDataList.size() > 0) {
-	    	for (String curPat : patIds) {
-	    		allVarList.add("gtType " + curPat);
-	    		allVarList.add("gtDepth " + curPat);
-	    	}
-    	}
+
+		if (InputRepository.instance == null) {
+			InputRepository.instance = new InputRepository();
+		}
+		return instance;
+
 	}
 
-	
-	
+	private void prepareAllVarList() {
+		allVarList = HeaderNaming.GET_ALL_VAR_LIST();
+
+		if (rowDataList.size() > 0) {
+			for (String curPat : getPatIds()) {
+				allVarList.add("gtType " + curPat);
+				allVarList.add("gtDepth " + curPat);
+			}
+		}
+	}
+
+
+
 	public void addRow (Map<String, Variants> mapIdVariantsMap, Annotations annotations) {
 		rowDataList.add(new InputRepositoryData(mapIdVariantsMap, annotations));
 	}
 	
-	
-//	public List<String> getHeader() {
-//		return header;
-//	}
-	
+	public void addRow (Map<String, Variants> mapIdVariantsMap, Annotations annotations, boolean selected) {
+		rowDataList.add(new InputRepositoryData(mapIdVariantsMap, annotations));
+	}
+
+
+	//	public List<String> getHeader() {
+	//		return header;
+	//	}
+
 	public void setHeader(List<String> header) {
 		this.header = header;
 	}
@@ -79,10 +83,20 @@ public class InputRepository {
 		this.rowDataList = rowDataList;
 	}
 
+	
+	
 	public Set<String> getPatIds() {
-		return patIds;
+		if (rowDataList.size() > 0) {
+			return rowDataList.iterator().next().getPatIdVariantsMap().keySet();
+		} else {
+			return new HashSet<String>();
+		}
 	}
 
+
+	public Set<String> getInputPatIds() {
+		return inputPatIds;
+	}
 
 	public List<String> getAllVarList() {
 		prepareAllVarList();
@@ -96,12 +110,12 @@ public class InputRepository {
 	public void setFromDB(boolean fromDB) {
 		this.fromDB = fromDB;
 	}
-	
-	
 
-	
-	
-	
-	
+
+
+
+
+
+
 
 }

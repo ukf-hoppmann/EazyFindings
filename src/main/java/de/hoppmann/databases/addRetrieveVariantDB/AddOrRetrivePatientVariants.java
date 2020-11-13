@@ -14,53 +14,88 @@ import de.hoppmann.databases.dataDB.variants.Annotations;
 import de.hoppmann.databases.dataDB.variants.Variants;
 import de.hoppmann.gui.controller.tableToDbConnection.AddToDbTableData;
 import de.hoppmann.gui.controller.tableToDbConnection.LoadFromDbPrepareColumns;
+import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
+import javafx.scene.control.ChoiceDialog;
 
-public class AddRetrivePatientVariants {
+public class AddOrRetrivePatientVariants {
 
-	
-	
-//	private List<AddToDbTableData> matichingDataList;
-	
-	
+
+
 	public void addVariants (List<AddToDbTableData> tableColumnList) {
+
+		String indexPatient = FilterSettings.getInstance().getIndexIdCol();
 
 		for (AddToDbTableData col : tableColumnList) {
 			String curPatInput = col.getPatIdInTable();
 			for (InputRepositoryData curRow : InputRepository.getInstance().getRowDataList()) {
 				Variants variant = curRow.getPatIdVariantsMap().get(curPatInput);
+				if (indexPatient != null && variant.getPatId().equals(indexPatient)) {
+					variant.setSelected(curRow.getSelected());
+				}
 				if (variant.getGtType() != 2) {
 					variant.getVariantId().setAnnotations(curRow.getAnnotations());
 					variant.getVariantId().setPatientInfo(col.getPatInfo());
 					variant.getVariantId().setRunInfo(col.getRunInfo());
 					DbConnectionHolder.getInstance().getVariantsDB().persistVariant(variant);
 				}
-			}		}
-
-
+			}		
+		}
 	}
 
-	
 
-	
-	
+
+	public void addVariants () {
+		String indexPatient = FilterSettings.getInstance().getIndexIdCol();
+
+		if (indexPatient == null) {
+			ChoiceDialog<String> dialog = new ChoiceDialog<String>();
+			dialog.getItems().addAll(InputRepository.getInstance().getPatIds());
+			dialog.setTitle("Choose index patient.");
+			dialog.setHeaderText(null);
+			dialog.setContentText("Index patient:");
+			dialog.showAndWait();
+
+			if (dialog.getSelectedItem() != null) {
+				indexPatient = dialog.getSelectedItem();
+			}
+		}
+
+
+
+		for (InputRepositoryData curRow : InputRepository.getInstance().getRowDataList()) {
+			for (String curPatId : curRow.getPatIdVariantsMap().keySet()) {
+				Variants variant = curRow.getPatIdVariantsMap().get(curPatId);
+
+				if (indexPatient != null && variant.getPatId().equals(indexPatient)) {
+					variant.setSelected(curRow.getSelected());
+				}
+				if (variant.getGtType() != 2) {
+					DbConnectionHolder.getInstance().getVariantsDB().persistVariant(variant);
+				}
+			}	
+		}
+	}
+
+
+
 	public void retriveVariants(List<LoadFromDbPrepareColumns> rowList) {
 		InputRepository input = InputRepository.getInstance();;
 		Set<String> allPatIds = new HashSet<String>();
 		List<Variants> fullVarList = new LinkedList<Variants>();
-		
+
 		input.getPatIds().clear();
 		input.getPatIds().addAll(allPatIds);
 		input.getRowDataList().clear();
-		
+
 		// retrieve all variants
 		for (LoadFromDbPrepareColumns curRow : rowList) {
 			fullVarList.addAll(DbConnectionHolder.getInstance().getVariantsDB().retrieveVariantsByPatient(curRow.getPatInfo(), curRow.getRunInfo()));
 			allPatIds.add(curRow.getPatId());
 		}
-		
-		
+
+
 
 		// map variants by position (chr_pos_start_end_ref_alt)
 		SortedMap<String, List<Variants>> annoIdVarMap = new TreeMap<String, List<Variants>>();
@@ -71,12 +106,13 @@ public class AddRetrivePatientVariants {
 			} else {
 				annoIdVarMap.put(annoIdString, new LinkedList<Variants>());
 				annoIdVarMap.get(annoIdString).add(curVar);
-				
+
 			}
 		}
-		
-		
+
+
 		// for each position add patient Variants to map
+
 		for (String curVarPos : annoIdVarMap.keySet()) {
 			Map<String, Variants> patIdVariantsMap = new HashMap<String, Variants>();
 			Annotations annotations = null;
@@ -86,33 +122,40 @@ public class AddRetrivePatientVariants {
 					annotations = curVar.getVariantId().getAnnotations();
 				}
 			}
-			
+
 			// add patients without DB entries
 			Set<String> missingPatIds = new HashSet<String>(allPatIds);
 			missingPatIds.removeAll(patIdVariantsMap.keySet());
 			for (String curPatId : missingPatIds) {
 				patIdVariantsMap.put(curPatId, new Variants());
 			}
-			
+
 			input.addRow(patIdVariantsMap, annotations);
+			input.setFromDB(true);
 		}
 
-//		System.out.println(input.getRowDataList().size());
-//		input.getRowDataList().stream().forEach(row -> System.out.println(row.getAnnotations().getGeneName()));
+		for (InputRepositoryData curRow : input.getRowDataList()) {
+			for (String curPat : curRow.getPatIdVariantsMap().keySet()) {
+				if (curRow.getPatIdVariantsMap().get(curPat).getSelected()){
+					curRow.setSelected(true);
+				}
+			}
+
+		}
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

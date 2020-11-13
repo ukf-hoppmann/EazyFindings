@@ -69,6 +69,11 @@ public class Variants {
 	
 	
 	public String getPatId () {
+		
+		
+		/////////////////// KEINE VARIANT ID /////////////////////
+		
+		System.out.println(variantId);
 		return variantId.getPatientInfo().getFid() + "_" + variantId.getPatientInfo().getIid();
 	}
 	
@@ -143,7 +148,7 @@ public class Variants {
 		 * 	one variant one patient annotation
 		 */
 
-		@ManyToOne(fetch = FetchType.LAZY, optional = false)
+		@ManyToOne(fetch = FetchType.EAGER, optional = false)
 		@JoinColumns({
 			@JoinColumn(name = "chr", referencedColumnName = "chr"),
 			@JoinColumn(name = "start", referencedColumnName = "start"),
@@ -154,12 +159,12 @@ public class Variants {
 		private Annotations annotations;
 
 
-		@ManyToOne(fetch = FetchType.LAZY, optional = false)
+		@ManyToOne(fetch = FetchType.EAGER, optional = false)
 		@JoinColumn(name = "patientInfoId")
 		private PatientInfo patientInfo;
 		
 		
-		@ManyToOne(fetch = FetchType.LAZY, optional = false)
+		@ManyToOne(fetch = FetchType.EAGER, optional = false)
 		@JoinColumn(name = "runInfoId")
 		private RunInfo runInfo;
 		
