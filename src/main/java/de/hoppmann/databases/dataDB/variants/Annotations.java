@@ -151,6 +151,14 @@ public class Annotations {
 	public void setAnnotationId(AnnotationId annotationId) {
 		this.annotationId = annotationId;
 	}
+	
+	public String getAnnotationIdAsString () {
+		
+		String annoIdString = annotationId.getChr() + "_" + annotationId.getStart() + "_" + 
+				annotationId.getEnd() + "_" + annotationId.getRef() + "_" + annotationId.getAlt();
+		
+		return annoIdString;
+	}
 
 	
 	

@@ -4,7 +4,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import de.hoppmann.databases.addRetrieveVariantDB.AddRetrivePatientVariants;
-import de.hoppmann.gui.modelsAndData.InputRepository;
+import de.hoppmann.gui.controller.mainView.MainViewController;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -20,6 +20,7 @@ public class LoadFromDbViewController implements Initializable {
 	@FXML private TableView<LoadFromDbPrepareColumns> tableView;
 	@FXML private TableColumn<LoadFromDbPrepareColumns, String> patIdCol;
 	@FXML private TableColumn<LoadFromDbPrepareColumns, String> runNumberCol;
+	private MainViewController mainViewController;
 	
 	private ObservableList<LoadFromDbPrepareColumns> tableColumnList = FXCollections.observableArrayList();
 	
@@ -37,8 +38,8 @@ public class LoadFromDbViewController implements Initializable {
 	
 	@FXML
 	private void okButtonAction () {
-		new AddRetrivePatientVariants().getVarList(tableColumnList);
-//		InputRepository.getInstance().setRowDataList(rowDataList);
+		new AddRetrivePatientVariants().retriveVariants(tableColumnList);
+		mainViewController.getDataTableTabViewController().refreshTable();
 		cancelButtonAction();
 	}
 	
@@ -61,7 +62,8 @@ public class LoadFromDbViewController implements Initializable {
 	}
 	
 	
-	public void init () {
+	public void init (MainViewController mainViewController) {
+		this.mainViewController = mainViewController;
 		addNextPatientButtonAction();
 	}
 	

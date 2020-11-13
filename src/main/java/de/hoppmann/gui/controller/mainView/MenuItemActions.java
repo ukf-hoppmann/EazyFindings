@@ -75,10 +75,9 @@ public class MenuItemActions {
 			stage.setScene(new Scene(root));
 			
 			LoadFromDbViewController openFromDbViewController = fxmlLoader.getController();
-			openFromDbViewController.init();
+			openFromDbViewController.init(mainViewController);
 			
-//			stage.showAndWait();
-			stage.show();
+			stage.showAndWait();
 			
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
@@ -185,6 +184,8 @@ public class MenuItemActions {
 	
         // save in configDB	
 		if (fileIn != null) {
+			
+			DbConnectionHolder.getInstance().getVariantsDB().closeAllSessions();
 			
 			// remember folder
 			DbConnectionHolder.getInstance().getConfigDB().getUser().setLastUsedFilePath(fileIn.getAbsoluteFile().getParent());

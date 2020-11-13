@@ -62,9 +62,9 @@ public class InputRepository {
 	}
 	
 	
-	public List<String> getHeader() {
-		return header;
-	}
+//	public List<String> getHeader() {
+//		return header;
+//	}
 	
 	public void setHeader(List<String> header) {
 		this.header = header;

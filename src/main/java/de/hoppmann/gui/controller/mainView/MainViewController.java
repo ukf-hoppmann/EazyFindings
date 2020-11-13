@@ -109,6 +109,15 @@ public class MainViewController implements Initializable {
 		this.userLable = userLable;
 	}
 
+	
+	
+	
+	
+	public DataTableTabViewController getDataTableTabViewController() {
+		return dataTableTabViewController;
+	}
+
+
 	/**
      * Initializes the controller class.
      */
@@ -142,14 +151,14 @@ public class MainViewController implements Initializable {
     	
     	
     	
-    	File fileIn = new File("D:\\tmp\\test.out");
-    	fileIn = new File("C:\\Data\\test\\test.out");
-    	new OpenFile(fileIn);
-		new CheckCatagories();
-		dataTableTabViewController.refreshTable();
-		dataTableTabViewController.reInitFilterMainView();
-		
-		openedFileLable.setText(fileIn.getName());
+//    	File fileIn = new File("D:\\tmp\\test.out");
+//    	fileIn = new File("C:\\Data\\test\\test.out");
+//    	new OpenFile(fileIn);
+//		new CheckCatagories();
+//		dataTableTabViewController.refreshTable();
+//		dataTableTabViewController.reInitFilterMainView();
+//		
+//		openedFileLable.setText(fileIn.getName());
     	
     	
     	

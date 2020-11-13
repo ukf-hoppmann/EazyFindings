@@ -68,6 +68,10 @@ public class Variants {
 	
 	
 	
+	public String getPatId () {
+		return variantId.getPatientInfo().getFid() + "_" + variantId.getPatientInfo().getIid();
+	}
+	
 	
 	
 	

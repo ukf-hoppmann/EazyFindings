@@ -24,6 +24,7 @@ public class VariantsDB {
 	private Configuration configuration;
 	private ServiceRegistry registry;
 	private SessionFactory sf;
+	private Session session;
 	
 	
 	public VariantsDB() {
@@ -43,36 +44,41 @@ public class VariantsDB {
 	
 	
 	public void persistVariant(Variants variant) {
-		Session s = sf.openSession();
-		s.beginTransaction();
-		s.saveOrUpdate(variant.getVariantId().getAnnotations());
-		s.saveOrUpdate(variant);
-		s.getTransaction().commit();
-		s.close();
+		session = sf.openSession();
+		session.beginTransaction();
+		session.saveOrUpdate(variant.getVariantId().getAnnotations());
+		session.saveOrUpdate(variant);
+		session.getTransaction().commit();
+		session.close();
 
 	}
 	
+	
+	public void closeAllSessions () {
+		if (session != null) {
+			session.close();
+		}
+	}
 	
 	
 	
 	
 	public List<Variants> retrieveVariantsByPatient (PatientInfo patInfo, RunInfo runInfo){
 		
-		Session s = sf.openSession();
-		s.beginTransaction();
-		CriteriaBuilder builder = s.getCriteriaBuilder();
+		session = sf.openSession();
+		session.beginTransaction();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Variants> query = builder.createQuery(Variants.class);
 		Root<Variants> root = query.from(Variants.class);
 		
-//		Predicate patPredicate = builder.equal(root.get("variantId").get("patientInfo"), patInfo);
-//		Predicate runPredicate = builder.equal(root.get("variantId").get("runInfo"), runInfo);
-//		query.select(root).where(builder.and(runPredicate));	
-		query.select(root).where(
-					builder.equal(root.get("variantId").get("patientInfo"), patInfo),
-					builder.equal(root.get("variantId").get("runInfo"), runInfo)
-				);
 		
-		List<Variants> varList = s.createQuery(query).getResultList();
+		
+		Predicate finalPred = builder.conjunction();
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("patientInfo"), patInfo));
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("runInfo"), runInfo));
+		
+		query.where(finalPred);
+		List<Variants> varList = session.createQuery(query).getResultList();
 		
 		return varList;
 	}
@@ -81,19 +87,17 @@ public class VariantsDB {
 	
 	
 	
-	
-	
 	public List<Variants> retrieveVariantByAnnotation (VariantId varId) {
-		Session s = sf.openSession();
-		s.beginTransaction();
-		CriteriaBuilder builder = s.getCriteriaBuilder();
+		session = sf.openSession();
+		session.beginTransaction();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Variants> query = builder.createQuery(Variants.class);
 		Root<Variants> root = query.from(Variants.class);
 		
 		query.select(root).where(builder.equal(root.get("variantId"), varId));
 		
-		List<Variants> varList = s.createQuery(query).getResultList();
-		s.close();
+		List<Variants> varList = session.createQuery(query).getResultList();
+		session.close();
 		
 		return varList;
 	}
@@ -103,15 +107,15 @@ public class VariantsDB {
 	
 	
 	public List<Variants> retrieveVariantByPosition (String chr, Integer start, Integer end, String ref, String alt) {
-		Session s = sf.openSession();
-		s.beginTransaction();
-		CriteriaBuilder builder = s.getCriteriaBuilder();
+		session = sf.openSession();
+		session.beginTransaction();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Variants> query = builder.createQuery(Variants.class);
 		Root<Variants> root = query.from(Variants.class);
 		query.select(root).where(builder.equal(root.get("start"), start));
 		
-		List<Variants> varList = s.createQuery(query).getResultList();
-		s.close();
+		List<Variants> varList = session.createQuery(query).getResultList();
+		session.close();
 		
 		return varList;
 	}

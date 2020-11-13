@@ -38,7 +38,9 @@ public class OpenFile {
 	
 	
 	public OpenFile(File fileIn) {
-			readInFile(fileIn);
+		InputRepository.getInstance().getRowDataList().clear();
+		InputRepository.getInstance().getPatIds().clear();
+		readInFile(fileIn);
 	}
 
 	
@@ -47,7 +49,7 @@ public class OpenFile {
 	private void readInFile (File fileIn) {
 		
 		InputRepository inputRepo = InputRepository.getInstance();
-		inputRepo.getHeader().clear();
+//		inputRepo.getHeader().clear();
 		inputRepo.getRowDataList().clear();
 		inputRepo.getPatIds().clear();
 		inputRepo.setFromDB(false);

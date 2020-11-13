@@ -106,6 +106,10 @@ public class LoadFromDbPrepareColumns {
 	}
 
 
+	
+	public String getPatId () {
+		return patIdBox.getValue();
+	}
 
 	public PatientInfo getPatInfo() {
 		return patInfo;
