@@ -68,7 +68,7 @@ public class AddOrRetrivePatientVariants {
 			for (String curPatId : curRow.getPatIdVariantsMap().keySet()) {
 				Variants variant = curRow.getPatIdVariantsMap().get(curPatId);
 
-				if (indexPatient != null && variant.getPatId().equals(indexPatient)) {
+				if (indexPatient != null && variant.getPatId() != null && variant.getPatId().equals(indexPatient)) {
 					variant.setSelected(curRow.getSelected());
 				}
 				if (variant.getGtType() != 2) {

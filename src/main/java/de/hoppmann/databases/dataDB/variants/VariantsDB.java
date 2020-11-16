@@ -23,7 +23,7 @@ public class VariantsDB {
 	private Configuration configuration;
 	private ServiceRegistry registry;
 	private SessionFactory sf;
-//	private Session session;
+	private Session session;
 
 
 	public VariantsDB() {
@@ -38,13 +38,15 @@ public class VariantsDB {
 		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
 
 		sf = configuration.buildSessionFactory(registry);
+
 	}
 
 
 
 	public void persistVariant(Variants variant) {
-		Session session = sf.openSession();
-
+		if (session == null || !session.isOpen()) {
+			session = sf.openSession();
+		} 
 		session.beginTransaction();
 		session.saveOrUpdate(variant.getVariantId().getAnnotations());
 		session.saveOrUpdate(variant);
@@ -56,22 +58,18 @@ public class VariantsDB {
 
 
 	public void closeSessions () {
-//		if (session != null) {
-//			session.close();
-//		}
+		if (session != null) {
+			session.close();
+		}
 	}
 
 
 
 
 	public List<Variants> retrieveVariantsByPatient (PatientInfo patInfo, RunInfo runInfo){
-		Session session = sf.openSession();
-		//		if (session == null) {
-//			session = sf.openSession();
-//		} 
-		
-		
-		session.beginTransaction();
+		if (session == null || !session.isOpen()) {
+			session = sf.openSession();
+		} 
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Variants> query = builder.createQuery(Variants.class);
 		Root<Variants> root = query.from(Variants.class);
@@ -84,7 +82,6 @@ public class VariantsDB {
 
 		query.where(finalPred);
 		List<Variants> varList = session.createQuery(query).getResultList();
-		session.close();
 
 		return varList;
 	}

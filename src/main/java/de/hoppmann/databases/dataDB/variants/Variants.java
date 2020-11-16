@@ -16,22 +16,22 @@ import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 @Entity
 public class Variants {
 
-	
+
 	@EmbeddedId
 	VariantId variantId;
-	
-	
+
+
 	private Integer gtType = 2;
 	private Integer gtDepth = -1;
 	private String notes = "";
 	private Integer selected = 0;
 
-	
+
 	public Variants() {}
-	
-	
-	
-	
+
+
+
+
 	private boolean checkForNotes() {
 		if (notes.isEmpty() || notes.equals("")) {
 			return false;
@@ -45,8 +45,8 @@ public class Variants {
 		return checkForNotes();
 	}
 
-	
-	
+
+
 	private Boolean intToBool (Integer i) {
 		if (i != null && i == 1) {
 			return true;
@@ -55,9 +55,9 @@ public class Variants {
 		}
 	}
 
-	
+
 	private Integer boolToInt (Boolean b) {
-		
+
 		if (b != null && b) {
 			return 1;
 		} else {
@@ -65,22 +65,21 @@ public class Variants {
 		}
 	}
 
-	
-	
-	
+
+
+
 	public String getPatId () {
-		
-		
-		/////////////////// KEINE VARIANT ID /////////////////////
-		
-		System.out.println(variantId);
-		return variantId.getPatientInfo().getFid() + "_" + variantId.getPatientInfo().getIid();
+		if (variantId != null) { 
+			return variantId.getPatientInfo().getFid() + "_" + variantId.getPatientInfo().getIid();
+		} else {
+			return null;
+		}
 	}
-	
-	
-	
-	
-	
+
+
+
+
+
 	public VariantId getVariantId() {
 		if (variantId == null) {
 			variantId = new VariantId();
@@ -129,14 +128,14 @@ public class Variants {
 	}
 
 
-	
+
 	@Embeddable
 	public static class VariantId implements Serializable {
-		
+
 
 		private static final long serialVersionUID = -7286365996422036838L;
 
-		
+
 		/*
 		 * associate with run table
 		 * many variants one run
@@ -148,7 +147,7 @@ public class Variants {
 		 * 	one variant one patient annotation
 		 */
 
-		@ManyToOne(fetch = FetchType.EAGER, optional = false)
+		@ManyToOne(fetch = FetchType.LAZY, optional = false)
 		@JoinColumns({
 			@JoinColumn(name = "chr", referencedColumnName = "chr"),
 			@JoinColumn(name = "start", referencedColumnName = "start"),
@@ -159,16 +158,16 @@ public class Variants {
 		private Annotations annotations;
 
 
-		@ManyToOne(fetch = FetchType.EAGER, optional = false)
+		@ManyToOne(fetch = FetchType.LAZY, optional = false)
 		@JoinColumn(name = "patientInfoId")
 		private PatientInfo patientInfo;
-		
-		
-		@ManyToOne(fetch = FetchType.EAGER, optional = false)
+
+
+		@ManyToOne(fetch = FetchType.LAZY, optional = false)
 		@JoinColumn(name = "runInfoId")
 		private RunInfo runInfo;
-		
-		
+
+
 		public VariantId() {}
 
 
@@ -195,9 +194,9 @@ public class Variants {
 		}
 
 	}
-	
-	
-	
-	
-	
+
+
+
+
+
 }

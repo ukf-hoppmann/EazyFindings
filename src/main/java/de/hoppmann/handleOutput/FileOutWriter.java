@@ -14,21 +14,21 @@ import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 
 public class FileOutWriter {
 
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
+
 	public void exportToFile(File fileOut, Boolean saveFullList) throws Exception {
-	
-		
+
+
 		InputRepository findings = InputRepository.getInstance();
 		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
 
-		
+
 		if (fileOut != null ) {
 			BufferedWriter writer = new BufferedWriter(new FileWriter(fileOut));
 
@@ -37,7 +37,7 @@ public class FileOutWriter {
 			outHeader.add(HeaderNaming.STORE_COL);
 			outHeader.add(HeaderNaming.NOTES_COL);
 			outHeader.add(HeaderNaming.EVIDENCE_COL);
-			outHeader.addAll(findings.getHeader());
+//			outHeader.addAll(findings.getHeader());
 
 			writer.write(String.join(user.getInputFileDelimiter(), outHeader));
 			writer.newLine();
@@ -64,11 +64,11 @@ public class FileOutWriter {
 
 
 	}
-	
-	
-	
+
+
+
 	private void addToFile (InputRepositoryData curRow, BufferedWriter writer, User user) throws Exception {
-		
+
 		List<String> outLine = new LinkedList<String>();
 		outLine.add(curRow.getSelected().toString());
 		outLine.add(curRow.getAnnotations().getNotes());
@@ -77,19 +77,19 @@ public class FileOutWriter {
 		for (String curEntry : InputRepository.getInstance().getAllVarList()) {
 			outLine.add(curRow.get(curEntry));
 		}
-		
+
 		writer.write(String.join(user.getInputFileDelimiter(), outLine));
 		writer.newLine();
-		
+
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
+
+
+
 }

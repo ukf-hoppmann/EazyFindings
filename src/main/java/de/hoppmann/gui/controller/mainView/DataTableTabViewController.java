@@ -37,160 +37,160 @@ import javafx.stage.Stage;
  * @author hoppmann
  */
 public class DataTableTabViewController implements Initializable {
-    
+
 	@FXML private AnchorPane inputTableView;
 	@FXML private Label varNumberLabel;
 	private FilterMainViewController filterMainViewController;
-	
-	
+
+
 	@FXML private InputTableViewController inputTableViewController;
 	private TableView<InputRepositoryData> inputTable;
 	private Stage filterStage;
-    
-    
-    
-	
-	
-	
-	
-	
-    
-    @FXML
-    private void filterButtonAction (ActionEvent event) {
-        
-    	if (filterStage == null) {
-    		try {
-    			FXMLLoader fXMLLoader = new FXMLLoader(getClass().getResource("/fxml/filterView/FilterMainView.fxml"));
 
-    			Parent root = fXMLLoader.load();
-    			filterStage = new Stage();
-    			filterStage.setOnHiding(we -> filterStage = null);
-    			filterStage.setTitle("Choose filter settings");
-    			filterStage.setScene(new Scene(root));
-    			filterStage.setResizable(false);
 
-    			filterMainViewController = fXMLLoader.getController();
-    			filterMainViewController.init(this);
 
-    			filterStage.show();
-    		} catch (IOException ex) {
-    			Logger.getLogger(DataTableTabViewController.class.getName()).log(Level.SEVERE, null, ex);
-    		}
-    	} else {
-    		filterStage.toFront();
-    	}
-    }
-    
-    
-    
-    protected void reInitFilterMainView() {
-    	if (filterMainViewController != null) {
-    		filterMainViewController.init(this);
-    	}
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    @FXML
-    protected void browseButtonAction (ActionEvent event) {
-        try {
-        	
-        	// get current selected line and the gene Names
-        	InputRepositoryData selectedRow = inputTable.getSelectionModel().getSelectedItem();
-        	InputRepository inputRepo = InputRepository.getInstance();
 
-        	if (selectedRow == null || selectedRow.getAnnotations().getGeneName() == null ) {
-        		return;
-        	}
 
-        	// load browser view
-        	FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/browseView/BrowseMainView.fxml"));
-        	
-        	Parent root = fxmlLoader.load();
-        	Stage stage = new Stage();
-        	stage.setTitle("Browse gene information");
-        	stage.setScene(new Scene(root));
-        	
-        	BrowseMainViewController browseMainViewController = fxmlLoader.getController();
-        	browseMainViewController.init(inputRepo, selectedRow);
-        	
-            stage.showAndWait();
-            
-            inputTable.refresh();
-            
-        } catch (IOException ex) {
-            Logger.getLogger(DataTableTabViewController.class.getName()).log(Level.SEVERE, null, ex);
-        }
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    public void refreshTable () {
+
+
+
+
+	@FXML
+	private void filterButtonAction (ActionEvent event) {
+
+		if (filterStage == null) {
+			try {
+				FXMLLoader fXMLLoader = new FXMLLoader(getClass().getResource("/fxml/filterView/FilterMainView.fxml"));
+
+				Parent root = fXMLLoader.load();
+				filterStage = new Stage();
+				filterStage.setOnHiding(we -> filterStage = null);
+				filterStage.setTitle("Choose filter settings");
+				filterStage.setScene(new Scene(root));
+				filterStage.setResizable(false);
+
+				filterMainViewController = fXMLLoader.getController();
+				filterMainViewController.init(this);
+
+				filterStage.show();
+			} catch (IOException ex) {
+				Logger.getLogger(DataTableTabViewController.class.getName()).log(Level.SEVERE, null, ex);
+			}
+		} else {
+			filterStage.toFront();
+		}
+	}
+
+
+
+	protected void reInitFilterMainView() {
+		if (filterMainViewController != null) {
+			filterMainViewController.init(this);
+		}
+	}
+
+
+
+
+
+
+
+
+
+	@FXML
+	protected void browseButtonAction (ActionEvent event) {
+		try {
+
+			// get current selected line and the gene Names
+			InputRepositoryData selectedRow = inputTable.getSelectionModel().getSelectedItem();
+			InputRepository inputRepo = InputRepository.getInstance();
+
+			if (selectedRow == null || selectedRow.getAnnotations().getGeneName() == null ) {
+				return;
+			}
+
+			// load browser view
+			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/browseView/BrowseMainView.fxml"));
+
+			Parent root = fxmlLoader.load();
+			Stage stage = new Stage();
+			stage.setTitle("Browse gene information");
+			stage.setScene(new Scene(root));
+
+			BrowseMainViewController browseMainViewController = fxmlLoader.getController();
+			browseMainViewController.init(inputRepo, selectedRow);
+
+			stage.showAndWait();
+
+			inputTable.refresh();
+
+		} catch (IOException ex) {
+			Logger.getLogger(DataTableTabViewController.class.getName()).log(Level.SEVERE, null, ex);
+		}
+	}
+
+
+
+
+
+
+
+
+
+
+	public void refreshTable () {
 		inputTableViewController.addGtColumns();
 		List<String> columnSortOrder = DbConnectionHolder.getInstance().getConfigDB().getUser().getVisibleColumns();
 		int numberOfVariants = inputTableViewController.fillInputTable(columnSortOrder);
-		
+
 		varNumberLabel.setText(numberOfVariants + " Variants");
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    /**
-     * Initializes the controller class.
-     */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-    	
-    	
-    	inputTable = inputTableViewController.getInputTableView();
-    	
-    	inputTable.setOnMouseClicked(new EventHandler<MouseEvent>() {
-    		@Override
-    		public void handle(MouseEvent event) {
-    			if (event.getButton().equals(MouseButton.PRIMARY)) {
-    				if (event.getClickCount() == 2) {
-    					browseButtonAction(new ActionEvent());
-    				}
-    			}
-    		}
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	/**
+	 * Initializes the controller class.
+	 */
+	@Override
+	public void initialize(URL url, ResourceBundle rb) {
+
+
+		inputTable = inputTableViewController.getInputTableView();
+
+		inputTable.setOnMouseClicked(new EventHandler<MouseEvent>() {
+			@Override
+			public void handle(MouseEvent event) {
+				if (event.getButton().equals(MouseButton.PRIMARY)) {
+					if (event.getClickCount() == 2) {
+						browseButtonAction(new ActionEvent());
+					}
+				}
+			}
 		});
-    	
-    	
-    	
-    }    
-    
-    
-    
-    
-    
-    
-    
-    
+
+
+
+	}    
+
+
+
+
+
+
+
+
 
 	public TableView<InputRepositoryData> getInputTableView() {
 		return inputTable;
@@ -222,18 +222,18 @@ public class DataTableTabViewController implements Initializable {
 	}
 
 
-    public InputTableViewController getInputTableViewController () {
-    	return inputTableViewController;
-    }
-	
-	
-    
-    
-    
-    
-    
-    
-    
-    
-    
+	public InputTableViewController getInputTableViewController () {
+		return inputTableViewController;
+	}
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -60,7 +60,7 @@ public class InputRepository {
 	public void addRow (Map<String, Variants> mapIdVariantsMap, Annotations annotations) {
 		rowDataList.add(new InputRepositoryData(mapIdVariantsMap, annotations));
 	}
-	
+
 	public void addRow (Map<String, Variants> mapIdVariantsMap, Annotations annotations, boolean selected) {
 		rowDataList.add(new InputRepositoryData(mapIdVariantsMap, annotations));
 	}
@@ -83,8 +83,8 @@ public class InputRepository {
 		this.rowDataList = rowDataList;
 	}
 
-	
-	
+
+
 	public Set<String> getPatIds() {
 		if (rowDataList.size() > 0) {
 			return rowDataList.iterator().next().getPatIdVariantsMap().keySet();
