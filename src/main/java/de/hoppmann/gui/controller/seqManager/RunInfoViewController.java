@@ -40,6 +40,7 @@ public class RunInfoViewController implements Initializable{
 
 	private RunInfoEntryMaskController runInfoEntryMaskController;
 	private FilterInfoViewController filterInfoViewController;
+	private GeneInfoViewController geneInfoViewController;
 	private PatientInfo patInfo;
 	private RunInfo runInfo;
 	
@@ -165,6 +166,7 @@ public class RunInfoViewController implements Initializable{
 	
 	public void inject (SeqManagerMainViewController seqManagerMainViewController) {
 		filterInfoViewController = seqManagerMainViewController.getFilterInfoViewController();
+		geneInfoViewController = seqManagerMainViewController.getGeneInfoViewController();
 	}
 	
 	
@@ -203,6 +205,7 @@ public class RunInfoViewController implements Initializable{
 					if (newValue != null) {
 						runInfo = newValue;
 						filterInfoViewController.init(newValue);
+						geneInfoViewController.init(patInfo, newValue);
 					}
 			}
 		});

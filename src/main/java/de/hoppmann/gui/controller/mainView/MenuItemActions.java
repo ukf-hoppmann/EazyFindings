@@ -2,7 +2,6 @@ package de.hoppmann.gui.controller.mainView;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.TreeSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -124,29 +123,26 @@ public class MenuItemActions {
 
 
 
-	private void saveExistingRepositorys () {
-		new AddOrRetrivePatientVariants().addVariants();
-	}
+	protected void fileAddToDbItem () {
+		if (openFile()) {
+			try {
+				FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/tableToDbConnection/AddToDbView.fxml"));
+
+				Parent root = fxmlLoader.load();
+				Stage stage = new Stage();
+				stage.setTitle("Add variants to database");
+				stage.setScene(new Scene(root));
+
+				AddToDbController addToDbController = fxmlLoader.getController();
+				addToDbController.init();
 
 
-	private void saveNewRepositories () {
-		try {
-			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/tableToDbConnection/AddToDbView.fxml"));
-
-			Parent root = fxmlLoader.load();
-			Stage stage = new Stage();
-			stage.setTitle("Add variants to database");
-			stage.setScene(new Scene(root));
-
-			AddToDbController addToDbController = fxmlLoader.getController();
-			addToDbController.init();
+				stage.showAndWait();
 
 
-			stage.showAndWait();
-
-
-		} catch (IOException ex) {
-			Logger.getLogger(MainViewController.class.getName()).log(Level.SEVERE, null, ex);
+			} catch (IOException ex) {
+				Logger.getLogger(MainViewController.class.getName()).log(Level.SEVERE, null, ex);
+			}
 		}
 	}
 
@@ -155,18 +151,25 @@ public class MenuItemActions {
 	protected void fileSaveItem() {
 
 		if (InputRepository.getInstance().isFromDB()) {
-			saveExistingRepositorys();
-		} else {
-			saveNewRepositories();
-		}
+			new AddOrRetrivePatientVariants().addVariants();
+		} 
 	}
 
 
+	//	protected void addToDbItem () {
+	//		if (openFile()) {
+	//			saveNewRepositories();
+	//		}
+	//	}
 
 
 
 
-	protected void fileOpenFromFileItem () {
+
+	private boolean openFile () {
+
+		boolean success = false;
+
 		FileChooser chooser = new FileChooser();
 		chooser.setTitle("Choose file to open");
 
@@ -194,13 +197,65 @@ public class MenuItemActions {
 			DbConnectionHolder.getInstance().getConfigDB().persistFileInPath();
 
 			new OpenFile(fileIn);
+
+			success = true;
+		}
+
+		return success;
+
+	}
+
+
+
+
+
+	protected void fileOpenFromFileItem () {
+
+
+		if (openFile()) {
 			new CheckCatagories();
 			mainViewController.dataTableTabViewController.refreshTable();
 			mainViewController.dataTableTabViewController.reInitFilterMainView();
 
-			mainViewController.openedFileLable.setText(fileIn.getName());
+			//			mainViewController.openedFileLable.setText(fileIn.getName());
 
 		}
+
+
+		//		FileChooser chooser = new FileChooser();
+		//		chooser.setTitle("Choose file to open");
+		//
+		//		// open previous directory if available
+		//		String lastUsedDir = DbConnectionHolder.getInstance().getConfigDB().getUser().getLastUsedFilePath(); 
+		//
+		//		// choose last used directory
+		//		if (lastUsedDir != null ) {
+		//			if (new File(lastUsedDir).exists()) {
+		//				chooser.setInitialDirectory(new File(lastUsedDir));
+		//			}
+		//		}
+		//
+		//
+		//		File fileIn = chooser.showOpenDialog(new Stage());
+		//
+		//
+		//		// save in configDB	
+		//		if (fileIn != null) {
+		//
+		//			DbConnectionHolder.getInstance().getVariantsDB().closeSessions();
+		//
+		//			// remember folder
+		//			DbConnectionHolder.getInstance().getConfigDB().getUser().setLastUsedFilePath(fileIn.getAbsoluteFile().getParent());
+		//			DbConnectionHolder.getInstance().getConfigDB().persistFileInPath();
+		//
+		//			new OpenFile(fileIn);
+		//			new CheckCatagories();
+		//			mainViewController.dataTableTabViewController.refreshTable();
+		//			mainViewController.dataTableTabViewController.reInitFilterMainView();
+		//
+		//			mainViewController.openedFileLable.setText(fileIn.getName());
+		//
+		//		}
 
 	}
 

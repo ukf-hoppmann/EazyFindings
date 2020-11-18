@@ -5,12 +5,9 @@
  */
 package de.hoppmann.gui.controller.mainView;
 
-import java.io.File;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import de.hoppmann.dataReadIn.CheckCatagories;
-import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.gui.controller.panel.PanelTabViewController;
 import de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController;
@@ -81,6 +78,11 @@ public class MainViewController implements Initializable {
 	@FXML
 	private void loadFromDbItemAction () {
 		menuItemActions.fileOpenFromDbItem();
+	}
+
+	@FXML
+	private void addToDbItemAction () {
+		menuItemActions.fileAddToDbItem();
 	}
 
 	@FXML
