@@ -83,6 +83,9 @@ public class InputRepositoryData {
 			if (patIdVariantsMap.get(curPat).hasNotes())
 				hasNotes = true;
 		}
+		if (annotations.getAnnotationNotes().hasNotes()) {
+			hasNotes = true;
+		}
 		return hasNotes;
 	}
 

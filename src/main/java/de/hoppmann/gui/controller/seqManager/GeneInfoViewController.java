@@ -72,8 +72,8 @@ public class GeneInfoViewController implements Initializable{
 		fillTable();
 	}
 
-	
-	
+
+
 	private String checkNullAndNone (String entry) {
 		if (entry == null || entry.equalsIgnoreCase("none") || entry.equalsIgnoreCase("null")) {
 			return "";
@@ -81,8 +81,8 @@ public class GeneInfoViewController implements Initializable{
 			return entry;
 		}
 	}
-	
-	
+
+
 	private String preparePredictionString (Variant var) {
 		String totalPredicitons = String.valueOf(var.getVariantId().getAnnotation().getTotalVariantPredictions());
 		String damPrediction = String.valueOf(var.getVariantId().getAnnotation().getDamagingVariantsPredictions());
@@ -102,10 +102,10 @@ public class GeneInfoViewController implements Initializable{
 		mafCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(checkNullAndNone(String.valueOf(cellData.getValue().getVariantId().getAnnotation().getGnomadAltFreqAll()))));
 		predictionCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(preparePredictionString(cellData.getValue())));
 		pubMedIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(checkNullAndNone(cellData.getValue().getVariantId().getAnnotation().getPubmedId())));
-//		omimCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getVariantId().getAnnotations().));
-//		omimIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getVariantId().getAnnotations().));
+		//		omimCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getVariantId().getAnnotations().));
+		//		omimIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getVariantId().getAnnotations().));
 		notesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getNotes()));
-		
+
 		causalCol.setCellFactory(CheckBoxTableCell.forTableColumn(causalCol));
 		causalCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().getVariantId().getAnnotation().getAnnotationNotes().getCausal()));
 

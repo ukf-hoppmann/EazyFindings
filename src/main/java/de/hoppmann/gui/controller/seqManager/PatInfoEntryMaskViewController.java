@@ -8,49 +8,70 @@ import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert.AlertType;
 import javafx.stage.Stage;
 
 public class PatInfoEntryMaskViewController implements Initializable {
 
-    @FXML private TextField famIdField = new TextField();
-    @FXML private TextField patIdField = new TextField();
-    @FXML private TextField firstNameField = new TextField();
-    @FXML private TextField lastNameField = new TextField();
-    @FXML private TextField pizField;
-    @FXML private TextArea notesTextArea = new TextArea();
-    @FXML private CheckBox seqBox = new CheckBox();
-    @FXML private CheckBox filterBox = new CheckBox();
-    @FXML private CheckBox checksBox = new CheckBox();
-    @FXML private CheckBox reportBox = new CheckBox();
-    @FXML private CheckBox validationBox = new CheckBox();
-    @FXML private CheckBox solvedBox = new CheckBox();
-    @FXML private CheckBox urgentBox = new CheckBox();
-    
-	
+	@FXML private TextField famIdField;
+	@FXML private TextField patIdField;
+	@FXML private TextField firstNameField;
+	@FXML private TextField lastNameField;
+	@FXML private TextField pizField;
+	@FXML private TextArea notesTextArea;
+	@FXML private CheckBox seqBox;
+	@FXML private CheckBox filterBox;
+	@FXML private CheckBox checksBox;
+	@FXML private CheckBox reportBox;
+	@FXML private CheckBox validationBox;
+	@FXML private CheckBox solvedBox;
+	@FXML private CheckBox urgentBox;
+
+
 	private PatientInfo patInfo;
 	private PatInfoViewController patInfoViewController;
+
+	
+	
+	private void nullAlert () {
+		Alert alert = new Alert(AlertType.WARNING);
+		alert.setTitle("WARNING:");
+		alert.setHeaderText(null);
+		alert.setContentText("Family ID and Patient ID can not be left empty!");
+		alert.showAndWait();
+	}
 	
 	@FXML
 	private void saveButtonAction (ActionEvent event) {
-		
-		retrievFieldEntries();
-		DbConnectionHolder.getInstance().getSeqManagerDB().persist(patInfo);
-		cancelButtonAction(new ActionEvent());
-		patInfoViewController.setPatInfo(patInfo);
 
+		if (patIdField.getText() != null && famIdField.getText() != null) {
+			String patId = patIdField.getText().replaceAll("\\s+", "");
+			String famId = famIdField.getText().replaceAll("\\s+", "");
+			if (patId.isEmpty() || famId.isEmpty()) {
+				nullAlert();
+			} else {
+				retrievFieldEntries();
+				DbConnectionHolder.getInstance().getSeqManagerDB().persist(patInfo);
+				cancelButtonAction(new ActionEvent());
+				patInfoViewController.setPatInfo(patInfo);
+			}
+		} else {
+			nullAlert();
+		}
 	}
-	
-	
+
+
 	@FXML void cancelButtonAction (ActionEvent event) {
-		
+
 		Stage stage = (Stage) famIdField.getScene().getWindow();
 		stage.close();
 	}
 
-	
+
 	private void fillFields () {
 		pizField.setText(patInfo.getPiz());
 		famIdField.setText(patInfo.getFid());
@@ -68,11 +89,19 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	}
 	
 	
-	
+	private String cleanString (String string) {
+		if (string != null) {
+			string.replaceAll("\\s+", "");
+		}
+		return string;
+	}
+
+
+
 	private void retrievFieldEntries() {
-		patInfo.setPiz(pizField.getText());
-		patInfo.setFid(famIdField.getText());
-		patInfo.setIid(patIdField.getText());
+		patInfo.setPiz(cleanString(pizField.getText()));
+		patInfo.setFid(cleanString(famIdField.getText()));
+		patInfo.setIid(cleanString(patIdField.getText()));
 		patInfo.setFirstName(checkNull(firstNameField.getText()));
 		patInfo.setLastName(checkNull(lastNameField.getText()));
 		patInfo.setNotes(checkNull(notesTextArea.getText()));
@@ -84,8 +113,8 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		patInfo.setUrgent(urgentBox.isSelected());
 		patInfo.setSolved(solvedBox.isSelected());
 	}
-	
-	
+
+
 	private String checkNull (String string){
 		if (string == null) {
 			return "";
@@ -93,16 +122,16 @@ public class PatInfoEntryMaskViewController implements Initializable {
 			return string;
 		}
 	}
-	
-	
+
+
 	public void init(PatientInfo patInfo) {
 		this.patInfo = patInfo;
 		fillFields();
 	}
-	
-	
-	
-	
+
+
+
+
 	public PatientInfo getPatInfo() {
 		if (patInfo.getPatientId() != null) {
 			return patInfo;
@@ -111,7 +140,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		}
 	}
 
-	
+
 	public void init(PatInfoViewController patInfoViewController) {
 		this.patInfoViewController = patInfoViewController;
 	}
@@ -119,8 +148,8 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		// TODO Auto-generated method stub
-		
+
 	}
-	
-	
+
+
 }

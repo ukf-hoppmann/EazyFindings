@@ -174,10 +174,6 @@ public class InputTableViewController  implements Initializable {
 		List<TableColumn<InputRepositoryData, ?>> remainingCol = new LinkedList<TableColumn<InputRepositoryData,?>>(origOrder);
 		remainingCol.removeAll(sortedColumns);
 		sortedColumns.addAll(remainingCol);
-		//		for (TableColumn curCol : sortedColumns) {
-		//			System.out.println(curCol.getId());
-		//		}
-
 
 		inputTable.getColumns().clear();
 		inputTable.getColumns().addAll(sortedColumns);

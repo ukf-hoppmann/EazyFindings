@@ -115,6 +115,18 @@ public class VariantsDB {
 
 		return varList;
 	}
+	
+	
+	
+	public boolean patientHasVariants (PatientInfo patInfo, RunInfo runInfo) {
+		boolean hasVariants = false;
+		
+		if (retrieveVariantsByPatient(patInfo, runInfo).size() > 0)
+			return true;
+		
+		
+		return hasVariants;
+	}
 
 
 

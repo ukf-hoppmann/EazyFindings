@@ -23,7 +23,7 @@ public class InputRepository {
 
 
 
-	private List<String> header = new LinkedList<String>();
+	//	private List<String> header = new LinkedList<String>();
 	private List<String> allVarList = new LinkedList<String>();
 	private Set<String> inputPatIds = new HashSet<String>();
 	private List<InputRepositoryData> rowDataList = new ArrayList<InputRepositoryData>();
@@ -43,12 +43,12 @@ public class InputRepository {
 		return instance;
 
 	}
-	
+
 	public void clear() {
 		InputRepository.instance = new InputRepository();
 	}
-	
-	
+
+
 
 	private void prepareAllVarList() {
 		allVarList = HeaderNaming.GET_ALL_VAR_LIST();
@@ -76,9 +76,9 @@ public class InputRepository {
 	//		return header;
 	//	}
 
-	public void setHeader(List<String> header) {
-		this.header = header;
-	}
+	//	public void setHeader(List<String> header) {
+	//		this.header = header;
+	//	}
 
 
 	public List<InputRepositoryData> getRowDataList() {

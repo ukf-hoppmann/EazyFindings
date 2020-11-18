@@ -4,7 +4,6 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants;
-import de.hoppmann.gui.controller.mainView.MainViewController;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -20,9 +19,9 @@ public class LoadFromDbViewController implements Initializable {
 	@FXML private TableView<LoadFromDbPrepareColumns> tableView;
 	@FXML private TableColumn<LoadFromDbPrepareColumns, String> patIdCol;
 	@FXML private TableColumn<LoadFromDbPrepareColumns, String> runNumberCol;
-	private MainViewController mainViewController;
 
 	private ObservableList<LoadFromDbPrepareColumns> tableColumnList = FXCollections.observableArrayList();
+	private boolean okButton = false;
 
 	@FXML
 	private void addNextPatientButtonAction () {
@@ -39,7 +38,7 @@ public class LoadFromDbViewController implements Initializable {
 	@FXML
 	private void okButtonAction () {
 		new AddOrRetrivePatientVariants().retriveVariants(tableColumnList);
-		mainViewController.getDataTableTabViewController().refreshTable();
+		okButton = true;
 		cancelButtonAction();
 	}
 
@@ -62,8 +61,7 @@ public class LoadFromDbViewController implements Initializable {
 	}
 
 
-	public void init (MainViewController mainViewController) {
-		this.mainViewController = mainViewController;
+	public void init () {
 		addNextPatientButtonAction();
 	}
 
@@ -78,4 +76,11 @@ public class LoadFromDbViewController implements Initializable {
 		tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 	}
 
+
+
+	public boolean isOkButton() {
+		return okButton;
+	}
+
+	
 }

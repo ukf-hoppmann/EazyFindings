@@ -36,6 +36,22 @@ public class AnnotationNotes {
 	public AnnotationNotes(Annotation annotation) {
 		this.annotation = annotation;
 	}
+	
+	
+	
+	
+	private boolean checkForNotes() {
+		if (notes.isEmpty() || notes.equals("")) {
+			return false;
+		} else {
+			return true;
+		}
+
+	}
+
+	public Boolean hasNotes() {
+		return checkForNotes();
+	}
 
 
 	private Boolean intToBool (Integer i) {

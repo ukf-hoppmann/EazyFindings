@@ -48,43 +48,45 @@ public class AddOrRetrivePatientVariants {
 
 
 	public void addVariants () {
-		String indexPatient = FilterSettings.getInstance().getIndexIdCol();
 
-		if (indexPatient == null) {
+		if (FilterSettings.getInstance().getIndexIdCol() == null) {
 			ChoiceDialog<String> dialog = new ChoiceDialog<String>();
 			dialog.getItems().addAll(InputRepository.getInstance().getPatIds());
 			dialog.setTitle("Choose index patient.");
 			dialog.setHeaderText(null);
 			dialog.setContentText("Index patient:");
 
-			
-			System.out.println("Choice Dialog need to check if ok or cancel button. \n Also init new filtersetting with chosen id as index");
-			
-			if (dialog.getSelectedItem() != null) {
-				indexPatient = dialog.getSelectedItem();
+
+			Optional<String> optional = dialog.showAndWait();
+
+			if (optional.isPresent()) {
+				FilterSettings.getInstance().setIndexIdCol(optional.get());
 			}
 		}
 
 
+		String indexPatient = FilterSettings.getInstance().getIndexIdCol();
+		if (indexPatient != null) {
+			for (InputRepositoryData curRow : InputRepository.getInstance().getRowDataList()) {
+				for (String curPatId : curRow.getPatIdVariantsMap().keySet()) {
+					Variant variant = curRow.getPatIdVariantsMap().get(curPatId);
 
-		for (InputRepositoryData curRow : InputRepository.getInstance().getRowDataList()) {
-			for (String curPatId : curRow.getPatIdVariantsMap().keySet()) {
-				Variant variant = curRow.getPatIdVariantsMap().get(curPatId);
-
-				if (indexPatient != null && variant.getPatId() != null && variant.getPatId().equals(indexPatient)) {
-					variant.setSelected(curRow.getSelected());
-				}
-				if (variant.getGtType() != 2) {
-					DbConnectionHolder.getInstance().getVariantsDB().persistVariant(variant);
-				}
-			}	
+					if (indexPatient != null && variant.getPatId() != null && variant.getPatId().equals(indexPatient)) {
+						variant.setSelected(curRow.getSelected());
+					}
+					if (variant.getGtType() != 2 && variant.getGtType() != 0) {
+						DbConnectionHolder.getInstance().getVariantsDB().persistVariant(variant);
+					}
+				}	
+			}
 		}
 	}
 
 
 
 	public void retriveVariants(List<LoadFromDbPrepareColumns> rowList) {
-		InputRepository input = InputRepository.getInstance();;
+		InputRepository.getInstance().clear();
+		InputRepository input = InputRepository.getInstance();
 		Set<String> allPatIds = new HashSet<String>();
 		List<Variant> fullVarList = new LinkedList<Variant>();
 

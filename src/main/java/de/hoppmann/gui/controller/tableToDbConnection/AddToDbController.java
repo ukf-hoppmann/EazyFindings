@@ -33,6 +33,7 @@ public class AddToDbController implements Initializable {
 
 
 	private ObservableList<AddToDbPrepareColumns> tableColumnList = FXCollections.observableArrayList();
+	private boolean okButtonPressed = false; 
 
 
 
@@ -48,10 +49,11 @@ public class AddToDbController implements Initializable {
 
 	@FXML
 	private void addToDbButtonAction () {
+		okButtonPressed = true;
 		List<AddToDbTableData> tableDataList = new LinkedList<AddToDbTableData>();
 		for (AddToDbPrepareColumns curCol : tableColumnList) {
 			if (curCol.getTableData().getAddToDb()) {
-				curCol.getTableData().setPatIdInDb(curCol.getPatIdInDbBox().getValue());
+				curCol.getTableData().setPatIdInDb(curCol.getPatIdInDbField().getText());
 				tableDataList.add(curCol.getTableData());
 			}
 		}
@@ -88,7 +90,6 @@ public class AddToDbController implements Initializable {
 			tableData.setPatIdPatInfoMap(patIdsPatInfoMap);
 			tableData.setPatInfoRunInfoMap(patInfoRunInfoMap);
 
-
 			AddToDbPrepareColumns prepareColumns = new AddToDbPrepareColumns(tableData, tableView);
 
 			tableColumnList.add(prepareColumns);
@@ -104,30 +105,24 @@ public class AddToDbController implements Initializable {
 
 
 
-
-
-
-
 	public void init () {
 		prepareTable();
 	}
 
-
+	public boolean isOkButtonPressed() {
+		return okButtonPressed;
+	}
 
 
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		patIdInputCol.setCellValueFactory(new PropertyValueFactory<AddToDbPrepareColumns, String>("patIdInInputField"));
-		patIdDbCol.setCellValueFactory(new PropertyValueFactory<AddToDbPrepareColumns, String>("patIdInDbBox"));
+		patIdInputCol.setEditable(false);
+		patIdDbCol.setCellValueFactory(new PropertyValueFactory<AddToDbPrepareColumns, String>("patIdInDbField"));
+		patIdDbCol.setEditable(false);
 		runNumberCol.setCellValueFactory(new PropertyValueFactory<AddToDbPrepareColumns, String>("runNumberBox"));
 		addToDbCol.setCellValueFactory(new PropertyValueFactory<AddToDbPrepareColumns, Boolean>("addToDbBox"));
 		tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 	}
-
-
-
-
-
-
 }

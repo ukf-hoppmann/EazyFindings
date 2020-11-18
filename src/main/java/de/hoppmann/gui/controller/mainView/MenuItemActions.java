@@ -76,9 +76,12 @@ public class MenuItemActions {
 			stage.setScene(new Scene(root));
 
 			LoadFromDbViewController openFromDbViewController = fxmlLoader.getController();
-			openFromDbViewController.init(mainViewController);
+			openFromDbViewController.init();
 
 			stage.showAndWait();
+			if (openFromDbViewController.isOkButton()) {
+				mainViewController.dataTableTabViewController.refreshTable();
+			}
 
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
@@ -138,7 +141,12 @@ public class MenuItemActions {
 
 
 				stage.showAndWait();
-				InputRepository.getInstance().clear();
+
+				if (addToDbController.isOkButtonPressed()) {
+					InputRepository.getInstance().clear();
+					mainViewController.dataTableTabViewController.refreshTable();
+					mainViewController.storedFindingsTabViewController.refreshTable();
+				}
 
 			} catch (IOException ex) {
 				Logger.getLogger(MainViewController.class.getName()).log(Level.SEVERE, null, ex);

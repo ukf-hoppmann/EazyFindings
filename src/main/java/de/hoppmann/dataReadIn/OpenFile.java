@@ -34,61 +34,58 @@ import javafx.scene.control.Alert.AlertType;
 
 public class OpenFile {
 
-	
-	
-	
+
+
+
 	public OpenFile(File fileIn) {
-//		InputRepository.getInstance().getRowDataList().clear();
-//		InputRepository.getInstance().getInputPatIds().clear();
+		InputRepository.getInstance().clear();
 		readInFile(fileIn);
 	}
 
-	
-	
-	
+
+
+
 	private void readInFile (File fileIn) {
-		
+
 		InputRepository inputRepo = InputRepository.getInstance();
-//		inputRepo.getHeader().clear();
 		inputRepo.getRowDataList().clear();
 		inputRepo.getInputPatIds().clear();
 		inputRepo.setFromDB(false);
-		
+
 		String line;
-		
-		
+
+
 		try {
-			
+
 			BufferedReader br = new BufferedReader(new FileReader(fileIn));
 			boolean isHeader = true;
-			
+
 			Map<Integer, String> headerMap = new HashMap<Integer, String>();
-			
+
 			while ((line = br.readLine()) != null) {
-				
+
 				String delim = "\t";
 				if (DbConnectionHolder.getInstance().getConfigDB().getUser().getInputFileDelimiter() != null) {
 					delim = DbConnectionHolder.getInstance().getConfigDB().getUser().getInputFileDelimiter();
 				}
-				
+
 				if (isHeader) {
-					
+
 					List<String> header = new LinkedList<String>(Arrays.asList(line.split(delim)));
 					Collections.replaceAll(header, "\\s+", "");
 					for (int i=0; i < header.size(); i++) {
 						headerMap.put(i, header.get(i).replaceAll("\\s+", ""));
-						
+
 						if (header.get(i).contains("gt_types") || header.get(i).contains("gt_depths")) {
 							String patId = header.get(i).replace("gt_types.", "").replace("gt_depths.", "");
 							inputRepo.getInputPatIds().add(patId);
 						}
-						
+
 					}
-					inputRepo.setHeader(header);
-					
+
 					isHeader = false;
-					
-					
+
+
 				} else {
 					List <String> inputLine = new LinkedList<String>(Arrays.asList(line.split(delim)));
 					Annotation annotations = new Annotation();
@@ -103,8 +100,8 @@ public class OpenFile {
 			}
 
 			br.close();
-			
-			
+
+
 		} catch (FileNotFoundException e) {
 			Alert alert = new Alert(AlertType.WARNING);
 			alert.setTitle("File not found");
@@ -123,17 +120,17 @@ public class OpenFile {
 		} 
 
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
+
+
+
+
 	private Double checkDoubelConversion (String input) {
 		try {
 			return Double.valueOf(input);
@@ -141,12 +138,12 @@ public class OpenFile {
 			return null;
 		}
 	}
-	
-	
-	
-	
+
+
+
+
 	private void sortGtEntries (Map<String, Variant> patIdVariantMap, List<String> inputLine, Map<Integer, String> headerMap, int index) {
-		
+
 		String patId = headerMap.get(index).replace("gt_types.", "").replace("gt_depths.", "");
 		if (headerMap.get(index).contains("gt_type")) {
 			patIdVariantMap.get(patId).setGtType(Integer.valueOf(inputLine.get(index)));
@@ -154,13 +151,13 @@ public class OpenFile {
 			patIdVariantMap.get(patId).setGtDepth(Integer.valueOf(inputLine.get(index)));
 		}
 	}
-	
-	
 
-	
-	
-	
-	
+
+
+
+
+
+
 	private void sortToEntity (List<String> inputLine, Map<Integer, String> headerMap, Annotation annotations, Map<String, Variant> patIdVariantMap) {
 
 
