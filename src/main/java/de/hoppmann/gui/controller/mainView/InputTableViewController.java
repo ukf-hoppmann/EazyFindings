@@ -47,8 +47,6 @@ public class InputTableViewController  implements Initializable {
 	@FXML private TableColumn<InputRepositoryData, Boolean> storeCol;
 	@FXML private TableColumn<InputRepositoryData, Boolean> notesCol;
 	@FXML private TableColumn<InputRepositoryData, String> evidenceCol;
-	@FXML private TableColumn<InputRepositoryData, Boolean> causalCol;
-	@FXML private TableColumn<InputRepositoryData, Boolean> artifactCol;
 
 
 
@@ -437,50 +435,6 @@ public class InputTableViewController  implements Initializable {
 		});
 		storeCol.setCellFactory(col -> new CheckBoxTableCell<InputRepositoryData, Boolean>());
 		storeCol.setEditable(true);
-
-
-
-
-		artifactCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Boolean>, ObservableValue<Boolean>>() {
-			@Override
-			public ObservableValue<Boolean> call(CellDataFeatures<InputRepositoryData, Boolean> param) {
-				InputRepositoryData data = param.getValue();
-				SimpleBooleanProperty boolProp = new SimpleBooleanProperty(data.getAnnotations().getAnnotationNotes().getArtifact());
-				boolProp.addListener(new ChangeListener<Boolean>() {
-					@Override
-					public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue,
-							Boolean newValue) {
-						data.getAnnotations().getAnnotationNotes().setArtifact(newValue);
-					}
-				});
-				return boolProp;
-			}
-		});
-		artifactCol.setCellFactory(col -> new CheckBoxTableCell<InputRepositoryData, Boolean>());
-		artifactCol.setEditable(true);
-
-
-
-
-
-		causalCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Boolean>, ObservableValue<Boolean>>() {
-			@Override
-			public ObservableValue<Boolean> call(CellDataFeatures<InputRepositoryData, Boolean> param) {
-				InputRepositoryData data = param.getValue();
-				SimpleBooleanProperty boolProp = new SimpleBooleanProperty(data.getAnnotations().getAnnotationNotes().getCausal());
-				boolProp.addListener(new ChangeListener<Boolean>() {
-					@Override
-					public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue,
-							Boolean newValue) {
-						data.getAnnotations().getAnnotationNotes().setCausal(newValue);
-					}
-				});
-				return boolProp;
-			}
-		});
-		causalCol.setCellFactory(col -> new CheckBoxTableCell<InputRepositoryData, Boolean>());
-		causalCol.setEditable(true);
-
 
 
 

@@ -88,6 +88,9 @@ public class FilterSettings {
 	}
 
 
+	public void clear () {
+		FilterSettings.instance = new FilterSettings();
+	}
 
 
 

@@ -19,6 +19,7 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 
@@ -31,6 +32,8 @@ public class NotesViewController implements Initializable {
 
 	@FXML private TextArea notesTextArea;
 	@FXML private ComboBox<String> patIdCBox;
+	@FXML private CheckBox causalBox;
+	@FXML private CheckBox artifactBox;
 	private InputRepositoryData selectedRow;
 	private String selectedPatId;
 	
@@ -49,9 +52,17 @@ public class NotesViewController implements Initializable {
 	}
 
 	
+	
+	private void updateCheckBoxes () {
+    	artifactBox.setSelected(selectedRow.getAnnotations().getAnnotationNotes().getArtifact());
+    	causalBox.setSelected(selectedRow.getAnnotations().getAnnotationNotes().getCausal());
+	}
+	
+	
 	protected void init (InputRepositoryData selectedRow) {
 		this.selectedRow = selectedRow;
 		updateTextArea();
+		updateCheckBoxes();
 		
 	}
 	
@@ -84,6 +95,20 @@ public class NotesViewController implements Initializable {
     		patIdCBox.getSelectionModel().selectFirst();
     	}
     	
+    	
+    	artifactBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+    		@Override
+    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+    			selectedRow.getAnnotations().getAnnotationNotes().setArtifact(newValue);
+    		}
+		});
+
+    	causalBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+    		@Override
+    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+    			selectedRow.getAnnotations().getAnnotationNotes().setCausal(newValue);
+    		}
+		});
     	
     	
     	patIdCBox.valueProperty().addListener(new ChangeListener<String>() {

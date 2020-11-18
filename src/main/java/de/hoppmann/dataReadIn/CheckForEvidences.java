@@ -15,7 +15,7 @@ import de.hoppmann.gui.modelsAndData.InputRepositoryData;
  *
  * @author hoppmann
  */
-public class CheckCatagories {
+public class CheckForEvidences {
 
 	
 	
@@ -26,23 +26,23 @@ public class CheckCatagories {
 	
 	
 	
-	public CheckCatagories() {
+	public CheckForEvidences() {
 		
 		for (InputRepositoryData curRow : inputRepo.getRowDataList()) {
 
 			StringJoiner catagoryString = new StringJoiner(";");
 			
-			if (checkAcmg(curRow)) {
+			if (checkAcmg(curRow))
 				catagoryString.add("ACMG");
-			}
 		
-			if (checkClinVar(curRow)) {
+			if (checkClinVar(curRow))
 				catagoryString.add("ClinVar");
-			}
 			
-			if (checkSplicePredictionScore(curRow)) {
+			if (checkSplicePredictionScore(curRow))
 				catagoryString.add("Splicing");
-			}
+			
+			if (curRow.getAnnotations().getAnnotationNotes().getCausal())
+				catagoryString.add("Causal");
 			
 			// store pathogenic catagories 
 			curRow.setEvidences(catagoryString.toString());
@@ -57,11 +57,6 @@ public class CheckCatagories {
 	
 	
 
-
-	
-	
-	
-	
 	
 	
 	

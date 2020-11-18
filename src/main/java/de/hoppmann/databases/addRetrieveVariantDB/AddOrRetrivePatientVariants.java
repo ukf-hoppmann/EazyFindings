@@ -10,6 +10,7 @@ import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
+import de.hoppmann.dataReadIn.CheckForEvidences;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.variants.Annotation;
 import de.hoppmann.databases.dataDB.variants.Variant;
@@ -147,6 +148,9 @@ public class AddOrRetrivePatientVariants {
 			}
 
 		}
+		
+		new CheckForEvidences();
+		
 	}
 
 

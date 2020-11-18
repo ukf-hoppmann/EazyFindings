@@ -5,7 +5,7 @@ import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import de.hoppmann.dataReadIn.CheckCatagories;
+import de.hoppmann.dataReadIn.CheckForEvidences;
 import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants;
@@ -13,6 +13,7 @@ import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
 import de.hoppmann.gui.controller.tableToDbConnection.AddToDbController;
 import de.hoppmann.gui.controller.tableToDbConnection.LoadFromDbViewController;
+import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.handleOutput.FileOutWriter;
 import javafx.application.Platform;
@@ -80,6 +81,7 @@ public class MenuItemActions {
 
 			stage.showAndWait();
 			if (openFromDbViewController.isOkButton()) {
+				FilterSettings.getInstance().clear();
 				mainViewController.dataTableTabViewController.refreshTable();
 			}
 
@@ -216,7 +218,8 @@ public class MenuItemActions {
 
 
 		if (openFile()) {
-			new CheckCatagories();
+			FilterSettings.getInstance().clear();
+			new CheckForEvidences();
 			mainViewController.dataTableTabViewController.refreshTable();
 			mainViewController.dataTableTabViewController.reInitFilterMainView();
 

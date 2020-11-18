@@ -1,5 +1,4 @@
 logs/
 databases/*.db
 target/
-*.db
 databases/data.db
