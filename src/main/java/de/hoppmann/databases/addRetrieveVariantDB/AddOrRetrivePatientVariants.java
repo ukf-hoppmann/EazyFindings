@@ -27,15 +27,10 @@ public class AddOrRetrivePatientVariants {
 
 	public void addNewVariants (List<AddToDbTableData> tableColumnList) {
 
-		String indexPatient = FilterSettings.getInstance().getIndexIdCol();
-
 		for (AddToDbTableData col : tableColumnList) {
 			String curPatInput = col.getPatIdInTable();
 			for (InputRepositoryData curRow : InputRepository.getInstance().getRowDataList()) {
 				Variant variant = curRow.getPatIdVariantsMap().get(curPatInput);
-				if (indexPatient != null && variant.getPatId().equals(indexPatient)) {
-					variant.setSelected(curRow.getSelected());
-				}
 				if (variant.getGtType() != 2) {
 					variant.getVariantId().setAnnotation(curRow.getAnnotations());
 					variant.getVariantId().setPatientInfo(col.getPatInfo());
