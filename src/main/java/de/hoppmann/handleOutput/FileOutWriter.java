@@ -71,7 +71,7 @@ public class FileOutWriter {
 
 		List<String> outLine = new LinkedList<String>();
 		outLine.add(curRow.getSelected().toString());
-		outLine.add(curRow.getAnnotations().getNotes());
+		outLine.add(curRow.getAnnotations().getAnnotationNotes().getNotes());
 		outLine.add(curRow.getEvidences());
 
 		for (String curEntry : InputRepository.getInstance().getAllVarList()) {

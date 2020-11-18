@@ -1,0 +1,76 @@
+package de.hoppmann.databases.dataDB.variants;
+
+import java.io.Serializable;
+
+import javax.persistence.Embeddable;
+
+@Embeddable
+public class AnnotationId implements Serializable {
+	
+
+	
+	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 2008040944073332990L;
+	private String chr;
+	private Integer start;
+	private Integer end;
+	private String ref;
+	private String alt;
+	
+	public AnnotationId() {}
+	
+	public AnnotationId(String chr, Integer start, Integer end, String ref, String alt) {
+		this.chr = chr;
+		this.start = start;
+		this.end = end;
+		this.ref = ref;
+		this.alt = alt;
+	}
+	
+	
+
+	public Integer getStart() {
+		return start;
+	}
+
+	public void setStart(Integer start) {
+		this.start = start;
+	}
+
+	public Integer getEnd() {
+		return end;
+	}
+
+	public void setEnd(Integer end) {
+		this.end = end;
+	}
+
+	public String getRef() {
+		return ref;
+	}
+
+	public void setRef(String ref) {
+		this.ref = ref;
+	}
+
+	public String getAlt() {
+		return alt;
+	}
+
+	public void setAlt(String alt) {
+		this.alt = alt;
+	}
+
+	public String getChr() {
+		return chr;
+	}
+
+	public void setChr(String chr) {
+		this.chr = chr;
+	}
+	
+
+}

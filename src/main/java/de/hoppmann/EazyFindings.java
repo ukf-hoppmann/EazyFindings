@@ -89,7 +89,9 @@ public class EazyFindings extends Application {
 //			config.getData(dialog.getSelectedItem());
 //		}
 
-		config.getData(config.getNameList().iterator().next());
+		if (config.getNameList().iterator().hasNext()) {
+			config.getData(config.getNameList().iterator().next());
+		}
 
 
 

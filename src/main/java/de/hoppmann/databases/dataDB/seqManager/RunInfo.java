@@ -57,7 +57,7 @@ public class RunInfo {
 
 	
 	@OneToMany(mappedBy = "variantId.runInfo", cascade = CascadeType.PERSIST)
-	private List<Variant> variants = new ArrayList<Variant>();
+	private List<Variant> variant = new ArrayList<Variant>();
 	
 	
 	public RunInfo() {}

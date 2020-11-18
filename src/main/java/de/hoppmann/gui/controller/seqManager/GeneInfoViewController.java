@@ -9,7 +9,6 @@ import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.databases.dataDB.variants.Variant;
 import de.hoppmann.databases.dataDB.variants.VariantsDB;
-import javafx.beans.property.ReadOnlyBooleanProperty;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXML;
@@ -51,7 +50,7 @@ public class GeneInfoViewController implements Initializable{
 
 
 
-	private void fillTable() {
+	private void fillTable() {	
 		geneTable.getItems().clear();
 		for (Variant curVar : varList) {
 			if (curVar.getSelected()) {
@@ -107,8 +106,8 @@ public class GeneInfoViewController implements Initializable{
 //		omimIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getVariantId().getAnnotations().));
 		notesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getNotes()));
 		
-		causalCol.setCellFactory(new CheckBoxTableCell().forTableColumn(causalCol));
-		causalCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().getVariantId().getAnnotation().getCausal()));
+		causalCol.setCellFactory(CheckBoxTableCell.forTableColumn(causalCol));
+		causalCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().getVariantId().getAnnotation().getAnnotationNotes().getCausal()));
 
 
 	}

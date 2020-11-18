@@ -1,38 +1,33 @@
 package de.hoppmann.databases.dataDB.variants;
 
-import java.io.Serializable;
 import java.util.List;
 
 import javax.persistence.CascadeType;
-import javax.persistence.Embeddable;
 import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
 import javax.persistence.OneToMany;
+import javax.persistence.OneToOne;
 
 @Entity
 public class Annotation {
 
-	
-	
+
+
 	@EmbeddedId
 	private AnnotationId annotationId;
-	
+
 	/*
 	 * associate with variants table
 	 * 	one variant one annotation
 	 */
-	
-	
-	@OneToMany (mappedBy = "variantId.annotations", cascade = CascadeType.PERSIST)
-	private List<Variant> variants;
-	
-	
-	
-	private Integer artifact = 0;
-	private Integer causal = 0;
-	private String notes = "";
 
-	
+
+	@OneToMany (mappedBy = "variantId.annotation", cascade = CascadeType.PERSIST)
+	private List<Variant> variant;
+
+	@OneToOne (mappedBy = "annotation")
+	private AnnotationNotes annotationNotes;
+
 	private String geneName = "";
 	private String acmg = "";
 	private String acmgEvidence = "";
@@ -54,13 +49,13 @@ public class Annotation {
 	private String pubmedId = "";
 	private String rmsk = "";
 	private String refSeqId = "";
-	
-	
+
+
 	//// variant impact prediction scores
 	private Double percentDamagingPredictions;
 	private Integer totalVariantPredictions;
 	private Integer damagingVariantsPredictions;
-	
+
 	private Double siftScore;
 	private String siftPred = "";
 	private Double polyPhenScore;
@@ -75,7 +70,7 @@ public class Annotation {
 	private String revelPred = "";
 	private Double caddScaledScore;
 	private String caddPred = "";
-	
+
 	//// Splice side prediction scores
 	private Double wtMaxEntScore;
 	private Double varMaxEntScore;
@@ -90,58 +85,24 @@ public class Annotation {
 	private Integer ssPred45;
 	private Double ssPred15Dec;
 	private Double ssPred45Dec;
-	
+
 	//// alleleFrequencies
 	private Double gnomadAltFreqAll;
 	private Double gnomadAltFreqNfe;
 	private Double gnomadAltFreqAfr;
 	private Double gnomadAltFreqEas;
 	private Double gnomadAltFreqSas;
-	
+
 	private Double exacAll;
 	private Double exacAfr;
 	private Double exacEas;
 	private Double exacNfe;
 	private Double exacSas;
-	
-	
+
+
 	public Annotation() {}
-	
-	
-	
-	private Boolean intToBool (Integer i) {
-		if (i != null && i == 1) {
-			return true;
-		} else {
-			return false;
-		}
-	}
 
-	
-	private Integer boolToInt (Boolean b) {
-		
-		if (b != null && b) {
-			return 1;
-		} else {
-			return 0;
-		}
-	}
 
-	
-	
-	
-	
-//	public Double getSsPred15Dec() {
-//		return ssPred15 / (double) allSSPredictions; 
-//	}
-//	
-//	
-//	public Double getSsPred45Dec() {
-//		return ssPred45 / (double) allSSPredictions;
-//	}
-	
-	
-	
 	public AnnotationId getAnnotationId() {
 		if (annotationId == null) {
 			annotationId = new AnnotationId();
@@ -151,37 +112,40 @@ public class Annotation {
 	public void setAnnotationId(AnnotationId annotationId) {
 		this.annotationId = annotationId;
 	}
-	
+
 	public String getAnnotationIdAsString () {
-		
+
 		String annoIdString = annotationId.getChr() + "_" + annotationId.getStart() + "_" + 
 				annotationId.getEnd() + "_" + annotationId.getRef() + "_" + annotationId.getAlt();
-		
+
 		return annoIdString;
 	}
 
-	
-	
-	
-	
-	public String getNotes() {
-		return notes;
+	public List<Variant> getVariant() {
+		return variant;
 	}
-	public void setNotes(String notes) {
-		this.notes = notes;
+	public void setVariant(List<Variant> variant) {
+		this.variant = variant;
 	}
-	public Boolean getArtifact() {
-		return intToBool(artifact);
+	public AnnotationNotes getAnnotationNotes() {
+		if (annotationNotes == null) {
+			annotationNotes = new AnnotationNotes(this);
+
+		}
+		return annotationNotes;
 	}
-	public void setArtifact(Boolean artifact) {
-		this.artifact = boolToInt(artifact);
+	public void setAnnotationNotes(AnnotationNotes annotationNotes) {
+		this.annotationNotes = annotationNotes;
 	}
-	public Boolean getCausal() {
-		return intToBool(causal);
-	}
-	public void setCausal(Boolean causal) {
-		this.causal = boolToInt(causal);
-	}
+
+
+
+
+
+
+
+
+
 	public String getSiftPred() {
 		return siftPred;
 	}
@@ -249,11 +213,11 @@ public class Annotation {
 		this.ssPred45 = ssPred45;
 	}
 
-	
-	
-	
-	
-	
+
+
+
+
+
 	public Double getMetaLrScore() {
 		return metaLrScore;
 	}
@@ -291,10 +255,10 @@ public class Annotation {
 		this.refSeqId = refSeqId;
 	}
 	public List<Variant> getVariants() {
-		return variants;
+		return variant;
 	}
 	public void setVariants(List<Variant> variants) {
-		this.variants = variants;
+		this.variant = variants;
 	}
 	public String getRmsk() {
 		return rmsk;
@@ -560,79 +524,4 @@ public class Annotation {
 	public void setExacSas(Double exacSas) {
 		this.exacSas = exacSas;
 	}
-	
-	
-	
-	
-	@Embeddable
-	public static class AnnotationId implements Serializable{
-
-		
-		
-		/**
-		 * 
-		 */
-		private static final long serialVersionUID = -3734928631771824706L;
-		private String chr;
-		private Integer start;
-		private Integer end;
-		private String ref;
-		private String alt;
-		
-		public AnnotationId() {}
-		
-		public AnnotationId(String chr, Integer start, Integer end, String ref, String alt) {
-			this.chr = chr;
-			this.start = start;
-			this.end = end;
-			this.ref = ref;
-			this.alt = alt;
-		}
-		
-		
-
-		public Integer getStart() {
-			return start;
-		}
-
-		public void setStart(Integer start) {
-			this.start = start;
-		}
-
-		public Integer getEnd() {
-			return end;
-		}
-
-		public void setEnd(Integer end) {
-			this.end = end;
-		}
-
-		public String getRef() {
-			return ref;
-		}
-
-		public void setRef(String ref) {
-			this.ref = ref;
-		}
-
-		public String getAlt() {
-			return alt;
-		}
-
-		public void setAlt(String alt) {
-			this.alt = alt;
-		}
-
-		public String getChr() {
-			return chr;
-		}
-
-		public void setChr(String chr) {
-			this.chr = chr;
-		}
-		
-}
-	
-	
-	
 }

@@ -30,33 +30,33 @@ import javafx.scene.input.KeyCodeCombination;
 import javafx.util.Callback;
 
 public class InputTableViewController  implements Initializable {
-	
-	
-	
-	
-	
+
+
+
+
+
 	//New Columns
 	@FXML private TableView<InputRepositoryData> inputTable;
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
 	// Variants Table
 	@FXML private TableColumn<InputRepositoryData, Boolean> storeCol;
 	@FXML private TableColumn<InputRepositoryData, Boolean> notesCol;
 	@FXML private TableColumn<InputRepositoryData, String> evidenceCol;
 	@FXML private TableColumn<InputRepositoryData, Boolean> causalCol;
 	@FXML private TableColumn<InputRepositoryData, Boolean> artifactCol;
-	
-	
-	
+
+
+
 	private List<TableColumn<InputRepositoryData, ?>> gtColList = new LinkedList<TableColumn<InputRepositoryData,?>>();
-	
-	
-	
-	
+
+
+
+
 	// InputRepositoryData
 	@FXML private TableColumn<InputRepositoryData, String> chrCol;
 	@FXML private TableColumn<InputRepositoryData, String> startCol;
@@ -91,7 +91,7 @@ public class InputTableViewController  implements Initializable {
 	@FXML private TableColumn<InputRepositoryData, String> gnomadEASCol;
 	@FXML private TableColumn<InputRepositoryData, String> gnomadSASCol;
 
-	
+
 	@FXML private TableColumn<InputRepositoryData, String> geneCol;
 	@FXML private TableColumn<InputRepositoryData, String> acmgCol;
 	@FXML private TableColumn<InputRepositoryData, String> gNomenCol;
@@ -110,8 +110,8 @@ public class InputTableViewController  implements Initializable {
 	@FXML private TableColumn<InputRepositoryData, String> rmskCol;
 	@FXML private TableColumn<InputRepositoryData, String> isConservedCol;
 	@FXML private TableColumn<InputRepositoryData, String> pubmedCol;
-	
-	
+
+
 	@FXML private TableColumn<InputRepositoryData, String> omimGeneIdCol;
 	@FXML private TableColumn<InputRepositoryData, String> omimPhenotypesCol;
 	@FXML private TableColumn<InputRepositoryData, String> omimPhneoIdCol;
@@ -121,47 +121,47 @@ public class InputTableViewController  implements Initializable {
 	@FXML private TableColumn<InputRepositoryData, String> xldCol;
 	@FXML private TableColumn<InputRepositoryData, String> fullOmimMoiCol;
 
-	
+
 	@FXML private TableColumn<InputRepositoryData, String> refSeqIdCol;
-	
-	
+
+
 	@FXML private TableColumn<InputRepositoryData, String> transcriptLengthCol;
-	
-	
+
+
 	@FXML private TableColumn<InputRepositoryData, String> multiplyerCol;
 
 
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	private void sortColumns (Boolean isMainTable, List<String> columnSortOrder) {
-		
+
 
 		List<TableColumn<InputRepositoryData, ?>> sortedColumns = new LinkedList<TableColumn<InputRepositoryData,?>>();
 		List<TableColumn<InputRepositoryData, ?>> origOrder = inputTable.getColumns();
-		
-		
+
+
 		addCol(HeaderNaming.STORE, sortedColumns);
 		addCol(HeaderNaming.NOTES, sortedColumns);
 		addCol(HeaderNaming.EVIDENCE, sortedColumns);
 		addCol(HeaderNaming.CAUSAL, sortedColumns);
 		addCol(HeaderNaming.ARTIFACT, sortedColumns);
-		
+
 		for (String curSortOrderCol : columnSortOrder) {
 			addCol(curSortOrderCol, sortedColumns);
 		}
-		
+
 		if (isMainTable) {
 			columnSortOrder.add(HeaderNaming.STORE);
 			columnSortOrder.add(HeaderNaming.NOTES);
@@ -169,16 +169,16 @@ public class InputTableViewController  implements Initializable {
 			columnSortOrder.add(HeaderNaming.ARTIFACT);
 			columnSortOrder.add(HeaderNaming.CAUSAL);
 		}
-		
-		
+
+
 		List<TableColumn<InputRepositoryData, ?>> remainingCol = new LinkedList<TableColumn<InputRepositoryData,?>>(origOrder);
 		remainingCol.removeAll(sortedColumns);
 		sortedColumns.addAll(remainingCol);
-//		for (TableColumn curCol : sortedColumns) {
-//			System.out.println(curCol.getId());
-//		}
-		
-		
+		//		for (TableColumn curCol : sortedColumns) {
+		//			System.out.println(curCol.getId());
+		//		}
+
+
 		inputTable.getColumns().clear();
 		inputTable.getColumns().addAll(sortedColumns);
 
@@ -189,134 +189,134 @@ public class InputTableViewController  implements Initializable {
 				col.setVisible(true);
 			}
 		}
-		
-	}
-	
 
-	
+	}
+
+
+
 	private void addCol (String colNameToAdd, List<TableColumn<InputRepositoryData, ?>> sortedColumns) {
-		
+
 		for (TableColumn<InputRepositoryData, ?> curOrigCol : inputTable.getColumns()) {
 			if (curOrigCol.getText().matches(colNameToAdd)) {
 				sortedColumns.add(curOrigCol);
 			}
 		}
-		
+
 	}
-	
-	
-	
-	
+
+
+
+
 	public int fillInputTable(List<String> columnSortOrder) {
-		
+
 		InputRepository inputRepo = InputRepository.getInstance();
 		int numberofVariants = 0;
-		 if (inputRepo.getRowDataList() == null) {
-			 return numberofVariants;
-		 }
-		
-		 
-		 inputTable.getItems().clear();
+		if (inputRepo.getRowDataList() == null) {
+			return numberofVariants;
+		}
 
-		 for (InputRepositoryData curRow : inputRepo.getRowDataList()) {
-			 if (curRow.getKeep()) {
-				 inputTable.getItems().add(curRow);
-				 numberofVariants++;
-			 }
-		 }
-		 
-		 sortColumns(true, columnSortOrder);
+
+		inputTable.getItems().clear();
+
+		for (InputRepositoryData curRow : inputRepo.getRowDataList()) {
+			if (curRow.getKeep()) {
+				inputTable.getItems().add(curRow);
+				numberofVariants++;
+			}
+		}
+
+		sortColumns(true, columnSortOrder);
 		return numberofVariants;
 	}
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
 	public int fillFindingsTable (List<String> columnSortOrder) {
 		int numberOfVariants = 0;
 		InputRepository inputRepo = InputRepository.getInstance();
-		
+
 		inputTable.getItems().clear();
-		
+
 		if (inputRepo.getRowDataList() == null) {
 			return numberOfVariants;
 		}
-		
-		
+
+
 		for (InputRepositoryData curRow : inputRepo.getRowDataList()) {
 			if (curRow.getSelected()) {
 				inputTable.getItems().add(curRow);
 				numberOfVariants++;
 			}
 		}
-		
+
 		sortColumns(true, columnSortOrder);
-		
+
 		return numberOfVariants;
-		
+
 	}
-	
-	
-	
-	
+
+
+
+
 	public void fillBillingTable(List<String> columSortOrder, List<InputRepositoryData> billingList) {
 		inputTable.getItems().clear();
 		sortColumns(false, columSortOrder);
 		billingList.stream().forEach(curRow -> inputTable.getItems().add(curRow));
-		
+
 	}
-	
-	
-	
-	
+
+
+
+
 	public void fillFileMakerTable (List<String> columnSortOrder) {
-//		InputRepository inputRepo = InputRepository.getInstance();
-//		
-//		inputTable.getItems().clear();
-//		
-//		if (inputRepo.getRowDataList() == null) {
-//			return;
-//		}
-//		
-//		for (InputRepositoryData curRow : inputRepo.getRowDataList()) {
-//			if (curRow.getVariantList().getSelected()) {
-//				inputTable.getItems().add(curRow);
-//			}
-//		}
-//		
-//		sortColumns(false, columnSortOrder);
+		//		InputRepository inputRepo = InputRepository.getInstance();
+		//		
+		//		inputTable.getItems().clear();
+		//		
+		//		if (inputRepo.getRowDataList() == null) {
+		//			return;
+		//		}
+		//		
+		//		for (InputRepositoryData curRow : inputRepo.getRowDataList()) {
+		//			if (curRow.getVariantList().getSelected()) {
+		//				inputTable.getItems().add(curRow);
+		//			}
+		//		}
+		//		
+		//		sortColumns(false, columnSortOrder);
 	}
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
 	@SuppressWarnings("rawtypes")
 	private void copySelectionToClipboard () {
-		
+
 		ObservableList<TablePosition> posList = inputTable.getSelectionModel().getSelectedCells();
 		StringBuilder clipboardString = new StringBuilder();
 		int oldRow = -1;
-		
+
 		for (TablePosition p : posList) {
 			int row = p.getRow();
 			int col = p.getColumn();
-			
+
 			Object cell = inputTable.getColumns().get(col).getCellData(row);
-			
+
 			if (cell == null) {
 				cell = "";
 			}
-			
+
 			if (oldRow == row)
 				clipboardString.append('\t');
 			else if (oldRow != -1)
 				clipboardString.append('\n');
-			
+
 			clipboardString.append(cell);
 			oldRow = row;
 		}
@@ -324,22 +324,22 @@ public class InputTableViewController  implements Initializable {
 		content.putString(clipboardString.toString());
 		Clipboard.getSystemClipboard().setContent(content);
 	}
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
 	public void addGtColumns () {
-		
+
 		inputTable.getColumns().removeAll(gtColList);
-		
+
 		for (String patId : InputRepository.getInstance().getPatIds()) {
-			
+
 			TableColumn<InputRepositoryData, Number> depthCol = new TableColumn<InputRepositoryData, Number>("Depth " + patId);
 			depthCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getPatIdVariantsMap().get(patId).getGtDepth())); 
-			
+
 			TableColumn<InputRepositoryData, Number> typeCol = new TableColumn<InputRepositoryData, Number>("Type " + patId);
 			typeCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getPatIdVariantsMap().get(patId).getGtType()));
 
@@ -347,52 +347,52 @@ public class InputTableViewController  implements Initializable {
 			gtColList.add(depthCol);
 			inputTable.getColumns().add(typeCol);
 			gtColList.add(typeCol);
-			
+
 		}
 	}
-	
-	
-	
-	
-	
+
+
+
+
+
 	private String doubleToString (Double d) {
 		if (d == null)
 			return "";
 		else 
 			return d.toString();
 	}
-	
-	
+
+
 	private String intToString (Integer i) {
 		if (i == null)
 			return "";
 		else
 			return i.toString();
 	}
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 
 		inputTable.setEditable(true);
 		inputTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
-		
+
 		final KeyCodeCombination keyCodeCopy = new KeyCodeCombination(KeyCode.C, KeyCodeCombination.CONTROL_ANY);
 		inputTable.setOnKeyPressed(event -> {
 			if (keyCodeCopy.match(event)) {
 				copySelectionToClipboard();
 			}
 		});
-		
-		
-		
-		
-		
-		
+
+
+
+
+
+
 		notesCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Boolean>, ObservableValue<Boolean>>() {
 			@Override
 			public ObservableValue<Boolean> call(CellDataFeatures<InputRepositoryData, Boolean> param) {
@@ -401,7 +401,7 @@ public class InputTableViewController  implements Initializable {
 				return booleanProperty;
 			}
 		});
-		
+
 		notesCol.setCellFactory(new Callback<TableColumn<InputRepositoryData,Boolean>, TableCell<InputRepositoryData,Boolean>>() {
 			@Override
 			public TableCell<InputRepositoryData, Boolean> call(TableColumn<InputRepositoryData, Boolean> param) {
@@ -409,7 +409,7 @@ public class InputTableViewController  implements Initializable {
 					@Override
 					protected void updateItem(Boolean item, boolean empty) {
 						super.updateItem(item, empty);
-						
+
 						if (item == null || !item) {
 							setText("");
 							setStyle("");
@@ -420,10 +420,10 @@ public class InputTableViewController  implements Initializable {
 				};
 			}
 		});
-		
-		
-		
-		
+
+
+
+
 		storeCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Boolean>, ObservableValue<Boolean>>() {
 			@Override
 			public ObservableValue<Boolean> call(CellDataFeatures<InputRepositoryData, Boolean> param) {
@@ -441,20 +441,20 @@ public class InputTableViewController  implements Initializable {
 		});
 		storeCol.setCellFactory(col -> new CheckBoxTableCell<InputRepositoryData, Boolean>());
 		storeCol.setEditable(true);
-		
-		
-		
-		
+
+
+
+
 		artifactCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Boolean>, ObservableValue<Boolean>>() {
 			@Override
 			public ObservableValue<Boolean> call(CellDataFeatures<InputRepositoryData, Boolean> param) {
 				InputRepositoryData data = param.getValue();
-				SimpleBooleanProperty boolProp = new SimpleBooleanProperty(data.getAnnotations().getArtifact());
+				SimpleBooleanProperty boolProp = new SimpleBooleanProperty(data.getAnnotations().getAnnotationNotes().getArtifact());
 				boolProp.addListener(new ChangeListener<Boolean>() {
 					@Override
 					public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue,
 							Boolean newValue) {
-						data.getAnnotations().setArtifact(newValue);
+						data.getAnnotations().getAnnotationNotes().setArtifact(newValue);
 					}
 				});
 				return boolProp;
@@ -462,21 +462,21 @@ public class InputTableViewController  implements Initializable {
 		});
 		artifactCol.setCellFactory(col -> new CheckBoxTableCell<InputRepositoryData, Boolean>());
 		artifactCol.setEditable(true);
-		
-		
-		
-		
-		
+
+
+
+
+
 		causalCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Boolean>, ObservableValue<Boolean>>() {
 			@Override
 			public ObservableValue<Boolean> call(CellDataFeatures<InputRepositoryData, Boolean> param) {
 				InputRepositoryData data = param.getValue();
-				SimpleBooleanProperty boolProp = new SimpleBooleanProperty(data.getAnnotations().getCausal());
+				SimpleBooleanProperty boolProp = new SimpleBooleanProperty(data.getAnnotations().getAnnotationNotes().getCausal());
 				boolProp.addListener(new ChangeListener<Boolean>() {
 					@Override
 					public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue,
 							Boolean newValue) {
-						data.getAnnotations().setCausal(newValue);
+						data.getAnnotations().getAnnotationNotes().setCausal(newValue);
 					}
 				});
 				return boolProp;
@@ -484,11 +484,11 @@ public class InputTableViewController  implements Initializable {
 		});
 		causalCol.setCellFactory(col -> new CheckBoxTableCell<InputRepositoryData, Boolean>());
 		causalCol.setEditable(true);
-		
-		
-		
-		
-		
+
+
+
+
+
 		// Variant DB
 		startCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getAnnotationId().getStart())));
 		endCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getAnnotationId().getEnd())));
@@ -496,9 +496,9 @@ public class InputTableViewController  implements Initializable {
 		refCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getAnnotationId().getRef()));
 		altCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getAnnotationId().getAlt()));
 
-		
-		
-		
+
+
+
 		siftPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getSiftPred()));
 		polyPhenPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getPolyPhenPred()));
 		fathmmPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getFathmmPred()));
@@ -507,10 +507,10 @@ public class InputTableViewController  implements Initializable {
 		revelPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getRevelPred()));
 		caddPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getCaddPred()));
 
-		
-		
+
+
 		// Annotation DB
-		
+
 		percentDamagingPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getPercentDamagingPredictions())));
 		percentDamagingPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getPercentDamagingPredictions())));
 		totalPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getTotalVariantPredictions())));
@@ -533,9 +533,9 @@ public class InputTableViewController  implements Initializable {
 		gnomadAFRCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getGnomadAltFreqAfr())));
 		gnomadEASCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getGnomadAltFreqEas())));
 		gnomadSASCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getGnomadAltFreqSas())));
-		
-		
-		
+
+
+
 		evidenceCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getEvidences()));
 		geneCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getGeneName()));
 		acmgCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getAcmg()));
@@ -557,7 +557,7 @@ public class InputTableViewController  implements Initializable {
 		pubmedCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getPubmedId()));
 		refSeqIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getRefSeqId()));
 
-		
+
 		// OMIM
 		omimGeneIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getOmimGeneId()));
 		omimPhenotypesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getOmimPhenotypes()));
@@ -567,16 +567,16 @@ public class InputTableViewController  implements Initializable {
 		xlrCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getXLR())));
 		xldCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getXLD())));
 		fullOmimMoiCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getFullMoiAsString()));
-		
-		
-		
+
+
+
 		//CCDS
 		transcriptLengthCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getTransLen())));
-		
-		
+
+
 		// Calculated
 		multiplyerCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getGeneMultiplyer())));
-		
+
 	}
 
 
@@ -594,20 +594,20 @@ public class InputTableViewController  implements Initializable {
 	public List<TableColumn<InputRepositoryData, ?>> getGtColList() {
 		return gtColList;
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 }

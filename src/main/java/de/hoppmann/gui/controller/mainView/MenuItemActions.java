@@ -138,7 +138,7 @@ public class MenuItemActions {
 
 
 				stage.showAndWait();
-
+				InputRepository.getInstance().clear();
 
 			} catch (IOException ex) {
 				Logger.getLogger(MainViewController.class.getName()).log(Level.SEVERE, null, ex);
@@ -156,11 +156,6 @@ public class MenuItemActions {
 	}
 
 
-	//	protected void addToDbItem () {
-	//		if (openFile()) {
-	//			saveNewRepositories();
-	//		}
-	//	}
 
 
 

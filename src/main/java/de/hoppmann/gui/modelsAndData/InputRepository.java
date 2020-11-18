@@ -43,6 +43,12 @@ public class InputRepository {
 		return instance;
 
 	}
+	
+	public void clear() {
+		InputRepository.instance = new InputRepository();
+	}
+	
+	
 
 	private void prepareAllVarList() {
 		allVarList = HeaderNaming.GET_ALL_VAR_LIST();

@@ -40,8 +40,8 @@ public class NotesViewController implements Initializable {
 	
 	private void updateTextArea () {
 		if (selectedPatId != null) {
-			if (selectedPatId.contains("General") && selectedRow.getAnnotations().getNotes() != null) {
-				notesTextArea.setText(selectedRow.getAnnotations().getNotes().replace(";", "\n"));
+			if (selectedPatId.contains("General") && selectedRow.getAnnotations().getAnnotationNotes().getNotes() != null) {
+				notesTextArea.setText(selectedRow.getAnnotations().getAnnotationNotes().getNotes().replace(";", "\n"));
 			} else if (selectedRow.getPatIdVariantsMap().get(selectedPatId).hasNotes()) {
 				notesTextArea.setText(selectedRow.getPatIdVariantsMap().get(selectedPatId).getNotes().replace(";", "\n"));	
 			}
@@ -99,7 +99,7 @@ public class NotesViewController implements Initializable {
     		if (lostFocus) {
     			if (selectedPatId != null)
     				if (selectedPatId.contains("General")) {
-    					selectedRow.getAnnotations().setNotes(notesTextArea.getText().replaceAll("\n", ";").replace("\t", " "));
+    					selectedRow.getAnnotations().getAnnotationNotes().setNotes(notesTextArea.getText().replaceAll("\n", ";").replace("\t", " "));
     				} else {
     					selectedRow.getPatIdVariantsMap().get(selectedPatId).setNotes(notesTextArea.getText().replaceAll("\n", ";").replace("\t", " "));
     				}

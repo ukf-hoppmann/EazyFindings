@@ -23,29 +23,29 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 
 public class AddToDbController implements Initializable {
-	
+
 	@FXML Button cancelButton;
 	@FXML TableView<AddToDbPrepareColumns> tableView;
 	@FXML TableColumn<AddToDbPrepareColumns, String> patIdInputCol;
 	@FXML TableColumn<AddToDbPrepareColumns, String> patIdDbCol;
 	@FXML TableColumn<AddToDbPrepareColumns, String> runNumberCol;
 	@FXML TableColumn<AddToDbPrepareColumns, Boolean> addToDbCol;
-	
-	
+
+
 	private ObservableList<AddToDbPrepareColumns> tableColumnList = FXCollections.observableArrayList();
-	
-	
-	
+
+
+
 	@FXML
 	private void cancelButtonAction () {
 		Stage stage = (Stage) cancelButton.getScene().getWindow();
-    	stage.close();
+		stage.close();
 	}
-	
-	
-	
-	
-	
+
+
+
+
+
 	@FXML
 	private void addToDbButtonAction () {
 		List<AddToDbTableData> tableDataList = new LinkedList<AddToDbTableData>();
@@ -55,21 +55,21 @@ public class AddToDbController implements Initializable {
 				tableDataList.add(curCol.getTableData());
 			}
 		}
-		
+
 		new AddOrRetrivePatientVariants().addNewVariants(tableDataList);
 		cancelButtonAction();
-		
+
 	}
-	
-	
-	
-	
+
+
+
+
 	private void prepareTable () {
-		
+
 		Map<PatientInfo, List<RunInfo>> patInfoRunInfoMap = new HashMap<PatientInfo, List<RunInfo>>();
 		Map<String, PatientInfo> patIdsPatInfoMap = new HashMap<String, PatientInfo>();
-		
-		
+
+
 		List<PatientInfo> patInfoList = DbConnectionHolder.getInstance().getSeqManagerDB().getPatientInfoList();
 		for (PatientInfo curPat : patInfoList) {
 			patIdsPatInfoMap.put(curPat.getFid() + "_" + curPat.getIid(), curPat);
@@ -80,41 +80,41 @@ public class AddToDbController implements Initializable {
 			}
 		}
 
-		
+
 		for (String curPatId : InputRepository.getInstance().getPatIds()) {
-			
+
 			AddToDbTableData tableData = new AddToDbTableData();
 			tableData.setPatIdInTable(curPatId);
 			tableData.setPatIdPatInfoMap(patIdsPatInfoMap);
 			tableData.setPatInfoRunInfoMap(patInfoRunInfoMap);
-			
-			
+
+
 			AddToDbPrepareColumns prepareColumns = new AddToDbPrepareColumns(tableData, tableView);
-			
+
 			tableColumnList.add(prepareColumns);
 		}
-		
+
 		tableView.getItems().clear();
 		tableView.getItems().addAll(tableColumnList);
-		
+
 	}
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
 
 
 
 	public void init () {
 		prepareTable();
 	}
-	
-	
-	
-	
+
+
+
+
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
@@ -125,9 +125,9 @@ public class AddToDbController implements Initializable {
 		tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 	}
 
-		
-	
-	
-	
-	
+
+
+
+
+
 }

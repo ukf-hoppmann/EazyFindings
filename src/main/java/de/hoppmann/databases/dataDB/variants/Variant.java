@@ -66,13 +66,13 @@ public class Variant {
 	}
 
 
-	
-	
+
+
 	public String getGtString () {
-		
+
 		String ref = variantId.getAnnotation().getAnnotationId().getRef();
 		String alt = variantId.getAnnotation().getAnnotationId().getAlt();
-		
+
 		String gtsString = "";
 		if (gtType == 0 | gtType == 2) {
 			gtsString = ref + "/" + ref;
@@ -81,13 +81,13 @@ public class Variant {
 		} else if (gtType == 3) {
 			gtsString = alt + "/" + alt;
 		}
-		
+
 		return gtsString;
 	}
-	
-	
-	
-	
+
+
+
+
 
 
 	public String getPatId () {

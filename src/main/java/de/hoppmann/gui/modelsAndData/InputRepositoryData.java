@@ -45,12 +45,12 @@ public class InputRepositoryData {
 		this.patIdVariantsMap = patIdVariantsMap;
 		this.annotations = annotations;
 		this.selected = selected;
-		
+
 		retrieveOmimData();
 		retrieveCcdsData();
 	}
 
-	
+
 
 	public InputRepositoryData (Map<String, Variant> patIdVariantsMap, Annotation annotations) {
 		this.patIdVariantsMap = patIdVariantsMap;
