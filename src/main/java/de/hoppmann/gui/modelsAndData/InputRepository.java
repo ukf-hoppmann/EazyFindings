@@ -11,8 +11,8 @@ import java.util.Map;
 import java.util.Set;
 
 import de.hoppmann.dataReadIn.HeaderNaming;
-import de.hoppmann.databases.dataDB.variants.Annotations;
-import de.hoppmann.databases.dataDB.variants.Variants;
+import de.hoppmann.databases.dataDB.variants.Annotation;
+import de.hoppmann.databases.dataDB.variants.Variant;
 
 /**
  * @author hoppmann
@@ -57,11 +57,11 @@ public class InputRepository {
 
 
 
-	public void addRow (Map<String, Variants> mapIdVariantsMap, Annotations annotations) {
+	public void addRow (Map<String, Variant> mapIdVariantsMap, Annotation annotations) {
 		rowDataList.add(new InputRepositoryData(mapIdVariantsMap, annotations));
 	}
 
-	public void addRow (Map<String, Variants> mapIdVariantsMap, Annotations annotations, boolean selected) {
+	public void addRow (Map<String, Variant> mapIdVariantsMap, Annotation annotations, boolean selected) {
 		rowDataList.add(new InputRepositoryData(mapIdVariantsMap, annotations));
 	}
 

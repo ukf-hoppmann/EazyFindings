@@ -14,7 +14,7 @@ import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 
 @Entity
-public class Variants {
+public class Variant {
 
 
 	@EmbeddedId
@@ -27,7 +27,7 @@ public class Variants {
 	private Integer selected = 0;
 
 
-	public Variants() {}
+	public Variant() {}
 
 
 
@@ -66,6 +66,28 @@ public class Variants {
 	}
 
 
+	
+	
+	public String getGtString () {
+		
+		String ref = variantId.getAnnotation().getAnnotationId().getRef();
+		String alt = variantId.getAnnotation().getAnnotationId().getAlt();
+		
+		String gtsString = "";
+		if (gtType == 0 | gtType == 2) {
+			gtsString = ref + "/" + ref;
+		} else if (gtType == 1) {
+			gtsString = ref + "/" + alt;
+		} else if (gtType == 3) {
+			gtsString = alt + "/" + alt;
+		}
+		
+		return gtsString;
+	}
+	
+	
+	
+	
 
 
 	public String getPatId () {
@@ -155,7 +177,7 @@ public class Variants {
 			@JoinColumn(name = "ref", referencedColumnName = "ref"),
 			@JoinColumn(name = "alt", referencedColumnName = "alt")
 		})
-		private Annotations annotations;
+		private Annotation annotation;
 
 
 		@ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -174,11 +196,11 @@ public class Variants {
 
 
 
-		public Annotations getAnnotations() {
-			return annotations;
+		public Annotation getAnnotation() {
+			return annotation;
 		}
-		public void setAnnotations(Annotations annotations) {
-			this.annotations = annotations;
+		public void setAnnotation(Annotation annotation) {
+			this.annotation = annotation;
 		}
 		public PatientInfo getPatientInfo() {
 			return patientInfo;

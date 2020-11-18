@@ -10,8 +10,8 @@ import java.util.Set;
 
 import de.hoppmann.dataReadIn.HeaderNaming;
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.dataDB.variants.Annotations;
-import de.hoppmann.databases.dataDB.variants.Variants;
+import de.hoppmann.databases.dataDB.variants.Annotation;
+import de.hoppmann.databases.dataDB.variants.Variant;
 import de.hoppmann.databases.geneInfoDB.CCDS;
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
 import de.hoppmann.databases.geneInfoDB.OMIM;
@@ -19,8 +19,8 @@ import de.hoppmann.databases.geneInfoDB.OMIM;
 public class InputRepositoryData {
 
 
-	private Map<String, Variants> patIdVariantsMap;
-	private Annotations annotations;
+	private Map<String, Variant> patIdVariantsMap;
+	private Annotation annotations;
 	private Integer multiplyer;
 	private String evidences;
 	private Boolean keep = true;
@@ -41,7 +41,7 @@ public class InputRepositoryData {
 
 
 
-	public InputRepositoryData (Map<String, Variants> patIdVariantsMap, Annotations annotations, boolean selected) {
+	public InputRepositoryData (Map<String, Variant> patIdVariantsMap, Annotation annotations, boolean selected) {
 		this.patIdVariantsMap = patIdVariantsMap;
 		this.annotations = annotations;
 		this.selected = selected;
@@ -52,7 +52,7 @@ public class InputRepositoryData {
 
 	
 
-	public InputRepositoryData (Map<String, Variants> patIdVariantsMap, Annotations annotations) {
+	public InputRepositoryData (Map<String, Variant> patIdVariantsMap, Annotation annotations) {
 		this.patIdVariantsMap = patIdVariantsMap;
 		this.annotations = annotations;
 
@@ -63,7 +63,7 @@ public class InputRepositoryData {
 
 	public InputRepositoryData(String geneName) {
 		if (geneName != null) {
-			annotations = new Annotations();
+			annotations = new Annotation();
 			annotations.setGeneName(geneName);
 
 			retrieveOmimData();
@@ -412,11 +412,11 @@ public class InputRepositoryData {
 		this.transLen = transLen;
 	}
 
-	public Annotations getAnnotations() {
+	public Annotation getAnnotations() {
 		return annotations;
 	}
 
-	public void setAnnotations(Annotations annotations) {
+	public void setAnnotations(Annotation annotations) {
 		this.annotations = annotations;
 	}
 
@@ -436,11 +436,11 @@ public class InputRepositoryData {
 		this.evidences = evidences;
 	}
 
-	public Map<String, Variants> getPatIdVariantsMap() {
+	public Map<String, Variant> getPatIdVariantsMap() {
 		return patIdVariantsMap;
 	}
 
-	public void setPatIdVariantsMap(Map<String, Variants> patIdVariantsMap) {
+	public void setPatIdVariantsMap(Map<String, Variant> patIdVariantsMap) {
 		this.patIdVariantsMap = patIdVariantsMap;
 	}
 

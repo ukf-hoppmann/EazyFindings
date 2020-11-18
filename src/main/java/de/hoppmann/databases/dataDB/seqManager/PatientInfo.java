@@ -10,7 +10,7 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
 
-import de.hoppmann.databases.dataDB.variants.Variants;
+import de.hoppmann.databases.dataDB.variants.Variant;
 
 
 @Entity
@@ -44,7 +44,7 @@ public class PatientInfo {
 	private List<RunInfo> runInfos = new ArrayList<RunInfo>();
 	
 	@OneToMany (mappedBy = "variantId.patientInfo", cascade = CascadeType.PERSIST)
-	private List<Variants> variants;
+	private List<Variant> variants;
 	
 	
 	

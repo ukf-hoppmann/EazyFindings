@@ -19,8 +19,8 @@ import java.util.List;
 import java.util.Map;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.dataDB.variants.Annotations;
-import de.hoppmann.databases.dataDB.variants.Variants;
+import de.hoppmann.databases.dataDB.variants.Annotation;
+import de.hoppmann.databases.dataDB.variants.Variant;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -91,10 +91,10 @@ public class OpenFile {
 					
 				} else {
 					List <String> inputLine = new LinkedList<String>(Arrays.asList(line.split(delim)));
-					Annotations annotations = new Annotations();
-					Map<String, Variants> patIdVariantsMap = new HashMap<String, Variants>();
+					Annotation annotations = new Annotation();
+					Map<String, Variant> patIdVariantsMap = new HashMap<String, Variant>();
 					for (String patId : InputRepository.getInstance().getInputPatIds()) {
-						patIdVariantsMap.put(patId, new Variants());
+						patIdVariantsMap.put(patId, new Variant());
 					}
 					sortToEntity(inputLine, headerMap, annotations, patIdVariantsMap);
 					inputRepo.addRow(patIdVariantsMap, annotations);
@@ -145,7 +145,7 @@ public class OpenFile {
 	
 	
 	
-	private void sortGtEntries (Map<String, Variants> patIdVariantMap, List<String> inputLine, Map<Integer, String> headerMap, int index) {
+	private void sortGtEntries (Map<String, Variant> patIdVariantMap, List<String> inputLine, Map<Integer, String> headerMap, int index) {
 		
 		String patId = headerMap.get(index).replace("gt_types.", "").replace("gt_depths.", "");
 		if (headerMap.get(index).contains("gt_type")) {
@@ -161,7 +161,7 @@ public class OpenFile {
 	
 	
 	
-	private void sortToEntity (List<String> inputLine, Map<Integer, String> headerMap, Annotations annotations, Map<String, Variants> patIdVariantMap) {
+	private void sortToEntity (List<String> inputLine, Map<Integer, String> headerMap, Annotation annotations, Map<String, Variant> patIdVariantMap) {
 
 
 		for (int index = 0; index < inputLine.size(); index++) {

@@ -56,7 +56,7 @@ public class AddToDbController implements Initializable {
 			}
 		}
 		
-		new AddOrRetrivePatientVariants().addVariants(tableDataList);
+		new AddOrRetrivePatientVariants().addNewVariants(tableDataList);
 		cancelButtonAction();
 		
 	}

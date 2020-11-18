@@ -10,7 +10,7 @@ import javax.persistence.Entity;
 import javax.persistence.OneToMany;
 
 @Entity
-public class Annotations {
+public class Annotation {
 
 	
 	
@@ -24,7 +24,7 @@ public class Annotations {
 	
 	
 	@OneToMany (mappedBy = "variantId.annotations", cascade = CascadeType.PERSIST)
-	private List<Variants> variants;
+	private List<Variant> variants;
 	
 	
 	
@@ -105,7 +105,7 @@ public class Annotations {
 	private Double exacSas;
 	
 	
-	public Annotations() {}
+	public Annotation() {}
 	
 	
 	
@@ -290,10 +290,10 @@ public class Annotations {
 	public void setRefSeqId(String refSeqId) {
 		this.refSeqId = refSeqId;
 	}
-	public List<Variants> getVariants() {
+	public List<Variant> getVariants() {
 		return variants;
 	}
-	public void setVariants(List<Variants> variants) {
+	public void setVariants(List<Variant> variants) {
 		this.variants = variants;
 	}
 	public String getRmsk() {
