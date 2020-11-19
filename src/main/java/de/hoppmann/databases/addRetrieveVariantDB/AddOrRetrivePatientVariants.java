@@ -32,7 +32,7 @@ public class AddOrRetrivePatientVariants {
 			for (InputRepositoryData curRow : InputRepository.getInstance().getRowDataList()) {
 				Variant variant = curRow.getPatIdVariantsMap().get(curPatInput);
 				if (variant.getGtType() != 2) {
-					variant.getVariantId().setAnnotation(curRow.getAnnotations());
+					variant.getVariantId().setAnnotation(curRow.getAnnotation());
 					variant.getVariantId().setPatientInfo(col.getPatInfo());
 					variant.getVariantId().setRunInfo(col.getRunInfo());
 					DbConnectionHolder.getInstance().getVariantsDB().persistNewVariant(variant);

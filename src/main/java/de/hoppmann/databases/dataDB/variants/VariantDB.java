@@ -17,16 +17,17 @@ import de.hoppmann.databases.dataDB.seqManager.FilterInfo;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 
-public class VariantsDB {
+public class VariantDB {
 
 
 	private Configuration configuration;
 	private ServiceRegistry registry;
 	private SessionFactory sf;
 	private Session session;
+	private Integer numberOfPatientsWithEntries;
 
 
-	public VariantsDB() {
+	public VariantDB() {
 		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
 				.addAnnotatedClass(Variant.class)
 				.addAnnotatedClass(Annotation.class)
@@ -42,6 +43,43 @@ public class VariantsDB {
 
 	}
 
+	
+	
+	
+	private void loadNumberOfPatWithEntries () {
+		Session session = sf.openSession();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<PatientInfo> query = builder.createQuery(PatientInfo.class);
+		Root<Variant> root = query.from(Variant.class);
+		query.select(root.get("variantId").get("patientInfo")).distinct(true);
+		numberOfPatientsWithEntries = session.createQuery(query).getResultList().size();
+		session.close();
+	}
+	
+	
+	public int getNumberOfPatientsWithEntries() {
+		if (numberOfPatientsWithEntries == null) {
+			loadNumberOfPatWithEntries();
+		}
+		return numberOfPatientsWithEntries;
+	}
+
+
+
+
+	public int getVariantCount (Annotation annotation) {
+		Session session = sf.openSession();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
+		Root<Variant> root = query.from(Variant.class);
+		query.select(root).where(builder.equal(root.get("variantId").get("annotation"), annotation));
+		int numberOfVariants = session.createQuery(query).getResultList().size();
+		session.close();
+		return numberOfVariants;
+	}
+	
+	
+	
 
 
 	private boolean checkIfAnnotationExists (Variant variant) {
@@ -53,6 +91,9 @@ public class VariantsDB {
 		session.close();
 		return exists;
 	}
+	
+	
+	
 
 
 	public void persistVariant (Variant variant) {

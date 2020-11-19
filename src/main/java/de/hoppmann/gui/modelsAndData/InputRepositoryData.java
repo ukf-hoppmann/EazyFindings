@@ -415,7 +415,7 @@ public class InputRepositoryData {
 		this.transLen = transLen;
 	}
 
-	public Annotation getAnnotations() {
+	public Annotation getAnnotation() {
 		return annotations;
 	}
 

@@ -177,8 +177,8 @@ public class InternetViewController implements Initializable {
     		
     		
         	// add rsId (from) for dbSNP if available
-    		if (selectedRow.getAnnotations().getRsId() != null) {
-    			rsIdSet.addAll(Arrays.asList(selectedRow.getAnnotations().getRsId().split(",")));
+    		if (selectedRow.getAnnotation().getRsId() != null) {
+    			rsIdSet.addAll(Arrays.asList(selectedRow.getAnnotation().getRsId().split(",")));
     		}
     		
     		

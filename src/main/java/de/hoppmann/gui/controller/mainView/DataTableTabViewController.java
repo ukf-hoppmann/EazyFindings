@@ -105,7 +105,7 @@ public class DataTableTabViewController implements Initializable {
 			InputRepositoryData selectedRow = inputTable.getSelectionModel().getSelectedItem();
 			InputRepository inputRepo = InputRepository.getInstance();
 
-			if (selectedRow == null || selectedRow.getAnnotations().getGeneName() == null ) {
+			if (selectedRow == null || selectedRow.getAnnotation().getGeneName() == null ) {
 				return;
 			}
 

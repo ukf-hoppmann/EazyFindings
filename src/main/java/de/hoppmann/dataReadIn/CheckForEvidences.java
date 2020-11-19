@@ -41,7 +41,7 @@ public class CheckForEvidences {
 			if (checkSplicePredictionScore(curRow))
 				catagoryString.add("Splicing");
 			
-			if (curRow.getAnnotations().getAnnotationNotes().getCausal())
+			if (curRow.getAnnotation().getAnnotationNotes().getCausal())
 				catagoryString.add("Causal");
 			
 			// store pathogenic catagories 
@@ -67,13 +67,13 @@ public class CheckForEvidences {
 		
 		int totPredictions = 0;
 		try {
-			totPredictions = curRow.getAnnotations().getAllSSPredictions();
+			totPredictions = curRow.getAnnotation().getAllSSPredictions();
 		} catch (Exception e) {
 		}
 		
 		
 		if (totPredictions >= 3) {
-			double splice45Pred = curRow.getAnnotations().getSsPred45();
+			double splice45Pred = curRow.getAnnotation().getSsPred45();
 			if (splice45Pred >= 0.5) {
 				isSpliceReduction = true;
 			}
@@ -93,7 +93,7 @@ public class CheckForEvidences {
 	private boolean checkClinVar (InputRepositoryData curRow) {
 		String filterValue = "Patho";
 
-		if (curRow.getAnnotations().getClinVarSIgnificance().toLowerCase().contains(filterValue.toLowerCase()))
+		if (curRow.getAnnotation().getClinVarSIgnificance().toLowerCase().contains(filterValue.toLowerCase()))
 			return true;
 		else
 			return false;
@@ -111,7 +111,7 @@ public class CheckForEvidences {
 	private boolean checkAcmg (InputRepositoryData curRow) {
 		String filterValue = "Patho";
 		
-		if (curRow.getAnnotations().getAcmg().toLowerCase().contains(filterValue.toLowerCase())) {
+		if (curRow.getAnnotation().getAcmg().toLowerCase().contains(filterValue.toLowerCase())) {
 			return true;
 		}
 		return false;

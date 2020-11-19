@@ -40,9 +40,6 @@ public class InputTableViewController  implements Initializable {
 
 
 
-
-
-
 	// Variants Table
 	@FXML private TableColumn<InputRepositoryData, Boolean> storeCol;
 	@FXML private TableColumn<InputRepositoryData, Boolean> notesCol;
@@ -440,72 +437,72 @@ public class InputTableViewController  implements Initializable {
 
 
 		// Variant DB
-		startCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getAnnotationId().getStart())));
-		endCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getAnnotationId().getEnd())));
-		chrCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getAnnotationId().getChr()));
-		refCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getAnnotationId().getRef()));
-		altCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getAnnotationId().getAlt()));
+		startCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotation().getAnnotationId().getStart())));
+		endCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotation().getAnnotationId().getEnd())));
+		chrCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getAnnotationId().getChr()));
+		refCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getAnnotationId().getRef()));
+		altCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getAnnotationId().getAlt()));
 
 
 
 
-		siftPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getSiftPred()));
-		polyPhenPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getPolyPhenPred()));
-		fathmmPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getFathmmPred()));
-		metaLRPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getMetaLrPred()));
-		metaSVMPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getMetaSvmPred()));
-		revelPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getRevelPred()));
-		caddPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getCaddPred()));
+		siftPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getSiftPred()));
+		polyPhenPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getPolyPhenPred()));
+		fathmmPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getFathmmPred()));
+		metaLRPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getMetaLrPred()));
+		metaSVMPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getMetaSvmPred()));
+		revelPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getRevelPred()));
+		caddPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getCaddPred()));
 
 
 
 		// Annotation DB
 
-		percentDamagingPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getPercentDamagingPredictions())));
-		percentDamagingPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getPercentDamagingPredictions())));
-		totalPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getTotalVariantPredictions())));
-		damagingPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getDamagingVariantsPredictions())));
-		siftScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getSiftScore())));
-		polyPhenScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getPolyPhenScore())));
-		fathmmScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getFathmmScore())));
-		metaLRScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getMetaLrScore())));
-		metaSVMScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getMetaSvmScore())));
-		revleScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getRevelScore())));
-		caddScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getCaddScaledScore())));
-		ssPred15Col.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getSsPred15())));
-		ssPred45Col.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getSsPred45())));
-		allSsPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotations().getAllSSPredictions())));
-		ssPred15DecCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getSsPred15Dec())));
-		ssPred45DecCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getSsPred45Dec())));
-		gnomadAllCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getGnomadAltFreqAll())));
-		gnomadAllCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getGnomadAltFreqAll())));
-		gnomadNFECol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getGnomadAltFreqNfe())));
-		gnomadAFRCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getGnomadAltFreqAfr())));
-		gnomadEASCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getGnomadAltFreqEas())));
-		gnomadSASCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotations().getGnomadAltFreqSas())));
+		percentDamagingPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getPercentDamagingPredictions())));
+		percentDamagingPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getPercentDamagingPredictions())));
+		totalPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotation().getTotalVariantPredictions())));
+		damagingPredictionsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotation().getDamagingVariantsPredictions())));
+		siftScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getSiftScore())));
+		polyPhenScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getPolyPhenScore())));
+		fathmmScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getFathmmScore())));
+		metaLRScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getMetaLrScore())));
+		metaSVMScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getMetaSvmScore())));
+		revleScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getRevelScore())));
+		caddScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getCaddScaledScore())));
+		ssPred15Col.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotation().getSsPred15())));
+		ssPred45Col.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotation().getSsPred45())));
+		allSsPredCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotation().getAllSSPredictions())));
+		ssPred15DecCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getSsPred15Dec())));
+		ssPred45DecCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getSsPred45Dec())));
+		gnomadAllCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getGnomadAltFreqAll())));
+		gnomadAllCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getGnomadAltFreqAll())));
+		gnomadNFECol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getGnomadAltFreqNfe())));
+		gnomadAFRCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getGnomadAltFreqAfr())));
+		gnomadEASCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getGnomadAltFreqEas())));
+		gnomadSASCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getGnomadAltFreqSas())));
 
 
 
 		evidenceCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getEvidences()));
-		geneCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getGeneName()));
-		acmgCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getAcmg()));
-		gNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getgNomen()));
-		cNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getcNomen()));
-		pNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getpNomen()));
-		rsIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getRsId()));
-		clinVarClinSignifsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getClinVarSIgnificance()));
-		clinVarPhenotypesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getClinVarPhenotypes()));
-		impactSeverityCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getImpactSeverity()));
-		impactCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getImpact()));
-		varTypeCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getVarType()));
-		codingEffectCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getCodingEffect()));
-		exonCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getExon()));
-		intronCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getIntron()));
-		localSpliceEffectCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getLocalSpliceEffect()));
-		rmskCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getRmsk()));
-		isConservedCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getIsConserved()));
-		pubmedCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getPubmedId()));
-		refSeqIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotations().getRefSeqId()));
+		geneCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getGeneName()));
+		acmgCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getAcmg()));
+		gNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getgNomen()));
+		cNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getcNomen()));
+		pNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getpNomen()));
+		rsIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getRsId()));
+		clinVarClinSignifsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getClinVarSIgnificance()));
+		clinVarPhenotypesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getClinVarPhenotypes()));
+		impactSeverityCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getImpactSeverity()));
+		impactCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getImpact()));
+		varTypeCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getVarType()));
+		codingEffectCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getCodingEffect()));
+		exonCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getExon()));
+		intronCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getIntron()));
+		localSpliceEffectCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getLocalSpliceEffect()));
+		rmskCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getRmsk()));
+		isConservedCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getIsConserved()));
+		pubmedCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getPubmedId()));
+		refSeqIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getRefSeqId()));
 
 
 		// OMIM

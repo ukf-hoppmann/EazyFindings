@@ -46,8 +46,11 @@ public class FilterSettings {
 	private String diseaseName;
 	private String panelName;
 
-	private Double mafThreshold;
+	private Double publicMafThreshold = 0.01;
+	private Double ownMafThreshold;
+	private boolean removeArtifacts;
 	private List<String> lookUpGenes;
+
 
 
 
@@ -93,6 +96,14 @@ public class FilterSettings {
 	}
 
 
+
+	private void mafAlert () {
+		Alert alert = new Alert(AlertType.WARNING);
+		alert.setTitle("Warning");
+		alert.setHeaderText(null);
+		alert.setContentText("MAF is not set correctly");
+		alert.show();
+	}
 
 
 
@@ -208,40 +219,35 @@ public class FilterSettings {
 		this.panelName = panel;
 	}
 
-	public String getMafThresholdAsString() {
+	public String getPublicMafThresholdAsString() {
 
-		if (mafThreshold != null) {
-			return String.valueOf(mafThreshold);
+		if (publicMafThreshold != null) {
+			return String.valueOf(publicMafThreshold);
 		} else {
 			return "";
 		}
 	}
 
-	public Double getMafThreshold() {
-		return mafThreshold;
+	public Double getPublicMafThreshold() {
+		return publicMafThreshold;
 	}
 
-	public void setMafThresholdAsString(String mafThreshold) {
+	public void setPublicMafThresholdAsString(String publicMafThresholdString) {
 
-		if ( mafThreshold != null && !mafThreshold.isEmpty()) {
+		if ( publicMafThresholdString != null && !publicMafThresholdString.isEmpty()) {
 			try {
-				this.mafThreshold = Double.valueOf(mafThreshold);
+				this.publicMafThreshold = Double.valueOf(publicMafThresholdString);
 			} catch (NumberFormatException e) {
-				this.mafThreshold = null;
-
-				Alert alert = new Alert(AlertType.WARNING);
-				alert.setTitle("Warning");
-				alert.setHeaderText(null);
-				alert.setContentText("MAF is not set correctly");
-				alert.show();
+				this.publicMafThreshold = null;
+				mafAlert();
 			}
 		} else {
-			this.mafThreshold = null;
+			this.publicMafThreshold = null;
 		}
 	}
 
-	public void setMafThreshold(Double mafThreshold) {
-		this.mafThreshold = mafThreshold;
+	public void setPublicMafThreshold(Double mafThreshold) {
+		this.publicMafThreshold = mafThreshold;
 	}
 
 	public List<String> getLookUpGenes() {
@@ -265,7 +271,88 @@ public class FilterSettings {
 	}
 
 
+	public boolean isLowImpact() {
+		return lowImpact;
+	}
 
+	public void setLowImpact(boolean lowImpact) {
+		this.lowImpact = lowImpact;
+	}
+
+	public boolean isFilterPanel() {
+		return filterPanel;
+	}
+
+	public void setFilterPanel(boolean filterPanel) {
+		this.filterPanel = filterPanel;
+	}
+
+	public boolean isApplyMoi() {
+		return applyMoi;
+	}
+
+	public void setApplyMoi(boolean applyMoi) {
+		this.applyMoi = applyMoi;
+	}
+
+	public boolean isStringentMoi() {
+		return stringentMoi;
+	}
+
+	public void setStringentMoi(boolean stringentMoi) {
+		this.stringentMoi = stringentMoi;
+	}
+
+
+	public boolean isVariantInOtherPatients() {
+		return variantInOtherPatients;
+	}
+
+
+	public void setVariantInOtherPatients(boolean variantInOtherPatients) {
+		this.variantInOtherPatients = variantInOtherPatients;
+	}
+
+
+	public Double getOwnMafThreshold() {
+		return ownMafThreshold;
+	}
+
+	public String getOwnMafThresholdAsString() {
+
+		if (ownMafThreshold != null) {
+			return String.valueOf(ownMafThreshold);
+		} else {
+			return "";
+		}
+	}
+
+	public void setOwnMafThreshold(Double ownMafThreshold) {
+		this.ownMafThreshold = ownMafThreshold;
+	}
+
+	public void setOwnMafThresholdAsString(String publicMafThresholdString) {
+
+		if ( publicMafThresholdString != null && !publicMafThresholdString.isEmpty()) {
+			try {
+				this.ownMafThreshold = Double.valueOf(publicMafThresholdString);
+			} catch (NumberFormatException e) {
+				this.ownMafThreshold = null;
+				mafAlert();
+			}
+		} else {
+			this.ownMafThreshold = null;
+		}
+	}
+
+	public boolean isRemoveArtifacts() {
+		return removeArtifacts;
+	}
+
+
+	public void setRemoveArtifacts(boolean removeArtifacts) {
+		this.removeArtifacts = removeArtifacts;
+	}
 
 
 
@@ -403,67 +490,6 @@ public class FilterSettings {
 	public void setFilterValue4(String filterValue4) {
 		this.filterValue4 = filterValue4;
 	}
-
-
-	public boolean isLowImpact() {
-		return lowImpact;
-	}
-
-	public void setLowImpact(boolean lowImpact) {
-		this.lowImpact = lowImpact;
-	}
-
-	public boolean isFilterPanel() {
-		return filterPanel;
-	}
-
-	public void setFilterPanel(boolean filterPanel) {
-		this.filterPanel = filterPanel;
-	}
-
-	public boolean isApplyMoi() {
-		return applyMoi;
-	}
-
-	public void setApplyMoi(boolean applyMoi) {
-		this.applyMoi = applyMoi;
-	}
-
-	public boolean isStringentMoi() {
-		return stringentMoi;
-	}
-
-	public void setStringentMoi(boolean stringentMoi) {
-		this.stringentMoi = stringentMoi;
-	}
-
-
-	public boolean isVariantInOtherPatients() {
-		return variantInOtherPatients;
-	}
-
-
-	public void setVariantInOtherPatients(boolean variantInOtherPatients) {
-		this.variantInOtherPatients = variantInOtherPatients;
-	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 }

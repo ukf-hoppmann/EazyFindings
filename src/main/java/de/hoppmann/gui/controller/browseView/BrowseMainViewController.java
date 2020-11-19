@@ -77,7 +77,7 @@ public class BrowseMainViewController implements Initializable {
 	
 	public void init(InputRepository input, InputRepositoryData selectedRow) {
 		
-		Set<String> geneNameSet = new HashSet<String>(Arrays.asList(selectedRow.getAnnotations().getGeneName().split(",")));
+		Set<String> geneNameSet = new HashSet<String>(Arrays.asList(selectedRow.getAnnotation().getGeneName().split(",")));
 		notesViewController.init(selectedRow);
 		internetViewController.init(geneNameSet, input, selectedRow);
 		dbnsfpViewController.fillTable(geneNameSet);

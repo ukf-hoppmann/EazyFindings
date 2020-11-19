@@ -47,7 +47,7 @@ public class BasicFilterTabViewController implements Initializable {
 	@FXML private CheckBox paternalInheritancePatternCheckBox;
 	@FXML private CheckBox maternalInheritancePatternCheckBox;
 
-	@FXML private CheckBox variantInOtherPatientsCheckBox;
+	
 
 	@FXML private ComboBox<String> indexCBox = new ComboBox<String>();
 	@FXML private ComboBox<String> paternalCBox = new ComboBox<String>();
@@ -59,10 +59,12 @@ public class BasicFilterTabViewController implements Initializable {
 	@FXML private CheckBox applyMoiCheckBox;
 	@FXML private CheckBox stringentMoiCheckBox;
 
-	@FXML private TextField mafField;
+	@FXML private TextField publicMafField;
 	@FXML private TextField geneTextField;
+	@FXML private TextField ownMafField;
 
-
+	@FXML private CheckBox variantInOtherPatientsCheckBox;
+	@FXML private CheckBox removeArtifactsCheckBox;
 	private FilterSettings settings = FilterSettings.getInstance();
 
 
@@ -95,6 +97,7 @@ public class BasicFilterTabViewController implements Initializable {
 		settings.setMaternalIdCol(null);
 
 		settings.setVariantInOtherPatients(false);
+		settings.setRemoveArtifacts(false);
 
 		settings.setDiseaseName(null);
 		settings.setPanelName(null);
@@ -102,8 +105,9 @@ public class BasicFilterTabViewController implements Initializable {
 		settings.setApplyMoi(false);
 		settings.setStringentMoi(false);
 
-		settings.setMafThreshold(null);
-
+		settings.setPublicMafThreshold(null);
+		settings.setOwnMafThreshold(null);
+		
 		settings.setLookUpGenes(null);
 
 
@@ -138,6 +142,7 @@ public class BasicFilterTabViewController implements Initializable {
 		maternalCBox.getSelectionModel().select(settings.getMaternalIdCol());
 
 		variantInOtherPatientsCheckBox.setSelected(settings.isVariantInOtherPatients());
+		removeArtifactsCheckBox.setSelected(settings.isRemoveArtifacts());
 
 		diseaseCBox.getSelectionModel().select(settings.getDiseaseName());
 		panelCBox.getSelectionModel().select(settings.getPanelName());
@@ -145,7 +150,8 @@ public class BasicFilterTabViewController implements Initializable {
 		applyMoiCheckBox.setSelected(settings.isApplyMoi());
 		stringentMoiCheckBox.setSelected(settings.isStringentMoi());
 
-		mafField.setText(settings.getMafThresholdAsString());
+		publicMafField.setText(settings.getPublicMafThresholdAsString());
+		ownMafField.setText(settings.getOwnMafThresholdAsString());
 
 		geneTextField.setText(settings.getLookUpGenesAsString());
 
@@ -437,6 +443,17 @@ public class BasicFilterTabViewController implements Initializable {
 		});
 		variantInOtherPatientsCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.IN_OTHER_PATIENTS_CHECKBOX_TIP));
 
+		
+		// remove artifacts CheckBox
+		removeArtifactsCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				settings.setRemoveArtifacts(newValue);
+			}
+		});
+		removeArtifactsCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.REMOVE_ARTIFACTS_CHECKBOX_TIP));
+		
+		
 
 		// disease name 
 		diseaseCBox.valueProperty().addListener(new ChangeListener<String>() {
@@ -499,17 +516,28 @@ public class BasicFilterTabViewController implements Initializable {
 		stringentMoiCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.APPLY_MOI_STRINGENT_CHECKBOX_TIP));
 
 
-		// MAF
-		mafField.focusedProperty().addListener(new ChangeListener<Boolean>() {
+		// Public MAF
+		publicMafField.focusedProperty().addListener(new ChangeListener<Boolean>() {
 			@Override
 			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
 				if (oldValue) {
-					settings.setMafThresholdAsString(mafField.getText());
+					settings.setPublicMafThresholdAsString(publicMafField.getText());
 				}
 			}
 		});
-		mafField.setTooltip(new Tooltip(BasicFilterToolTipText.MAF_FIELD_TIP));
+		publicMafField.setTooltip(new Tooltip(BasicFilterToolTipText.PUBLIC_MAF_FIELD_TIP));
 
+		
+		
+		// Own MAF
+		ownMafField.focusedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				if (oldValue) {
+					settings.setOwnMafThresholdAsString(ownMafField.getText());
+				}
+			}
+		});
 
 
 

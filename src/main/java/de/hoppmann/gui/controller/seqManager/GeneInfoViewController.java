@@ -8,7 +8,7 @@ import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.databases.dataDB.variants.Variant;
-import de.hoppmann.databases.dataDB.variants.VariantsDB;
+import de.hoppmann.databases.dataDB.variants.VariantDB;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXML;
@@ -44,7 +44,7 @@ public class GeneInfoViewController implements Initializable{
 
 	private void retrieveDate () {
 
-		VariantsDB varDB = DbConnectionHolder.getInstance().getVariantsDB();
+		VariantDB varDB = DbConnectionHolder.getInstance().getVariantsDB();
 		varList = varDB.retrieveVariantsByPatient(patInfo, runInfo);
 	}
 

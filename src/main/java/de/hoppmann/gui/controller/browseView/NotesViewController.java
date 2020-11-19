@@ -43,8 +43,8 @@ public class NotesViewController implements Initializable {
 	
 	private void updateTextArea () {
 		if (selectedPatId != null) {
-			if (selectedPatId.contains("General") && selectedRow.getAnnotations().getAnnotationNotes().getNotes() != null) {
-				notesTextArea.setText(selectedRow.getAnnotations().getAnnotationNotes().getNotes().replace(";", "\n"));
+			if (selectedPatId.contains("General") && selectedRow.getAnnotation().getAnnotationNotes().getNotes() != null) {
+				notesTextArea.setText(selectedRow.getAnnotation().getAnnotationNotes().getNotes().replace(";", "\n"));
 			} else if (selectedRow.getPatIdVariantsMap().get(selectedPatId).hasNotes()) {
 				notesTextArea.setText(selectedRow.getPatIdVariantsMap().get(selectedPatId).getNotes().replace(";", "\n"));	
 			}
@@ -54,8 +54,8 @@ public class NotesViewController implements Initializable {
 	
 	
 	private void updateCheckBoxes () {
-    	artifactBox.setSelected(selectedRow.getAnnotations().getAnnotationNotes().getArtifact());
-    	causalBox.setSelected(selectedRow.getAnnotations().getAnnotationNotes().getCausal());
+    	artifactBox.setSelected(selectedRow.getAnnotation().getAnnotationNotes().getArtifact());
+    	causalBox.setSelected(selectedRow.getAnnotation().getAnnotationNotes().getCausal());
 	}
 	
 	
@@ -99,14 +99,14 @@ public class NotesViewController implements Initializable {
     	artifactBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			selectedRow.getAnnotations().getAnnotationNotes().setArtifact(newValue);
+    			selectedRow.getAnnotation().getAnnotationNotes().setArtifact(newValue);
     		}
 		});
 
     	causalBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
     		@Override
     		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			selectedRow.getAnnotations().getAnnotationNotes().setCausal(newValue);
+    			selectedRow.getAnnotation().getAnnotationNotes().setCausal(newValue);
     		}
 		});
     	
@@ -124,7 +124,7 @@ public class NotesViewController implements Initializable {
     		if (lostFocus) {
     			if (selectedPatId != null)
     				if (selectedPatId.contains("General")) {
-    					selectedRow.getAnnotations().getAnnotationNotes().setNotes(notesTextArea.getText().replaceAll("\n", ";").replace("\t", " "));
+    					selectedRow.getAnnotation().getAnnotationNotes().setNotes(notesTextArea.getText().replaceAll("\n", ";").replace("\t", " "));
     				} else {
     					selectedRow.getPatIdVariantsMap().get(selectedPatId).setNotes(notesTextArea.getText().replaceAll("\n", ";").replace("\t", " "));
     				}
