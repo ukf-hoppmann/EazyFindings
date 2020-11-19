@@ -3,6 +3,7 @@
  */
 package de.hoppmann.gui.modelsAndData;
 
+import java.util.LinkedList;
 import java.util.List;
 
 import javafx.collections.FXCollections;
@@ -55,21 +56,7 @@ public class FilterSettings {
 
 
 	// custom filter class
-	private String customCol1;
-	private String customCol2;
-	private String customCol3;
-	private String customCol4;
-
-	private String filterType1;
-	private String filterType2;
-	private String filterType3;
-	private String filterType4;
-
-	private String filterValue1;
-	private String filterValue2;
-	private String filterValue3;
-	private String filterValue4;
-
+	List<CustomFilterData> customFilterList = new LinkedList<FilterSettings.CustomFilterData>();
 
 
 	private ObservableList<String> filterTypeChoiceList = FXCollections.observableArrayList(
@@ -104,6 +91,59 @@ public class FilterSettings {
 		alert.setContentText("MAF is not set correctly");
 		alert.show();
 	}
+
+
+
+
+
+
+
+
+	public class CustomFilterData {
+
+		String columnName = "";
+		String filterType = "";
+		String filterValue = "";
+
+		public CustomFilterData() {}
+
+
+
+		public CustomFilterData(String columnName, String filterType, String filterValue) {
+			super();
+			this.columnName = columnName;
+			this.filterType = filterType;
+			this.filterValue = filterValue;
+		}
+
+
+
+		public String getColumnName() {
+			return columnName;
+		}
+		public void setColumnName(String columnName) {
+			this.columnName = columnName;
+		}
+		public String getFilterType() {
+			return filterType;
+		}
+		public void setFilterType(String filterType) {
+			this.filterType = filterType;
+		}
+		public String getFilterValue() {
+			return filterValue;
+		}
+		public void setFilterValue(String filterValue) {
+			this.filterValue = filterValue;
+		}
+
+
+
+	}
+
+
+
+
 
 
 
@@ -359,10 +399,6 @@ public class FilterSettings {
 
 
 
-
-
-
-
 	//////// custom filter settings
 
 
@@ -372,124 +408,23 @@ public class FilterSettings {
 
 
 
-	public String getCustomCol1() {
-		return customCol1;
+	public List<CustomFilterData> getCustomFilterList() {
+		return customFilterList;
 	}
 
 
-	public void setCustomCol1(String customCol1) {
-		this.customCol1 = customCol1;
+	public void setCustomFilterList(List<CustomFilterData> customFilterList) {
+		this.customFilterList = customFilterList;
+	}
+
+	public void addCustomFilterData (String columnName, String filterType, String filterValue) {
+		if (customFilterList == null) {
+			customFilterList = new LinkedList<FilterSettings.CustomFilterData>();
+		}
+		customFilterList.add(new CustomFilterData(columnName, filterType, filterValue));
 	}
 
 
-	public String getCustomCol2() {
-		return customCol2;
-	}
-
-
-	public void setCustomCol2(String customCol2) {
-		this.customCol2 = customCol2;
-	}
-
-
-	public String getCustomCol3() {
-		return customCol3;
-	}
-
-
-	public void setCustomCol3(String customCol3) {
-		this.customCol3 = customCol3;
-	}
-
-
-	public String getCustomCol4() {
-		return customCol4;
-	}
-
-
-	public void setCustomCol4(String customCol4) {
-		this.customCol4 = customCol4;
-	}
-
-
-	public String getFilterType1() {
-		return filterType1;
-	}
-
-
-	public void setFilterType1(String filterType1) {
-		this.filterType1 = filterType1;
-	}
-
-
-	public String getFilterType2() {
-		return filterType2;
-	}
-
-
-	public void setFilterType2(String filterType2) {
-		this.filterType2 = filterType2;
-	}
-
-
-	public String getFilterType3() {
-		return filterType3;
-	}
-
-
-	public void setFilterType3(String filterType3) {
-		this.filterType3 = filterType3;
-	}
-
-
-	public String getFilterType4() {
-		return filterType4;
-	}
-
-
-	public void setFilterType4(String filterType4) {
-		this.filterType4 = filterType4;
-	}
-
-
-	public String getFilterValue1() {
-		return filterValue1;
-	}
-
-
-	public void setFilterValue1(String filterValue1) {
-		this.filterValue1 = filterValue1;
-	}
-
-
-	public String getFilterValue2() {
-		return filterValue2;
-	}
-
-
-	public void setFilterValue2(String filterValue2) {
-		this.filterValue2 = filterValue2;
-	}
-
-
-	public String getFilterValue3() {
-		return filterValue3;
-	}
-
-
-	public void setFilterValue3(String filterValue3) {
-		this.filterValue3 = filterValue3;
-	}
-
-
-	public String getFilterValue4() {
-		return filterValue4;
-	}
-
-
-	public void setFilterValue4(String filterValue4) {
-		this.filterValue4 = filterValue4;
-	}
 
 
 }
