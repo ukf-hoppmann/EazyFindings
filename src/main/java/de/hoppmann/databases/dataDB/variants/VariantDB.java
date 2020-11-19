@@ -23,7 +23,7 @@ public class VariantDB {
 	private Configuration configuration;
 	private ServiceRegistry registry;
 	private SessionFactory sf;
-	private Session session;
+//	private Session session;
 	private Integer numberOfPatientsWithEntries;
 
 
@@ -97,9 +97,10 @@ public class VariantDB {
 
 
 	public void persistVariant (Variant variant) {
-		if (session == null || !session.isOpen()) {
-			session = sf.openSession();
-		} 
+//		if (session == null || !session.isOpen()) {
+//			session = sf.openSession();
+//		} 
+		Session session = sf.openSession();
 		session.beginTransaction();
 		session.saveOrUpdate(variant.getVariantId().getAnnotation().getAnnotationNotes());
 		session.saveOrUpdate(variant);
@@ -111,9 +112,10 @@ public class VariantDB {
 
 
 	public void persistNewVariant(Variant variant) {
-		if (session == null || !session.isOpen()) {
-			session = sf.openSession();
-		} 
+//		if (session == null || !session.isOpen()) {
+//			session = sf.openSession();
+//		} 
+		Session session = sf.openSession();
 		session.beginTransaction();
 		if (checkIfAnnotationExists(variant)) {
 			session.saveOrUpdate(variant.getVariantId().getAnnotation());
@@ -123,24 +125,25 @@ public class VariantDB {
 		}
 		session.saveOrUpdate(variant);
 		session.getTransaction().commit();
-
+		session.close();
 
 	}
 
 
-	public void closeSessions () {
-		if (session != null) {
-			session.close();
-		}
-	}
+//	public void closeSessions () {
+////		if (session != null) {
+////			session.close();
+////		}
+//	}
 
 
 
 
 	public List<Variant> retrieveVariantsByPatient (PatientInfo patInfo, RunInfo runInfo){
-		if (session == null || !session.isOpen()) {
-			session = sf.openSession();
-		} 
+//		if (session == null || !session.isOpen()) {
+//			session = sf.openSession();
+//		} 
+		Session session = sf.openSession();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
 		Root<Variant> root = query.from(Variant.class);
@@ -153,7 +156,7 @@ public class VariantDB {
 
 		query.where(finalPred);
 		List<Variant> varList = session.createQuery(query).getResultList();
-
+		session.close();
 		return varList;
 	}
 	

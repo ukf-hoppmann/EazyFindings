@@ -195,7 +195,7 @@ public class MenuItemActions {
 		// save in configDB	
 		if (fileIn != null) {
 
-			DbConnectionHolder.getInstance().getVariantsDB().closeSessions();
+//			DbConnectionHolder.getInstance().getVariantsDB().closeSessions();
 
 			// remember folder
 			DbConnectionHolder.getInstance().getConfigDB().getUser().setLastUsedFilePath(fileIn.getAbsoluteFile().getParent());
