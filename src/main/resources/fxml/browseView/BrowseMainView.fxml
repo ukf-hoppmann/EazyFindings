@@ -14,6 +14,11 @@
                   <fx:include fx:id="notesView" source="NotesView.fxml" />
                </content>
             </TitledPane>
+            <TitledPane prefHeight="200.0" prefWidth="200.0" text="Own Patients">
+               <content>
+                  <fx:include fx:id="ownPatientsView" source="OwnPatientTableView.fxml" />
+               </content>
+            </TitledPane>
           <TitledPane fx:id="internetPane" animated="false" text="Internet">
                <content>
                   <fx:include fx:id="internetView" source="InternetView.fxml" />

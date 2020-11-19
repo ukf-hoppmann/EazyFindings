@@ -65,17 +65,20 @@ public class VariantDB {
 	}
 
 
-
-
-	public int getVariantCount (Annotation annotation) {
+	public List<Variant> getVariantByAnnotation(Annotation annotation) {
 		Session session = sf.openSession();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
 		Root<Variant> root = query.from(Variant.class);
 		query.select(root).where(builder.equal(root.get("variantId").get("annotation"), annotation));
-		int numberOfVariants = session.createQuery(query).getResultList().size();
+		List<Variant> varList = session.createQuery(query).getResultList();
 		session.close();
-		return numberOfVariants;
+		return varList;
+	}
+
+
+	public int getVariantCount (Annotation annotation) {
+		return getVariantByAnnotation(annotation).size();
 	}
 	
 	
@@ -97,9 +100,6 @@ public class VariantDB {
 
 
 	public void persistVariant (Variant variant) {
-//		if (session == null || !session.isOpen()) {
-//			session = sf.openSession();
-//		} 
 		Session session = sf.openSession();
 		session.beginTransaction();
 		session.saveOrUpdate(variant.getVariantId().getAnnotation().getAnnotationNotes());
@@ -112,9 +112,6 @@ public class VariantDB {
 
 
 	public void persistNewVariant(Variant variant) {
-//		if (session == null || !session.isOpen()) {
-//			session = sf.openSession();
-//		} 
 		Session session = sf.openSession();
 		session.beginTransaction();
 		if (checkIfAnnotationExists(variant)) {
@@ -130,19 +127,9 @@ public class VariantDB {
 	}
 
 
-//	public void closeSessions () {
-////		if (session != null) {
-////			session.close();
-////		}
-//	}
-
-
 
 
 	public List<Variant> retrieveVariantsByPatient (PatientInfo patInfo, RunInfo runInfo){
-//		if (session == null || !session.isOpen()) {
-//			session = sf.openSession();
-//		} 
 		Session session = sf.openSession();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
