@@ -19,12 +19,10 @@ public class CustomFilter {
 
 
 
+	
+	
 
-
-
-
-
-
+	
 	protected void apply() {
 
 		customFilter1();

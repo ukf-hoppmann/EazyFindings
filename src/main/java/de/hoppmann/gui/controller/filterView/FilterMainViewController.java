@@ -106,7 +106,7 @@ public class FilterMainViewController implements Initializable {
     	if ( filterTabPane.getSelectionModel().getSelectedItem() == basicFilterTab) {
     		basicFilterTabViewController.clearAllFields();
     	} else if (filterTabPane.getSelectionModel().getSelectedItem() == customFilterTab) {
-    		customFilterTabViewController.clearAllFields();
+//    		customFilterTabViewController.clearAllFields();
     	}
 
     }
@@ -124,7 +124,8 @@ public class FilterMainViewController implements Initializable {
     	basicFilterTabViewController.loadStoredSettings();
     	basicFilterTabViewController.loadZygocityBoxes();
     	basicFilterTabViewController.loadDiseaseCBox();
-    	customFilterTabViewController.fillBoxes();
+    	customFilterTabViewController.init();
+//    	customFilterTabViewController.fillBoxes();
     }
     
     
