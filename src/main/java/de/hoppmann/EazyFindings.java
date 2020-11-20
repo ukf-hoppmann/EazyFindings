@@ -66,12 +66,20 @@ public class EazyFindings extends Application {
 	@Override
 	public void start(Stage stage) throws Exception {
 
+		String databaseDir = "databases";
+		File file = new File(databaseDir);
+		if (!file.exists()) {
+			file.mkdir();
+		}
+
+		
+		
 		stage.setOnCloseRequest(event -> {
 //			DbConnectionHolder.getInstance().getVariantsDB().closeSessions();
 			Platform.exit();
 		});
 
-		//    	redirectToLog();
+//		    	redirectToLog();
 
 		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
 		
@@ -96,11 +104,6 @@ public class EazyFindings extends Application {
 
 
 
-		String databaseDir = "databases";
-		File file = new File(databaseDir);
-		if (!file.exists()) {
-			file.mkdir();
-		}
 
 
 		FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/MainView.fxml")); 
