@@ -5,36 +5,22 @@
  */
 package de.hoppmann.gui.controller.mainView;
 
-import java.io.File;
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
-import de.hoppmann.dataReadIn.CheckCatagories;
-import de.hoppmann.dataReadIn.OpenFile;
-import de.hoppmann.databases.dataDB.config.ConfigDB;
+import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.gui.controller.panel.PanelTabViewController;
 import de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController;
-import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
-import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.layout.AnchorPane;
-import javafx.stage.FileChooser;
-import javafx.stage.Stage;
 
 /**	
  * FXML Controller class
@@ -47,208 +33,148 @@ import javafx.stage.Stage;
  */
 public class MainViewController implements Initializable {
 
-	
-    @FXML private Button closeButton;
-    @FXML private ComboBox<String> userCBox = new ComboBox<String>();
-    @FXML private AnchorPane dataTableTabView;
-    @FXML private DataTableTabViewController dataTableTabViewController;
-    @FXML private AnchorPane storedFindingsTabView;
-    @FXML private StoredFindingsTabViewController storedFindingsTabViewController;
-    @FXML private AnchorPane panelTabView;
-    @FXML private PanelTabViewController panelTabViewController;
-    @FXML private ReportSnipletsMainViewController reportSnipletsMainViewController;
-    @FXML private SeqManagerMainViewController seqManagerMainViewController;
-    @FXML private TabPane tabPane;
-    @FXML private Tab findingsTab;
-    @FXML private Tab dataTab;
-    @FXML private Tab panelTab;
-    @FXML private Tab snipletTab;
-    @FXML private Tab seqManagerTab;
-    @FXML private Label openedFileLable;
-    
-    
-    
-    
-    
-    
-    
-    @FXML
-    private void settingsButtonAction (ActionEvent event) {
-        
-        try {
-            FXMLLoader fXMLLoader = new FXMLLoader(getClass().getResource("/fxml/settingsView/SettingMainView.fxml"));
-            
-            Parent root = fXMLLoader.load();
-            Stage stage = new Stage();
-            stage.setTitle("Settings");
-            stage.setScene(new Scene(root));
-            
-            SettingMainViewController settingMainViewController = fXMLLoader.getController();
-            settingMainViewController.inject(this);
-            settingMainViewController.init();
-            
-            
-            
-            stage.showAndWait();
-            
-            storedFindingsTabViewController.refreshTable();
-            dataTableTabViewController.refreshTable();
-            
-        } catch (IOException ex) {
-            Logger.getLogger(MainViewController.class.getName()).log(Level.SEVERE, null, ex);
-        }
-        
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    /**
-     * Choose a prefiltered file to open
-     * @param event 
-     */
-    
-    @FXML
-    private void openButtonAction (ActionEvent event) {
-        
-        FileChooser chooser = new FileChooser();
-        chooser.setTitle("Choose file to open");
-        
-        // open previous directory if available
-        String lastUsedDir = ConfigDB.getInstance().getUser().getLastUsedFilePath();
-        
-        // choose last used directory
-        if (lastUsedDir != null ) {
-        	if (new File(lastUsedDir).exists()) {
-        		chooser.setInitialDirectory(new File(lastUsedDir));
-        	}
-        }
-        
-        
-        File fileIn = chooser.showOpenDialog(new Stage());
-	
-	
-        
-        // save in configDB	
-		if (fileIn != null) {
-			
-			// remember folder
-			ConfigDB.getInstance().getUser().setLastUsedFilePath(fileIn.getAbsoluteFile().getParent());
-			ConfigDB.getInstance().persistFileInPath();
-			
-			new OpenFile(fileIn, false);
-			new CheckCatagories();
-			
-			dataTableTabViewController.refreshTable();
-			dataTableTabViewController.reInitFilterMainView();
-			
-			openedFileLable.setText(fileIn.getName());
-		}
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    /**
-     * Closes the entire program
-     * @param event 
-     */
-    @FXML
-    private void closeButtonAction (ActionEvent event) {
-        Platform.exit();
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    public void perpareUserNameCBox(String userName) {
-    	userCBox.getItems().setAll(ConfigDB.getInstance().getNameList());
-    	if (userName != null) {
-    		userCBox.getSelectionModel().select(userName);
-    	} else {
-    		userCBox.getSelectionModel().selectFirst();
-    	}
-    	
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    /**
-     * Initializes the controller class.
-     */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-    	
-    	
-    	userCBox.valueProperty().addListener(new ChangeListener<String>() {
-    		@Override
-    		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			ConfigDB.getInstance().getData(newValue);
-    		}
+
+	@FXML private Button closeButton;
+	@FXML private Label userLable;
+	@FXML private AnchorPane dataTableTabView;
+	@FXML protected DataTableTabViewController dataTableTabViewController;
+	@FXML protected AnchorPane storedFindingsTabView;
+	@FXML protected StoredFindingsTabViewController storedFindingsTabViewController;
+	@FXML private AnchorPane panelTabView;
+	@FXML private PanelTabViewController panelTabViewController;
+	@FXML private ReportSnipletsMainViewController reportSnipletsMainViewController;
+	@FXML private SeqManagerMainViewController seqManagerMainViewController;
+	@FXML private TabPane tabPane;
+	@FXML private Tab findingsTab;
+	@FXML private Tab dataTab;
+	@FXML private Tab panelTab;
+	@FXML private Tab snipletTab;
+	@FXML private Tab seqManagerTab;
+	@FXML protected Label openedFileLable;
+	@FXML private MenuItem remarksMItem;
+
+	private MenuItemActions menuItemActions;
+
+
+
+	@FXML
+	private void exportItemAction () {
+		menuItemActions.fileExportItem();
+	}
+
+
+	@FXML
+	private void closeItemAction () {
+		menuItemActions.fileCloseProgramItem();
+	}
+
+
+	@FXML
+	private void openFileItemAction () {
+		menuItemActions.fileOpenFromFileItem();
+	}
+
+
+	@FXML
+	private void loadFromDbItemAction () {
+		menuItemActions.fileOpenFromDbItem();
+	}
+
+	@FXML
+	private void addToDbItemAction () {
+		menuItemActions.fileAddToDbItem();
+	}
+
+	@FXML
+	private void remarksItemAction () {
+		menuItemActions.settingsRemarksItem();
+	}
+
+	@FXML
+	private void settingsItemAction () {
+		menuItemActions.settingSettingsItem();
+	}
+
+
+	@FXML
+	private void saveItemAction () {
+		menuItemActions.fileSaveItem();
+	}
+
+
+
+	public Label getUserLable() {
+		return userLable;
+	}
+
+	public void setUserLable(Label userLable) {
+		this.userLable = userLable;
+	}
+
+
+
+
+
+	public DataTableTabViewController getDataTableTabViewController() {
+		return dataTableTabViewController;
+	}
+
+
+	/**
+	 * Initializes the controller class.
+	 */
+	@Override
+	public void initialize(URL url, ResourceBundle rb) {
+
+		menuItemActions = new MenuItemActions(this);
+
+
+		userLable.setText(DbConnectionHolder.getInstance().getConfigDB().getUser().getUserName());
+
+		tabPane.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Tab>() {
+			@Override
+			public void changed(ObservableValue<? extends Tab> observable, Tab oldValue, Tab newValue) {
+				if (newValue != null) {
+					if (newValue == findingsTab) {
+						storedFindingsTabViewController.init();
+					} else if (newValue == dataTab) {
+						dataTableTabViewController.refreshTable();
+					} else if (newValue == panelTab) {
+						panelTabViewController.fillDiseaseBox();
+					} else if (newValue == snipletTab) {
+						reportSnipletsMainViewController.init();
+					} else if (newValue == seqManagerTab) {
+						seqManagerMainViewController.init();
+					}
+				}
+			}
 		});
-    
-    	
-    	
-    	
-    	
-    	
-    	tabPane.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Tab>() {
-    		@Override
-    		public void changed(ObservableValue<? extends Tab> observable, Tab oldValue, Tab newValue) {
-    			if (newValue != null) {
-    				if (newValue == findingsTab) {
-    					storedFindingsTabViewController.init();
-    				} else if (newValue == dataTab) {
-    					dataTableTabViewController.refreshTable();
-    				} else if (newValue == panelTab) {
-    					panelTabViewController.fillDiseaseBox();
-    				} else if (newValue == snipletTab) {
-    					reportSnipletsMainViewController.init();
-    				} else if (newValue == seqManagerTab) {
-    					seqManagerMainViewController.init();
-    				}
-    			}
-    		}
-		});
-    	
-    	
-    	
-    }
 
 
-    
+
+
+		//    	File fileIn = new File("D:\\tmp\\test.out");
+		//    	fileIn = new File("C:\\Data\\test\\test.out");
+		//    	new OpenFile(fileIn);
+		//		new CheckCatagories();
+		//		dataTableTabViewController.refreshTable();
+		//		dataTableTabViewController.reInitFilterMainView();
+		//		
+		//		openedFileLable.setText(fileIn.getName());
+
+
+
+
+	}
 
 
 
 
 
 
-	
-    
+
+
+
+
+
 }

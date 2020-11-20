@@ -15,9 +15,11 @@ import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
+import de.hoppmann.databases.dataDB.variants.Variant;
+
 @Entity
 @Table(indexes = {@Index(columnList = "runNumber", name = "runNumberIndex")})
-public class RunInfo	 {
+public class RunInfo {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -54,9 +56,11 @@ public class RunInfo	 {
 	private List<FilterInfo> filterInfo = new ArrayList<FilterInfo>(); 
 
 	
-//	@OneToMany(mappedBy = "variantId")
-//	private List<Variants> variants = new ArrayList<Variants>();
+	@OneToMany(mappedBy = "variantId.runInfo", cascade = CascadeType.PERSIST)
+	private List<Variant> variant = new ArrayList<Variant>();
 	
+	
+	public RunInfo() {}
 	
 
 

@@ -2,70 +2,75 @@ package de.hoppmann.databases.dataDB.variants;
 
 import java.util.List;
 
+import javax.persistence.CascadeType;
+import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
 import javax.persistence.OneToMany;
+import javax.persistence.OneToOne;
 
 @Entity
-public class Annotations {
+public class Annotation {
 
-	
-	
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long annotationId;
-	
-	
+
+
+	@EmbeddedId
+	private AnnotationId annotationId;
+
 	/*
 	 * associate with variants table
 	 * 	one variant one annotation
 	 */
-	
-	
-	@OneToMany
-//	@JoinColumn(name = "variantsId")
-	private List<Variants> variants;
-	
-	
-	
-	
-	
-	private String geneName;
-	private String acmg;
-	private String acmgEvidence;
-	private String gNomen;
-	private String cNomen;
-	private String pNomen;
-	private String rsId;
-	private String clinVarSIgnificance;
-	private String clinVarPhenotypes;
-	private String impactSeverity;
-	private String impact;
-	private String varType;
-	private String codingEffect;
-	private String exon;
-	private String intron;
-	private String transcriptLength;
-	private String localSpliceEffect;
-	private String isConserved;
-	private String pubmedId;
-	
-	
+
+
+	@OneToMany (mappedBy = "variantId.annotation", cascade = CascadeType.PERSIST)
+	private List<Variant> variant;
+
+	@OneToOne (mappedBy = "annotation")
+	private AnnotationNotes annotationNotes;
+
+	private String geneName = "";
+	private String acmg = "";
+	private String acmgEvidence = "";
+	private String gNomen = "";
+	private String cNomen = "";
+	private String pNomen = "";
+	private String rsId = "";
+	private String clinVarSIgnificance = "";
+	private String clinVarPhenotypes = "";
+	private String impactSeverity = "";
+	private String impact = "";
+	private String varType = "";
+	private String codingEffect = "";
+	private String exon = "";
+	private String intron = "";
+	private String transcriptLength = "";
+	private String localSpliceEffect = "";
+	private String isConserved = "";
+	private String pubmedId = "";
+	private String rmsk = "";
+	private String refSeqId = "";
+
+
 	//// variant impact prediction scores
 	private Double percentDamagingPredictions;
 	private Integer totalVariantPredictions;
 	private Integer damagingVariantsPredictions;
-	
+
 	private Double siftScore;
+	private String siftPred = "";
 	private Double polyPhenScore;
+	private String polyPhenPred = "";
 	private Double fathmmScore;
-	private Double metalrScore;
+	private String fathmmPred = "";
+	private Double metaLrScore;
+	private String metaLrPred = "";
 	private Double metaSvmScore;
+	private String metaSvmPred = "";
 	private Double revelScore;
+	private String revelPred = "";
 	private Double caddScaledScore;
-	
+	private String caddPred = "";
+
 	//// Splice side prediction scores
 	private Double wtMaxEntScore;
 	private Double varMaxEntScore;
@@ -78,34 +83,188 @@ public class Annotations {
 	private Integer allSSPredictions;
 	private Integer ssPred15;
 	private Integer ssPred45;
-	
+	private Double ssPred15Dec;
+	private Double ssPred45Dec;
+
 	//// alleleFrequencies
 	private Double gnomadAltFreqAll;
 	private Double gnomadAltFreqNfe;
 	private Double gnomadAltFreqAfr;
 	private Double gnomadAltFreqEas;
 	private Double gnomadAltFreqSas;
-	
+
 	private Double exacAll;
 	private Double exacAfr;
 	private Double exacEas;
 	private Double exacNfe;
 	private Double exacSas;
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	public Long getAnnotationId() {
+
+
+	public Annotation() {}
+
+
+	public AnnotationId getAnnotationId() {
+		if (annotationId == null) {
+			annotationId = new AnnotationId();
+		}
 		return annotationId;
 	}
-	public void setAnnotationId(Long annotationId) {
+	public void setAnnotationId(AnnotationId annotationId) {
 		this.annotationId = annotationId;
+	}
+
+	public String getAnnotationIdAsString () {
+
+		String annoIdString = annotationId.getChr() + "_" + annotationId.getStart() + "_" + 
+				annotationId.getEnd() + "_" + annotationId.getRef() + "_" + annotationId.getAlt();
+
+		return annoIdString;
+	}
+
+	public List<Variant> getVariant() {
+		return variant;
+	}
+	public void setVariant(List<Variant> variant) {
+		this.variant = variant;
+	}
+	public AnnotationNotes getAnnotationNotes() {
+		if (annotationNotes == null) {
+			annotationNotes = new AnnotationNotes(this);
+
+		}
+		return annotationNotes;
+	}
+	public void setAnnotationNotes(AnnotationNotes annotationNotes) {
+		this.annotationNotes = annotationNotes;
+	}
+
+
+
+
+
+
+
+
+
+	public String getSiftPred() {
+		return siftPred;
+	}
+	public Double getSsPred15Dec() {
+		return ssPred15Dec;
+	}
+	public void setSsPred15Dec(Double ssPred15Dec) {
+		this.ssPred15Dec = ssPred15Dec;
+	}
+	public Double getSsPred45Dec() {
+		return ssPred45Dec;
+	}
+	public void setSsPred45Dec(Double ssPred45Dec) {
+		this.ssPred45Dec = ssPred45Dec;
+	}
+	public void setSiftPred(String siftPred) {
+		this.siftPred = siftPred;
+	}
+	public String getPolyPhenPred() {
+		return polyPhenPred;
+	}
+	public void setPolyPhenPred(String polyPhenPred) {
+		this.polyPhenPred = polyPhenPred;
+	}
+	public String getFathmmPred() {
+		return fathmmPred;
+	}
+	public void setFathmmPred(String fathmmPred) {
+		this.fathmmPred = fathmmPred;
+	}
+	public Double getPercentDamagingPredictions() {
+		return percentDamagingPredictions;
+	}
+	public void setPercentDamagingPredictions(Double percentDamagingPredictions) {
+		this.percentDamagingPredictions = percentDamagingPredictions;
+	}
+	public Integer getTotalVariantPredictions() {
+		return totalVariantPredictions;
+	}
+	public void setTotalVariantPredictions(Integer totalVariantPredictions) {
+		this.totalVariantPredictions = totalVariantPredictions;
+	}
+	public Integer getDamagingVariantsPredictions() {
+		return damagingVariantsPredictions;
+	}
+	public void setDamagingVariantsPredictions(Integer damagingVariantsPredictions) {
+		this.damagingVariantsPredictions = damagingVariantsPredictions;
+	}
+	public Integer getAllSSPredictions() {
+		return allSSPredictions;
+	}
+	public void setAllSSPredictions(Integer allSSPredictions) {
+		this.allSSPredictions = allSSPredictions;
+	}
+	public Integer getSsPred15() {
+		return ssPred15;
+	}
+	public void setSsPred15(Integer ssPred15) {
+		this.ssPred15 = ssPred15;
+	}
+	public Integer getSsPred45() {
+		return ssPred45;
+	}
+	public void setSsPred45(Integer ssPred45) {
+		this.ssPred45 = ssPred45;
+	}
+
+
+
+
+
+
+	public Double getMetaLrScore() {
+		return metaLrScore;
+	}
+	public void setMetaLrScore(Double metaLrScore) {
+		this.metaLrScore = metaLrScore;
+	}
+	public String getMetaLrPred() {
+		return metaLrPred;
+	}
+	public void setMetaLrPred(String metaLrPred) {
+		this.metaLrPred = metaLrPred;
+	}
+	public String getMetaSvmPred() {
+		return metaSvmPred;
+	}
+	public void setMetaSvmPred(String metaSvmPred) {
+		this.metaSvmPred = metaSvmPred;
+	}
+	public String getRevelPred() {
+		return revelPred;
+	}
+	public void setRevelPred(String revelPred) {
+		this.revelPred = revelPred;
+	}
+	public String getCaddPred() {
+		return caddPred;
+	}
+	public void setCaddPred(String caddPred) {
+		this.caddPred = caddPred;
+	}
+	public String getRefSeqId() {
+		return refSeqId;
+	}
+	public void setRefSeqId(String refSeqId) {
+		this.refSeqId = refSeqId;
+	}
+	public List<Variant> getVariants() {
+		return variant;
+	}
+	public void setVariants(List<Variant> variants) {
+		this.variant = variants;
+	}
+	public String getRmsk() {
+		return rmsk;
+	}
+	public void setRmsk(String rmsk) {
+		this.rmsk = rmsk;
 	}
 	public String getGeneName() {
 		return geneName;
@@ -221,24 +380,6 @@ public class Annotations {
 	public void setPubmedId(String pubmedId) {
 		this.pubmedId = pubmedId;
 	}
-	public Double getPercentDamagingPredictions() {
-		return percentDamagingPredictions;
-	}
-	public void setPercentDamagingPredictions(Double percentDamagingPredictions) {
-		this.percentDamagingPredictions = percentDamagingPredictions;
-	}
-	public Integer getTotalVariantPredictions() {
-		return totalVariantPredictions;
-	}
-	public void setTotalVariantPredictions(Integer totalVariantPredictions) {
-		this.totalVariantPredictions = totalVariantPredictions;
-	}
-	public Integer getDamagingVariantsPredictions() {
-		return damagingVariantsPredictions;
-	}
-	public void setDamagingVariantsPredictions(Integer damagingVariantsPredictions) {
-		this.damagingVariantsPredictions = damagingVariantsPredictions;
-	}
 	public Double getSiftScore() {
 		return siftScore;
 	}
@@ -256,12 +397,6 @@ public class Annotations {
 	}
 	public void setFathmmScore(Double fathmmScore) {
 		this.fathmmScore = fathmmScore;
-	}
-	public Double getMetalrScore() {
-		return metalrScore;
-	}
-	public void setMetalrScore(Double metalrScore) {
-		this.metalrScore = metalrScore;
 	}
 	public Double getMetaSvmScore() {
 		return metaSvmScore;
@@ -329,24 +464,6 @@ public class Annotations {
 	public void setVarSsfScore(Double varSsfScore) {
 		this.varSsfScore = varSsfScore;
 	}
-	public Integer getAllSSPredictions() {
-		return allSSPredictions;
-	}
-	public void setAllSSPredictions(Integer allSSPredictions) {
-		this.allSSPredictions = allSSPredictions;
-	}
-	public Integer getSsPred15() {
-		return ssPred15;
-	}
-	public void setSsPred15(Integer ssPred15) {
-		this.ssPred15 = ssPred15;
-	}
-	public Integer getSsPred45() {
-		return ssPred45;
-	}
-	public void setSsPred45(Integer ssPred45) {
-		this.ssPred45 = ssPred45;
-	}
 	public Double getGnomadAltFreqAll() {
 		return gnomadAltFreqAll;
 	}
@@ -407,8 +524,4 @@ public class Annotations {
 	public void setExacSas(Double exacSas) {
 		this.exacSas = exacSas;
 	}
-	
-	
-	
-	
 }

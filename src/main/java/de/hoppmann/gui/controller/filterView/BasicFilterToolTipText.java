@@ -19,13 +19,15 @@ public class BasicFilterToolTipText {
 			"COMP HET:\nindex = 1; pat = 1; mat = 0/2\nindex = 1; mat = 1; pat = 0/2\n\n" + 
 			"DOM:\nindex = 1 &&\n * Pat == 1 && Mat != 1\n* Pat != 1 && Mat ==1\n * Pat == 0/2 && Mat == 0/2";
 	protected static final String IN_OTHER_PATIENTS_CHECKBOX_TIP = "If checked, excludes all variants found in patients other then index \nor father or mother if trio is chosen.";
+	protected static final String REMOVE_ARTIFACTS_CHECKBOX_TIP = "If checked, variants that where marked as artifact are removed from table.";
 	protected static final String INDEX_CHOICEBOX_TIP = "Column name of the index patient.";
 	protected static final String FATHER_CHOICEBOX_TIP = "Column of the father of index patient.";
 	protected static final String MOTHER_CHOICEBOX_TIP = "Column of the mother of the index patient.";
 	protected static final String PAT_INHERITANCE_CHECKBOX_TIP = "If dominant: Paternal inheritance:\rIndex = 1 && Pat == 1 && Mat == 0/2";
 	protected static final String MAT_INHERITANCE_CHECKBOX_TIP = "If dominant: Maternal inheritance:\nIndex == 1 && Mat == 1 && Pat == 0/2";
 	protected static final String DE_NOVO_CHECKBOX_TIP = "If dominant: DeNovo variant:\nIndex == 1 && Pat == 0/2 && Mat == 0/2";
-	protected static final String MAF_FIELD_TIP = "Minor allele frequency cutoff ";
+	protected static final String PUBLIC_MAF_FIELD_TIP = "Threshold for minor allele frequency in public data";
+	protected static final String OWN_MAF_FIELD_TIP = "Threshold for minor allele frequency in own data";
 	protected static final String LUP_GENE_FIELD_TIP = "Includes only genes listed.";
 	
 	

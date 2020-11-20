@@ -4,23 +4,20 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane id="AnchorPane" fx:id="geneInfoView" prefHeight="400.0" prefWidth="753.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.GeneInfoViewController">
+<AnchorPane id="AnchorPane" fx:id="geneInfoView" prefHeight="400.0" prefWidth="753.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.GeneInfoViewController">
    <children>
       <TableView fx:id="geneTable" layoutX="149.0" layoutY="100.0" prefHeight="400.0" prefWidth="600.0" tableMenuButtonVisible="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <columns>
             <TableColumn fx:id="geneNameCol" prefWidth="75.0" text="Gene" />
-            <TableColumn fx:id="exonCol" prefWidth="75.0" text="Exon" />
+            <TableColumn fx:id="gNomenCol" prefWidth="75.0" text="gNomen" />
             <TableColumn fx:id="cNomenCol" prefWidth="75.0" text="cNomen" />
             <TableColumn fx:id="pNomenCol" prefWidth="75.0" text="pNomen" />
             <TableColumn fx:id="zygocityCol" prefWidth="75.0" text="Zygocity" />
             <TableColumn fx:id="mafCol" prefWidth="75.0" text="MAF" />
             <TableColumn fx:id="predictionCol" prefWidth="75.0" text="Patho Predictions" />
-            <TableColumn fx:id="pubMedIdCol" prefWidth="75.0" text="pubMed ID" />
-            <TableColumn fx:id="assessmentCol" prefWidth="75.0" text="Assessment" />
-            <TableColumn fx:id="geneTableNotesCol" prefWidth="75.0" text="Notes" />
-            <TableColumn fx:id="primerWasOrderedCol" prefWidth="75.0" text="primer" />
+            <TableColumn fx:id="pubMedIdCol" prefWidth="75.0" text="Pubmed ID" />
+            <TableColumn fx:id="notesCol" prefWidth="75.0" text="Notes" />
             <TableColumn fx:id="causalCol" prefWidth="75.0" text="Causal" />
-            <TableColumn fx:id="gNomenCol" prefWidth="75.0" text="gNomen" />
          </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

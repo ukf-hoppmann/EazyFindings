@@ -6,7 +6,7 @@ import java.util.Set;
 
 import de.hoppmann.dataReadIn.HeaderNaming;
 import de.hoppmann.gui.controller.mainView.InputTableViewController;
-import de.hoppmann.gui.modelsAndData.TableData;
+import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 import javafx.collections.ObservableList;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TablePosition;
@@ -24,7 +24,7 @@ public class CreateBillingTables {
 	
 
 	@SuppressWarnings("rawtypes")
-	private static void copyToClipboard(TableView<TableData> table) {
+	private static void copyToClipboard(TableView<InputRepositoryData> table) {
 		
 		
 		ObservableList<TablePosition> posList = table.getSelectionModel().getSelectedCells();
@@ -82,20 +82,20 @@ public class CreateBillingTables {
 	
 	
 	
-	private static List<TableData> prepareTableData(Set<String> geneSet) {
+	private static List<InputRepositoryData> prepareTableData(Set<String> geneSet) {
 		
-		List<TableData> billingList = new LinkedList<TableData>();
-		geneSet.stream().forEach(curGene -> billingList.add(new TableData(curGene)));
+		List<InputRepositoryData> billingList = new LinkedList<InputRepositoryData>();
+		geneSet.stream().forEach(curGene -> billingList.add(new InputRepositoryData(curGene)));
 		return billingList;
 	}
 	
 	
 	
-	private static void fillTextFields (List<TableData> billingList, TextField panelSizeField, TextField sumMultiplyerField) {
+	private static void fillTextFields (List<InputRepositoryData> billingList, TextField panelSizeField, TextField sumMultiplyerField) {
 		
 		Integer panelMulitplyer = 0;
 		Integer panelSize = 0;
-		for (TableData curRow : billingList) {
+		for (InputRepositoryData curRow : billingList) {
 			panelMulitplyer += curRow.getGeneMultiplyer();
 			panelSize += curRow.getTransLen();
 		}
@@ -113,11 +113,11 @@ public class CreateBillingTables {
 	
 	public static void createBillingTable (InputTableViewController inputTableViewController, Set<String> geneNameSet, TextField panleSizeField, TextField sumMultiplyerField) {
 
-		TableView<TableData> billingTableView = inputTableViewController.getInputTableView();
+		TableView<InputRepositoryData> billingTableView = inputTableViewController.getInputTableView();
 		billingTableView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 		billingTableView.getSelectionModel().setCellSelectionEnabled(true);
 		
-		List<TableData> billingList = prepareTableData(geneNameSet);
+		List<InputRepositoryData> billingList = prepareTableData(geneNameSet);
 		
 		inputTableViewController.fillBillingTable(prepareBillingColumns(), billingList);
 		fillTextFields(billingList, panleSizeField, sumMultiplyerField);

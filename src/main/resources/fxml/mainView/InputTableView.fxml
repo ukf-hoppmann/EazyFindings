@@ -12,6 +12,8 @@
           <TableColumn fx:id="notesCol" prefWidth="100.0" text="Notes" />
             <TableColumn fx:id="evidenceCol" prefWidth="100.0" text="Evidence" />
             <TableColumn fx:id="geneCol" prefWidth="100.0" text="Gene" />
+            <TableColumn fx:id="refCol" prefWidth="75.0" text="Ref" />
+            <TableColumn fx:id="altCol" prefWidth="75.0" text="Alt" />
             <TableColumn fx:id="omimGeneIdCol" prefWidth="100.0" text="OMIM ID" />
             <TableColumn fx:id="acmgCol" prefWidth="100.0" text="ACMG" />
             <TableColumn fx:id="gNomenCol" prefWidth="100.0" text="gNomen" />

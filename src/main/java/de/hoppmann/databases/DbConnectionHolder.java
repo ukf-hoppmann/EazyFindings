@@ -4,7 +4,7 @@ import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
 import de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB;
 import de.hoppmann.databases.dataDB.seqManager.SeqManagerDB;
-import de.hoppmann.databases.dataDB.variants.VariantsDB;
+import de.hoppmann.databases.dataDB.variants.VariantDB;
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
 
 public class DbConnectionHolder {
@@ -15,7 +15,7 @@ public class DbConnectionHolder {
 	private static GeneInfoDB geneInfoDB;
 	private static SeqManagerDB seqManagerDB;
 	private static ConfigDB configDB;
-	private static VariantsDB variantsDB;
+	private static VariantDB variantsDB;
 	
 	
 	private DbConnectionHolder () {}
@@ -30,15 +30,15 @@ public class DbConnectionHolder {
 	}
 
 	
-	public static ConfigDB getConfigDB () {
+	public ConfigDB getConfigDB () {
 		if (configDB == null) {
-			configDB = ConfigDB.getInstance();
+			configDB = new ConfigDB();
 		}
 		return configDB;
 	}
 	
 
-	public static PanelDB getPanelDB() {
+	public PanelDB getPanelDB() {
 
 		if (panelDB == null) {
 			panelDB = new PanelDB();
@@ -49,7 +49,7 @@ public class DbConnectionHolder {
 
 	
 
-	public static SnipletsDB getSnipletsDB() {
+	public SnipletsDB getSnipletsDB() {
 		
 		if (snipletsDB == null) {
 			snipletsDB = new SnipletsDB();
@@ -58,7 +58,7 @@ public class DbConnectionHolder {
 	}
 
 	
-	public static GeneInfoDB getGeneInfoDB() {
+	public GeneInfoDB getGeneInfoDB() {
 		
 		if (geneInfoDB == null) {
 			geneInfoDB = new GeneInfoDB();
@@ -68,7 +68,7 @@ public class DbConnectionHolder {
 	
 	
 	
-	public static SeqManagerDB getSeqManagerDB() {
+	public SeqManagerDB getSeqManagerDB() {
 		
 		if (seqManagerDB == null) {
 			seqManagerDB = new SeqManagerDB();
@@ -77,10 +77,10 @@ public class DbConnectionHolder {
 	}
 	
 	
-	public static VariantsDB getVariantsDB() {
+	public VariantDB getVariantsDB() {
 		
 		if (variantsDB == null) {
-			variantsDB = new VariantsDB();
+			variantsDB = new VariantDB();
 		}
 		return variantsDB;
 	}

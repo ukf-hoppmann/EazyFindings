@@ -7,11 +7,20 @@ package de.hoppmann.gui.controller.browseView;
  */
 
 import java.net.URL;
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.ResourceBundle;
 
-import de.hoppmann.gui.modelsAndData.TableData;
+import de.hoppmann.gui.modelsAndData.FilterSettings;
+import de.hoppmann.gui.modelsAndData.InputRepository;
+import de.hoppmann.gui.modelsAndData.InputRepositoryData;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 
 /**
@@ -22,20 +31,38 @@ import javafx.scene.control.TextArea;
 public class NotesViewController implements Initializable {
 
 	@FXML private TextArea notesTextArea;
-	private TableData selectedRow; 
+	@FXML private ComboBox<String> patIdCBox;
+	@FXML private CheckBox causalBox;
+	@FXML private CheckBox artifactBox;
+	private InputRepositoryData selectedRow;
+	private String selectedPatId;
 	
 	
 	
 	
 	
-	
-	
-	protected void init (TableData selectedRow) {
-		this.selectedRow = selectedRow;
-		
-		if (selectedRow.hasNotes()) {
-			notesTextArea.setText(selectedRow.getNotes().replaceAll(";", "\n"));
+	private void updateTextArea () {
+		if (selectedPatId != null) {
+			if (selectedPatId.contains("General") && selectedRow.getAnnotation().getAnnotationNotes().getNotes() != null) {
+				notesTextArea.setText(selectedRow.getAnnotation().getAnnotationNotes().getNotes().replace(";", "\n"));
+			} else if (selectedRow.getPatIdVariantsMap().get(selectedPatId).hasNotes()) {
+				notesTextArea.setText(selectedRow.getPatIdVariantsMap().get(selectedPatId).getNotes().replace(";", "\n"));	
+			}
 		}
+	}
+
+	
+	
+	private void updateCheckBoxes () {
+    	artifactBox.setSelected(selectedRow.getAnnotation().getAnnotationNotes().getArtifact());
+    	causalBox.setSelected(selectedRow.getAnnotation().getAnnotationNotes().getCausal());
+	}
+	
+	
+	protected void init (InputRepositoryData selectedRow) {
+		this.selectedRow = selectedRow;
+		updateTextArea();
+		updateCheckBoxes();
 		
 	}
 	
@@ -47,11 +74,61 @@ public class NotesViewController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        
-    	notesTextArea.focusedProperty().addListener((obs,lostFocus,gainedFocus) -> {
+    	
+    	List<String> patIds = new LinkedList<String>(InputRepository.getInstance().getPatIds());
+    	patIds.add("General");
+    	Collections.sort(patIds);
+    	
+    	if (FilterSettings.getInstance().getIndexIdCol() != null) {
+    		selectedPatId = FilterSettings.getInstance().getIndexIdCol();
+    	} else if (patIds.size() > 0){
+    		selectedPatId = patIds.iterator().next();
+    	}
+    	
+    	patIdCBox.getItems().clear();
+    	patIdCBox.getItems().setAll(patIds);
+    	patIdCBox.setEditable(false);
+    	
+    	if (selectedPatId != null && patIds.contains(selectedPatId)) {
+    		patIdCBox.getSelectionModel().select(selectedPatId);
+    	} else {
+    		patIdCBox.getSelectionModel().selectFirst();
+    	}
+    	
+    	
+    	artifactBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+    		@Override
+    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+    			selectedRow.getAnnotation().getAnnotationNotes().setArtifact(newValue);
+    		}
+		});
 
+    	causalBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+    		@Override
+    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+    			selectedRow.getAnnotation().getAnnotationNotes().setCausal(newValue);
+    		}
+		});
+    	
+    	
+    	patIdCBox.valueProperty().addListener(new ChangeListener<String>() {
+    		@Override
+    		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+    			selectedPatId = newValue;
+    			updateTextArea();
+    		}
+		});
+    	
+    	
+    	notesTextArea.focusedProperty().addListener((obs,lostFocus,gainedFocus) -> {
     		if (lostFocus) {
-    			selectedRow.setNotes(notesTextArea.getText().replaceAll("\n", ";").replace("\t", " "));
+    			if (selectedPatId != null)
+    				if (selectedPatId.contains("General")) {
+    					selectedRow.getAnnotation().getAnnotationNotes().setNotes(notesTextArea.getText().replaceAll("\n", ";").replace("\t", " "));
+    				} else {
+    					selectedRow.getPatIdVariantsMap().get(selectedPatId).setNotes(notesTextArea.getText().replaceAll("\n", ";").replace("\t", " "));
+    				}
+    				
     		}
     		
     	});

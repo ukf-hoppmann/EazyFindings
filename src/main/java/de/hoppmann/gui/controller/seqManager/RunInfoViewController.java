@@ -40,6 +40,7 @@ public class RunInfoViewController implements Initializable{
 
 	private RunInfoEntryMaskController runInfoEntryMaskController;
 	private FilterInfoViewController filterInfoViewController;
+	private GeneInfoViewController geneInfoViewController;
 	private PatientInfo patInfo;
 	private RunInfo runInfo;
 	
@@ -59,7 +60,7 @@ public class RunInfoViewController implements Initializable{
 		Optional<ButtonType> result = alert.showAndWait();
 		
 		if (result.get() == ButtonType.OK) {
-			DbConnectionHolder.getSeqManagerDB().remove(runInfo);
+			DbConnectionHolder.getInstance().getSeqManagerDB().remove(runInfo);
 			refreshTable();
 		}		
 	}
@@ -129,7 +130,7 @@ public class RunInfoViewController implements Initializable{
 	private void refreshTable() {
 		
 		runInfoTable.getItems().clear();
-		runInfoTable.getItems().addAll(DbConnectionHolder.getSeqManagerDB().getRunInfoList(patInfo));
+		runInfoTable.getItems().addAll(DbConnectionHolder.getInstance().getSeqManagerDB().getRunInfoList(patInfo));
 		if (runInfoTable.getItems().size() == 0) {
 			runInfo = null;
 		}
@@ -165,6 +166,7 @@ public class RunInfoViewController implements Initializable{
 	
 	public void inject (SeqManagerMainViewController seqManagerMainViewController) {
 		filterInfoViewController = seqManagerMainViewController.getFilterInfoViewController();
+		geneInfoViewController = seqManagerMainViewController.getGeneInfoViewController();
 	}
 	
 	
@@ -203,6 +205,7 @@ public class RunInfoViewController implements Initializable{
 					if (newValue != null) {
 						runInfo = newValue;
 						filterInfoViewController.init(newValue);
+						geneInfoViewController.init(patInfo, newValue);
 					}
 			}
 		});

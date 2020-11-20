@@ -6,15 +6,17 @@ import java.util.List;
 import java.util.Map;
 
 public final class HeaderNaming {
-	
-	
+
+
 	/*
 	 * Namings in TableView and Database
 	 */
-	
+
 	public static String STORE = "Store";
 	public static String NOTES = "Notes";
 	public static String EVIDENCE = "Evidence";
+	public static String ARTIFACT = "Artifact";
+	public static String CAUSAL = "Causal";
 	public static String GENE = "Gene";
 	public static String ACMG = "ACMG";
 	public static String GNOMEN = "gNomen";
@@ -40,9 +42,17 @@ public final class HeaderNaming {
 	public static String REVEL_PRED = "REVEL Pred";
 	public static String CADD_SCORE = "CADD Score";
 	public static String CADD_PRED = "CADD Pred";
+	public static String VAR_GS_SCORE = "GS Score";
+	public static String WT_VAR_GS_SCORE = "wt GS Score";
+	public static String VAR_MAXENT_SCORE = "MaxEnt Score";
+	public static String WT_VAR_MAXENT_SCORE = "wt MaxEnt Score";
+	public static String VAR_NNS_SCORE = "NNS Score";
+	public static String WT_VAR_NNS_SCORE = "wt NNS Score";
+	public static String VAR_SSF_SCORE = "SSF Score";
+	public static String WT_VAR_SSF_SCORE = "wt NNS Score";
+	public static String ALL_SS_PRED = "All SS Pred";
 	public static String SS_PRED_15 = "SS Pred 15";
 	public static String SS_PRED_45 = "SS Pred 45";
-	public static String ALL_SS_PRED = "All SS Pred";
 	public static String SS_PRED_15_DEC = "SS Pred 15 Dec";
 	public static String SS_PRED_45_DEC = "SS Pred 45 Dec";
 	public static String GNOMAD_ALL = "GnomAD All";
@@ -53,6 +63,8 @@ public final class HeaderNaming {
 	public static String START = "Start";
 	public static String END = "End";
 	public static String CHR = "Chr";
+	public static String REF = "Ref";
+	public static String ALT = "alt";
 	public static String IMPACT_SEVERITY = "Impact Severity";
 	public static String IMPACT = "Impact";
 	public static String VARTYPE = "VarType";
@@ -63,7 +75,7 @@ public final class HeaderNaming {
 	public static String RMSK = "RMSK";
 	public static String IS_CONSERVED = "Is Conserved";
 	public static String PUBMED = "Pubmed";
-	
+
 	public static String OMIM_GENE_ID = "OMIM ID";
 	public static String OMIM_PHENOTYPES = "OMIM Phenotypes";
 	public static String OMIM_PHENO_ID = "OMIM Pheno ID";
@@ -72,25 +84,29 @@ public final class HeaderNaming {
 	public static String XLR = "XLR";
 	public static String XLD = "XLD";
 	public static String FULL_OMIM_MOI = "Full Omim MOI";
-	
+
 	public static String REFSEQ_ID = "RefSeq ID";
 	public static String TRANSCRIPT_LENGTH = "Transcript Length";
-	
-	
+
+
 	public static String GENE_MULTIPLYER = "Multiplyer";
-	
-	
-	
+
+
+
 	/*
 	 * Naming in input Table
 	 */
-	
+
 	public static String STORE_COL = "Store";
 	public static String NOTES_COL = "Notes";
 	public static String EVIDENCE_COL = "Evidence";
+	public static String ARTIFACT_COL = "Artifact";
+	public static String CAUSAL_COL = "Causal";
 	public static String INPUT_CHROM = "chrom";
 	public static String INPUT_START = "start";
 	public static String INPUT_END = "end";
+	public static String INPUT_REF = "ref";
+	public static String INPUT_ALT = "alt";
 	public static String INPUT_ALAMUT_GENE = "alamut_gene";
 	public static String INPUT_ACMG = "ACMG";
 	public static String INPUT_ALAMUT_GNOMEN = "alamut_gNomen";
@@ -112,10 +128,18 @@ public final class HeaderNaming {
 	public static String INPUT_VEP_METALR_PRED = "vep_metalr_pred";
 	public static String INPUT_VEP_METASVM_SCORE = "vep_metasvm_score";
 	public static String INPUT_VEP_METASVM_PRED = "vep_metasvm_pred";
-	public static String INPUT_REVEL_SCORE = "revel_score";
+	public static String INPUT_REVEL_SCORE = "vep_revel_score";
 	public static String INPUT_REVEL_SCORE_PRED = "revel_score_pred";
-	public static String INPUT_CADD_SCORE = "cadd_score";
+	public static String INPUT_CADD_SCORE = "cadd_scaled";
 	public static String INPUT_CADD_PRED = "cadd_pred";
+	public static String INPUT_VAR_GS_SCORE = "alamut_varGSScore";
+	public static String INPUT_WT_VAR_GS_SCORE = "alamut_wtGSScore";
+	public static String INPUT_VAR_MAXENT_SCORE = "alamut_varMaxEntScore";
+	public static String INPUT_WT_VAR_MAXENT_SCORE = "alamut_wtMaxEntScore";
+	public static String INPUT_VAR_NNS_SCORE = "alamut_varNNSScore";
+	public static String INPUT_WT_VAR_NNS_SCORE = "alamut_wtNNSScore";
+	public static String INPUT_VAR_SSF_SCORE = "alamut_varSSFScore";
+	public static String INPUT_WT_VAR_SSF_SCORE = "alamut_wtSSFScore";
 	public static String INPUT_SSPRED15 = "SSPred15";
 	public static String INPUT_SSPRED45 = "SSPred45";
 	public static String INPUT_ALLSSPRED = "allSSPred";
@@ -137,82 +161,92 @@ public final class HeaderNaming {
 	public static String INPUT_RMSK = "rmsk";
 	public static String INPUT_IS_CONSERVED = "is_conserved";
 	public static String INPUT_VEP_PUBMED = "vep_pubmed";
-	
-	
-	
+
+
+
 	public static List<String> GET_ALL_VAR_LIST () {
 		List<String> ALL_VAR_LIST = new LinkedList<String>();
 		ALL_VAR_LIST.add(GENE);
-    	ALL_VAR_LIST.add(ACMG);
-    	ALL_VAR_LIST.add(GNOMEN);
-    	ALL_VAR_LIST.add(CNOMEN);
-    	ALL_VAR_LIST.add(PNOMEN);
-    	ALL_VAR_LIST.add(RSID);
-    	ALL_VAR_LIST.add(CLINVAR_CLINSIGNIFS);
-    	ALL_VAR_LIST.add(CLINVAR_PHENOTYPES);
-    	ALL_VAR_LIST.add(PERCENT_DAMAGING_PREDICTIONS);
-    	ALL_VAR_LIST.add(TOTAL_PREDICTIONS);
-    	ALL_VAR_LIST.add(DAMAGING_PREDICTIONS);
-    	ALL_VAR_LIST.add(SIFT_SCORE);
-    	ALL_VAR_LIST.add(SIFT_PRED);
-    	ALL_VAR_LIST.add(POLYPHEN_SCORE);
-    	ALL_VAR_LIST.add(POLYPHEN_PRED);
-    	ALL_VAR_LIST.add(FATHMM_SCORE);
-    	ALL_VAR_LIST.add(FATHMM_PRED);
-    	ALL_VAR_LIST.add(METALR_SCORE);
-    	ALL_VAR_LIST.add(METALR_PRED);
-    	ALL_VAR_LIST.add(METASVM_SCORE);
-    	ALL_VAR_LIST.add(METASVM_PRED);
-    	ALL_VAR_LIST.add(REVEL_SCORE);
-    	ALL_VAR_LIST.add(REVEL_PRED);
-    	ALL_VAR_LIST.add(CADD_SCORE);
-    	ALL_VAR_LIST.add(CADD_PRED);
-    	ALL_VAR_LIST.add(SS_PRED_15);
-    	ALL_VAR_LIST.add(SS_PRED_45);
-    	ALL_VAR_LIST.add(ALL_SS_PRED);
-    	ALL_VAR_LIST.add(SS_PRED_15_DEC);
-    	ALL_VAR_LIST.add(SS_PRED_45_DEC);
-    	ALL_VAR_LIST.add(GNOMAD_ALL);
-    	ALL_VAR_LIST.add(GNOMAD_NFE);
-    	ALL_VAR_LIST.add(GNOMAD_AFR);
-    	ALL_VAR_LIST.add(GNOMAD_EAS);
-    	ALL_VAR_LIST.add(GNOMAD_SAS);
-    	ALL_VAR_LIST.add(START);
-    	ALL_VAR_LIST.add(END);
-    	ALL_VAR_LIST.add(CHR);
-    	ALL_VAR_LIST.add(IMPACT_SEVERITY);
-    	ALL_VAR_LIST.add(IMPACT);
-    	ALL_VAR_LIST.add(VARTYPE);
-    	ALL_VAR_LIST.add(CODING_EFFECT);
-    	ALL_VAR_LIST.add(EXON);
-    	ALL_VAR_LIST.add(INTRON);
-    	ALL_VAR_LIST.add(LOCAL_SPLICE_EFFECT);
-    	ALL_VAR_LIST.add(RMSK);
-    	ALL_VAR_LIST.add(IS_CONSERVED);
-    	ALL_VAR_LIST.add(PUBMED);
-    	
-    	
-    	ALL_VAR_LIST.add(OMIM_GENE_ID);
-    	ALL_VAR_LIST.add(OMIM_PHENOTYPES);
-    	ALL_VAR_LIST.add(OMIM_PHENO_ID);
-    	ALL_VAR_LIST.add(AR);
-    	ALL_VAR_LIST.add(AD);
-    	ALL_VAR_LIST.add(XLR);
-    	ALL_VAR_LIST.add(XLD);
-    	ALL_VAR_LIST.add(FULL_OMIM_MOI);
-    	
-    	ALL_VAR_LIST.add(TRANSCRIPT_LENGTH);
-    	ALL_VAR_LIST.add(REFSEQ_ID);
-    	
-    	ALL_VAR_LIST.add(GENE_MULTIPLYER);
-    	
-    	return ALL_VAR_LIST;
+		ALL_VAR_LIST.add(ACMG);
+		ALL_VAR_LIST.add(GNOMEN);
+		ALL_VAR_LIST.add(CNOMEN);
+		ALL_VAR_LIST.add(PNOMEN);
+		ALL_VAR_LIST.add(RSID);
+		ALL_VAR_LIST.add(CLINVAR_CLINSIGNIFS);
+		ALL_VAR_LIST.add(CLINVAR_PHENOTYPES);
+		ALL_VAR_LIST.add(PERCENT_DAMAGING_PREDICTIONS);
+		ALL_VAR_LIST.add(TOTAL_PREDICTIONS);
+		ALL_VAR_LIST.add(DAMAGING_PREDICTIONS);
+		ALL_VAR_LIST.add(SIFT_SCORE);
+		ALL_VAR_LIST.add(SIFT_PRED);
+		ALL_VAR_LIST.add(POLYPHEN_SCORE);
+		ALL_VAR_LIST.add(POLYPHEN_PRED);
+		ALL_VAR_LIST.add(FATHMM_SCORE);
+		ALL_VAR_LIST.add(FATHMM_PRED);
+		ALL_VAR_LIST.add(METALR_SCORE);
+		ALL_VAR_LIST.add(METALR_PRED);
+		ALL_VAR_LIST.add(METASVM_SCORE);
+		ALL_VAR_LIST.add(METASVM_PRED);
+		ALL_VAR_LIST.add(REVEL_SCORE);
+		ALL_VAR_LIST.add(REVEL_PRED);
+		ALL_VAR_LIST.add(CADD_SCORE);
+		ALL_VAR_LIST.add(CADD_PRED);
+		ALL_VAR_LIST.add(VAR_GS_SCORE);
+		ALL_VAR_LIST.add(WT_VAR_GS_SCORE);
+		ALL_VAR_LIST.add(VAR_MAXENT_SCORE);
+		ALL_VAR_LIST.add(WT_VAR_MAXENT_SCORE);
+		ALL_VAR_LIST.add(VAR_NNS_SCORE);
+		ALL_VAR_LIST.add(WT_VAR_NNS_SCORE);
+		ALL_VAR_LIST.add(VAR_SSF_SCORE);
+		ALL_VAR_LIST.add(WT_VAR_SSF_SCORE);
+		ALL_VAR_LIST.add(SS_PRED_15);
+		ALL_VAR_LIST.add(SS_PRED_45);
+		ALL_VAR_LIST.add(ALL_SS_PRED);
+		ALL_VAR_LIST.add(SS_PRED_15_DEC);
+		ALL_VAR_LIST.add(SS_PRED_45_DEC);
+		ALL_VAR_LIST.add(GNOMAD_ALL);
+		ALL_VAR_LIST.add(GNOMAD_NFE);
+		ALL_VAR_LIST.add(GNOMAD_AFR);
+		ALL_VAR_LIST.add(GNOMAD_EAS);
+		ALL_VAR_LIST.add(GNOMAD_SAS);
+		ALL_VAR_LIST.add(START);
+		ALL_VAR_LIST.add(END);
+		ALL_VAR_LIST.add(CHR);
+		ALL_VAR_LIST.add(REF);
+		ALL_VAR_LIST.add(ALT);
+		ALL_VAR_LIST.add(IMPACT_SEVERITY);
+		ALL_VAR_LIST.add(IMPACT);
+		ALL_VAR_LIST.add(VARTYPE);
+		ALL_VAR_LIST.add(CODING_EFFECT);
+		ALL_VAR_LIST.add(EXON);
+		ALL_VAR_LIST.add(INTRON);
+		ALL_VAR_LIST.add(LOCAL_SPLICE_EFFECT);
+		ALL_VAR_LIST.add(RMSK);
+		ALL_VAR_LIST.add(IS_CONSERVED);
+		ALL_VAR_LIST.add(PUBMED);
+
+
+		ALL_VAR_LIST.add(OMIM_GENE_ID);
+		ALL_VAR_LIST.add(OMIM_PHENOTYPES);
+		ALL_VAR_LIST.add(OMIM_PHENO_ID);
+		ALL_VAR_LIST.add(AR);
+		ALL_VAR_LIST.add(AD);
+		ALL_VAR_LIST.add(XLR);
+		ALL_VAR_LIST.add(XLD);
+		ALL_VAR_LIST.add(FULL_OMIM_MOI);
+
+		ALL_VAR_LIST.add(TRANSCRIPT_LENGTH);
+		ALL_VAR_LIST.add(REFSEQ_ID);
+
+		ALL_VAR_LIST.add(GENE_MULTIPLYER);
+
+		return ALL_VAR_LIST;
 	}
-	
-	
-	
-	
-	
+
+
+
+
+
 	public static Map<String, String> GET_INPUT_TO_TABLE_HEADER_MAP() {
 		/*
 		 * prepare map mapping input header to header used in tableview
@@ -222,6 +256,8 @@ public final class HeaderNaming {
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_CHROM, CHR);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_START, START);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_END, END);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_REF, REF);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALT, ALT);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALAMUT_GENE, GENE);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ACMG, ACMG);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALAMUT_GNOMEN, GNOMEN);
@@ -247,6 +283,16 @@ public final class HeaderNaming {
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_REVEL_SCORE_PRED, REVEL_PRED);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_CADD_SCORE, CADD_SCORE);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_CADD_PRED, CADD_PRED);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_VAR_GS_SCORE, VAR_GS_SCORE);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_WT_VAR_GS_SCORE, WT_VAR_GS_SCORE);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_VAR_MAXENT_SCORE, VAR_MAXENT_SCORE);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_WT_VAR_MAXENT_SCORE, WT_VAR_MAXENT_SCORE);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_VAR_NNS_SCORE, VAR_NNS_SCORE);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_WT_VAR_NNS_SCORE, WT_VAR_NNS_SCORE);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_VAR_SSF_SCORE, VAR_SSF_SCORE);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_WT_VAR_SSF_SCORE, WT_VAR_SSF_SCORE);
+
+
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_SSPRED15, SS_PRED_15);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_SSPRED45, SS_PRED_45);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALLSSPRED, ALL_SS_PRED);
@@ -268,13 +314,13 @@ public final class HeaderNaming {
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_RMSK, RMSK);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_IS_CONSERVED, IS_CONSERVED);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_VEP_PUBMED, PUBMED);
-		
+
 		return INPUT_TO_TABLE_HEADER_MAP;
 	}
-	
-	
-	
-	
+
+
+
+
 	public static Map<String, String> GET_TABLE_TO_INPUT_HEADER_MAP () {
 		/*
 		 * prepare map mapping table entries to in/putput header
@@ -283,6 +329,8 @@ public final class HeaderNaming {
 		TABLE_TO_INPUT_HEADER_MAP.put(CHR, INPUT_CHROM);
 		TABLE_TO_INPUT_HEADER_MAP.put(START, INPUT_START);
 		TABLE_TO_INPUT_HEADER_MAP.put(END, INPUT_END);
+		TABLE_TO_INPUT_HEADER_MAP.put(REF, INPUT_REF);
+		TABLE_TO_INPUT_HEADER_MAP.put(ALT, INPUT_ALT);
 		TABLE_TO_INPUT_HEADER_MAP.put(GENE, INPUT_ALAMUT_GENE);
 		TABLE_TO_INPUT_HEADER_MAP.put(ACMG, INPUT_ACMG);
 		TABLE_TO_INPUT_HEADER_MAP.put(GNOMEN, INPUT_ALAMUT_GNOMEN);
@@ -308,6 +356,16 @@ public final class HeaderNaming {
 		TABLE_TO_INPUT_HEADER_MAP.put(REVEL_PRED, INPUT_REVEL_SCORE_PRED);
 		TABLE_TO_INPUT_HEADER_MAP.put(CADD_SCORE, INPUT_CADD_SCORE);
 		TABLE_TO_INPUT_HEADER_MAP.put(CADD_PRED, INPUT_CADD_PRED);
+		TABLE_TO_INPUT_HEADER_MAP.put(VAR_GS_SCORE, INPUT_VAR_GS_SCORE);
+		TABLE_TO_INPUT_HEADER_MAP.put(WT_VAR_GS_SCORE, INPUT_WT_VAR_GS_SCORE);
+		TABLE_TO_INPUT_HEADER_MAP.put(VAR_MAXENT_SCORE, INPUT_VAR_MAXENT_SCORE);
+		TABLE_TO_INPUT_HEADER_MAP.put(WT_VAR_MAXENT_SCORE, INPUT_WT_VAR_MAXENT_SCORE);
+		TABLE_TO_INPUT_HEADER_MAP.put(VAR_NNS_SCORE, INPUT_VAR_NNS_SCORE);
+		TABLE_TO_INPUT_HEADER_MAP.put(WT_VAR_NNS_SCORE, INPUT_WT_VAR_NNS_SCORE);
+		TABLE_TO_INPUT_HEADER_MAP.put(VAR_SSF_SCORE, INPUT_VAR_SSF_SCORE);
+		TABLE_TO_INPUT_HEADER_MAP.put(WT_VAR_SSF_SCORE, INPUT_WT_VAR_SSF_SCORE);
+
+
 		TABLE_TO_INPUT_HEADER_MAP.put(SS_PRED_15, INPUT_SSPRED15);
 		TABLE_TO_INPUT_HEADER_MAP.put(SS_PRED_45, INPUT_SSPRED45);
 		TABLE_TO_INPUT_HEADER_MAP.put(ALL_SS_PRED, INPUT_ALLSSPRED);
@@ -329,9 +387,9 @@ public final class HeaderNaming {
 		TABLE_TO_INPUT_HEADER_MAP.put(RMSK, INPUT_RMSK);
 		TABLE_TO_INPUT_HEADER_MAP.put(IS_CONSERVED, INPUT_IS_CONSERVED);
 		TABLE_TO_INPUT_HEADER_MAP.put(PUBMED, INPUT_VEP_PUBMED);
-		
+
 		return TABLE_TO_INPUT_HEADER_MAP;
 	}
-	
+
 
 }

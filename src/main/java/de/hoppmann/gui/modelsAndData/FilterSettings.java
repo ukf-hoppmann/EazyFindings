@@ -3,6 +3,7 @@
  */
 package de.hoppmann.gui.modelsAndData;
 
+import java.util.LinkedList;
 import java.util.List;
 
 import javafx.collections.FXCollections;
@@ -16,184 +17,135 @@ import javafx.scene.control.Alert.AlertType;
  */
 public class FilterSettings {
 
-	
+
 	private static FilterSettings instance;
-	
-	
+
+
 	// basic filter class
 	private boolean dominant = false;
 	private boolean recessive = false;
 	private boolean compHet = false;
-	
+
 	private boolean highImpact = true;
 	private boolean medImpact = true;
 	private boolean lowImpact = true;
-	
+
 	private boolean trio = false;
 	private boolean deNovo = false;
 	private boolean paternalInheritance = false;
 	private boolean maternalInheritance = false;
-	
+
 	private boolean variantInOtherPatients = false;
-	
+
 	private String indexIdCol;
 	private String paternalIdCol;
 	private String maternalIdCol;
-	
+
 	private boolean filterPanel = false;
 	private boolean applyMoi = false;
 	private boolean stringentMoi = false;
 	private String diseaseName;
 	private String panelName;
-//	private Map<String, MOI> panelMoiMap = new HashMap<String, FilterSettings.MOI>();
-	
-	private Double mafThreshold;
+
+	private Double publicMafThreshold = 0.01;
+	private Double ownMafThreshold;
+	private boolean removeArtifacts;
 	private List<String> lookUpGenes;
-	
-	
-	
+
+
+
+
 	// custom filter class
-	private String customCol1;
-	private String customCol2;
-	private String customCol3;
-	private String customCol4;
-	
-	private String filterType1;
-	private String filterType2;
-	private String filterType3;
-	private String filterType4;
-	
-	private String filterValue1;
-	private String filterValue2;
-	private String filterValue3;
-	private String filterValue4;
-	
-	
-	
+	List<CustomFilterData> customFilterList = new LinkedList<FilterSettings.CustomFilterData>();
+
+
 	private ObservableList<String> filterTypeChoiceList = FXCollections.observableArrayList(
 			"greater", "greater equal", "less", "less equal", 
 			"contains", "matches", "contains not", "matches not");
-	
-	
-	
-	
+
+
+
+
 	private FilterSettings () {}
-	
-	
+
+
 	public static synchronized FilterSettings getInstance () {
 		if (FilterSettings.instance == null) {
 			FilterSettings.instance = new FilterSettings();
 		}
-		
+
 		return FilterSettings.instance;
 	}
 
-	
-	
-	
-	
-	
-//	public void test() {
-//		
-//		for (Field field : this.getClass().getDeclaredFields()) {
-//			try {
-//				System.out.println(field.get(this));
-//			} catch (IllegalArgumentException | IllegalAccessException e) {
-//				// TODO Auto-generated catch block
-//				e.printStackTrace();
-//			}
-//		}
-//	}
 
-	
-	
-//	private void preparePanelMoiMap () {
-//
-//		panelMoiMap.clear();
-//		if (diseaseName == null || panelName == null) {
-//			return;
-//		}
-//		
-//		PanelDB panelDb = new PanelDB();
-//		GeneInfoDB geneInfoDB = new GeneInfoDB();
-//		Set<String> geneSet = null;
-//		if (panelName == "ALL") {
-//			geneSet = panelDb.getAllGenesOfDisease(diseaseName);
-//		} else {
-//			geneSet = panelDb.getPanelByName(panelName).getGeneNamesAsSet(); 
-//		}
-//		
-//		
-//		for (String curGene : geneSet) {
-//			MOI moi = new MOI();
-//			List<OMIM> omimList = geneInfoDB.getOmimInfoByGene(curGene);
-//			
-//			for (OMIM curOmim: omimList) {
-//				if (curOmim.getAD() == 1) {
-//					moi.setAd(true);
-//				}
-//				if (curOmim.getAR() == 1) {
-//					moi.setAr(true);
-//				}
-//				if (curOmim.getXLD() == 1) {
-//					moi.setXld(true);
-//				}
-//				if (curOmim.getXLR() == 1) {
-//					moi.setXlr(true);
-//				}
-//			}
-//			
-//			panelMoiMap.put(curGene, moi);
-//		}
-//	}
-	
-	
-	
-	
+	public void clear () {
+		FilterSettings.instance = new FilterSettings();
+	}
 
-//	
-//	private class MOI {
-//		
-//		private boolean ad = false;
-//		private boolean ar = false;
-//		private boolean xld = false;
-//		private boolean xlr = false;
-//
-//		
-//		public boolean isAd() {
-//			return ad;
-//		}
-//		public void setAd(boolean ad) {
-//			this.ad = ad;
-//		}
-//		public boolean isAr() {
-//			return ar;
-//		}
-//		public void setAr(boolean ar) {
-//			this.ar = ar;
-//		}
-//		public boolean isXld() {
-//			return xld;
-//		}
-//		public void setXld(boolean xld) {
-//			this.xld = xld;
-//		}
-//		public boolean isXlr() {
-//			return xlr;
-//		}
-//		public void setXlr(boolean xlr) {
-//			this.xlr = xlr;
-//		}
-//		
-//		
-//		
-//		
-//	}
-//	
-//	
-	
-	
-	
+
+
+	private void mafAlert () {
+		Alert alert = new Alert(AlertType.WARNING);
+		alert.setTitle("Warning");
+		alert.setHeaderText(null);
+		alert.setContentText("MAF is not set correctly");
+		alert.show();
+	}
+
+
+
+
+
+
+
+
+	public class CustomFilterData {
+
+		String columnName = "";
+		String filterType = "";
+		String filterValue = "";
+
+		public CustomFilterData() {}
+
+
+
+		public CustomFilterData(String columnName, String filterType, String filterValue) {
+			super();
+			this.columnName = columnName;
+			this.filterType = filterType;
+			this.filterValue = filterValue;
+		}
+
+
+
+		public String getColumnName() {
+			return columnName;
+		}
+		public void setColumnName(String columnName) {
+			this.columnName = columnName;
+		}
+		public String getFilterType() {
+			return filterType;
+		}
+		public void setFilterType(String filterType) {
+			this.filterType = filterType;
+		}
+		public String getFilterValue() {
+			return filterValue;
+		}
+		public void setFilterValue(String filterValue) {
+			this.filterValue = filterValue;
+		}
+
+
+
+	}
+
+
+
+
+
+
 
 	public boolean isDominant() {
 		return dominant;
@@ -307,200 +259,55 @@ public class FilterSettings {
 		this.panelName = panel;
 	}
 
-	public String getMafThresholdAsString() {
-		
-		if (mafThreshold != null) {
-			return String.valueOf(mafThreshold);
+	public String getPublicMafThresholdAsString() {
+
+		if (publicMafThreshold != null) {
+			return String.valueOf(publicMafThreshold);
 		} else {
 			return "";
 		}
 	}
-	
-	public Double getMafThreshold() {
-		return mafThreshold;
+
+	public Double getPublicMafThreshold() {
+		return publicMafThreshold;
 	}
 
-	public void setMafThresholdAsString(String mafThreshold) {
-		
-		if ( mafThreshold != null && !mafThreshold.isEmpty()) {
+	public void setPublicMafThresholdAsString(String publicMafThresholdString) {
+
+		if ( publicMafThresholdString != null && !publicMafThresholdString.isEmpty()) {
 			try {
-				this.mafThreshold = Double.valueOf(mafThreshold);
+				this.publicMafThreshold = Double.valueOf(publicMafThresholdString);
 			} catch (NumberFormatException e) {
-				this.mafThreshold = null;
-				
-				Alert alert = new Alert(AlertType.WARNING);
-				alert.setTitle("Warning");
-				alert.setHeaderText(null);
-				alert.setContentText("MAF is not set correctly");
-				alert.show();
+				this.publicMafThreshold = null;
+				mafAlert();
 			}
 		} else {
-			this.mafThreshold = null;
+			this.publicMafThreshold = null;
 		}
 	}
 
-	public void setMafThreshold(Double mafThreshold) {
-		this.mafThreshold = mafThreshold;
+	public void setPublicMafThreshold(Double mafThreshold) {
+		this.publicMafThreshold = mafThreshold;
 	}
-	
+
 	public List<String> getLookUpGenes() {
 		return lookUpGenes;
 	}
 
 	public String getLookUpGenesAsString() {
-		
+
 		if (lookUpGenes != null) {
 			return String.join(";", lookUpGenes);
 		} else {
 			return "";
 		}
 	}
-	
+
 	public void setLookUpGenes(List<String> lookUpGenes) {
 		if (lookUpGenes != null) {
 			lookUpGenes.replaceAll(String::toUpperCase);
 		}
 		this.lookUpGenes = lookUpGenes;
-	}
-
-
-
-
-
-
-
-
-
-	
-	
-	
-	
-	//////// custom filter settings
-
-
-	public ObservableList<String> getFilterTypeChoiceList() {
-		return filterTypeChoiceList;
-	}
-
-
-
-	public String getCustomCol1() {
-		return customCol1;
-	}
-
-
-	public void setCustomCol1(String customCol1) {
-		this.customCol1 = customCol1;
-	}
-
-
-	public String getCustomCol2() {
-		return customCol2;
-	}
-
-
-	public void setCustomCol2(String customCol2) {
-		this.customCol2 = customCol2;
-	}
-
-
-	public String getCustomCol3() {
-		return customCol3;
-	}
-
-
-	public void setCustomCol3(String customCol3) {
-		this.customCol3 = customCol3;
-	}
-
-
-	public String getCustomCol4() {
-		return customCol4;
-	}
-
-
-	public void setCustomCol4(String customCol4) {
-		this.customCol4 = customCol4;
-	}
-
-
-	public String getFilterType1() {
-		return filterType1;
-	}
-
-
-	public void setFilterType1(String filterType1) {
-		this.filterType1 = filterType1;
-	}
-
-
-	public String getFilterType2() {
-		return filterType2;
-	}
-
-
-	public void setFilterType2(String filterType2) {
-		this.filterType2 = filterType2;
-	}
-
-
-	public String getFilterType3() {
-		return filterType3;
-	}
-
-
-	public void setFilterType3(String filterType3) {
-		this.filterType3 = filterType3;
-	}
-
-
-	public String getFilterType4() {
-		return filterType4;
-	}
-
-
-	public void setFilterType4(String filterType4) {
-		this.filterType4 = filterType4;
-	}
-
-
-	public String getFilterValue1() {
-		return filterValue1;
-	}
-
-
-	public void setFilterValue1(String filterValue1) {
-		this.filterValue1 = filterValue1;
-	}
-
-
-	public String getFilterValue2() {
-		return filterValue2;
-	}
-
-
-	public void setFilterValue2(String filterValue2) {
-		this.filterValue2 = filterValue2;
-	}
-
-
-	public String getFilterValue3() {
-		return filterValue3;
-	}
-
-
-	public void setFilterValue3(String filterValue3) {
-		this.filterValue3 = filterValue3;
-	}
-
-
-	public String getFilterValue4() {
-		return filterValue4;
-	}
-
-
-	public void setFilterValue4(String filterValue4) {
-		this.filterValue4 = filterValue4;
 	}
 
 
@@ -547,22 +354,77 @@ public class FilterSettings {
 	}
 
 
+	public Double getOwnMafThreshold() {
+		return ownMafThreshold;
+	}
 
-	
+	public String getOwnMafThresholdAsString() {
+
+		if (ownMafThreshold != null) {
+			return String.valueOf(ownMafThreshold);
+		} else {
+			return "";
+		}
+	}
+
+	public void setOwnMafThreshold(Double ownMafThreshold) {
+		this.ownMafThreshold = ownMafThreshold;
+	}
+
+	public void setOwnMafThresholdAsString(String publicMafThresholdString) {
+
+		if ( publicMafThresholdString != null && !publicMafThresholdString.isEmpty()) {
+			try {
+				this.ownMafThreshold = Double.valueOf(publicMafThresholdString);
+			} catch (NumberFormatException e) {
+				this.ownMafThreshold = null;
+				mafAlert();
+			}
+		} else {
+			this.ownMafThreshold = null;
+		}
+	}
+
+	public boolean isRemoveArtifacts() {
+		return removeArtifacts;
+	}
+
+
+	public void setRemoveArtifacts(boolean removeArtifacts) {
+		this.removeArtifacts = removeArtifacts;
+	}
 
 
 
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+	//////// custom filter settings
+
+
+	public ObservableList<String> getFilterTypeChoiceList() {
+		return filterTypeChoiceList;
+	}
+
+
+
+	public List<CustomFilterData> getCustomFilterList() {
+		return customFilterList;
+	}
+
+
+	public void setCustomFilterList(List<CustomFilterData> customFilterList) {
+		this.customFilterList = customFilterList;
+	}
+
+	public void addCustomFilterData (String columnName, String filterType, String filterValue) {
+		if (customFilterList == null) {
+			customFilterList = new LinkedList<FilterSettings.CustomFilterData>();
+		}
+		customFilterList.add(new CustomFilterData(columnName, filterType, filterValue));
+	}
+
+
+
+
 }

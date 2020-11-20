@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.event.ActionEvent;
@@ -39,8 +38,8 @@ public class FilemakerColumnsViewController implements Initializable {
 		chosenColumns.getItems().clear();
 		headerColumns.getItems().clear();
 		
-		User user = DbConnectionHolder.getConfigDB().getUser();
-		if (user != null) {
+		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
+		if (user != null && user.getFileMakerExportListCol() != null && user.getFileMakerExportListColAsList().size() > 0) {
 			List<String> headerList = new LinkedList<String>(InputRepository.getInstance().getAllVarList()); 
 			List<String> selectedHeaderList = new LinkedList<String>(user.getFileMakerExportListColAsList());
 			
@@ -50,6 +49,8 @@ public class FilemakerColumnsViewController implements Initializable {
 			chosenColumns.getItems().addAll(selectedHeaderList);
 			chosenColumns.getItems().removeIf(item -> item.isEmpty());
 			headerColumns.getItems().addAll(headerList);
+		} else {
+			headerColumns.getItems().addAll(InputRepository.getInstance().getAllVarList());
 		}
 	}
 
@@ -113,7 +114,7 @@ public class FilemakerColumnsViewController implements Initializable {
 
 
 	protected void storeSettings() {
-		User user = ConfigDB.getInstance().getUser();
+		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
 		String columListString = String.join(",", chosenColumns.getItems());
 		user.setFileMakerExportListCol(columListString);
 	}

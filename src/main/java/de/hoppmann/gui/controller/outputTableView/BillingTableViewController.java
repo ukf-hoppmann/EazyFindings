@@ -64,7 +64,7 @@ public class BillingTableViewController implements Initializable {
     	sumMultiplyerLabel.setVisible(false);
     	sumMultiplyerTextField.setVisible(false);
     	
-    	List<String> columnSortOrder = DbConnectionHolder.getConfigDB().getUser().getFileMakerExportListColAsList();
+    	List<String> columnSortOrder = DbConnectionHolder.getInstance().getConfigDB().getUser().getFileMakerExportListColAsList();
     	
     	inputTableViewController.fillFileMakerTable(columnSortOrder);
     	

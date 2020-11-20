@@ -34,26 +34,26 @@ FROM p.filter_info;
 #####################
 ######## New ########
 #####################
-
+(patientId, checks, fid,  filter, firstName, iid, lastName, notes, piz, reported, sequencing, solved,  urgent,validated)
 
 INSERT INTO PatientInfo
 (patientId, fid, iid, firstName, lastName, notes, sequencing, filter, checks, reported, solved, validated, urgent)
 SELECT
-patienId, fid, iid, firstName, lastName, notes, sequencing, filter, checks, reported, solved, validated, urgent
+patientId, fid, iid, firstName, lastName, notes, sequencing, filter, checks, reported, solved, validated, urgent
 FROM data.PatientInfo;
 
 
 INSERT INTO
 RunInfo (runInfoId, barcode1Index, barcode1, barcode2Index, barcode2, runChemistry, runDate, runNotes, runNumber, sequencer, patientInfoId)
 SELECT
-runTableIndex, barcode1Index, barcode1, barcode2Index, barcode2, runChemistry, runDate, runNotes, runNumber, sequencer, patientInfoId
+runInfoId, barcode1Index, barcode1, barcode2Index, barcode2, runChemistry, runDate, runNotes, runNumber, sequencer, patientInfoId
 FROM data.RunInfo;
 
 
 INSERT INTO FilterInfo
 (filterInfoId, billed, editorName, filterNotes, panelName, referral, referralDate, reportDate, validationDate, runInfoId)
 SELECT
-filterId, billed, editorName, filterNotes, panelName, referral, referralDate, reportDate, validationDate, runInfoId
+filterInfoId, billed, editorName, filterNotes, panelName, referral, referralDate, reportDate, validationDate, runInfoId
 FROM data.FilterInfo;
 
 
@@ -72,7 +72,7 @@ FROM data.Panel;
 
 
 INSERT INTO User
-(userId, userName, lastUsedFilePath, lastSavedFilePath, inputFileDelimiter, fileMakerExportListCol)
+(userId, userName, lastUsedFilePath, lastSavedFilePath, inputFileDelimiter, fileMakerExportListCol, visibleColumns)
 SELECT
-id, userName, lastUsedFilePath, lastSavedFilePath, inputFileDelimiter, fileMakerExportListCol
+userId, userName, lastUsedFilePath, lastSavedFilePath, inputFileDelimiter, fileMakerExportListCol, visibleColumns
 FROM data.User;

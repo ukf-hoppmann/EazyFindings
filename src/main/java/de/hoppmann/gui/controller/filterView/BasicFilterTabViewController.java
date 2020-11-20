@@ -37,134 +37,140 @@ public class BasicFilterTabViewController implements Initializable {
 	@FXML private CheckBox domCheckBox;
 	@FXML private CheckBox recCheckBox;
 	@FXML private CheckBox compHetCheckBox;
-	
+
 	@FXML private CheckBox highCheckBox;
 	@FXML private CheckBox medCheckBox;
 	@FXML private CheckBox lowCheckBox;
-	
+
 	@FXML private CheckBox trioCheckBox;
 	@FXML private CheckBox deNovoCheckBox;
 	@FXML private CheckBox paternalInheritancePatternCheckBox;
 	@FXML private CheckBox maternalInheritancePatternCheckBox;
+
 	
-	@FXML private CheckBox variantInOtherPatientsCheckBox;
-	
+
 	@FXML private ComboBox<String> indexCBox = new ComboBox<String>();
 	@FXML private ComboBox<String> paternalCBox = new ComboBox<String>();
 	@FXML private ComboBox<String> maternalCBox = new ComboBox<String>();
-	
+
 	@FXML private ComboBox<String> diseaseCBox;
 	@FXML private ComboBox<String> panelCBox;
 	@FXML private CheckBox filterPanelCheckBox;
 	@FXML private CheckBox applyMoiCheckBox;
 	@FXML private CheckBox stringentMoiCheckBox;
-	
-	@FXML private TextField mafField;
+
+	@FXML private TextField publicMafField;
 	@FXML private TextField geneTextField;
-	 
-	
+	@FXML private TextField ownMafField;
+
+	@FXML private CheckBox variantInOtherPatientsCheckBox;
+	@FXML private CheckBox removeArtifactsCheckBox;
 	private FilterSettings settings = FilterSettings.getInstance();
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
 
 
 
 
 	protected void clearAllFields() {
-		
+
 		settings.setDominant(false);
 		settings.setRecessive(false);
 		settings.setCompHet(false);
-		
+
 		settings.setHighImpact(true);
 		settings.setMedImpact(true);
 		settings.setLowImpact(true);
-		
+
 		settings.setDeNovo(false);
 		settings.setTrio(false);
-		
+
 		settings.setPaternalInheritance(false);
 		settings.setMaternalInheritance(false);
 
 		settings.setIndexIdCol(null);
 		settings.setPaternalIdCol(null);
 		settings.setMaternalIdCol(null);
-		
+
 		settings.setVariantInOtherPatients(false);
-		
+		settings.setRemoveArtifacts(false);
+
 		settings.setDiseaseName(null);
 		settings.setPanelName(null);
 		settings.setFilterPanel(false);
 		settings.setApplyMoi(false);
 		settings.setStringentMoi(false);
-		
-		settings.setMafThreshold(null);
+
+		settings.setPublicMafThreshold(null);
+		settings.setOwnMafThreshold(null);
 		
 		settings.setLookUpGenes(null);
-		
-		
+
+
 		loadStoredSettings();
-		
-		
+
+
 	}
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
 	protected void loadStoredSettings() {
-		
+
 		domCheckBox.setSelected(settings.isDominant());
 		recCheckBox.setSelected(settings.isRecessive());
 		compHetCheckBox.setSelected(settings.isCompHet());
-		
+
 		highCheckBox.setSelected(settings.isHighImpact());
 		medCheckBox.setSelected(settings.isMedImpact());
 		lowCheckBox.setSelected(settings.isLowImpact());
-		
+
 		trioCheckBox.setSelected(settings.isTrio());
 		deNovoCheckBox.setSelected(settings.isDeNovo());
-		
+
 		paternalInheritancePatternCheckBox.setSelected(settings.isPaternalInheritance());
 		maternalInheritancePatternCheckBox.setSelected(settings.isMaternalInheritance());
-		
+
 		indexCBox.getSelectionModel().select(settings.getIndexIdCol());
 		paternalCBox.getSelectionModel().select(settings.getPaternalIdCol());
 		maternalCBox.getSelectionModel().select(settings.getMaternalIdCol());
-		
+
 		variantInOtherPatientsCheckBox.setSelected(settings.isVariantInOtherPatients());
-		
+		removeArtifactsCheckBox.setSelected(settings.isRemoveArtifacts());
+
 		diseaseCBox.getSelectionModel().select(settings.getDiseaseName());
 		panelCBox.getSelectionModel().select(settings.getPanelName());
 		filterPanelCheckBox.setSelected(settings.isFilterPanel());
 		applyMoiCheckBox.setSelected(settings.isApplyMoi());
 		stringentMoiCheckBox.setSelected(settings.isStringentMoi());
-		
-		mafField.setText(settings.getMafThresholdAsString());
-		
+
+		publicMafField.setText(settings.getPublicMafThresholdAsString());
+		ownMafField.setText(settings.getOwnMafThresholdAsString());
+
 		geneTextField.setText(settings.getLookUpGenesAsString());
-		
+
 	}
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
 	protected void loadPanelCBox (Disease disease) {
-		
+
 		PanelDB panelDB = new PanelDB();
-		
+
 		List<String> panelNameList = panelDB.getPanelNameList(disease);
 		panelNameList.add("ALL");
 
 		Collections.sort(panelNameList);
-		
+
 		panelCBox.getItems().clear();
 		panelCBox.getItems().addAll(panelNameList);
 		if (settings.getPanelName() != null && panelNameList.contains(settings.getPanelName())) {
@@ -173,24 +179,24 @@ public class BasicFilterTabViewController implements Initializable {
 			panelCBox.getSelectionModel().select("ALL");
 		}
 		TextFields.bindAutoCompletion(panelCBox.getEditor(), panelNameList);
-		
+
 	}
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
+
 	protected void loadDiseaseCBox () {
-		
+
 		PanelDB panelDB = new PanelDB();
-		
+
 		List<String> diseaseNameList = panelDB.getDiseaseNameList();
-		
+
 		Collections.sort(diseaseNameList);
-		
+
 		diseaseCBox.getItems().addAll(diseaseNameList);
 		if (settings.getDiseaseName() != null && diseaseNameList.contains(settings.getDiseaseName())) {
 			diseaseCBox.getSelectionModel().select(settings.getDiseaseName());
@@ -199,330 +205,356 @@ public class BasicFilterTabViewController implements Initializable {
 		}
 		TextFields.bindAutoCompletion(diseaseCBox.getEditor(), diseaseNameList);
 	}
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
 	protected void loadZygocityBoxes () {
 
 		InputRepository inputRepo = InputRepository.getInstance();
 
-		
+
 		// check for potential index patient
 		List<String> colNames = new ArrayList<String>(inputRepo.getPatIds());
+		Collections.sort(colNames);
 
-		
 		// fill index combobox
 		indexCBox.getItems().clear();
 		indexCBox.getItems().addAll(colNames);
 		indexCBox.setEditable(true);
 
-		
+
 		if (settings.getIndexIdCol() != null && inputRepo.getPatIds().contains(settings.getIndexIdCol())) {
 			indexCBox.getSelectionModel().select(settings.getIndexIdCol());
 		} else {
 			indexCBox.getSelectionModel().selectFirst();
 		}
 		TextFields.bindAutoCompletion(indexCBox.getEditor(), colNames);
-		
-		
-		
-		
+
+
+
+
 		// fill maternal combobox
 		maternalCBox.getItems().clear();
 		maternalCBox.getItems().addAll(colNames);
 		maternalCBox.setEditable(true);
 		TextFields.bindAutoCompletion(maternalCBox.getEditor(), colNames);
-		
-		
-		
-		
+
+
+
+
 		// fill paternal combobox
-		
+
 		paternalCBox.getItems().clear();
 		paternalCBox.getItems().addAll(colNames);
 		paternalCBox.setEditable(true);
 		TextFields.bindAutoCompletion(paternalCBox.getEditor(), colNames);
-		
+
 	}
 
-	
-	
-	
-    /**
-     * Initializes the controller class.
-     */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
 
-    	///////////////////////////////////////////////////////////////
-    	//////// prepare event listener for all control panels ////////
-    	
-    	// Dominant filter
-    	domCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
-    		@Override
-    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			if (newValue == true) {
-    				recCheckBox.setSelected(false);
-    				compHetCheckBox.setSelected(false);
-    			}
-    			settings.setDominant(newValue);
-    		}
+
+
+	/**
+	 * Initializes the controller class.
+	 */
+	@Override
+	public void initialize(URL url, ResourceBundle rb) {
+
+		///////////////////////////////////////////////////////////////
+		//////// prepare event listener for all control panels ////////
+
+		// Dominant filter
+		domCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				if (newValue == true) {
+					recCheckBox.setSelected(false);
+					compHetCheckBox.setSelected(false);
+				}
+				settings.setDominant(newValue);
+			}
 		});
-    	domCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.DOM_CHECKBOX_TIP));
-    	
-    	
-    	
-    	
-    	// Recessive filter
-    	recCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
-    		@Override
-    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			if (newValue == true) {
-    				domCheckBox.setSelected(false);
-    				compHetCheckBox.setSelected(false);
-    			}
-    			settings.setRecessive(newValue);
-    		}
+		domCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.DOM_CHECKBOX_TIP));
+
+
+
+
+		// Recessive filter
+		recCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				if (newValue == true) {
+					domCheckBox.setSelected(false);
+					compHetCheckBox.setSelected(false);
+				}
+				settings.setRecessive(newValue);
+			}
 		});
-    	recCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.HOM_REC_CHECKBOX_TIP));
-    	
-    	
-    	
-    	
-    	// CompHet filter
-    	compHetCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
-    		@Override
-    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			if (newValue == true) {
-    				domCheckBox.setSelected(false);
-    				recCheckBox.setSelected(false);
-    			}
-    			settings.setCompHet(newValue);
-    		}
+		recCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.HOM_REC_CHECKBOX_TIP));
+
+
+
+
+		// CompHet filter
+		compHetCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				if (newValue == true) {
+					domCheckBox.setSelected(false);
+					recCheckBox.setSelected(false);
+				}
+				settings.setCompHet(newValue);
+			}
 		});
-    	compHetCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.COMP_REC_CHECKBOX_TIP));
-    	
-    	
-    	
-    	// Trio 
-    	trioCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
-    		@Override
-    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			settings.setTrio(newValue);
-    		}
+		compHetCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.COMP_REC_CHECKBOX_TIP));
+
+
+
+		// Trio 
+		trioCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				settings.setTrio(newValue);
+			}
 		});
-    	trioCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.TRIO_CHECKBOX_TIP));
-    
-    	
-    	
-    	
-    	// deNovo
-    	deNovoCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
-    		@Override
-    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			settings.setDeNovo(newValue);
-    		}
+		trioCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.TRIO_CHECKBOX_TIP));
+
+
+
+
+		// deNovo
+		deNovoCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				settings.setDeNovo(newValue);
+			}
 		});
-    	deNovoCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.DE_NOVO_CHECKBOX_TIP));
-    	
-    	
-    	
-    	
-    	// paternal inheritance
-    	paternalInheritancePatternCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
-    		@Override
-    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			settings.setPaternalInheritance(newValue);
-    		}
+		deNovoCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.DE_NOVO_CHECKBOX_TIP));
+
+
+
+
+		// paternal inheritance
+		paternalInheritancePatternCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				settings.setPaternalInheritance(newValue);
+			}
 		});
-    	paternalInheritancePatternCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.PAT_INHERITANCE_CHECKBOX_TIP));
-    	
-    	
-    
-    	// maternal inheritance pattern
-    	maternalInheritancePatternCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
-    		@Override
-    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			settings.setMaternalInheritance(newValue);
-    		}
+		paternalInheritancePatternCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.PAT_INHERITANCE_CHECKBOX_TIP));
+
+
+
+		// maternal inheritance pattern
+		maternalInheritancePatternCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				settings.setMaternalInheritance(newValue);
+			}
 		});
-    	maternalInheritancePatternCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.MAT_INHERITANCE_CHECKBOX_TIP));
-    	
-    	
-    	
-    	// High impact
-    	highCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
-    		@Override
-    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			settings.setHighImpact(newValue);
-    		}
+		maternalInheritancePatternCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.MAT_INHERITANCE_CHECKBOX_TIP));
+
+
+
+		// High impact
+		highCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				settings.setHighImpact(newValue);
+			}
 		});
-    	highCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.IMPACT_HIGH_CHECKBOX_TIP));
-    	
-    	
-    	// Med impact
-    	medCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+		highCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.IMPACT_HIGH_CHECKBOX_TIP));
+
+
+		// Med impact
+		medCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
 			@Override
 			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
 				settings.setMedImpact(newValue);
 			}
 		});
-    	medCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.IMPACT_MED_CHECKBOX_TIP));
-    	
-    	
-    	
-    	// Low impact
-    	lowCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
-    		@Override
-    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			settings.setLowImpact(newValue);
-    		}
-		});
-    	lowCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.IMPACT_LOW_CHECKBOX_TIP));
-    	
-    	
-    	
-    	// index patient ID column
-    	indexCBox.valueProperty().addListener(new ChangeListener<String>() {
-    		@Override
-    		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			if (newValue != null) {
-    				settings.setIndexIdCol(newValue);
-    			}
-    		}
-		});
-    	indexCBox.setTooltip(new Tooltip(BasicFilterToolTipText.INDEX_CHOICEBOX_TIP));
+		medCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.IMPACT_MED_CHECKBOX_TIP));
 
-    	
-    	
-    	
-    	// paternal ID column
-    	paternalCBox.valueProperty().addListener(new ChangeListener<String>() {
-    		@Override
-    		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			if (newValue != null) {
-    				settings.setPaternalIdCol(newValue);
-    			}
-    		}
-		});
-    	paternalCBox.setTooltip(new Tooltip(BasicFilterToolTipText.FATHER_CHOICEBOX_TIP));
-    	
-    	
-    	
-    	
-    	// maternal ID column
-    	maternalCBox.valueProperty().addListener(new ChangeListener<String>() {
-    		@Override
-    		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			if (newValue != null) {
-    				settings.setMaternalIdCol(newValue);
-    			}
-    		}
-		});
-    	maternalCBox.setTooltip(new Tooltip(BasicFilterToolTipText.MOTHER_CHOICEBOX_TIP));
-    	
-    	
-    	
-    	// variant in other patients Checkbox
-    	variantInOtherPatientsCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
-    		@Override
-    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			settings.setVariantInOtherPatients(newValue);
-    		}
-    		
-		});
-    	variantInOtherPatientsCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.IN_OTHER_PATIENTS_CHECKBOX_TIP));
-    	
-    	
-    	// disease name 
-    	diseaseCBox.valueProperty().addListener(new ChangeListener<String>() {
-    		@Override
-    		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			settings.setDiseaseName(newValue);
-    			if (newValue != null) {
-	    			PanelDB panelDB = new PanelDB();
-	    			loadPanelCBox(panelDB.getDiseaseByName(newValue));
-    			}
-    		}
-		});
-    	diseaseCBox.setTooltip(new Tooltip(BasicFilterToolTipText.DISEASE_CHOICEBOX_TIP));
-    	
-    	
-    	
-    	// panel name
-    	panelCBox.valueProperty().addListener(new ChangeListener<String>() {
-    		@Override
-    		public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-    			settings.setPanelName(newValue);
-    		}
-		});
-    	panelCBox.setTooltip(new Tooltip(BasicFilterToolTipText.PANEL_CHOICEBOX_TIP));
 
-    	
-    	
-    	// filter panel
-    	filterPanelCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
-    		@Override
-    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			settings.setFilterPanel(newValue);
-    		}
+
+		// Low impact
+		lowCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				settings.setLowImpact(newValue);
+			}
 		});
-    	filterPanelCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.PANEL_CHOICEBOX_TIP));
-    	
-    	
-    	// apply MOi on panel
-    	applyMoiCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
-    		@Override
-    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			settings.setApplyMoi(newValue);
-    		}
+		lowCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.IMPACT_LOW_CHECKBOX_TIP));
+
+
+
+		// index patient ID column
+		indexCBox.valueProperty().addListener(new ChangeListener<String>() {
+			@Override
+			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+				if (newValue != null) {
+					settings.setIndexIdCol(newValue);
+				}
+			}
 		});
-    	applyMoiCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.APPLY_MOI_CHECKBOX_TIP));
-    	
-    	
-    	
-    	// apply stringent MOI checkBox
-    	stringentMoiCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
-    		@Override
-    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			settings.setStringentMoi(newValue);
-    		}
+		indexCBox.setTooltip(new Tooltip(BasicFilterToolTipText.INDEX_CHOICEBOX_TIP));
+
+
+
+
+		// paternal ID column
+		paternalCBox.valueProperty().addListener(new ChangeListener<String>() {
+			@Override
+			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+				if (newValue != null) {
+					settings.setPaternalIdCol(newValue);
+				}
+			}
 		});
-    	stringentMoiCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.APPLY_MOI_STRINGENT_CHECKBOX_TIP));
-    	
-    
-    	// MAF
-    	mafField.focusedProperty().addListener(new ChangeListener<Boolean>() {
-    		@Override
-    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			if (oldValue) {
-    				settings.setMafThresholdAsString(mafField.getText());
-    			}
-    		}
-    	});
-    	mafField.setTooltip(new Tooltip(BasicFilterToolTipText.MAF_FIELD_TIP));
-    	
-    	
-    	
-    	
-    	// lookup genes
-    	geneTextField.focusedProperty().addListener(new ChangeListener<Boolean>() {
-    		@Override
-    		public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-    			if (oldValue) {
-    				settings.setLookUpGenes(Arrays.asList(geneTextField.getText().split(";|\\s+|,|:|\n|\t")));
-    			}
-    		}
+		paternalCBox.setTooltip(new Tooltip(BasicFilterToolTipText.FATHER_CHOICEBOX_TIP));
+
+
+
+
+		// maternal ID column
+		maternalCBox.valueProperty().addListener(new ChangeListener<String>() {
+			@Override
+			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+				if (newValue != null) {
+					settings.setMaternalIdCol(newValue);
+				}
+			}
 		});
-    	geneTextField.setTooltip(new Tooltip(BasicFilterToolTipText.LUP_GENE_FIELD_TIP));
-    	
-    	
-    	
-    
-    }    
-    
+		maternalCBox.setTooltip(new Tooltip(BasicFilterToolTipText.MOTHER_CHOICEBOX_TIP));
+
+
+
+		// variant in other patients Checkbox
+		variantInOtherPatientsCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				settings.setVariantInOtherPatients(newValue);
+			}
+
+		});
+		variantInOtherPatientsCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.IN_OTHER_PATIENTS_CHECKBOX_TIP));
+
+		
+		// remove artifacts CheckBox
+		removeArtifactsCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				settings.setRemoveArtifacts(newValue);
+			}
+		});
+		removeArtifactsCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.REMOVE_ARTIFACTS_CHECKBOX_TIP));
+		
+		
+
+		// disease name 
+		diseaseCBox.valueProperty().addListener(new ChangeListener<String>() {
+			@Override
+			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+				settings.setDiseaseName(newValue);
+				if (newValue != null) {
+					PanelDB panelDB = new PanelDB();
+					loadPanelCBox(panelDB.getDiseaseByName(newValue));
+				}
+			}
+		});
+		diseaseCBox.setTooltip(new Tooltip(BasicFilterToolTipText.DISEASE_CHOICEBOX_TIP));
+
+
+
+		// panel name
+		panelCBox.valueProperty().addListener(new ChangeListener<String>() {
+			@Override
+			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+				settings.setPanelName(newValue);
+			}
+		});
+		panelCBox.setTooltip(new Tooltip(BasicFilterToolTipText.PANEL_CHOICEBOX_TIP));
+
+
+
+		// filter panel
+		filterPanelCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				settings.setFilterPanel(newValue);
+			}
+		});
+		filterPanelCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.PANEL_CHOICEBOX_TIP));
+
+
+		// apply MOi on panel
+		applyMoiCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				settings.setApplyMoi(newValue);
+				if (!newValue )
+					stringentMoiCheckBox.setSelected(false);
+			}
+		});
+		applyMoiCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.APPLY_MOI_CHECKBOX_TIP));
+
+
+
+		// apply stringent MOI checkBox
+		stringentMoiCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				settings.setStringentMoi(newValue);
+				if (newValue)
+					applyMoiCheckBox.setSelected(true);
+			}
+		});
+		stringentMoiCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.APPLY_MOI_STRINGENT_CHECKBOX_TIP));
+
+
+		// Public MAF
+		publicMafField.focusedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				if (oldValue) {
+					settings.setPublicMafThresholdAsString(publicMafField.getText());
+				}
+			}
+		});
+		publicMafField.setTooltip(new Tooltip(BasicFilterToolTipText.PUBLIC_MAF_FIELD_TIP));
+
+		
+		
+		// Own MAF
+		ownMafField.focusedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				if (oldValue) {
+					settings.setOwnMafThresholdAsString(ownMafField.getText());
+				}
+			}
+		});
+
+
+
+		// lookup genes
+		geneTextField.focusedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				if (oldValue) {
+					settings.setLookUpGenes(Arrays.asList(geneTextField.getText().split(";|\\s+|,|:|\n|\t")));
+				}
+			}
+		});
+		geneTextField.setTooltip(new Tooltip(BasicFilterToolTipText.LUP_GENE_FIELD_TIP));
+
+
+
+
+	}    
+
 }

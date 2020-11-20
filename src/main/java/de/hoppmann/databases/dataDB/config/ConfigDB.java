@@ -26,7 +26,7 @@ import org.hibernate.service.ServiceRegistry;
 public class ConfigDB {
     
 	
-	private static ConfigDB instance;
+//	private static ConfigDB instance;
 	
 	
 	private User user = new User(); 
@@ -45,20 +45,20 @@ public class ConfigDB {
 	
 	
 	
-	public static synchronized ConfigDB getInstance() {
-		
-		if (ConfigDB.instance == null) {
-			ConfigDB.instance = new ConfigDB();
-		}
-		return ConfigDB.instance;
-	}
+//	public static synchronized ConfigDB getInstance() {
+//		
+//		if (ConfigDB.instance == null) {
+//			ConfigDB.instance = new ConfigDB();
+//		}
+//		return ConfigDB.instance;
+//	}
 	
 	
 	
 	
 	
 	
-	private ConfigDB() {
+	public ConfigDB() {
 		
 		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
 				.addAnnotatedClass(User.class);

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.tableToDbConnection.LoadFromDbViewController">
+   <children>
+      <TableView fx:id="tableView" prefHeight="400.0" prefWidth="600.0" AnchorPane.bottomAnchor="35.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <columns>
+          <TableColumn fx:id="patIdCol" prefWidth="75.0" text="Patient ID" />
+          <TableColumn fx:id="runNumberCol" prefWidth="75.0" text="Run Number" />
+        </columns>
+      </TableView>
+      <Button layoutY="374.0" mnemonicParsing="false" onAction="#okButtonAction" prefHeight="25.0" prefWidth="110.0" text="OK" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="10.0" />
+      <Button layoutX="120.0" layoutY="374.0" mnemonicParsing="false" onAction="#cancelButtonAction" prefHeight="25.0" prefWidth="110.0" text="Cancel" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="130.0" />
+      <Button layoutX="262.0" layoutY="375.0" mnemonicParsing="false" onAction="#addNextPatientButtonAction" prefWidth="50.0" text="+" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="0.0" />
+   </children>
+</AnchorPane>

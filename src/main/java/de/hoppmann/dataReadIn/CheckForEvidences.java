@@ -9,13 +9,13 @@ package de.hoppmann.dataReadIn;
 import java.util.StringJoiner;
 
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableData;
+import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 
 /**
  *
  * @author hoppmann
  */
-public class CheckCatagories {
+public class CheckForEvidences {
 
 	
 	
@@ -26,23 +26,23 @@ public class CheckCatagories {
 	
 	
 	
-	public CheckCatagories() {
+	public CheckForEvidences() {
 		
-		for (TableData curRow : inputRepo.getRowData()) {
+		for (InputRepositoryData curRow : inputRepo.getRowDataList()) {
 
 			StringJoiner catagoryString = new StringJoiner(";");
 			
-			if (checkAcmg(curRow)) {
+			if (checkAcmg(curRow))
 				catagoryString.add("ACMG");
-			}
 		
-			if (checkClinVar(curRow)) {
+			if (checkClinVar(curRow))
 				catagoryString.add("ClinVar");
-			}
 			
-			if (checkSplicePredictionScore(curRow)) {
+			if (checkSplicePredictionScore(curRow))
 				catagoryString.add("Splicing");
-			}
+			
+			if (curRow.getAnnotation().getAnnotationNotes().getCausal())
+				catagoryString.add("Causal");
 			
 			// store pathogenic catagories 
 			curRow.setEvidences(catagoryString.toString());
@@ -57,28 +57,23 @@ public class CheckCatagories {
 	
 	
 
-
 	
 	
 	
-	
-	
-	
-	
-	private boolean checkSplicePredictionScore (TableData curRow) {
+	private boolean checkSplicePredictionScore (InputRepositoryData curRow) {
 		
 		boolean isSpliceReduction = false;
 		
 		
 		int totPredictions = 0;
 		try {
-			totPredictions = Integer.valueOf(curRow.getAllSSPred());
+			totPredictions = curRow.getAnnotation().getAllSSPredictions();
 		} catch (Exception e) {
 		}
 		
 		
 		if (totPredictions >= 3) {
-			double splice45Pred = Double.valueOf(curRow.getSSPred45Dec());
+			double splice45Pred = curRow.getAnnotation().getSsPred45();
 			if (splice45Pred >= 0.5) {
 				isSpliceReduction = true;
 			}
@@ -95,10 +90,10 @@ public class CheckCatagories {
 	
 	
 	
-	private boolean checkClinVar (TableData curRow) {
+	private boolean checkClinVar (InputRepositoryData curRow) {
 		String filterValue = "Patho";
 
-		if (curRow.getClinVarClinSignifs().toLowerCase().contains(filterValue.toLowerCase()))
+		if (curRow.getAnnotation().getClinVarSIgnificance().toLowerCase().contains(filterValue.toLowerCase()))
 			return true;
 		else
 			return false;
@@ -113,10 +108,10 @@ public class CheckCatagories {
 	
 	
 	
-	private boolean checkAcmg (TableData curRow) {
+	private boolean checkAcmg (InputRepositoryData curRow) {
 		String filterValue = "Patho";
 		
-		if (curRow.getACMG().toLowerCase().contains(filterValue.toLowerCase())) {
+		if (curRow.getAnnotation().getAcmg().toLowerCase().contains(filterValue.toLowerCase())) {
 			return true;
 		}
 		return false;

@@ -29,116 +29,118 @@ import javafx.stage.Stage;
 public class FilterMainViewController implements Initializable {
 
 	@FXML private AnchorPane anchorPane;
-    @FXML private Button closeButton;
-    @FXML private BasicFilterTabViewController basicFilterTabViewController;
-    @FXML private CustomFilterTabViewController customFilterTabViewController;
-    @FXML private TabPane filterTabPane; 
-    @FXML private Tab basicFilterTab;
-    @FXML private Tab customFilterTab;
-    protected DataTableTabViewController dataTableTabViewController;
-    
-    
-    
-    
-    
-    
-    @FXML
-    private void closeButtonAction (ActionEvent event) {
-    	
-    	Stage stage = (Stage) closeButton.getScene().getWindow();
-    	stage.close();
-    }
-    
-    
-    
-    @SuppressWarnings("rawtypes")
+	@FXML private Button closeButton;
+	@FXML private BasicFilterTabViewController basicFilterTabViewController;
+	@FXML private CustomFilterTabViewController customFilterTabViewController;
+	@FXML private TabPane filterTabPane; 
+	@FXML private Tab basicFilterTab;
+	@FXML private Tab customFilterTab;
+	protected DataTableTabViewController dataTableTabViewController;
+
+
+
+
+
+
 	@FXML
-    private void applyButtonAction (ActionEvent event) {
-        
-    	Filter filter = new Filter();
-    	filter.applyFilter();
-    	
-    	dataTableTabViewController.refreshTable();
-    	
-    	
-    	String indexId = null;
-    	String patId = null;
-    	String matId = null;
-    	
-    	FilterSettings fs = FilterSettings.getInstance();
-    	if (fs.getIndexIdCol() != null) {
-    		indexId = fs.getIndexIdCol();
-    	}
-    	if (fs.getPaternalIdCol() != null) {
-    		patId = fs.getPaternalIdCol();
-    	}
-    	if (fs.getMaternalIdCol() != null) {
-    		matId = fs.getMaternalIdCol();
-    	}
+	private void closeButtonAction (ActionEvent event) {
 
-    	for (TableColumn curCol : dataTableTabViewController.getInputTableViewController().getGtColList()) {
-    		
-    		if (curCol.getText().contains("Depth") || curCol.getText().contains("Type")) {
-    			curCol.setVisible(false);
-    		}
-    		if (indexId != null &&  curCol.getText().contains(indexId)) {
-    			curCol.setVisible(true);
-    		}
-    		if (patId != null && curCol.getText().contains(patId)) {
-    			curCol.setVisible(true);
-    		}
-    		if (matId != null && curCol.getText().contains(matId)) {
-    			curCol.setVisible(true);
-    		}
-    	}
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    @FXML 
-    private void clearButtonAction (ActionEvent event) {
-    	
-    	if ( filterTabPane.getSelectionModel().getSelectedItem() == basicFilterTab) {
-    		basicFilterTabViewController.clearAllFields();
-    	} else if (filterTabPane.getSelectionModel().getSelectedItem() == customFilterTab) {
-    		customFilterTabViewController.clearAllFields();
-    	}
+		Stage stage = (Stage) closeButton.getScene().getWindow();
+		stage.close();
+	}
 
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    public void init(DataTableTabViewController dataTableTabViewController) {
-    	this.dataTableTabViewController = dataTableTabViewController;
-    	basicFilterTabViewController.loadStoredSettings();
-    	basicFilterTabViewController.loadZygocityBoxes();
-    	basicFilterTabViewController.loadDiseaseCBox();
-    	customFilterTabViewController.fillBoxes();
-    }
-    
-    
-    
-    
-    
-    
-    /**
-     * Initializes the controller class.
-     */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-    	
-    }
 
-    
+
+	@SuppressWarnings("rawtypes")
+	@FXML
+	private void applyButtonAction (ActionEvent event) {
+
+		customFilterTabViewController.storeSettings();
+
+		Filter filter = new Filter();
+		filter.applyFilter();
+
+		dataTableTabViewController.refreshTable();
+
+
+		String indexId = null;
+		String patId = null;
+		String matId = null;
+
+		FilterSettings fs = FilterSettings.getInstance();
+		if (fs.getIndexIdCol() != null) {
+			indexId = fs.getIndexIdCol();
+		}
+		if (fs.getPaternalIdCol() != null) {
+			patId = fs.getPaternalIdCol();
+		}
+		if (fs.getMaternalIdCol() != null) {
+			matId = fs.getMaternalIdCol();
+		}
+
+		for (TableColumn curCol : dataTableTabViewController.getInputTableViewController().getGtColList()) {
+
+			if (curCol.getText().contains("Depth") || curCol.getText().contains("Type")) {
+				curCol.setVisible(false);
+			}
+			if (indexId != null &&  curCol.getText().contains(indexId)) {
+				curCol.setVisible(true);
+			}
+			if (patId != null && curCol.getText().contains(patId)) {
+				curCol.setVisible(true);
+			}
+			if (matId != null && curCol.getText().contains(matId)) {
+				curCol.setVisible(true);
+			}
+		}
+	}
+
+
+
+
+
+
+
+
+	@FXML 
+	private void clearButtonAction (ActionEvent event) {
+
+		if ( filterTabPane.getSelectionModel().getSelectedItem() == basicFilterTab) {
+			basicFilterTabViewController.clearAllFields();
+		} else if (filterTabPane.getSelectionModel().getSelectedItem() == customFilterTab) {
+			customFilterTabViewController.clear();
+		}
+
+	}
+
+
+
+
+
+
+
+
+
+	public void init(DataTableTabViewController dataTableTabViewController) {
+		this.dataTableTabViewController = dataTableTabViewController;
+		basicFilterTabViewController.loadStoredSettings();
+		basicFilterTabViewController.loadZygocityBoxes();
+		basicFilterTabViewController.loadDiseaseCBox();
+		customFilterTabViewController.init();
+	}
+
+
+
+
+
+
+	/**
+	 * Initializes the controller class.
+	 */
+	@Override
+	public void initialize(URL url, ResourceBundle rb) {
+
+	}
+
+
 }

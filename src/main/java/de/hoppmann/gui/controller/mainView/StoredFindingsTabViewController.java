@@ -14,13 +14,12 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
 import de.hoppmann.gui.controller.outputTableView.BillingTableViewController;
 import de.hoppmann.gui.controller.panel.PanelTabViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.gui.modelsAndData.TableData;
+import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 import de.hoppmann.handleOutput.FileOutWriter;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -51,83 +50,83 @@ public class StoredFindingsTabViewController implements Initializable {
 	@FXML private AnchorPane inputTableView;
 	@FXML private Label varNumberLabel;
 	@FXML private DataTableTabViewController dataTableTabViewController;
-	
-	private TableView<TableData> findingsTable;
-	
-	
 
-	
-	
+	private TableView<InputRepositoryData> findingsTable;
+
+
+
+
+
 	@FXML
 	private void fileMakerButtonAction(ActionEvent event) {
 
 		InputRepository findings = InputRepository.getInstance();
-		User user = ConfigDB.getInstance().getUser();
-		
-		if (findings.getRowData() == null) {
+		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
+
+		if (findings.getRowDataList() == null) {
 			return;
 		}
-		
-		
-		
+
+
+
 		try {
-			
+
 			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/panel/BillingTableView.fxml"));
-			
+
 			Parent root;	
 			root = fxmlLoader.load();
-			
+
 			Stage stage = new Stage();
 			stage.setTitle("FileMaker Table");
 			stage.setScene(new Scene(root));
-			
+
 			BillingTableViewController billingTableViewController = fxmlLoader.getController();
 			billingTableViewController.prepareFilemakerTable(user.getFileMakerExportListColAsList());
-			
+
 			stage.show();
-			
+
 		} catch (IOException e) {
 			Logger.getLogger(PanelTabViewController.class.getName()).log(Level.SEVERE, null, e);
 		}
-		
+
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	@FXML
 	private void exportButtonAction(ActionEvent event) {
-		
-		User user = ConfigDB.getInstance().getUser();
-		
+
+		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
+
 		FileChooser chooser = new FileChooser();
 		if (user.getLastSavedFilePath() != null && new File(user.getLastSavedFilePath()).exists()) {
 			chooser.setInitialDirectory(new File(user.getLastSavedFilePath()));
 		}
 		chooser.setTitle("Save filtered file");
 		chooser.getExtensionFilters().add(new ExtensionFilter("Eazy Findings output format", "*.ez"));
-		
-		
-		
+
+
+
 		File fileOut = chooser.showSaveDialog(new Stage());
-		if (!fileOut.getName().endsWith(".ez")) {
+		if (fileOut != null && !fileOut.getName().endsWith(".ez")) {
 			fileOut = new File(fileOut.getAbsoluteFile().toString() + ".ez");
 		}
-		
-		
-		
+
+
+
 		try {
 			new FileOutWriter().exportToFile(fileOut, false);
 		} catch (Exception e) {
@@ -136,14 +135,14 @@ public class StoredFindingsTabViewController implements Initializable {
 			errorAlert.setContentText("An error occured while saving the file!");
 			errorAlert.showAndWait();
 		}
-		
-		
+
+
 	}
-	
-	
-	
-	
-	
+
+
+
+
+
 
 
 	@FXML
@@ -151,7 +150,7 @@ public class StoredFindingsTabViewController implements Initializable {
 		try {
 
 			// get current selected line and the gene Names
-			TableData selectedRow = findingsTable.getSelectionModel().getSelectedItem();
+			InputRepositoryData selectedRow = findingsTable.getSelectionModel().getSelectedItem();
 			InputRepository input = InputRepository.getInstance();
 			if (selectedRow == null) {
 				return;
@@ -169,7 +168,7 @@ public class StoredFindingsTabViewController implements Initializable {
 			browseMainViewController.init(input, selectedRow);
 
 			stage.showAndWait();
-			
+
 			refreshTable();
 
 
@@ -180,14 +179,14 @@ public class StoredFindingsTabViewController implements Initializable {
 
 
 
-	
-	
-	
+
+
+
 
 	public void refreshTable () {
-		
+
 		inputTableViewController.addGtColumns();
-		List<String> columnSortOrder = DbConnectionHolder.getConfigDB().getUser().getVisibleColumns();
+		List<String> columnSortOrder = DbConnectionHolder.getInstance().getConfigDB().getUser().getVisibleColumns();
 		int numberOfVariants = inputTableViewController.fillFindingsTable(columnSortOrder);
 		varNumberLabel.setText(numberOfVariants + " Variants");
 	}
@@ -195,37 +194,37 @@ public class StoredFindingsTabViewController implements Initializable {
 
 
 
-	
-	
-	
-	
-	
+
+
+
+
+
 	protected void init() {
 		refreshTable();
 	}
-	
-	
-	
-    /**
-     * Initializes the controller class.
-     */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-    	
-    	
-    	findingsTable = inputTableViewController.getInputTableView();
-    	
-    	findingsTable.setOnMouseClicked(new EventHandler<MouseEvent>() {
-    		@Override
-    		public void handle(MouseEvent event) {
-    			if (event.getButton().equals(MouseButton.PRIMARY)) {
-    				if (event.getClickCount() == 2) {
-    					browseButtonAction(new ActionEvent());
-    				}
-    			}
-    		}
+
+
+
+	/**
+	 * Initializes the controller class.
+	 */
+	@Override
+	public void initialize(URL url, ResourceBundle rb) {
+
+
+		findingsTable = inputTableViewController.getInputTableView();
+
+		findingsTable.setOnMouseClicked(new EventHandler<MouseEvent>() {
+			@Override
+			public void handle(MouseEvent event) {
+				if (event.getButton().equals(MouseButton.PRIMARY)) {
+					if (event.getClickCount() == 2) {
+						browseButtonAction(new ActionEvent());
+					}
+				}
+			}
 		});
-    	
-    }    
-    
+
+	}    
+
 }
