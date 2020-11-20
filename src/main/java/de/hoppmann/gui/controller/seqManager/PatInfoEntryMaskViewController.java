@@ -10,6 +10,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
@@ -30,6 +31,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	@FXML private CheckBox validationBox;
 	@FXML private CheckBox solvedBox;
 	@FXML private CheckBox urgentBox;
+	@FXML private ComboBox<String> diseaseBox;
 
 
 	private PatientInfo patInfo;
@@ -86,6 +88,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		validationBox.setSelected(patInfo.getValidated());
 		solvedBox.setSelected(patInfo.getSolved());
 		urgentBox.setSelected(patInfo.getUrgent());
+		diseaseBox.getSelectionModel().select(patInfo.getDisease());
 	}
 	
 	
@@ -112,6 +115,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		patInfo.setValidated(validationBox.isSelected());
 		patInfo.setUrgent(urgentBox.isSelected());
 		patInfo.setSolved(solvedBox.isSelected());
+		patInfo.setDisease(diseaseBox.getValue());
 	}
 
 
@@ -140,9 +144,10 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		}
 	}
 
-
+	
 	public void init(PatInfoViewController patInfoViewController) {
 		this.patInfoViewController = patInfoViewController;
+		diseaseBox.setEditable(true);
 	}
 
 	@Override

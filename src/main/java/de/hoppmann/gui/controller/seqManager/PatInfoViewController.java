@@ -49,6 +49,7 @@ public class PatInfoViewController implements Initializable{
     @FXML private TableColumn<PatientInfo, Boolean> validationCol;
     @FXML private TableColumn<PatientInfo, Boolean> solvedCol;
     @FXML private TableColumn<PatientInfo, String> pizCol;
+    @FXML private TableColumn<PatientInfo, String> diseaseCol;
     
     private SeqManagerMainViewController seqManagerMainViewController;
     private PatInfoEntryMaskViewController patInfoEntryMaskViewController;
@@ -285,6 +286,7 @@ public class PatInfoViewController implements Initializable{
 		lastNameCol.setCellValueFactory(new PropertyValueFactory<PatientInfo, String>("lastName"));
 		notesCol.setCellValueFactory(new PropertyValueFactory<PatientInfo, String>("notes"));
 		pizCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPiz()));
+		diseaseCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getDisease()));
 
 		
 		sequencingCol.setCellFactory(col -> new CheckBoxTableCell<PatientInfo, Boolean>());

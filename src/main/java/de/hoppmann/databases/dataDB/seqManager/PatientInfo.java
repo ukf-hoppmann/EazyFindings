@@ -19,19 +19,20 @@ public class PatientInfo {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long patientId;
-	private String piz;
-	private String fid;
-	private String iid;
-	private String firstName;
-	private String lastName;
-	private Integer sequencing;
-	private Integer filter;
-	private Integer checks;
-	private Integer validated;
-	private Integer reported;
-	private Integer solved;
-	private Integer urgent;
-	private String notes;
+	private String piz = "";
+	private String fid = "";
+	private String iid = "";
+	private String firstName = "";
+	private String lastName = "";
+	private Integer sequencing = 0;
+	private Integer filter = 0;
+	private Integer checks = 0;
+	private Integer validated = 0;
+	private Integer reported = 0;
+	private Integer solved = 0;
+	private Integer urgent = 0;
+	private String notes = "";
+	private String disease = "";
 	
 	/*
 	 * associations
@@ -197,6 +198,15 @@ public class PatientInfo {
 		this.piz = piz;
 	}
 
+	public String getDisease() {
+		return disease;
+	}
+
+	public void setDisease(String disease) {
+		this.disease = disease;
+	}
+
+	
 	
 	
 	

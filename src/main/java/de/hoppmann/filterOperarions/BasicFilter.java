@@ -59,11 +59,12 @@ public class BasicFilter {
 			removeArtifacts();
 		}
 
-		// filter for MAF
+		// filter for public MAF
 		if (filterSettings.getPublicMafThreshold() != null) {
 			filterPublicMaf();
 		}
 
+		// own MAF
 		if (filterSettings.getOwnMafThreshold() != null) {
 			filterOwnMaf();
 		}
@@ -347,15 +348,14 @@ public class BasicFilter {
 			if (isArMoi || isAdMoi)
 				isMoiKnown = true;
 
-
-
 			boolean toKeep = true;
 
+			
+			
 			// DOM MOI
 			if (filterSettings.isDominant() && indexPatientZygocity != 1) {
 				toKeep = false;
 			} else if (filterSettings.isDominant()){
-
 				if (filterSettings.isApplyMoi()) {
 					if (filterSettings.isStringentMoi() && !isAdMoi) {
 						toKeep = false;
@@ -371,9 +371,7 @@ public class BasicFilter {
 			if (filterSettings.isRecessive() && indexPatientZygocity != 3) {
 				toKeep = false;
 			} else if (filterSettings.isRecessive()) {
-
 				if (filterSettings.isApplyMoi()) {
-
 					if (filterSettings.isStringentMoi() && !isArMoi) {
 						toKeep = false;
 					} else if (isMoiKnown && !isArMoi) {
@@ -381,8 +379,6 @@ public class BasicFilter {
 					}
 				}
 			}
-
-
 
 
 
@@ -400,6 +396,7 @@ public class BasicFilter {
 					}
 				}
 			}
+			
 
 
 			// store if variant is to keep
@@ -474,23 +471,19 @@ public class BasicFilter {
 
 
 
-
+	// neither paternal nor maternal inheritance
 	private boolean isDeNovo (int paternalZygocity, int maternalZygocity) {
-
 		boolean deNovo = false;
-
 		if ((paternalZygocity == 0 || paternalZygocity == 2)  && (maternalZygocity == 0 || maternalZygocity == 2)) {
 			deNovo = true;
 		}
-
 		return deNovo;
 	}
 
 
 
-
+	// sort if duo or trio should be fitered
 	private void checkDuoOrTrio() {
-
 		InputRepository input = InputRepository.getInstance();
 		if ((filterSettings.getPaternalIdCol() != null && input.getPatIds().contains(filterSettings.getPaternalIdCol())) 
 				&& (filterSettings.getMaternalIdCol() != null && input.getPatIds().contains(filterSettings.getMaternalIdCol()))) {
@@ -511,7 +504,7 @@ public class BasicFilter {
 
 
 
-
+	// filter for duo settings
 	private void filterDuoMOI (String parentelIdCol) {
 
 		InputRepository input = InputRepository.getInstance();
@@ -544,19 +537,19 @@ public class BasicFilter {
 			InputRepositoryData curRow = input.getRowDataList().get(index);
 
 
-			if (!curRow.getKeep() == true) {
+			if (curRow.getKeep() != true) {
 				continue;
 			}
 
 
 
 			int parentalZygocity = curRow.getPatIdVariantsMap().get(parentelIdCol).getGtType(); 
-
-
-
 			boolean isParental = isPatInheritance(parentalZygocity, 0);
 			boolean isDenovo = isDeNovo(parentalZygocity, 0);
 
+			System.out.println(parentalZygocity);
+			System.out.println(isDenovo);
+			System.out.println(isParental);
 
 
 
@@ -573,16 +566,17 @@ public class BasicFilter {
 
 
 			if (filterSettings.isDominant()) {
-
-
-
-				if (filterSettings.isDeNovo() && !isDenovo) {
-					curRow.setKeep(false);
+				
+				if (filterSettings.isDeNovo()){
+					
+					if (!isDenovo && !isParental) {
+						curRow.setKeep(false);
+					}
+					
 				} else if (!isParental) {
 					curRow.setKeep(false);
 				}
 			}
-
 
 
 
@@ -591,7 +585,6 @@ public class BasicFilter {
 			 *  index = 3; par = 1
 			 */
 			if (filterSettings.isRecessive()) {
-
 				if (!isParental) {
 					curRow.setKeep(false);
 				}
