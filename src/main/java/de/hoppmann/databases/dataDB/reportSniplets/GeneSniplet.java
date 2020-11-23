@@ -1,48 +1,35 @@
 package de.hoppmann.databases.dataDB.reportSniplets;
 
-import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
+import javax.persistence.Id;
 
 
 @Entity 
-public class GeneSniplets {
+public class GeneSniplet {
 	
-	@EmbeddedId
-	private SnipletId id;
-	
+	@Id
+	private String geneName;
 	private String sniplet;
-	
 	private String lastModified;
 
-	public SnipletId getId() {
-		if (id == null) {
-			id = new SnipletId();
-		}
-		return id;
+	
+	public String getGeneName() {
+		return geneName;
 	}
-
-	public void setId(SnipletId id) {
-		this.id = id;
+	public void setGeneName(String geneName) {
+		this.geneName = geneName;
 	}
-
 	public String getSniplet() {
 		return sniplet;
 	}
-
 	public void setSniplet(String sniplet) {
 		this.sniplet = sniplet;
 	}
-
 	public String getLastModified() {
 		return lastModified;
 	}
-
 	public void setLastModified(String lastModified) {
 		this.lastModified = lastModified;
 	}
-	
-	
-	
-	
 
 }

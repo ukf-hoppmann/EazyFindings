@@ -84,22 +84,24 @@ public class EazyFindings extends Application {
 		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
 		
 		
-//		ObservableList<String> choices = FXCollections.observableArrayList(config.getNameList());
-//		ChoiceDialog<String> dialog = new ChoiceDialog<String>();
-//		dialog.getItems().addAll(choices);
-//		dialog.setTitle("Choose User");
-//		dialog.setHeaderText(null);
-//		dialog.setContentText("Choose User!");
-//
-//		dialog.showAndWait();
-//
-//		if (dialog.getSelectedItem() != null) {
-//			config.getData(dialog.getSelectedItem());
-//		}
+		ObservableList<String> choices = FXCollections.observableArrayList(config.getNameList());
+		ChoiceDialog<String> dialog = new ChoiceDialog<String>();
+		dialog.getItems().addAll(choices);
+		if (config.getNameList().iterator().hasNext())
+			dialog.setSelectedItem(config.getNameList().iterator().next());
+		dialog.setTitle("Choose User");
+		dialog.setHeaderText(null);
+		dialog.setContentText("Choose User!");
 
-		if (config.getNameList().iterator().hasNext()) {
-			config.getData(config.getNameList().iterator().next());
+		dialog.showAndWait();
+
+		if (dialog.getSelectedItem() != null) {
+			config.getData(dialog.getSelectedItem());
 		}
+
+//		if (config.getNameList().iterator().hasNext()) {
+//			config.getData(config.getNameList().iterator().next());
+//		}
 
 
 
