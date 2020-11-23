@@ -286,7 +286,7 @@ public class PatInfoViewController implements Initializable{
 		lastNameCol.setCellValueFactory(new PropertyValueFactory<PatientInfo, String>("lastName"));
 		notesCol.setCellValueFactory(new PropertyValueFactory<PatientInfo, String>("notes"));
 		pizCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPiz()));
-		diseaseCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getDisease()));
+		diseaseCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPhenotype()));
 
 		
 		sequencingCol.setCellFactory(col -> new CheckBoxTableCell<PatientInfo, Boolean>());

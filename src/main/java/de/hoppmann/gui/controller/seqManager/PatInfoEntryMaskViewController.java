@@ -88,7 +88,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		validationBox.setSelected(patInfo.getValidated());
 		solvedBox.setSelected(patInfo.getSolved());
 		urgentBox.setSelected(patInfo.getUrgent());
-		diseaseBox.getSelectionModel().select(patInfo.getDisease());
+		diseaseBox.getSelectionModel().select(patInfo.getPhenotype());
 	}
 	
 	
@@ -115,7 +115,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		patInfo.setValidated(validationBox.isSelected());
 		patInfo.setUrgent(urgentBox.isSelected());
 		patInfo.setSolved(solvedBox.isSelected());
-		patInfo.setDisease(diseaseBox.getValue());
+		patInfo.setPhenotype(diseaseBox.getValue());
 	}
 
 

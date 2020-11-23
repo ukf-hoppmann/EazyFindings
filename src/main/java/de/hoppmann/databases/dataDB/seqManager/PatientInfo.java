@@ -32,7 +32,7 @@ public class PatientInfo {
 	private Integer solved = 0;
 	private Integer urgent = 0;
 	private String notes = "";
-	private String disease = "";
+	private String phenotype = "";
 	
 	/*
 	 * associations
@@ -198,12 +198,12 @@ public class PatientInfo {
 		this.piz = piz;
 	}
 
-	public String getDisease() {
-		return disease;
+	public String getPhenotype() {
+		return phenotype;
 	}
 
-	public void setDisease(String disease) {
-		this.disease = disease;
+	public void setPhenotype(String phenotype) {
+		this.phenotype = phenotype;
 	}
 
 	

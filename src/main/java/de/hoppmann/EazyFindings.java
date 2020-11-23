@@ -11,6 +11,7 @@ import java.io.PrintStream;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Optional;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
@@ -22,6 +23,7 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceDialog;
 import javafx.stage.Stage;
 
@@ -93,9 +95,9 @@ public class EazyFindings extends Application {
 		dialog.setHeaderText(null);
 		dialog.setContentText("Choose User!");
 
-		dialog.showAndWait();
+		Optional<String> result = dialog.showAndWait();
 
-		if (dialog.getSelectedItem() != null) {
+		if (result.isPresent()) {
 			config.getData(dialog.getSelectedItem());
 		}
 

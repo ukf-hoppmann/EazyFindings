@@ -17,8 +17,7 @@ public class LoadFromDbViewController implements Initializable {
 
 
 	@FXML private TableView<LoadFromDbPrepareColumns> tableView;
-	@FXML private TableColumn<LoadFromDbPrepareColumns, String> patIdCol;
-	@FXML private TableColumn<LoadFromDbPrepareColumns, String> runNumberCol;
+	@FXML private TableColumn<LoadFromDbPrepareColumns, String> patIdCol, runNumberCol;
 
 	private ObservableList<LoadFromDbPrepareColumns> tableColumnList = FXCollections.observableArrayList();
 	private boolean okButton = false;

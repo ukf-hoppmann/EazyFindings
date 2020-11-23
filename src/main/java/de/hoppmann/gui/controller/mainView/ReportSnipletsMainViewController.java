@@ -1,5 +1,6 @@
 package de.hoppmann.gui.controller.mainView;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.Collections;
 import java.util.HashSet;
@@ -14,16 +15,20 @@ import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.reportSniplets.GeneSniplet;
 import de.hoppmann.databases.dataDB.reportSniplets.PhenotypeSniplet;
 import de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB;
+import de.hoppmann.gui.controller.seqManager.SnipletOutputController;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.Alert.AlertType;
+import javafx.stage.Stage;
 
 public class ReportSnipletsMainViewController implements Initializable{
 
@@ -50,6 +55,33 @@ public class ReportSnipletsMainViewController implements Initializable{
 		Optional<ButtonType> result = alert.showAndWait();
 		return result;
 	}
+
+
+
+
+	@FXML
+	private void prepareSnipletsButtonAction() {
+		FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/seqManager/SnipletOutput.fxml"));
+
+		try {
+
+			Stage stage = new Stage();
+			stage.setTitle("Report Sniplets");
+			stage.setScene(new Scene(loader.load()));
+
+			SnipletOutputController snipletOutputController = loader.getController();
+			snipletOutputController.init();
+
+			stage.showAndWait();
+
+
+		} catch (IOException e) {
+			// TODO: handle exception
+		}
+	}
+
+
+
 
 
 	@FXML 
