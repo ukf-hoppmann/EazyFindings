@@ -2,6 +2,7 @@ package de.hoppmann.gui.controller.seqManager;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.ResourceBundle;
 
@@ -60,7 +61,13 @@ public class GeneInfoViewController implements Initializable{
 			stage.setScene(new Scene(loader.load()));
 			
 			SnipletOutputController snipletOutputController = loader.getController();
-			snipletOutputController.init(varList, patInfo);
+			List<Variant> reportVarList = new LinkedList<Variant>();
+			for (Variant curVar : varList) {
+				if (curVar.getSelected()) {
+					reportVarList.add(curVar);
+				}
+			}
+			snipletOutputController.init(reportVarList, patInfo);
 			
 			stage.showAndWait();
 			
