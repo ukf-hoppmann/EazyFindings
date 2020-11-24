@@ -4,13 +4,16 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.InputTableViewController">
+<AnchorPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.InputTableViewController">
    <children>
       <TableView fx:id="inputTable" layoutX="14.0" layoutY="46.0" prefWidth="800.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columns>
           <TableColumn fx:id="storeCol" prefWidth="100.0" text="Store" />
           <TableColumn fx:id="notesCol" prefWidth="100.0" text="Notes" />
             <TableColumn fx:id="evidenceCol" prefWidth="100.0" text="Evidence" />
+            <TableColumn fx:id="ownMafCol" prefWidth="75.0" text="Own MAF" />
+            <TableColumn fx:id="artifactCol" prefWidth="75.0" text="Artifact" />
+            <TableColumn fx:id="causalCol" prefWidth="75.0" text="Causal" />
             <TableColumn fx:id="geneCol" prefWidth="100.0" text="Gene" />
             <TableColumn fx:id="refCol" prefWidth="75.0" text="Ref" />
             <TableColumn fx:id="altCol" prefWidth="75.0" text="Alt" />

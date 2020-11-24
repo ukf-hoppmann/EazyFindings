@@ -93,18 +93,13 @@ public class EazyFindings extends Application {
 			dialog.setSelectedItem(config.getNameList().iterator().next());
 		dialog.setTitle("Choose User");
 		dialog.setHeaderText(null);
-		dialog.setContentText("Choose User!");
+		dialog.setContentText("Choose User:");
 
 		Optional<String> result = dialog.showAndWait();
 
 		if (result.isPresent()) {
 			config.getData(dialog.getSelectedItem());
 		}
-
-//		if (config.getNameList().iterator().hasNext()) {
-//			config.getData(config.getNameList().iterator().next());
-//		}
-
 
 
 

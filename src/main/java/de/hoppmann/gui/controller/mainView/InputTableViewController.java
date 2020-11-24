@@ -1,6 +1,7 @@
 package de.hoppmann.gui.controller.mainView;
 
 import java.net.URL;
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -44,6 +45,9 @@ public class InputTableViewController  implements Initializable {
 	@FXML private TableColumn<InputRepositoryData, Boolean> storeCol;
 	@FXML private TableColumn<InputRepositoryData, Boolean> notesCol;
 	@FXML private TableColumn<InputRepositoryData, String> evidenceCol;
+	@FXML private TableColumn<InputRepositoryData, String> ownMafCol;
+	@FXML private TableColumn<InputRepositoryData, Boolean> artifactCol;
+	@FXML private TableColumn<InputRepositoryData, Boolean> causalCol;
 
 
 
@@ -52,12 +56,16 @@ public class InputTableViewController  implements Initializable {
 
 
 
-	// InputRepositoryData
+	//// InputRepositoryData
+	// variant defining 
 	@FXML private TableColumn<InputRepositoryData, String> chrCol;
 	@FXML private TableColumn<InputRepositoryData, String> startCol;
 	@FXML private TableColumn<InputRepositoryData, String> endCol;
 	@FXML private TableColumn<InputRepositoryData, String> refCol;
 	@FXML private TableColumn<InputRepositoryData, String> altCol;
+	
+	
+	// annotations
 	@FXML private TableColumn<InputRepositoryData, String> percentDamagingPredictionsCol;
 	@FXML private TableColumn<InputRepositoryData, String> totalPredictionsCol;
 	@FXML private TableColumn<InputRepositoryData, String> damagingPredictionsCol;
@@ -146,24 +154,37 @@ public class InputTableViewController  implements Initializable {
 		List<TableColumn<InputRepositoryData, ?>> sortedColumns = new LinkedList<TableColumn<InputRepositoryData,?>>();
 		List<TableColumn<InputRepositoryData, ?>> origOrder = inputTable.getColumns();
 
-
-		addCol(HeaderNaming.STORE, sortedColumns);
-		addCol(HeaderNaming.NOTES, sortedColumns);
-		addCol(HeaderNaming.EVIDENCE, sortedColumns);
-		addCol(HeaderNaming.CAUSAL, sortedColumns);
-		addCol(HeaderNaming.ARTIFACT, sortedColumns);
-
+//		origOrder.stream().forEach(data -> System.out.println(data.getText()));
+		
+		
 		for (String curSortOrderCol : columnSortOrder) {
 			addCol(curSortOrderCol, sortedColumns);
 		}
 
-		if (isMainTable) {
-			columnSortOrder.add(HeaderNaming.STORE);
-			columnSortOrder.add(HeaderNaming.NOTES);
-			columnSortOrder.add(HeaderNaming.EVIDENCE);
-			columnSortOrder.add(HeaderNaming.ARTIFACT);
-			columnSortOrder.add(HeaderNaming.CAUSAL);
-		}
+//		Collections.sort(columnSortOrder);
+//		columnSortOrder.stream().forEach(data -> System.out.println(data));
+		
+		
+		
+//		addCol(HeaderNaming.STORE, sortedColumns);
+//		addCol(HeaderNaming.NOTES, sortedColumns);
+//		addCol(HeaderNaming.EVIDENCE, sortedColumns);
+//		addCol(HeaderNaming.CAUSAL, sortedColumns);
+//		addCol(HeaderNaming.ARTIFACT, sortedColumns);
+//		addCol(HeaderNaming.OWN_MAF, sortedColumns);
+
+//		for (String curSortOrderCol : columnSortOrder) {
+//			addCol(curSortOrderCol, sortedColumns);
+//		}
+
+//		if (isMainTable) {
+//			columnSortOrder.add(HeaderNaming.STORE);
+//			columnSortOrder.add(HeaderNaming.NOTES);
+//			columnSortOrder.add(HeaderNaming.EVIDENCE);
+//			columnSortOrder.add(HeaderNaming.ARTIFACT);
+//			columnSortOrder.add(HeaderNaming.CAUSAL);
+//			columnSortOrder.add(HeaderNaming.OWN_MAF);
+//		}
 
 
 		List<TableColumn<InputRepositoryData, ?>> remainingCol = new LinkedList<TableColumn<InputRepositoryData,?>>(origOrder);
@@ -172,7 +193,6 @@ public class InputTableViewController  implements Initializable {
 
 		inputTable.getColumns().clear();
 		inputTable.getColumns().addAll(sortedColumns);
-
 		for (TableColumn<InputRepositoryData, ?> col : sortedColumns) {
 			if (!columnSortOrder.contains(col.getText())) {
 				col.setVisible(false);
@@ -186,7 +206,6 @@ public class InputTableViewController  implements Initializable {
 
 
 	private void addCol (String colNameToAdd, List<TableColumn<InputRepositoryData, ?>> sortedColumns) {
-
 		for (TableColumn<InputRepositoryData, ?> curOrigCol : inputTable.getColumns()) {
 			if (curOrigCol.getText().matches(colNameToAdd)) {
 				sortedColumns.add(curOrigCol);
