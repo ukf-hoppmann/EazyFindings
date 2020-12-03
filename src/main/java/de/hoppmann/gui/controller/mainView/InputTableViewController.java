@@ -1,12 +1,10 @@
 package de.hoppmann.gui.controller.mainView;
 
 import java.net.URL;
-import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.ResourceBundle;
 
-import de.hoppmann.dataReadIn.HeaderNaming;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
@@ -154,37 +152,11 @@ public class InputTableViewController  implements Initializable {
 		List<TableColumn<InputRepositoryData, ?>> sortedColumns = new LinkedList<TableColumn<InputRepositoryData,?>>();
 		List<TableColumn<InputRepositoryData, ?>> origOrder = inputTable.getColumns();
 
-//		origOrder.stream().forEach(data -> System.out.println(data.getText()));
-		
 		
 		for (String curSortOrderCol : columnSortOrder) {
 			addCol(curSortOrderCol, sortedColumns);
 		}
 
-//		Collections.sort(columnSortOrder);
-//		columnSortOrder.stream().forEach(data -> System.out.println(data));
-		
-		
-		
-//		addCol(HeaderNaming.STORE, sortedColumns);
-//		addCol(HeaderNaming.NOTES, sortedColumns);
-//		addCol(HeaderNaming.EVIDENCE, sortedColumns);
-//		addCol(HeaderNaming.CAUSAL, sortedColumns);
-//		addCol(HeaderNaming.ARTIFACT, sortedColumns);
-//		addCol(HeaderNaming.OWN_MAF, sortedColumns);
-
-//		for (String curSortOrderCol : columnSortOrder) {
-//			addCol(curSortOrderCol, sortedColumns);
-//		}
-
-//		if (isMainTable) {
-//			columnSortOrder.add(HeaderNaming.STORE);
-//			columnSortOrder.add(HeaderNaming.NOTES);
-//			columnSortOrder.add(HeaderNaming.EVIDENCE);
-//			columnSortOrder.add(HeaderNaming.ARTIFACT);
-//			columnSortOrder.add(HeaderNaming.CAUSAL);
-//			columnSortOrder.add(HeaderNaming.OWN_MAF);
-//		}
 
 
 		List<TableColumn<InputRepositoryData, ?>> remainingCol = new LinkedList<TableColumn<InputRepositoryData,?>>(origOrder);
