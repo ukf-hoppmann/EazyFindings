@@ -65,6 +65,7 @@ public class AddToDbPrepareColumns {
 
 	private void preparePatIdInInputFiled () {
 		patIdInInputField.setText(tableData.getPatIdInTable());
+		patIdInInputField.setEditable(false);
 	}
 
 
@@ -73,6 +74,7 @@ public class AddToDbPrepareColumns {
 	private void preparePatIdInDbField () {
 		if (tableData.getPatIdInTable() != null &&  tableData.getFullPatIdInDbList().contains(tableData.getPatIdInTable())) {
 			patIdInDbField.setText(tableData.getPatIdInTable());
+			patIdInDbField.setEditable(false);
 			tableData.setPatInfo(tableData.getPatIdPatInfoMap().get(tableData.getPatIdInTable()));
 		}
 	}
@@ -100,7 +102,7 @@ public class AddToDbPrepareColumns {
 		} else {
 			addToDbBox.setSelected(false);
 			addToDbBox.setDisable(true);
-			addToDbBox.setVisible(false);
+//			addToDbBox.setVisible(false);
 		}
 	}
 
