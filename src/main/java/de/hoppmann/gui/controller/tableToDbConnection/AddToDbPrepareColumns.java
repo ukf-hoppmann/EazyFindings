@@ -45,6 +45,7 @@ public class AddToDbPrepareColumns {
 			@Override
 			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
 				tableData.setRunInfo(tableData.getRunNumberRunInfoMap().get(newValue));
+				prepareAddToDbBox();
 			}
 		});
 
@@ -74,9 +75,9 @@ public class AddToDbPrepareColumns {
 	private void preparePatIdInDbField () {
 		if (tableData.getPatIdInTable() != null &&  tableData.getFullPatIdInDbList().contains(tableData.getPatIdInTable())) {
 			patIdInDbField.setText(tableData.getPatIdInTable());
-			patIdInDbField.setEditable(false);
 			tableData.setPatInfo(tableData.getPatIdPatInfoMap().get(tableData.getPatIdInTable()));
 		}
+		patIdInDbField.setEditable(false);
 	}
 
 
@@ -94,11 +95,19 @@ public class AddToDbPrepareColumns {
 	}
 
 
+	private boolean isInDb () {
+		if (tableData.getPatInfo() != null && tableData.getRunInfo() != null && !DbConnectionHolder.getInstance().getVariantsDB().patientHasVariants(tableData.getPatInfo(), tableData.getRunInfo())) {
+			return true;
+		} else {
+			return false;
+		}
+	}
 
 
 	private void prepareAddToDbBox () {
-		if (tableData.getPatInfo() != null && tableData.getRunInfo() != null && !DbConnectionHolder.getInstance().getVariantsDB().patientHasVariants(tableData.getPatInfo(), tableData.getRunInfo())) {
+		if (isInDb()) {
 			addToDbBox.setSelected(true);
+			addToDbBox.setDisable(false);
 		} else {
 			addToDbBox.setSelected(false);
 			addToDbBox.setDisable(true);

@@ -111,7 +111,7 @@ public class VariantDB {
 
 
 
-	public void persistNewVariant(Variant variant) {
+	public void persistNewVariant(Variant variant) throws Exception {
 		Session session = sf.openSession();
 		session.beginTransaction();
 		if (checkIfAnnotationExists(variant)) {

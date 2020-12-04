@@ -81,7 +81,7 @@ public class EazyFindings extends Application {
 			Platform.exit();
 		});
 
-//		    	redirectToLog();
+//		redirectToLog();
 
 		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
 		

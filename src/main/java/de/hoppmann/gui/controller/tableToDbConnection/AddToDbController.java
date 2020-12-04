@@ -1,11 +1,16 @@
 package de.hoppmann.gui.controller.tableToDbConnection;
 
+import java.io.PrintStream;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
+
+import org.hibernate.criterion.Example.NotNullPropertySelector;
+import org.hibernate.exception.ConstraintViolationException;
+import org.sqlite.SQLiteException;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants;
@@ -16,6 +21,8 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -57,8 +64,16 @@ public class AddToDbController implements Initializable {
 				tableDataList.add(curCol.getTableData());
 			}
 		}
-
-		new AddOrRetrivePatientVariants().addNewVariants(tableDataList);
+		try {
+			new AddOrRetrivePatientVariants().addNewVariants(tableDataList);
+		} catch (Exception e) {
+			e.printStackTrace();
+			Alert alert = new Alert(AlertType.ERROR);
+			alert.setHeaderText(null);
+			alert.setContentText("An error accured. Could not add to DB. Check if nesseccary columns are available.");
+			alert.showAndWait();
+		}
+		
 		cancelButtonAction();
 
 	}
