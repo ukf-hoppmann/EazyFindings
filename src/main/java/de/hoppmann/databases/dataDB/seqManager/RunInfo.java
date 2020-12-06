@@ -47,7 +47,7 @@ public class RunInfo {
 	 * many runInfos many patientAnnotations
 	 */
 	
-	@ManyToOne (fetch = FetchType.LAZY)
+	@ManyToOne (fetch = FetchType.EAGER)
 	@JoinColumn(name = "patientInfoId")
 	private PatientInfo patientInfo;
 	

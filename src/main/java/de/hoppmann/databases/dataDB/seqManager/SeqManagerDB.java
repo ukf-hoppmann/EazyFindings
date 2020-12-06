@@ -1,5 +1,6 @@
 package de.hoppmann.databases.dataDB.seqManager;
 
+import java.util.LinkedList;
 import java.util.List;
 
 import javax.persistence.criteria.CriteriaBuilder;
@@ -39,6 +40,41 @@ public class SeqManagerDB {
 
 
 
+	
+	public List<RunInfo> getRunsByRunNumber(String runNumber) {
+		
+		Session s = sf.openSession();
+		s.beginTransaction();
+		CriteriaBuilder builder = s.getCriteriaBuilder();
+		CriteriaQuery<RunInfo> query = builder.createQuery(RunInfo.class);
+		Root<RunInfo> root = query.from(RunInfo.class);
+		query.select(root).where(builder.equal(root.get("runNumber"), runNumber));
+		List<RunInfo> runInfoList = s.createQuery(query).getResultList();
+		s.close();
+		return runInfoList;
+	}
+	
+	
+	
+	
+	
+	
+	public List<String> getRunNumberList() {
+		Session s = sf.openSession();
+		s.beginTransaction();
+		CriteriaBuilder builder = s.getCriteriaBuilder();
+		CriteriaQuery<RunInfo> query = builder.createQuery(RunInfo.class);
+		Root<RunInfo> root = query.from(RunInfo.class);
+		query.select(root.get("runNumber")).distinct(true);
+		List runNumberList = s.createQuery(query).getResultList();
+		s.close();
+		return runNumberList;
+	}
+	
+	
+	
+	
+	
 
 	public List<FilterInfo> getFilterInfoList (RunInfo runInfo) {
 		Session s = sf.openSession();

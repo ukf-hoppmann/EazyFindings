@@ -26,7 +26,7 @@ public class FilterInfo {
 	
 
 	
-	@ManyToOne(fetch = FetchType.LAZY)
+	@ManyToOne(fetch = FetchType.EAGER)
 	@JoinColumn(name = "runInfoId")
 	private RunInfo runInfo;
 	
