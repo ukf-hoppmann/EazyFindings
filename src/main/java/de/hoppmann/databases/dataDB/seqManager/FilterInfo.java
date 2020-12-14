@@ -6,6 +6,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 
 @Entity
@@ -15,14 +16,15 @@ public class FilterInfo {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long filterInfoId;
 	
-	private String panelName;
-	private String referral;
-	private String referralDate;
-	private String validationDate;
-	private String reportDate;
-	private String editorName;
-	private String filterNotes;
-	private Integer billed;
+	private String panelName = "";
+	private String referral = "";
+	private String referralDate = "";
+	private String validationDate = "";
+	private String reportDate = "";
+	private String editorName = "";
+	@Lob
+	private String filterNotes = "";
+	private Integer billed = 0;
 	
 
 	

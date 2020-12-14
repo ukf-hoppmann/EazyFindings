@@ -10,10 +10,12 @@ import java.util.Set;
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
+import javax.persistence.ForeignKey;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 import javax.persistence.UniqueConstraint;
@@ -36,12 +38,14 @@ public class Panel {
 	
 	@NotNull
 	private String panelName;
+	@Lob
 	private String geneNames;
+	@Lob
 	private String requiredGenes;
 	private String lastUpdate;
 	
 	@ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-	@JoinColumn(name = "diseaseId")
+	@JoinColumn(name = "diseaseId", foreignKey = @ForeignKey (name = "Fk_panel_disease"))
 	private Disease disease;
 	
 	

@@ -5,6 +5,7 @@ import java.util.List;
 import javax.persistence.CascadeType;
 import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
+import javax.persistence.Lob;
 import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 
@@ -28,76 +29,104 @@ public class Annotation {
 	@OneToOne (mappedBy = "annotation")
 	private AnnotationNotes annotationNotes;
 
+	@Lob
 	private String geneName = "";
+	@Lob
 	private String acmg = "";
+	@Lob
 	private String acmgEvidence = "";
+	@Lob
 	private String gNomen = "";
+	@Lob
 	private String cNomen = "";
+	@Lob
 	private String pNomen = "";
+	@Lob
 	private String rsId = "";
+	@Lob
 	private String clinVarSIgnificance = "";
+	@Lob
 	private String clinVarPhenotypes = "";
+	@Lob
 	private String impactSeverity = "";
+	@Lob
 	private String impact = "";
+	@Lob
 	private String varType = "";
+	@Lob
 	private String codingEffect = "";
+	@Lob
 	private String exon = "";
+	@Lob
 	private String intron = "";
+	@Lob
 	private String transcriptLength = "";
+	@Lob
 	private String localSpliceEffect = "";
+	@Lob
 	private String isConserved = "";
+	@Lob
 	private String pubmedId = "";
+	@Lob
 	private String rmsk = "";
+	@Lob
 	private String refSeqId = "";
 
 
 	//// variant impact prediction scores
-	private Double percentDamagingPredictions;
-	private Integer totalVariantPredictions;
-	private Integer damagingVariantsPredictions;
+	private Double percentDamagingPredictions = null;
+	private Integer totalVariantPredictions = null;
+	private Integer damagingVariantsPredictions = null;
 
-	private Double siftScore;
+	private Double siftScore = null;
+	@Lob
 	private String siftPred = "";
-	private Double polyPhenScore;
+	private Double polyPhenScore = null;
+	@Lob
 	private String polyPhenPred = "";
-	private Double fathmmScore;
+	private Double fathmmScore = null;
+	@Lob
 	private String fathmmPred = "";
-	private Double metaLrScore;
+	private Double metaLrScore = null;
+	@Lob
 	private String metaLrPred = "";
-	private Double metaSvmScore;
+	private Double metaSvmScore = null;
+	@Lob
 	private String metaSvmPred = "";
-	private Double revelScore;
+	private Double revelScore = null;
+	@Lob
 	private String revelPred = "";
-	private Double caddScaledScore;
+	private Double caddScaledScore = null;
+	@Lob
 	private String caddPred = "";
 
 	//// Splice side prediction scores
-	private Double wtMaxEntScore;
-	private Double varMaxEntScore;
-	private Double wtNnsScore;
-	private Double varNnsScore;
-	private Double wtGsScore;
-	private Double varGsScore;
-	private Double wtSsfScore;
-	private Double varSsfScore;
-	private Integer allSSPredictions;
-	private Integer ssPred15;
-	private Integer ssPred45;
-	private Double ssPred15Dec;
-	private Double ssPred45Dec;
+	private Double wtMaxEntScore = null;
+	private Double varMaxEntScore = null;
+	private Double wtNnsScore = null;
+	private Double varNnsScore = null;
+	private Double wtGsScore = null;
+	private Double varGsScore = null;
+	private Double wtSsfScore = null;
+	private Double varSsfScore = null;
+	private Integer allSSPredictions = null;
+	private Integer ssPred15 = null;
+	private Integer ssPred45 = null;
+	private Double ssPred15Dec = null;
+	private Double ssPred45Dec = null;
 
 	//// alleleFrequencies
-	private Double gnomadAltFreqAll;
-	private Double gnomadAltFreqNfe;
-	private Double gnomadAltFreqAfr;
-	private Double gnomadAltFreqEas;
-	private Double gnomadAltFreqSas;
+	private Double gnomadAltFreqAll = null;
+	private Double gnomadAltFreqNfe = null;
+	private Double gnomadAltFreqAfr = null;
+	private Double gnomadAltFreqEas = null;
+	private Double gnomadAltFreqSas = null;
 
-	private Double exacAll;
-	private Double exacAfr;
-	private Double exacEas;
-	private Double exacNfe;
-	private Double exacSas;
+	private Double exacAll = null;
+	private Double exacAfr = null;
+	private Double exacEas = null;
+	private Double exacNfe = null;
+	private Double exacSas = null;
 
 
 	public Annotation() {}

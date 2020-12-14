@@ -15,35 +15,27 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
-import org.hibernate.cfg.Configuration;
-import org.hibernate.service.ServiceRegistry;
+
+import de.hoppmann.databases.dataDB.DataDB;
 
 /**
  * @author hoppmann
  *
  */
-public class PanelDB {
-
-
-
-	private Configuration configuration;
-	private ServiceRegistry registry;
-	private SessionFactory sf;
+public class PanelDB extends DataDB {
 
 
 
 
-	public PanelDB() {
-		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
-				.addAnnotatedClass(Panel.class)
-				.addAnnotatedClass(Disease.class);
-
-		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
-
-		sf = configuration.buildSessionFactory(registry);
-	}
+//	public PanelDB() {
+//		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
+//				.addAnnotatedClass(Panel.class)
+//				.addAnnotatedClass(Disease.class);
+//
+//		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
+//
+//		sessionFactory = configuration.buildSessionFactory(registry);
+//	}
 
 
 
@@ -64,7 +56,7 @@ public class PanelDB {
 	public void deleteDisease (Disease disease) {
 		
 		
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		session.delete(disease);
 		session.getTransaction().commit();
@@ -78,7 +70,7 @@ public class PanelDB {
 	
 	public void deletePanel (Panel panel) {
 		panel.setDisease(null);
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		session.delete(panel);
 		session.getTransaction().commit();
@@ -176,7 +168,7 @@ public class PanelDB {
 		storeLastModified(panel);
 		panel.setDisease(disease);
 		
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		session.saveOrUpdate(panel);
 		session.getTransaction().commit();
@@ -188,7 +180,7 @@ public class PanelDB {
 	
 	public void persistPanel (Panel panel) {
 		
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		session.saveOrUpdate(panel);
 		session.getTransaction().commit();
@@ -203,7 +195,7 @@ public class PanelDB {
 
 	public List<Disease> getDiseaseList() {
 
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 
 		CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -222,7 +214,7 @@ public class PanelDB {
 
 	public Disease getDiseaseByName (String diseaseName) {
 
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		
 		CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -242,7 +234,7 @@ public class PanelDB {
 
 	public List<Panel> getPanelList (Disease disease) {
 
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 
 		CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -263,7 +255,7 @@ public class PanelDB {
 	
 	public Panel getPanelByName (String panelName, Disease disease) {
 		
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		
 		CriteriaBuilder builder = session.getCriteriaBuilder();

@@ -2,6 +2,7 @@ package de.hoppmann.databases.dataDB.reportSniplets;
 
 import javax.persistence.Entity;
 import javax.persistence.Id;
+import javax.persistence.Lob;
 
 
 @Entity 
@@ -9,6 +10,7 @@ public class GeneSniplet {
 	
 	@Id
 	private String geneName;
+	@Lob
 	private String sniplet;
 	private String lastModified;
 

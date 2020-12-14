@@ -10,31 +10,22 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
-import org.hibernate.cfg.Configuration;
-import org.hibernate.service.ServiceRegistry;
 
-public class SnipletsDB {
+import de.hoppmann.databases.dataDB.DataDB;
+
+public class SnipletsDB extends DataDB {
 
 
-
-	private Configuration configuration;
-	private ServiceRegistry registry;
-	private SessionFactory sf;
-
-
-
-	public SnipletsDB() {
-
-		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
-				.addAnnotatedClass(GeneSniplet.class)
-				.addAnnotatedClass(PhenotypeSniplet.class);
-
-		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
-
-		sf = configuration.buildSessionFactory(registry);
-	}
+//	public SnipletsDB() {
+//
+//		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
+//				.addAnnotatedClass(GeneSniplet.class)
+//				.addAnnotatedClass(PhenotypeSniplet.class);
+//
+//		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
+//
+//		sessionFactory = configuration.buildSessionFactory(registry);
+//	}
 
 
 
@@ -46,7 +37,7 @@ public class SnipletsDB {
 		LocalDate localDate = LocalDate.now();
 		sniplet.setLastModified(dtf.format(localDate));
 
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		session.saveOrUpdate(sniplet);
 		session.getTransaction().commit();
@@ -63,7 +54,7 @@ public class SnipletsDB {
 		LocalDate localDate = LocalDate.now();
 		sniplet.setLastModified(dtf.format(localDate));
 
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		session.saveOrUpdate(sniplet);
 		session.getTransaction().commit();
@@ -77,7 +68,7 @@ public class SnipletsDB {
 	
 
 	public List<GeneSniplet> getGeneList() {
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<GeneSniplet> query = builder.createQuery(GeneSniplet.class);
@@ -100,7 +91,7 @@ public class SnipletsDB {
 
 	
 	public GeneSniplet getGeneSniplet(String geneName) {
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<GeneSniplet> query = builder.createQuery(GeneSniplet.class);
@@ -117,7 +108,7 @@ public class SnipletsDB {
 	
 	
 	public List<PhenotypeSniplet> getPhenotypeList() {
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<PhenotypeSniplet> query = builder.createQuery(PhenotypeSniplet.class);
@@ -137,7 +128,7 @@ public class SnipletsDB {
 
 
 	public PhenotypeSniplet getPhenotypeSniplet(String phenotypeName) {
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<PhenotypeSniplet> query = builder.createQuery(PhenotypeSniplet.class);
@@ -156,7 +147,7 @@ public class SnipletsDB {
 	public void removeSniplet (PhenotypeSniplet sniplet) {
 		Session session = null;
 		try {
-			session = sf.openSession();
+			session = sessionFactory.openSession();
 			session.beginTransaction();
 			session.delete(sniplet);
 			session.getTransaction().commit();
@@ -174,7 +165,7 @@ public class SnipletsDB {
 	public void removeSniplet (GeneSniplet sniplet) {
 		Session session = null;
 		try {
-			session = sf.openSession();
+			session = sessionFactory.openSession();
 			session.beginTransaction();
 			session.delete(sniplet);
 			session.getTransaction().commit();

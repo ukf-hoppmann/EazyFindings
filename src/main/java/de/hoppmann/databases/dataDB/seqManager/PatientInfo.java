@@ -8,6 +8,7 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Lob;
 import javax.persistence.OneToMany;
 
 import de.hoppmann.databases.dataDB.variants.Variant;
@@ -31,6 +32,7 @@ public class PatientInfo {
 	private Integer reported = 0;
 	private Integer solved = 0;
 	private Integer urgent = 0;
+	@Lob
 	private String notes = "";
 	private String phenotype = "";
 	

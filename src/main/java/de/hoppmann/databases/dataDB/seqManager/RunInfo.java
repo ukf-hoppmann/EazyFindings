@@ -6,11 +6,13 @@ import java.util.List;
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
+import javax.persistence.ForeignKey;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Index;
 import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
@@ -25,15 +27,16 @@ public class RunInfo {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long runInfoId;
 	
-	private String sequencer;
-	private String runNumber;
-	private String barcode1;
-	private String barcode1Index;
-	private String barcode2;
-	private String barcode2Index;
-	private String runChemistry;
-	private String runDate;
-	private String runNotes;
+	private String sequencer = "";
+	private String runNumber = "";
+	private String barcode1 = "";
+	private String barcode1Index = "";
+	private String barcode2 = "";
+	private String barcode2Index = "";
+	private String runChemistry = "";
+	private String runDate = "";
+	@Lob
+	private String runNotes = "";
 	
 	/*
 	 * associations
@@ -48,7 +51,7 @@ public class RunInfo {
 	 */
 	
 	@ManyToOne (fetch = FetchType.EAGER)
-	@JoinColumn(name = "patientInfoId")
+	@JoinColumn(name = "patientInfoId", foreignKey = @ForeignKey(name = "Fk_runInfo_patInfo"))
 	private PatientInfo patientInfo;
 	
 	

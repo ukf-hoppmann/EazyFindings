@@ -6,6 +6,7 @@ import javax.persistence.Embeddable;
 import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
+import javax.persistence.ForeignKey;
 import javax.persistence.JoinColumn;
 import javax.persistence.JoinColumns;
 import javax.persistence.ManyToOne;
@@ -175,18 +176,18 @@ public class Variant {
 			@JoinColumn(name = "start", referencedColumnName = "start"),
 			@JoinColumn(name = "end", referencedColumnName = "end"),
 			@JoinColumn(name = "ref", referencedColumnName = "ref"),
-			@JoinColumn(name = "alt", referencedColumnName = "alt")
+			@JoinColumn(name = "alt", referencedColumnName = "alt"), 
 		})
 		private Annotation annotation;
 
 
 		@ManyToOne(fetch = FetchType.EAGER, optional = false)
-		@JoinColumn(name = "patientInfoId")
+		@JoinColumn(name = "patientInfoId", foreignKey = @ForeignKey(name = "Fk_patInfo_variant"))
 		private PatientInfo patientInfo;
 
 
 		@ManyToOne(fetch = FetchType.EAGER, optional = false)
-		@JoinColumn(name = "runInfoId")
+		@JoinColumn(name = "runInfoId", foreignKey = @ForeignKey(name = "Fk_runInfo_variant"))
 		private RunInfo runInfo;
 
 

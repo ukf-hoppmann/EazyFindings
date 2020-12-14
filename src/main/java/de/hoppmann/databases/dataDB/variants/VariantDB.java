@@ -8,46 +8,42 @@ import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
-import org.hibernate.cfg.Configuration;
-import org.hibernate.service.ServiceRegistry;
 
-import de.hoppmann.databases.dataDB.seqManager.FilterInfo;
+import de.hoppmann.databases.dataDB.DataDB;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 
-public class VariantDB {
+public class VariantDB extends DataDB {
 
 
-	private Configuration configuration;
-	private ServiceRegistry registry;
-	private SessionFactory sf;
+//	private Configuration configuration;
+//	private ServiceRegistry registry;
+//	private SessionFactory sessionFactory;
 //	private Session session;
 	private Integer numberOfPatientsWithEntries;
 
 
-	public VariantDB() {
-		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
-				.addAnnotatedClass(Variant.class)
-				.addAnnotatedClass(Annotation.class)
-				.addAnnotatedClass(PatientInfo.class)
-				.addAnnotatedClass(RunInfo.class)
-				.addAnnotatedClass(FilterInfo.class)
-				.addAnnotatedClass(AnnotationNotes.class);
-
-
-		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
-
-		sf = configuration.buildSessionFactory(registry);
-
-	}
+//	public VariantDB() {
+//		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
+//				.addAnnotatedClass(Variant.class)
+//				.addAnnotatedClass(Annotation.class)
+//				.addAnnotatedClass(PatientInfo.class)
+//				.addAnnotatedClass(RunInfo.class)
+//				.addAnnotatedClass(FilterInfo.class)
+//				.addAnnotatedClass(AnnotationNotes.class);
+//
+//
+//		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
+//
+//		sessionFactory = configuration.buildSessionFactory(registry);
+//
+//	}
 
 	
 	
 	
 	private void loadNumberOfPatWithEntries () {
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<PatientInfo> query = builder.createQuery(PatientInfo.class);
 		Root<Variant> root = query.from(Variant.class);
@@ -66,7 +62,7 @@ public class VariantDB {
 
 
 	public List<Variant> getVariantByAnnotation(Annotation annotation) {
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
 		Root<Variant> root = query.from(Variant.class);
@@ -86,7 +82,7 @@ public class VariantDB {
 
 
 	private boolean checkIfAnnotationExists (Variant variant) {
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Annotation> query = builder.createQuery(Annotation.class);
 		Root<Annotation> root = query.from(Annotation.class);
@@ -100,7 +96,7 @@ public class VariantDB {
 
 
 	public void persistVariant (Variant variant) {
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		session.saveOrUpdate(variant.getVariantId().getAnnotation().getAnnotationNotes());
 		session.saveOrUpdate(variant);
@@ -112,7 +108,7 @@ public class VariantDB {
 
 
 	public void persistNewVariant(Variant variant) throws Exception {
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		if (checkIfAnnotationExists(variant)) {
 			session.saveOrUpdate(variant.getVariantId().getAnnotation());
@@ -130,7 +126,7 @@ public class VariantDB {
 
 
 	public List<Variant> retrieveVariantsByPatient (PatientInfo patInfo, RunInfo runInfo){
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
 		Root<Variant> root = query.from(Variant.class);

@@ -13,26 +13,24 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
-import org.hibernate.cfg.Configuration;
 import org.hibernate.query.Query;
-import org.hibernate.service.ServiceRegistry;
+
+import de.hoppmann.databases.dataDB.DataDB;
 
 /**
  *
  * @author hoppmann
  */
-public class ConfigDB {
+public class ConfigDB extends DataDB {
     
 	
 //	private static ConfigDB instance;
 	
 	
 	private User user = new User(); 
-	private Configuration configuration;
-	private ServiceRegistry registry;
-	private SessionFactory sf;
+//	private Configuration configuration = super.getConfiguration();
+//	private ServiceRegistry registry = super.getRegistry();
+//	private SessionFactory sf = super.getSf();
 	
 	
 	
@@ -60,10 +58,10 @@ public class ConfigDB {
 	
 	public ConfigDB() {
 		
-		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
-				.addAnnotatedClass(User.class);
-		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
-		sf = configuration.buildSessionFactory(registry);
+//		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
+//				.addAnnotatedClass(User.class);
+//		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
+//		sf = configuration.buildSessionFactory(registry);
 		
 	}
 	
@@ -79,7 +77,7 @@ public class ConfigDB {
 	@SuppressWarnings("rawtypes")
 	public void persistFileInPath() {
 		
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		
 		Query q = session.createQuery("update User set lastUsedFilePath = :newPath where id = :id");
@@ -99,7 +97,7 @@ public class ConfigDB {
 	public void persistFileOutPath () {
 		
 		
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		
 		Query q = session.createQuery("update User set lastSavedFilePath = :newPath where id = :id");
@@ -120,7 +118,7 @@ public class ConfigDB {
 	
 	public void removeUser(User user) {
 		
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		session.remove(user);
 		session.getTransaction().commit();
@@ -135,7 +133,7 @@ public class ConfigDB {
 	
 	public void persist() {
 
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		
 		session.saveOrUpdate(user);
@@ -158,7 +156,7 @@ public class ConfigDB {
 
 	public void getData(String userName) {
 		
-        Session session = sf.openSession();
+        Session session = sessionFactory.openSession();
         session.beginTransaction();
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -180,7 +178,7 @@ public class ConfigDB {
 	
 	private List<User> getUserList() {
 		
-		Session session = sf.openSession();
+		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		
 		CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -224,26 +222,6 @@ public class ConfigDB {
 		this.user = user;
 	}
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-
-    
-    
-    
-    
-    
-    
-    
-    
-    
     
     
 }
