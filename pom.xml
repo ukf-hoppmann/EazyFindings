@@ -160,10 +160,15 @@
 
 		<!-- Hibernate Core -->
 		<!-- https://mvnrepository.com/artifact/org.hibernate/hibernate-core -->
+<!-- 		<dependency> -->
+<!-- 			<groupId>org.hibernate</groupId> -->
+<!-- 			<artifactId>hibernate-core</artifactId> -->
+<!-- 			<version>5.4.6.Final</version> -->
+<!-- 		</dependency> -->
 		<dependency>
 			<groupId>org.hibernate</groupId>
 			<artifactId>hibernate-core</artifactId>
-			<version>5.4.6.Final</version>
+			<version>5.4.27.Final</version>
 		</dependency>
 
 
@@ -175,12 +180,6 @@
 		<!-- MariaDB connection -->
 
 		<dependency>
-			<groupId>junit</groupId>
-			<artifactId>junit</artifactId>
-			<version>3.8.1</version>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
 			<groupId>org.mariadb.jdbc</groupId>
 			<artifactId>mariadb-java-client</artifactId>
 			<version>2.1.2</version>
@@ -189,6 +188,20 @@
 
 
 
+		<!-- MySQL connection -->
+		
+		<!-- https://mvnrepository.com/artifact/mysql/mysql-connector-java -->
+		<dependency>
+		    <groupId>mysql</groupId>
+		    <artifactId>mysql-connector-java</artifactId>
+		    <version>8.0.22</version>
+		</dependency>
+	
+<!-- 		<dependency> -->
+<!-- 		    <groupId>mysql</groupId> -->
+<!-- 		    <artifactId>mysql-connector-java</artifactId> -->
+<!-- 		    <version>6.0.6</version> -->
+<!-- 		</dependency> -->
 
 
 
@@ -197,37 +210,6 @@
 
 
 
-
-
-
-
-
-
-	<!-- MySQL connection -->
-
-
-	<!-- https://mvnrepository.com/artifact/mysql/mysql-connector-java -->
-	<!-- <dependency> -->
-	<!-- <groupId>mysql</groupId> -->
-	<!-- <artifactId>mysql-connector-java</artifactId> -->
-	<!-- <version>8.0.18</version> -->
-	<!-- </dependency> -->
-
-
-
-
-	<!-- <dependency> -->
-	<!-- <groupId>mysql</groupId> -->
-	<!-- <artifactId>mysql-connector-java</artifactId> -->
-	<!-- <version>5.1.22</version> -->
-	<!-- </dependency> -->
-
-	<!-- https://mvnrepository.com/artifact/mysql/mysql-connector-java -->
-	<!-- <dependency> -->
-	<!-- <groupId>mysql</groupId> -->
-	<!-- <artifactId>mysql-connector-java</artifactId> -->
-	<!-- <version>8.0.18</version> -->
-	<!-- </dependency> -->
 
 
 
@@ -239,37 +221,12 @@
 	</dependency>
 
 
-
-
-	<!-- SQLite dialect -->
-	<!-- <dependency> -->
-	<!-- <groupId>com.enigmabridge</groupId> -->
-	<!-- <artifactId>hibernate4-sqlite-dialect</artifactId> -->
-	<!-- <version>0.1.2</version> -->
-	<!-- </dependency> -->
-
-
 	<!-- https://mvnrepository.com/artifact/com.github.gwenn/sqlite-dialect -->
 	<dependency>
 		<groupId>com.github.gwenn</groupId>
 		<artifactId>sqlite-dialect</artifactId>
 		<version>0.1.0</version>
 	</dependency>
-
-	<!-- <dependency> -->
-	<!-- <groupId>com.github.gwenn</groupId> -->
-	<!-- <artifactId>sqlite-dialect</artifactId> -->
-	<!-- <version>master</version> -->
-	<!-- </dependency> -->
-
-
-	<!-- https://mvnrepository.com/artifact/com.zsoltfabok/sqlite-dialect -->
-	<!-- <dependency> -->
-	<!-- <groupId>com.zsoltfabok</groupId> -->
-	<!-- <artifactId>sqlite-dialect</artifactId> -->
-	<!-- <version>1.0</version> -->
-	<!-- </dependency> -->
-
 
 
 

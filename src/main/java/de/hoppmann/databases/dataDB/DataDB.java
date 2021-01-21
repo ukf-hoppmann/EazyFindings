@@ -1,5 +1,9 @@
 package de.hoppmann.databases.dataDB;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
@@ -25,12 +29,35 @@ public class DataDB {
 	protected ServiceRegistry registry;
 	protected SessionFactory sessionFactory;
 	
+	protected Connection con;
+	private String host = "127.0.0.1";
+	private String port = "3307";
+	private String database = "eazyData";
+	private String username = "root";
+	private String password = "root";
+	
+	
 	
 	public DataDB() {
 		
+		
+		
 
-		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
+//		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
 //		configuration = new Configuration().configure("hibernate/hibernateConfigDBMariaDB.cfg.xml")
+//		try {
+////			con = DriverManager.getConnection("jdbc:mysql://" + host + ":" + port + "/" + database + 
+////					"?useUnicode=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=system&createDatabaseIfNotExist=true", username, password);
+//			con = DriverManager.getConnection("jdbc:mysql://" + host + ":" + port + "/" + database + 
+//					"?useUnicode=true&serverTimezone=system&createDatabaseIfNotExist=true", username, password);
+//
+//		} catch (SQLException e) {
+//			// TODO Auto-generated catch block
+//			e.printStackTrace();
+//		}
+		
+		configuration = new Configuration().configure("hibernate/hibernateConfigDBMariaDB.cfg.xml")
+//		configuration = new Configuration().configure("hibernate/hibernateConfigDBMySql.cfg.xml")
 				.addAnnotatedClass(User.class)
 				.addAnnotatedClass(Disease.class)
 				.addAnnotatedClass(Panel.class)

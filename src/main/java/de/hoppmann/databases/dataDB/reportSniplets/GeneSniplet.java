@@ -3,18 +3,20 @@ package de.hoppmann.databases.dataDB.reportSniplets;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Lob;
+import javax.persistence.Table;
 
 
-@Entity 
+@Entity
+@Table(name = "geneSniplet")
 public class GeneSniplet {
-	
+
 	@Id
 	private String geneName;
 	@Lob
 	private String sniplet;
 	private String lastModified;
 
-	
+
 	public String getGeneName() {
 		return geneName;
 	}

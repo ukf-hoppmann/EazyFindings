@@ -12,6 +12,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Lob;
+import javax.persistence.Table;
 
 import com.sun.istack.NotNull;
 
@@ -26,6 +27,7 @@ import com.sun.istack.NotNull;
 
 
 @Entity
+@Table(name = "user")
 public class User {
 
 	

@@ -28,14 +28,14 @@ import com.sun.istack.NotNull;
  */
 
 
-@Table(uniqueConstraints = @UniqueConstraint(columnNames = {"panelName", "panelId"}))
+@Table(uniqueConstraints = @UniqueConstraint(columnNames = {"panelName", "panelId"}), name = "panel")
 @Entity
 public class Panel {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long panelId;
-	
+
 	@NotNull
 	private String panelName;
 	@Lob
@@ -43,13 +43,13 @@ public class Panel {
 	@Lob
 	private String requiredGenes;
 	private String lastUpdate;
-	
+
 	@ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
 	@JoinColumn(name = "diseaseId", foreignKey = @ForeignKey (name = "Fk_panel_disease"))
 	private Disease disease;
-	
-	
-	
+
+
+
 	public Set<String> getRequiredGenesAsSet () {
 		if (requiredGenes != null) {
 			return new HashSet<String>(Arrays.asList(requiredGenes.split(";")));
@@ -57,20 +57,20 @@ public class Panel {
 			return new HashSet<String>();
 		}
 	}
-	
+
 	public void setRequiredGenesAsSet(Set<String> geneNames) {
 		if (geneNames != null) {
-		Set<String> requiredGenesSet = new HashSet<String>();
-		for (String curGeneName : geneNames) {
-			String cleanGeneName = curGeneName.replaceAll("\\s+", "");
-			requiredGenesSet.add(cleanGeneName);
-		}
-		this.requiredGenes = String.join(";", requiredGenesSet);
+			Set<String> requiredGenesSet = new HashSet<String>();
+			for (String curGeneName : geneNames) {
+				String cleanGeneName = curGeneName.replaceAll("\\s+", "");
+				requiredGenesSet.add(cleanGeneName);
+			}
+			this.requiredGenes = String.join(";", requiredGenesSet);
 		} else {
 			this.requiredGenes = null;
 		}
 	}
-	
+
 	public String getPanelName() {
 		return panelName;
 	}
@@ -86,11 +86,11 @@ public class Panel {
 			String cleanGeneName = curGeneName.replaceAll("\\s+", "");
 			cleanGeneNameSet.add(cleanGeneName);
 		}
-		
+
 		this.geneNames = String.join(";", cleanGeneNameSet);
 	}
 
-	
+
 	public long getPanelId() {
 		return panelId;
 	}
@@ -109,14 +109,14 @@ public class Panel {
 	public void setLastUpdate(String lastUpdate) {
 		this.lastUpdate = lastUpdate;
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
+
+
+
 }

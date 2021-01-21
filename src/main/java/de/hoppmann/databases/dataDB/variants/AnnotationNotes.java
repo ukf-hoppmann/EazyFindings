@@ -8,8 +8,10 @@ import javax.persistence.JoinColumns;
 import javax.persistence.Lob;
 import javax.persistence.MapsId;
 import javax.persistence.OneToOne;
+import javax.persistence.Table;
 
 @Entity
+@Table(name = "annotationNotes")
 public class AnnotationNotes {
 
 	@EmbeddedId
