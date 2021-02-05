@@ -1,16 +1,11 @@
 package de.hoppmann.gui.controller.tableToDbConnection;
 
-import java.io.PrintStream;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
-
-import org.hibernate.criterion.Example.NotNullPropertySelector;
-import org.hibernate.exception.ConstraintViolationException;
-import org.sqlite.SQLiteException;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants;

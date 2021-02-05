@@ -4,13 +4,14 @@ import java.util.List;
 
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
 
-import de.hoppmann.databases.dataDB.DataDB;
+import de.hoppmann.databases.dataDB.MariaConfigurations;
 
-public class SeqManagerDB extends DataDB {
+public class SeqManagerDB extends MariaConfigurations {
 
 //	private Configuration configuration;
 //	private ServiceRegistry registry;
@@ -51,7 +52,29 @@ public class SeqManagerDB extends DataDB {
 	
 	
 	
+	public PatientInfo getPatInfoByPatId (String fid, String iid) {
+		
+		Session s = sessionFactory.openSession();
+		s.beginTransaction();
+		CriteriaBuilder builder = s.getCriteriaBuilder();
+		CriteriaQuery<PatientInfo> query = builder.createQuery(PatientInfo.class);
+		Root<PatientInfo> root = query.from(PatientInfo.class);
+		
+		Predicate finalPred = builder.conjunction();
+		finalPred = builder.and(finalPred, builder.equal(root.get("fid"), fid));
+		finalPred = builder.and(finalPred, builder.equal(root.get("iid"), iid));
+		
+		query.where(finalPred);
+		PatientInfo patInfo = s.createQuery(query).getSingleResult();
+		return patInfo;
+	}
 	
+	
+	
+	
+	
+	
+	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public List<String> getRunNumberList() {
 		Session s = sessionFactory.openSession();
 		s.beginTransaction();
@@ -114,19 +137,6 @@ public class SeqManagerDB extends DataDB {
 
 		return patList;
 	}
-
-
-
-	//	public Map<String, PatientInfo> getAllPatIdsAsMap () {
-	//		
-	//		Map<String, PatientInfo> fullPatIdMap = new HashMap<String, PatientInfo>();
-	//		
-	//		for (PatientInfo curPat : getPatientInfoList()) {
-	//			fullPatIdMap.put(curPat.getFid() + "_" + curPat.getIid(), curPat);
-	//		}
-	//		
-	//		return fullPatIdMap;
-	//	}
 
 
 

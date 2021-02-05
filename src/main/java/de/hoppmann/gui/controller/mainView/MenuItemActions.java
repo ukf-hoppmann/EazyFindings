@@ -12,7 +12,6 @@ import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants;
 import de.hoppmann.databases.dataDB.config.User;
-import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
 import de.hoppmann.gui.controller.tableToDbConnection.AddToDbController;
 import de.hoppmann.gui.controller.tableToDbConnection.LoadFromDbViewController;

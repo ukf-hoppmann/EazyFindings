@@ -94,9 +94,12 @@ public class OpenFile {
 						patIdVariantsMap.put(patId, new Variant());
 					}
 					sortToEntity(inputLine, headerMap, annotations, patIdVariantsMap);
+					new CheckSpliceSites(annotations);
 					inputRepo.addRow(patIdVariantsMap, annotations);
+					
 				}
 				inputRepo.setFromDB(false);
+				
 			}
 
 			br.close();
@@ -160,7 +163,6 @@ public class OpenFile {
 
 	private void sortToEntity (List<String> inputLine, Map<Integer, String> headerMap, Annotation annotations, Map<String, Variant> patIdVariantMap) {
 
-
 		for (int index = 0; index < inputLine.size(); index++) {
 
 
@@ -193,10 +195,16 @@ public class OpenFile {
 				annotations.setRevelPred(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_CADD_PRED))					
 				annotations.setCaddPred(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED15DEC))					
-				annotations.setSsPred15Dec(checkDoubelConversion(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED45DEC))					
-				annotations.setSsPred45Dec(checkDoubelConversion(inputLine.get(index)));
+//			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED15DEC))					
+//				annotations.setSsPred15Dec(checkDoubelConversion(inputLine.get(index)));
+//			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED45DEC))					
+//				annotations.setSsPred45Dec(checkDoubelConversion(inputLine.get(index)));
+//			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED15))					
+//				annotations.setSsPred15(Integer.valueOf(inputLine.get(index)));
+//			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED45))					
+//				annotations.setSsPred45(Integer.valueOf(inputLine.get(index)));
+//			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALLSSPRED))					
+//				annotations.setAllSSPredictions(Double.valueOf(inputLine.get(index)).intValue());
 
 
 
@@ -251,27 +259,21 @@ public class OpenFile {
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_CADD_SCORE))
 				annotations.setCaddScaledScore(checkDoubelConversion(inputLine.get(index)));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_VAR_GS_SCORE))
-				annotations.setVarGsScore(checkDoubelConversion(inputLine.get(index)));
+				annotations.setVarGsScore(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_WT_VAR_GS_SCORE))
-				annotations.setWtGsScore(checkDoubelConversion(inputLine.get(index)));
+				annotations.setWtGsScore(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_VAR_MAXENT_SCORE))
-				annotations.setVarMaxEntScore(checkDoubelConversion(inputLine.get(index)));
+				annotations.setVarMaxEntScore(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_WT_VAR_MAXENT_SCORE))
-				annotations.setWtMaxEntScore(checkDoubelConversion(inputLine.get(index)));
+				annotations.setWtMaxEntScore(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_VAR_NNS_SCORE))
-				annotations.setVarNnsScore(checkDoubelConversion(inputLine.get(index)));
+				annotations.setVarNnsScore(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_WT_VAR_NNS_SCORE))
-				annotations.setWtNnsScore(checkDoubelConversion(inputLine.get(index)));
+				annotations.setWtNnsScore(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_VAR_SSF_SCORE))
-				annotations.setVarSsfScore(checkDoubelConversion(inputLine.get(index)));
+				annotations.setVarSsfScore(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_WT_VAR_SSF_SCORE))
-				annotations.setWtSsfScore(checkDoubelConversion(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED15))					
-				annotations.setSsPred15(Integer.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_SSPRED45))					
-				annotations.setSsPred45(Integer.valueOf(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALLSSPRED))					
-				annotations.setAllSSPredictions(Double.valueOf(inputLine.get(index)).intValue());
+				annotations.setWtSsfScore(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_ALL))					
 				annotations.setGnomadAltFreqAll(checkDoubelConversion(inputLine.get(index)));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_NFE))					

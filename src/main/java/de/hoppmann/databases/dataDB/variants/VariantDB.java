@@ -9,39 +9,78 @@ import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
 
-import de.hoppmann.databases.dataDB.DataDB;
+import de.hoppmann.databases.dataDB.MariaConfigurations;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
+import de.hoppmann.databases.dataDB.variants.Variant.VariantId;
 
-public class VariantDB extends DataDB {
+public class VariantDB extends MariaConfigurations {
 
 
-//	private Configuration configuration;
-//	private ServiceRegistry registry;
-//	private SessionFactory sessionFactory;
-//	private Session session;
+	//	private Configuration configuration;
+	//	private ServiceRegistry registry;
+	//	private SessionFactory sessionFactory;
+	//	private Session session;
 	private Integer numberOfPatientsWithEntries;
 
 
-//	public VariantDB() {
-//		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
-//				.addAnnotatedClass(Variant.class)
-//				.addAnnotatedClass(Annotation.class)
-//				.addAnnotatedClass(PatientInfo.class)
-//				.addAnnotatedClass(RunInfo.class)
-//				.addAnnotatedClass(FilterInfo.class)
-//				.addAnnotatedClass(AnnotationNotes.class);
-//
-//
-//		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
-//
-//		sessionFactory = configuration.buildSessionFactory(registry);
-//
-//	}
+	//	public VariantDB() {
+	//		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
+	//				.addAnnotatedClass(Variant.class)
+	//				.addAnnotatedClass(Annotation.class)
+	//				.addAnnotatedClass(PatientInfo.class)
+	//				.addAnnotatedClass(RunInfo.class)
+	//				.addAnnotatedClass(FilterInfo.class)
+	//				.addAnnotatedClass(AnnotationNotes.class);
+	//
+	//
+	//		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
+	//
+	//		sessionFactory = configuration.buildSessionFactory(registry);
+	//
+	//	}
+
+
 
 	
+	public List<PatientInfo> getPatientByVariant(VariantId varId) {
+		
+		Session session = sessionFactory.openSession();
+		session.beginTransaction();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<PatientInfo> query = builder.createQuery(PatientInfo.class);
+		Root<Variant> root = query.from(Variant.class);
+//		query.select(root).where(builder.equal(root.get("variantId"), varId));
+		query.select(root.get("variantId").get("patientInfo"));
+		List<PatientInfo> patInfoList = session.createQuery(query).getResultList();
+		return patInfoList;
+		
+	}
 	
 	
+	
+//	public List<Variant> getVariantListByPosition () {
+//		
+//		Session session = sessionFactory.openSession();
+//		session.beginTransaction();
+//		CriteriaBuilder builder = session.getCriteriaBuilder();
+//		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
+//		Root<Variant> root = query.from(Variant.class);
+//		
+////		Predicate finalPred = builder.conjunction();
+////		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("patientInfo"), patInfo));
+////		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("runInfo"), runInfo));
+//
+//		Predicate finalPred = builder.conjunction();
+//		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("")))
+//		
+////		query.select(root).where(builder.equal(root, root))
+//		
+//	}
+	
+	
+	
+
 	private void loadNumberOfPatWithEntries () {
 		Session session = sessionFactory.openSession();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -51,8 +90,8 @@ public class VariantDB extends DataDB {
 		numberOfPatientsWithEntries = session.createQuery(query).getResultList().size();
 		session.close();
 	}
-	
-	
+
+
 	public int getNumberOfPatientsWithEntries() {
 		if (numberOfPatientsWithEntries == null) {
 			loadNumberOfPatWithEntries();
@@ -76,9 +115,9 @@ public class VariantDB extends DataDB {
 	public int getVariantCount (Annotation annotation) {
 		return getVariantByAnnotation(annotation).size();
 	}
-	
-	
-	
+
+
+
 
 
 	private boolean checkIfAnnotationExists (Variant variant) {
@@ -90,9 +129,9 @@ public class VariantDB extends DataDB {
 		session.close();
 		return exists;
 	}
-	
-	
-	
+
+
+
 
 
 	public void persistVariant (Variant variant) {
@@ -142,17 +181,15 @@ public class VariantDB extends DataDB {
 		session.close();
 		return varList;
 	}
-	
-	
-	
+
+
+
 	public boolean patientHasVariants (PatientInfo patInfo, RunInfo runInfo) {
-		boolean hasVariants = false;
-		
+
 		if (retrieveVariantsByPatient(patInfo, runInfo).size() > 0)
 			return true;
-		
-		
-		return hasVariants;
+		else
+			return false;
 	}
 
 

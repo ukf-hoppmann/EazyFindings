@@ -103,19 +103,28 @@ public class Annotation {
 	private String caddPred = "";
 
 	//// Splice side prediction scores
-	private Double wtMaxEntScore = null;
-	private Double varMaxEntScore = null;
-	private Double wtNnsScore = null;
-	private Double varNnsScore = null;
-	private Double wtGsScore = null;
-	private Double varGsScore = null;
-	private Double wtSsfScore = null;
-	private Double varSsfScore = null;
-	private Integer allSSPredictions = null;
-	private Integer ssPred15 = null;
-	private Integer ssPred45 = null;
-	private Double ssPred15Dec = null;
-	private Double ssPred45Dec = null;
+	@Lob
+	private String wtMaxEntScore = null;
+	@Lob
+	private String varMaxEntScore = null;
+	@Lob
+	private String wtNnsScore = null;
+	@Lob
+	private String varNnsScore = null;
+	@Lob
+	private String wtGsScore = null;
+	@Lob
+	private String varGsScore = null;
+	@Lob
+	private String wtSsfScore = null;
+	@Lob
+	private String varSsfScore = null;
+	
+	protected Integer ssPred15 = 0;
+	protected Integer ssPred45 = 0;
+	protected Integer allSSPredictions = 0;
+	protected Double ssPred15Dec = 0.0;
+	protected Double ssPred45Dec = 0.0;
 
 	//// alleleFrequencies
 	private Double gnomadAltFreqAll = null;
@@ -172,14 +181,6 @@ public class Annotation {
 
 
 
-
-
-
-
-
-	public String getSiftPred() {
-		return siftPred;
-	}
 	public Double getSsPred15Dec() {
 		return ssPred15Dec;
 	}
@@ -191,6 +192,31 @@ public class Annotation {
 	}
 	public void setSsPred45Dec(Double ssPred45Dec) {
 		this.ssPred45Dec = ssPred45Dec;
+	}
+	public Integer getAllSSPredictions() {
+		return allSSPredictions;
+	}
+	public void setAllSSPredictions(Integer allSSPredictions) {
+		this.allSSPredictions = allSSPredictions;
+	}
+	public Integer getSsPred15() {
+		return ssPred15;
+	}
+	public void setSsPred15(Integer ssPred15) {
+		this.ssPred15 = ssPred15;
+	}
+	public Integer getSsPred45() {
+		return ssPred45;
+	}
+	public void setSsPred45(Integer ssPred45) {
+		this.ssPred45 = ssPred45;
+	}
+
+
+
+
+	public String getSiftPred() {
+		return siftPred;
 	}
 	public void setSiftPred(String siftPred) {
 		this.siftPred = siftPred;
@@ -224,24 +250,6 @@ public class Annotation {
 	}
 	public void setDamagingVariantsPredictions(Integer damagingVariantsPredictions) {
 		this.damagingVariantsPredictions = damagingVariantsPredictions;
-	}
-	public Integer getAllSSPredictions() {
-		return allSSPredictions;
-	}
-	public void setAllSSPredictions(Integer allSSPredictions) {
-		this.allSSPredictions = allSSPredictions;
-	}
-	public Integer getSsPred15() {
-		return ssPred15;
-	}
-	public void setSsPred15(Integer ssPred15) {
-		this.ssPred15 = ssPred15;
-	}
-	public Integer getSsPred45() {
-		return ssPred45;
-	}
-	public void setSsPred45(Integer ssPred45) {
-		this.ssPred45 = ssPred45;
 	}
 
 
@@ -447,54 +455,6 @@ public class Annotation {
 	public void setCaddScaledScore(Double caddScaledScore) {
 		this.caddScaledScore = caddScaledScore;
 	}
-	public Double getWtMaxEntScore() {
-		return wtMaxEntScore;
-	}
-	public void setWtMaxEntScore(Double wtMaxEntScore) {
-		this.wtMaxEntScore = wtMaxEntScore;
-	}
-	public Double getVarMaxEntScore() {
-		return varMaxEntScore;
-	}
-	public void setVarMaxEntScore(Double varMaxEntScore) {
-		this.varMaxEntScore = varMaxEntScore;
-	}
-	public Double getWtNnsScore() {
-		return wtNnsScore;
-	}
-	public void setWtNnsScore(Double wtNnsScore) {
-		this.wtNnsScore = wtNnsScore;
-	}
-	public Double getVarNnsScore() {
-		return varNnsScore;
-	}
-	public void setVarNnsScore(Double varNnsScore) {
-		this.varNnsScore = varNnsScore;
-	}
-	public Double getWtGsScore() {
-		return wtGsScore;
-	}
-	public void setWtGsScore(Double wtGsScore) {
-		this.wtGsScore = wtGsScore;
-	}
-	public Double getVarGsScore() {
-		return varGsScore;
-	}
-	public void setVarGsScore(Double varGsScore) {
-		this.varGsScore = varGsScore;
-	}
-	public Double getWtSsfScore() {
-		return wtSsfScore;
-	}
-	public void setWtSsfScore(Double wtSsfScore) {
-		this.wtSsfScore = wtSsfScore;
-	}
-	public Double getVarSsfScore() {
-		return varSsfScore;
-	}
-	public void setVarSsfScore(Double varSsfScore) {
-		this.varSsfScore = varSsfScore;
-	}
 	public Double getGnomadAltFreqAll() {
 		return gnomadAltFreqAll;
 	}
@@ -516,6 +476,82 @@ public class Annotation {
 	public Double getGnomadAltFreqEas() {
 		return gnomadAltFreqEas;
 	}
+	public String getWtMaxEntScore() {
+		return wtMaxEntScore;
+	}
+	public void setWtMaxEntScore(String wtMaxEntScore) {
+		this.wtMaxEntScore = wtMaxEntScore;
+	}
+	public String getVarMaxEntScore() {
+		return varMaxEntScore;
+	}
+
+
+	public void setVarMaxEntScore(String varMaxEntScore) {
+		this.varMaxEntScore = varMaxEntScore;
+	}
+
+
+	public String getWtNnsScore() {
+		return wtNnsScore;
+	}
+
+
+	public void setWtNnsScore(String wtNnsScore) {
+		this.wtNnsScore = wtNnsScore;
+	}
+
+
+	public String getVarNnsScore() {
+		return varNnsScore;
+	}
+
+
+	public void setVarNnsScore(String varNnsScore) {
+		this.varNnsScore = varNnsScore;
+	}
+
+
+	public String getWtGsScore() {
+		return wtGsScore;
+	}
+
+
+	public void setWtGsScore(String wtGsScore) {
+		this.wtGsScore = wtGsScore;
+	}
+
+
+	public String getVarGsScore() {
+		return varGsScore;
+	}
+
+
+	public void setVarGsScore(String varGsScore) {
+		this.varGsScore = varGsScore;
+	}
+
+
+	public String getWtSsfScore() {
+		return wtSsfScore;
+	}
+
+
+	public void setWtSsfScore(String wtSsfScore) {
+		this.wtSsfScore = wtSsfScore;
+	}
+
+
+	public String getVarSsfScore() {
+		return varSsfScore;
+	}
+
+
+	public void setVarSsfScore(String varSsfScore) {
+		this.varSsfScore = varSsfScore;
+	}
+
+
 	public void setGnomadAltFreqEas(Double gnomadAltFreqEas) {
 		this.gnomadAltFreqEas = gnomadAltFreqEas;
 	}

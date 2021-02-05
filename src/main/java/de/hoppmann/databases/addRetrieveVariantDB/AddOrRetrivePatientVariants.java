@@ -35,6 +35,7 @@ public class AddOrRetrivePatientVariants {
 					variant.getVariantId().setAnnotation(curRow.getAnnotation());
 					variant.getVariantId().setPatientInfo(col.getPatInfo());
 					variant.getVariantId().setRunInfo(col.getRunInfo());
+					
 					DbConnectionHolder.getInstance().getVariantsDB().persistNewVariant(variant);
 				}
 			}		

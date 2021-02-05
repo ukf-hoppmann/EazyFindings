@@ -19,7 +19,6 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Accordion;
 import javafx.scene.control.Button;
 import javafx.scene.control.TitledPane;
-import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 /**
@@ -31,17 +30,11 @@ public class BrowseMainViewController implements Initializable {
 
 	
 	@FXML private Button closeButton;
-	@FXML private AnchorPane notesView;
 	@FXML private NotesViewController notesViewController;
-	@FXML private AnchorPane ownPatientsView;
 	@FXML private OwnPatientViewController ownPatientViewController;
-	@FXML private AnchorPane internetView;
 	@FXML private InternetViewController internetViewController;
-	@FXML private AnchorPane omimView;
 	@FXML private OmimViewController omimViewController;
-	@FXML private AnchorPane hgmdView;
 	@FXML private HgmdViewController hgmdViewController;
-	@FXML private AnchorPane dbnsfpView;
 	@FXML private DbnsfpViewController dbnsfpViewController;
 	@FXML private Accordion accordion;
 	@FXML private TitledPane notesPane, ownPatientsPane, internetPane, omimPane, hgmdPane, dbnsfpPane;

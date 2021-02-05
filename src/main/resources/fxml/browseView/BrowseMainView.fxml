@@ -5,7 +5,7 @@
 <?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.browseView.BrowseMainViewController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.browseView.BrowseMainViewController">
    <children>
       <Accordion fx:id="accordion" prefHeight="400.0" prefWidth="600.0" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <panes>
@@ -14,9 +14,9 @@
                   <fx:include fx:id="notesView" source="NotesView.fxml" />
                </content>
             </TitledPane>
-            <TitledPane prefHeight="200.0" prefWidth="200.0" text="Own Patients">
+            <TitledPane fx:id="ownPatinetPane" text="Own Patients">
                <content>
-                  <fx:include fx:id="ownPatientsView" source="OwnPatientTableView.fxml" />
+                  <fx:include fx:id="ownPatientView" source="OwnPatientView.fxml" />
                </content>
             </TitledPane>
           <TitledPane fx:id="internetPane" animated="false" text="Internet">

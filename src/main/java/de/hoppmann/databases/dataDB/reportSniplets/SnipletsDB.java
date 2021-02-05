@@ -11,9 +11,9 @@ import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
 
-import de.hoppmann.databases.dataDB.DataDB;
+import de.hoppmann.databases.dataDB.MariaConfigurations;
 
-public class SnipletsDB extends DataDB {
+public class SnipletsDB extends MariaConfigurations {
 
 
 //	public SnipletsDB() {

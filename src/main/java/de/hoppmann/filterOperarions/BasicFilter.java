@@ -849,7 +849,7 @@ public class BasicFilter {
 		/*
 		 * screen through map containing genes and corresponding indeces
 		 * take first index -> check if other rows match criteria
-		 * second row -> check if remaining rows match cirteria
+		 * second row -> check if remaining rows match criteria
 		 * -> set to keep false if no criteria match
 		 * COMP HET
 		 * index = 1; pat = 1; mat = 0/2
@@ -975,39 +975,6 @@ public class BasicFilter {
 		}
 
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

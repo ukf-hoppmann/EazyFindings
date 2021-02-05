@@ -1,8 +1,6 @@
 package de.hoppmann.databases.dataDB;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
 
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
@@ -22,7 +20,7 @@ import de.hoppmann.databases.dataDB.variants.AnnotationNotes;
 import de.hoppmann.databases.dataDB.variants.PatRunData;
 import de.hoppmann.databases.dataDB.variants.Variant;
 
-public class DataDB {
+public class MariaConfigurations {
 
 	
 	protected Configuration configuration;
@@ -30,15 +28,15 @@ public class DataDB {
 	protected SessionFactory sessionFactory;
 	
 	protected Connection con;
-	private String host = "127.0.0.1";
-	private String port = "3307";
-	private String database = "eazyData";
-	private String username = "root";
-	private String password = "root";
+//	private String host = "127.0.0.1";
+//	private String port = "3307";
+//	private String database = "eazyData";
+//	private String username = "root";
+//	private String password = "root";
 	
 	
 	
-	public DataDB() {
+	public MariaConfigurations() {
 		
 		
 		
@@ -58,7 +56,6 @@ public class DataDB {
 		
 		configuration = new Configuration().configure("hibernate/hibernateConfigDBMariaDB.cfg.xml")
 //		configuration = new Configuration().configure("hibernate/hibernateConfigDBMySql.cfg.xml")
-				.addAnnotatedClass(User.class)
 				.addAnnotatedClass(Disease.class)
 				.addAnnotatedClass(Panel.class)
 				.addAnnotatedClass(GeneSniplet.class)
@@ -67,9 +64,11 @@ public class DataDB {
 				.addAnnotatedClass(Annotation.class)
 				.addAnnotatedClass(AnnotationNotes.class)
 				.addAnnotatedClass(PatRunData.class)
+				.addAnnotatedClass(User.class)
 				.addAnnotatedClass(FilterInfo.class)
 				.addAnnotatedClass(PatientInfo.class)
 				.addAnnotatedClass(RunInfo.class);
+
 		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
 		sessionFactory = configuration.buildSessionFactory(registry);
 		

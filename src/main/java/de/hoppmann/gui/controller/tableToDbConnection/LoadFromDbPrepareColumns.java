@@ -11,6 +11,7 @@ import org.controlsfx.control.textfield.TextFields;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
+import de.hoppmann.databases.dataDB.variants.VariantDB;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.scene.control.ChoiceBox;
@@ -80,12 +81,16 @@ public class LoadFromDbPrepareColumns {
 	private void loadRunInfo () {
 		List<RunInfo> runInfoList = DbConnectionHolder.getInstance().getSeqManagerDB().getRunInfoList(patInfo);
 		runNumberList = new LinkedList<String>();
+		VariantDB varDb = new VariantDB();
 		for (RunInfo curRun : runInfoList) {
-			runNumberRunInfoMap.put(curRun.getRunNumber(), curRun);
-			runNumberList.add(curRun.getRunNumber());
+			if (varDb.patientHasVariants(patInfo, curRun)) {
+				runNumberRunInfoMap.put(curRun.getRunNumber(), curRun);
+				runNumberList.add(curRun.getRunNumber());
+			}
 		}
 		Collections.sort(runNumberList);
 	}
+	
 	
 	
 	private void preparePatIdBox () {

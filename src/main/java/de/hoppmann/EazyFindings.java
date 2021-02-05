@@ -66,6 +66,10 @@ public class EazyFindings extends Application {
 	@Override
 	public void start(Stage stage) throws Exception {
 
+		
+		
+		
+		
 		String databaseDir = "databases";
 		File file = new File(databaseDir);
 		if (!file.exists()) {

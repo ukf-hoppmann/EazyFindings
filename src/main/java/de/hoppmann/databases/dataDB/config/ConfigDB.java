@@ -15,13 +15,13 @@ import javax.persistence.criteria.Root;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 
-import de.hoppmann.databases.dataDB.DataDB;
+import de.hoppmann.databases.dataDB.MariaConfigurations;
 
 /**
  *
  * @author hoppmann
  */
-public class ConfigDB extends DataDB {
+public class ConfigDB extends MariaConfigurations {
     
 	
 //	private static ConfigDB instance;
@@ -56,14 +56,14 @@ public class ConfigDB extends DataDB {
 	
 	
 	
-	public ConfigDB() {
-		
-//		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
-//				.addAnnotatedClass(User.class);
-//		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
-//		sf = configuration.buildSessionFactory(registry);
-		
-	}
+//	public ConfigDB() {
+//		
+////		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
+////				.addAnnotatedClass(User.class);
+////		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
+////		sf = configuration.buildSessionFactory(registry);
+//		
+//	}
 	
 	
 	
