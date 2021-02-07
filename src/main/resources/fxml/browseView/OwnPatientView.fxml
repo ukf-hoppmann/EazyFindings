@@ -8,8 +8,8 @@
    <children>
       <TableView fx:id="tableView" layoutX="56.0" layoutY="54.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columns>
-          <TableColumn prefWidth="75.0" text="Patient ID" />
-          <TableColumn prefWidth="75.0" text="Phenotype" />
+          <TableColumn fx:id="patIdCol" prefWidth="75.0" text="Patient ID" />
+          <TableColumn fx:id="phenotypeCol" prefWidth="75.0" text="Phenotype" />
         </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

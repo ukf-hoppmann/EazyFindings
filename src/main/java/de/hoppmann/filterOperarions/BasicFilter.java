@@ -31,6 +31,7 @@ public class BasicFilter {
 
 
 	private FilterSettings filterSettings = FilterSettings.getInstance();
+	private PanelDB panelDB = DbConnectionHolder.getInstance().getPanelDB();
 
 
 
@@ -952,7 +953,6 @@ public class BasicFilter {
 		}
 
 
-		PanelDB panelDB = new PanelDB();
 		Set<String> geneNameSet = new HashSet<String>();
 		if (filterSettings.getPanelName() == "ALL") {
 			geneNameSet = panelDB.getAllGenesOfDisease(filterSettings.getDiseaseName());

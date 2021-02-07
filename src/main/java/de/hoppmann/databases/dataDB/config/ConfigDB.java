@@ -24,9 +24,6 @@ import de.hoppmann.databases.dataDB.MariaDbConfigurations;
 public class ConfigDB extends MariaDbConfigurations {
     
 	
-//	private static ConfigDB instance;
-	
-	
 	private User user = new User(); 
 	
 	
@@ -38,29 +35,6 @@ public class ConfigDB extends MariaDbConfigurations {
 	
 	// Transaktionen: Stelle Methoden beginTransaction und endTransaction bereit
 	
-	
-	
-//	public static synchronized ConfigDB getInstance() {
-//		
-//		if (ConfigDB.instance == null) {
-//			ConfigDB.instance = new ConfigDB();
-//		}
-//		return ConfigDB.instance;
-//	}
-	
-	
-	
-	
-	
-	
-//	public ConfigDB() {
-//		
-////		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
-////				.addAnnotatedClass(User.class);
-////		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
-////		sf = configuration.buildSessionFactory(registry);
-//		
-//	}
 	
 	
 	

@@ -111,7 +111,6 @@ public class AddToDbPrepareColumns {
 		} else {
 			addToDbBox.setSelected(false);
 			addToDbBox.setDisable(true);
-//			addToDbBox.setVisible(false);
 		}
 	}
 

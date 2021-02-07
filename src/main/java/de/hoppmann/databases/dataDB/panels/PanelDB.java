@@ -26,22 +26,19 @@ public class PanelDB extends MariaDbConfigurations {
 
 
 
-
-//	public PanelDB() {
-//		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
-//				.addAnnotatedClass(Panel.class)
-//				.addAnnotatedClass(Disease.class);
-//
-//		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
-//
-//		sessionFactory = configuration.buildSessionFactory(registry);
-//	}
-
-
-
+	Session session;
+	
+	
 
 
 	
+	public PanelDB(Session session) {
+		super();
+		this.session = session;
+	}
+
+
+
 	private void storeLastModified (Panel panel) {
 		
 		DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd");
@@ -54,14 +51,14 @@ public class PanelDB extends MariaDbConfigurations {
 	
 	
 	public void deleteDisease (Disease disease) {
+		List<Panel> panelList = getPanelList(disease);
 		
-		
-		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		session.delete(disease);
+		for (Panel panel : panelList) {
+			session.delete(panel);
+		}
 		session.getTransaction().commit();
-		session.close();
-		
 	}
 	
 	
@@ -70,12 +67,9 @@ public class PanelDB extends MariaDbConfigurations {
 	
 	public void deletePanel (Panel panel) {
 		panel.setDisease(null);
-		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		session.delete(panel);
 		session.getTransaction().commit();
-		session.close();
-		
 	}
 	
 	
@@ -91,8 +85,6 @@ public class PanelDB extends MariaDbConfigurations {
 		for (Disease disease : diseaseList) {
 			diseaseNameList.add(disease.getDiseaseName());
 		}
-
-
 		return diseaseNameList;
 	}
 
@@ -123,17 +115,13 @@ public class PanelDB extends MariaDbConfigurations {
 	
 	
 	public Map<String, Long> getGenePanelsAsMap (Disease disease) {
-		
 		Map<String, Long> panelMap = new HashMap<String, Long>();
-		
 		if (disease == null) {
 			return panelMap;
 		}
-		
 		for (Panel panel : getPanelList(disease)) {
 			panelMap.put(panel.getPanelName(), panel.getPanelId());
 		}
-		
 		return panelMap;
 		
 		
@@ -168,11 +156,10 @@ public class PanelDB extends MariaDbConfigurations {
 		storeLastModified(panel);
 		panel.setDisease(disease);
 		
-		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		session.saveOrUpdate(panel);
+		session.saveOrUpdate(disease);
 		session.getTransaction().commit();
-		session.close();
 
 	}
 	
@@ -180,11 +167,9 @@ public class PanelDB extends MariaDbConfigurations {
 	
 	public void persistPanel (Panel panel) {
 		
-		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		session.saveOrUpdate(panel);
 		session.getTransaction().commit();
-		session.close();
 		
 	}
 
@@ -195,37 +180,21 @@ public class PanelDB extends MariaDbConfigurations {
 
 	public List<Disease> getDiseaseList() {
 
-		Session session = sessionFactory.openSession();
-		session.beginTransaction();
-
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Disease> criteriaQuery = builder.createQuery(Disease.class);
 		criteriaQuery.from(Disease.class);
-
 		List<Disease> diseaseList = session.createQuery(criteriaQuery).list();
-		session.close();
-
 		return diseaseList;
-
-
 	}
 
 
 
 	public Disease getDiseaseByName (String diseaseName) {
-
-		Session session = sessionFactory.openSession();
-		session.beginTransaction();
-		
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Disease> query = builder.createQuery(Disease.class);
-		
 		Root<Disease> root = query.from(Disease.class);
 		query.select(root).where(builder.equal(root.get("diseaseName"), diseaseName));
-		
 		Disease disease = session.createQuery(query).getSingleResult();
-
-		session.close();
 		return disease;
 	}
 
@@ -234,9 +203,6 @@ public class PanelDB extends MariaDbConfigurations {
 
 	public List<Panel> getPanelList (Disease disease) {
 
-		Session session = sessionFactory.openSession();
-		session.beginTransaction();
-
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Panel> query = builder.createQuery(Panel.class);
 		Root<Panel> root = query.from(Panel.class);
@@ -244,7 +210,6 @@ public class PanelDB extends MariaDbConfigurations {
 		query.select(root).where(builder.equal(root.get("disease"), disease));
 
 		List<Panel> panelList = session.createQuery(query).list();
-		session.close();
 
 		return panelList;
 
@@ -255,8 +220,6 @@ public class PanelDB extends MariaDbConfigurations {
 	
 	public Panel getPanelByName (String panelName, Disease disease) {
 		
-		Session session = sessionFactory.openSession();
-		session.beginTransaction();
 		
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Panel> query = builder.createQuery(Panel.class);
@@ -269,9 +232,6 @@ public class PanelDB extends MariaDbConfigurations {
 		query.select(root).where(predicateResult);
 		
 		Panel panel = session.createQuery(query).getSingleResult();
-		
-		session.close();
-		
 		return panel;
 		
 	}

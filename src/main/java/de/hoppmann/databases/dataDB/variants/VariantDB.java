@@ -21,47 +21,28 @@ public class VariantDB extends MariaDbConfigurations {
 	private Session session;
 
 
-	
+
 	public VariantDB (Session session) {
 		this.session = session; 
 	}
 
 
-	
+
 	public List<PatientInfo> getPatientByVariant(VariantId varId) {
-		
+
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<PatientInfo> query = builder.createQuery(PatientInfo.class);
 		Root<Variant> root = query.from(Variant.class);
 		query.select(root.get("variantId").get("patientInfo"));
 		List<PatientInfo> patInfoList = session.createQuery(query).getResultList();
 		return patInfoList;
-		
+
 	}
-	
-	
-	
-//	public List<Variant> getVariantListByPosition () {
-//		
-//		Session session = sessionFactory.openSession();
-//		session.beginTransaction();
-//		CriteriaBuilder builder = session.getCriteriaBuilder();
-//		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
-//		Root<Variant> root = query.from(Variant.class);
-//		
-////		Predicate finalPred = builder.conjunction();
-////		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("patientInfo"), patInfo));
-////		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("runInfo"), runInfo));
-//
-//		Predicate finalPred = builder.conjunction();
-//		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("")))
-//		
-////		query.select(root).where(builder.equal(root, root))
-//		
-//	}
-	
-	
-	
+
+
+
+
+
 
 	private void loadNumberOfPatWithEntries () {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -135,22 +116,23 @@ public class VariantDB extends MariaDbConfigurations {
 		session.getTransaction().commit();
 	}
 
-	
-	
-	
+
+
+
 	public void persistNewVariantAsBatch (List<Variant> varList) throws Exception {
-		
+
 		session.beginTransaction();
 		int i = 0;
-		
 		for (Variant var : varList) {
-			if (checkIfAnnotationExists(var)) {
-				session.save(var.getVariantId().getAnnotation());
-			} else {
-				session.save(var.getVariantId().getAnnotation());
-				session.save(var.getVariantId().getAnnotation().getAnnotationNotes());
-			}
-			session.save(var);
+			//			if (checkIfAnnotationExists(var)) {
+			//				session.saveOrUpdate(var.getVariantId().getAnnotation());
+			//			} else {
+			//				session.saveOrUpdate(var.getVariantId().getAnnotation());
+			//				session.saveOrUpdate(var.getVariantId().getAnnotation().getAnnotationNotes());
+			//			}
+			session.saveOrUpdate(var.getVariantId().getAnnotation());
+			session.saveOrUpdate(var);
+			i++;
 			if (i % 1000 == 0) {
 				session.flush();
 				session.clear();
@@ -160,10 +142,9 @@ public class VariantDB extends MariaDbConfigurations {
 		session.clear();
 		session.getTransaction().commit();
 	}
-	
-	
+
+
 	public void persistNewVariant(Variant variant) throws Exception {
-//		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		if (checkIfAnnotationExists(variant)) {
 			session.saveOrUpdate(variant.getVariantId().getAnnotation());
@@ -173,7 +154,6 @@ public class VariantDB extends MariaDbConfigurations {
 		}
 		session.saveOrUpdate(variant);
 		session.getTransaction().commit();
-//		session.close();
 
 	}
 
@@ -181,7 +161,6 @@ public class VariantDB extends MariaDbConfigurations {
 
 
 	public List<Variant> retrieveVariantsByPatient (PatientInfo patInfo, RunInfo runInfo){
-//		Session session = sessionFactory.openSession();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
 		Root<Variant> root = query.from(Variant.class);
@@ -192,7 +171,6 @@ public class VariantDB extends MariaDbConfigurations {
 
 		query.where(finalPred);
 		List<Variant> varList = session.createQuery(query).getResultList();
-//		session.close();
 		return varList;
 	}
 

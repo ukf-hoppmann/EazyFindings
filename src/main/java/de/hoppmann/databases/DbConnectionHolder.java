@@ -54,7 +54,7 @@ public class DbConnectionHolder extends MariaDbConfigurations {
 	public PanelDB getPanelDB() {
 
 		if (panelDB == null) {
-			panelDB = new PanelDB();
+			panelDB = new PanelDB(session);
 		}
 		return panelDB;
 	}

@@ -14,6 +14,7 @@ import java.util.ResourceBundle;
 
 import org.controlsfx.control.textfield.TextFields;
 
+import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.panels.Disease;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
@@ -47,7 +48,7 @@ public class BasicFilterTabViewController implements Initializable {
 	@FXML private CheckBox paternalInheritancePatternCheckBox;
 	@FXML private CheckBox maternalInheritancePatternCheckBox;
 
-	
+
 
 	@FXML private ComboBox<String> indexCBox = new ComboBox<String>();
 	@FXML private ComboBox<String> paternalCBox = new ComboBox<String>();
@@ -65,7 +66,10 @@ public class BasicFilterTabViewController implements Initializable {
 
 	@FXML private CheckBox variantInOtherPatientsCheckBox;
 	@FXML private CheckBox removeArtifactsCheckBox;
+
+
 	private FilterSettings settings = FilterSettings.getInstance();
+	private PanelDB panelDB = DbConnectionHolder.getInstance().getPanelDB();
 
 
 
@@ -107,7 +111,7 @@ public class BasicFilterTabViewController implements Initializable {
 
 		settings.setPublicMafThreshold(null);
 		settings.setOwnMafThreshold(null);
-		
+
 		settings.setLookUpGenes(null);
 
 
@@ -164,8 +168,6 @@ public class BasicFilterTabViewController implements Initializable {
 
 	protected void loadPanelCBox (Disease disease) {
 
-		PanelDB panelDB = new PanelDB();
-
 		List<String> panelNameList = panelDB.getPanelNameList(disease);
 		panelNameList.add("ALL");
 
@@ -190,8 +192,6 @@ public class BasicFilterTabViewController implements Initializable {
 
 
 	protected void loadDiseaseCBox () {
-
-		PanelDB panelDB = new PanelDB();
 
 		List<String> diseaseNameList = panelDB.getDiseaseNameList();
 
@@ -443,7 +443,7 @@ public class BasicFilterTabViewController implements Initializable {
 		});
 		variantInOtherPatientsCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.IN_OTHER_PATIENTS_CHECKBOX_TIP));
 
-		
+
 		// remove artifacts CheckBox
 		removeArtifactsCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
 			@Override
@@ -452,8 +452,8 @@ public class BasicFilterTabViewController implements Initializable {
 			}
 		});
 		removeArtifactsCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.REMOVE_ARTIFACTS_CHECKBOX_TIP));
-		
-		
+
+
 
 		// disease name 
 		diseaseCBox.valueProperty().addListener(new ChangeListener<String>() {
@@ -461,7 +461,6 @@ public class BasicFilterTabViewController implements Initializable {
 			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
 				settings.setDiseaseName(newValue);
 				if (newValue != null) {
-					PanelDB panelDB = new PanelDB();
 					loadPanelCBox(panelDB.getDiseaseByName(newValue));
 				}
 			}
@@ -527,8 +526,8 @@ public class BasicFilterTabViewController implements Initializable {
 		});
 		publicMafField.setTooltip(new Tooltip(BasicFilterToolTipText.PUBLIC_MAF_FIELD_TIP));
 
-		
-		
+
+
 		// Own MAF
 		ownMafField.focusedProperty().addListener(new ChangeListener<Boolean>() {
 			@Override

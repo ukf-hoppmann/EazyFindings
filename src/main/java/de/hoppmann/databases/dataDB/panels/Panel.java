@@ -7,7 +7,6 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.ForeignKey;
@@ -44,7 +43,7 @@ public class Panel {
 	private String requiredGenes;
 	private String lastUpdate;
 
-	@ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "diseaseId", foreignKey = @ForeignKey (name = "Fk_panel_disease"))
 	private Disease disease;
 
