@@ -172,7 +172,7 @@ public class Variant {
 		 * 	one variant one patient annotation
 		 */
 
-		@ManyToOne(fetch = FetchType.EAGER, optional = false)
+		@ManyToOne(fetch = FetchType.LAZY, optional = false)
 		@JoinColumns({
 			@JoinColumn(name = "chr", referencedColumnName = "chr"),
 			@JoinColumn(name = "start", referencedColumnName = "start"),
@@ -183,12 +183,12 @@ public class Variant {
 		private Annotation annotation;
 
 
-		@ManyToOne(fetch = FetchType.EAGER, optional = false)
+		@ManyToOne(fetch = FetchType.LAZY, optional = false)
 		@JoinColumn(name = "patientInfoId", foreignKey = @ForeignKey(name = "Fk_patInfo_variant"))
 		private PatientInfo patientInfo;
 
 
-		@ManyToOne(fetch = FetchType.EAGER, optional = false)
+		@ManyToOne(fetch = FetchType.LAZY, optional = false)
 		@JoinColumn(name = "runInfoId", foreignKey = @ForeignKey(name = "Fk_runInfo_variant"))
 		private RunInfo runInfo;
 

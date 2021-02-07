@@ -23,7 +23,7 @@ public class AnnotationNotes {
 	private String notes = "";
 
 	@MapsId
-	@OneToOne(fetch = FetchType.EAGER, optional = false)
+	@OneToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumns({
 		@JoinColumn(name = "chr", referencedColumnName = "chr"),
 		@JoinColumn(name = "start", referencedColumnName = "start"),

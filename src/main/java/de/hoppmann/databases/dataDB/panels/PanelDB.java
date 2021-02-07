@@ -16,13 +16,13 @@ import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
 
-import de.hoppmann.databases.dataDB.MariaConfigurations;
+import de.hoppmann.databases.dataDB.MariaDbConfigurations;
 
 /**
  * @author hoppmann
  *
  */
-public class PanelDB extends MariaConfigurations {
+public class PanelDB extends MariaDbConfigurations {
 
 
 

@@ -9,42 +9,29 @@ import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
 
-import de.hoppmann.databases.dataDB.MariaConfigurations;
+import de.hoppmann.databases.dataDB.MariaDbConfigurations;
 
-public class SeqManagerDB extends MariaConfigurations {
-
-//	private Configuration configuration;
-//	private ServiceRegistry registry;
-//	private SessionFactory sessionFactory;
-//
-//
-//	public SeqManagerDB () {
-//		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
-//				.addAnnotatedClass(PatientInfo.class)
-//				.addAnnotatedClass(RunInfo.class)
-//				.addAnnotatedClass(FilterInfo.class)
-//				.addAnnotatedClass(Variant.class)
-//				.addAnnotatedClass(Annotation.class)
-//				.addAnnotatedClass(AnnotationNotes.class);
-//
-//		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
-//
-//		sessionFactory = configuration.buildSessionFactory(registry);
-//	}
+public class SeqManagerDB extends MariaDbConfigurations {
 
 
+	Session session;
+	public SeqManagerDB (Session session) {
+		this.session = session;
+	}
 
 	
+	public void closeSession() {
+		if (session != null) {
+			session.close();
+		}
+	}
+	
 	public List<RunInfo> getRunsByRunNumber(String runNumber) {
-		
-		Session s = sessionFactory.openSession();
-		s.beginTransaction();
-		CriteriaBuilder builder = s.getCriteriaBuilder();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<RunInfo> query = builder.createQuery(RunInfo.class);
 		Root<RunInfo> root = query.from(RunInfo.class);
 		query.select(root).where(builder.equal(root.get("runNumber"), runNumber));
-		List<RunInfo> runInfoList = s.createQuery(query).getResultList();
-		s.close();
+		List<RunInfo> runInfoList = session.createQuery(query).getResultList();
 		return runInfoList;
 	}
 	
@@ -53,10 +40,7 @@ public class SeqManagerDB extends MariaConfigurations {
 	
 	
 	public PatientInfo getPatInfoByPatId (String fid, String iid) {
-		
-		Session s = sessionFactory.openSession();
-		s.beginTransaction();
-		CriteriaBuilder builder = s.getCriteriaBuilder();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<PatientInfo> query = builder.createQuery(PatientInfo.class);
 		Root<PatientInfo> root = query.from(PatientInfo.class);
 		
@@ -65,7 +49,7 @@ public class SeqManagerDB extends MariaConfigurations {
 		finalPred = builder.and(finalPred, builder.equal(root.get("iid"), iid));
 		
 		query.where(finalPred);
-		PatientInfo patInfo = s.createQuery(query).getSingleResult();
+		PatientInfo patInfo = session.createQuery(query).getSingleResult();
 		return patInfo;
 	}
 	
@@ -76,14 +60,11 @@ public class SeqManagerDB extends MariaConfigurations {
 	
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public List<String> getRunNumberList() {
-		Session s = sessionFactory.openSession();
-		s.beginTransaction();
-		CriteriaBuilder builder = s.getCriteriaBuilder();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<RunInfo> query = builder.createQuery(RunInfo.class);
 		Root<RunInfo> root = query.from(RunInfo.class);
 		query.select(root.get("runNumber")).distinct(true);
-		List runNumberList = s.createQuery(query).getResultList();
-		s.close();
+		List runNumberList = session.createQuery(query).getResultList();
 		return runNumberList;
 	}
 	
@@ -93,14 +74,11 @@ public class SeqManagerDB extends MariaConfigurations {
 	
 
 	public List<FilterInfo> getFilterInfoList (RunInfo runInfo) {
-		Session s = sessionFactory.openSession();
-		s.beginTransaction();
-		CriteriaBuilder builder = s.getCriteriaBuilder();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<FilterInfo> query = builder.createQuery(FilterInfo.class);
 		Root<FilterInfo> root = query.from(FilterInfo.class);
 		query.select(root).where(builder.equal(root.get("runInfo"), runInfo));
-		List<FilterInfo> filterInfoList = s.createQuery(query).list();
-		s.close();
+		List<FilterInfo> filterInfoList = session.createQuery(query).list();
 		return filterInfoList;
 
 	}
@@ -108,14 +86,12 @@ public class SeqManagerDB extends MariaConfigurations {
 
 
 	public List<RunInfo> getRunInfoList (PatientInfo patInfo) {
-		Session s = sessionFactory.openSession();
-		s.beginTransaction();
-		CriteriaBuilder builder = s.getCriteriaBuilder();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<RunInfo> query = builder.createQuery(RunInfo.class);
 		Root<RunInfo> root = query.from(RunInfo.class);
 		query.select(root).where(builder.equal(root.get("patientInfo"), patInfo));
-		List<RunInfo> runInfoList = s.createQuery(query).list();
-		s.close();
+		List<RunInfo> runInfoList = session.createQuery(query).list();
+		
 		return runInfoList;
 	}
 
@@ -124,17 +100,10 @@ public class SeqManagerDB extends MariaConfigurations {
 
 
 	public List<PatientInfo> getPatientInfoList () {
-
-		Session s = sessionFactory.openSession();
-		s.beginTransaction();
-
-		CriteriaBuilder builder = s.getCriteriaBuilder();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<PatientInfo> query = builder.createQuery(PatientInfo.class);
 		query.from(PatientInfo.class);
-
-		List<PatientInfo> patList = s.createQuery(query).getResultList();
-		s.close();
-
+		List<PatientInfo> patList = session.createQuery(query).getResultList();
 		return patList;
 	}
 
@@ -145,11 +114,9 @@ public class SeqManagerDB extends MariaConfigurations {
 		for (RunInfo curRunInfo : runInfoList) {
 			remove(curRunInfo);
 		}
-		Session s = sessionFactory.openSession();
-		s.beginTransaction();
-		s.remove(patInfo);
-		s.getTransaction().commit();
-		s.close();
+		session.beginTransaction();
+		session.remove(patInfo);
+		session.getTransaction().commit();
 	}
 
 
@@ -158,43 +125,33 @@ public class SeqManagerDB extends MariaConfigurations {
 		for (FilterInfo curFilterInfo : filterInfoList) {
 			remove(curFilterInfo);
 		}
-		Session s = sessionFactory.openSession();
-		s.beginTransaction();
-		s.remove(runInfo);
-		s.getTransaction().commit();;
-		s.close();
+		session.beginTransaction();
+		session.remove(runInfo);
+		session.getTransaction().commit();;
 	}
 
 
 
 	public void remove (FilterInfo filterInfo) {
-		Session s = sessionFactory.openSession();
-		s.beginTransaction();
-		s.remove(filterInfo);
-		s.getTransaction().commit();
-		s.close();
+		session.beginTransaction();
+		session.remove(filterInfo);
+		session.getTransaction().commit();
 
 	}
 
 
 	public void persist (PatientInfo patInfo) {
-
-		Session s = sessionFactory.openSession();
-		s.beginTransaction();
-		s.saveOrUpdate(patInfo);
-		s.getTransaction().commit();
-		s.close();	
+		session.beginTransaction();
+		session.saveOrUpdate(patInfo);
+		session.getTransaction().commit();
 	}
 
 
 	public void persist (PatientInfo patInfo, RunInfo runInfo) {
-
 		runInfo.setPatientInfo(patInfo);
-		Session s = sessionFactory.openSession();
-		s.beginTransaction();
-		s.saveOrUpdate(runInfo);
-		s.getTransaction().commit();;
-		s.close();
+		session.beginTransaction();
+		session.saveOrUpdate(runInfo);
+		session.getTransaction().commit();;
 
 	}
 
@@ -202,11 +159,9 @@ public class SeqManagerDB extends MariaConfigurations {
 
 	public void persist (RunInfo runInfo, FilterInfo filterInfo) {
 		filterInfo.setRunInfo(runInfo);
-		Session s = sessionFactory.openSession();
-		s.beginTransaction();
-		s.saveOrUpdate(filterInfo);
-		s.getTransaction().commit();
-		s.close();
+		session.beginTransaction();
+		session.saveOrUpdate(filterInfo);
+		session.getTransaction().commit();
 	}
 
 

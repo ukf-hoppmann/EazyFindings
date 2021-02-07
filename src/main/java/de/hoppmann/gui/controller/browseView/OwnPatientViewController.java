@@ -32,25 +32,35 @@ public class OwnPatientViewController implements Initializable {
 		 VariantDB vardb = DbConnectionHolder.getInstance().getVariantsDB();
 		 SeqManagerDB seqDb = DbConnectionHolder.getInstance().getSeqManagerDB();
 		 
-		 for (String key : curRow.getPatIdVariantsMap().keySet()) {
-			 
-			 List<String> split = new LinkedList<String>(Arrays.asList(key.split("_")));
-			 
-			 String iid = split.remove(split.size() - 1);
-			 String fid = split.stream().collect(Collectors.joining("_"));
-			 
-			 PatientInfo patientInfo = seqDb.getPatInfoByPatId(fid, iid);
-			 System.out.println(patientInfo.getPhenotype());
-			 
-			 
-			 
-			 List<Variant> varList = vardb.getVariantByAnnotation(curRow.getPatIdVariantsMap().get(key).getVariantId().getAnnotation());
-			 for (Variant var : varList) {
-				 List<PatientInfo> patinfoList = vardb.getPatientByVariant(var.getVariantId());
-				 patinfoList.stream().forEach(patInfo -> System.out.println(patInfo.getPhenotype()));
-			 }
-			 varList.stream().forEach(var -> System.out.println(var.getPatId()));
-		 }
+		 System.out.println(curRow.getAnnotation());
+		 List<Variant> varList = vardb.getVariantByAnnotation(curRow.getAnnotation());
+		 varList.stream().forEach(var -> System.out.println(var.getVariantId().getPatientInfo().getPhenotype()));
+//		 for (Variant var : varList) {
+//			 List<PatientInfo> patinfoList = vardb.getPatientByVariant(var.getVariantId());
+//			 patinfoList.stream().forEach(patInfo -> System.out.println(patInfo.getPhenotype()));
+//		 }
+//		 varList.stream().forEach(var -> System.out.println(var.getPatId()));
+
+		 
+//		 for (String key : curRow.getPatIdVariantsMap().keySet()) {
+//			 
+//			 List<String> split = new LinkedList<String>(Arrays.asList(key.split("_")));
+//			 
+//			 String iid = split.remove(split.size() - 1);
+//			 String fid = split.stream().collect(Collectors.joining("_"));
+//			 
+//			 PatientInfo patientInfo = seqDb.getPatInfoByPatId(fid, iid);
+//			 System.out.println(patientInfo.getPhenotype());
+//			 
+//			 
+//			 
+//			 List<Variant> varList = vardb.getVariantByAnnotation(curRow.getPatIdVariantsMap().get(key).getVariantId().getAnnotation());
+//			 for (Variant var : varList) {
+//				 List<PatientInfo> patinfoList = vardb.getPatientByVariant(var.getVariantId());
+//				 patinfoList.stream().forEach(patInfo -> System.out.println(patInfo.getPhenotype()));
+//			 }
+//			 varList.stream().forEach(var -> System.out.println(var.getPatId()));
+//		 }
 	 }
 
 	 

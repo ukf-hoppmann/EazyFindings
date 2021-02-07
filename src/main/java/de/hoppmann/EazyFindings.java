@@ -79,7 +79,8 @@ public class EazyFindings extends Application {
 		
 		
 		stage.setOnCloseRequest(event -> {
-//			DbConnectionHolder.getInstance().getVariantsDB().closeSessions();
+			
+			DbConnectionHolder.getInstance().closeSession();
 			Platform.exit();
 		});
 

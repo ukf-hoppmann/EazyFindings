@@ -11,24 +11,13 @@ import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
 
-import de.hoppmann.databases.dataDB.MariaConfigurations;
+import de.hoppmann.databases.dataDB.MariaDbConfigurations;
 
-public class SnipletsDB extends MariaConfigurations {
-
-
-//	public SnipletsDB() {
-//
-//		configuration = new Configuration().configure("hibernate/hibernateConfigDBSqlite.cfg.xml")
-//				.addAnnotatedClass(GeneSniplet.class)
-//				.addAnnotatedClass(PhenotypeSniplet.class);
-//
-//		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
-//
-//		sessionFactory = configuration.buildSessionFactory(registry);
-//	}
+public class SnipletsDB extends MariaDbConfigurations {
 
 
 
+	Session session = sessionFactory.openSession();
 
 
 
@@ -37,11 +26,9 @@ public class SnipletsDB extends MariaConfigurations {
 		LocalDate localDate = LocalDate.now();
 		sniplet.setLastModified(dtf.format(localDate));
 
-		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		session.saveOrUpdate(sniplet);
 		session.getTransaction().commit();
-		session.close();
 
 
 	}
@@ -54,11 +41,9 @@ public class SnipletsDB extends MariaConfigurations {
 		LocalDate localDate = LocalDate.now();
 		sniplet.setLastModified(dtf.format(localDate));
 
-		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		session.saveOrUpdate(sniplet);
 		session.getTransaction().commit();
-		session.close();
 	}
 
 
@@ -68,13 +53,10 @@ public class SnipletsDB extends MariaConfigurations {
 	
 
 	public List<GeneSniplet> getGeneList() {
-		Session session = sessionFactory.openSession();
-		session.beginTransaction();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<GeneSniplet> query = builder.createQuery(GeneSniplet.class);
 		query.from(GeneSniplet.class);
 		List<GeneSniplet> geneSnipletList = session.createQuery(query).getResultList();
-		session.close();
 		return geneSnipletList;
 	}
 
@@ -91,14 +73,11 @@ public class SnipletsDB extends MariaConfigurations {
 
 	
 	public GeneSniplet getGeneSniplet(String geneName) {
-		Session session = sessionFactory.openSession();
-		session.beginTransaction();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<GeneSniplet> query = builder.createQuery(GeneSniplet.class);
 		Root<GeneSniplet> root = query.from(GeneSniplet.class);
 		query.select(root).where(builder.equal(root.get("geneName"), geneName));
 		GeneSniplet sniplet = session.createQuery(query).getSingleResult();
-		session.close();
 		return sniplet;
 	}
 	
@@ -108,13 +87,10 @@ public class SnipletsDB extends MariaConfigurations {
 	
 	
 	public List<PhenotypeSniplet> getPhenotypeList() {
-		Session session = sessionFactory.openSession();
-		session.beginTransaction();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<PhenotypeSniplet> query = builder.createQuery(PhenotypeSniplet.class);
 		query.from(PhenotypeSniplet.class);
 		List<PhenotypeSniplet> phenotypeSnipletList = session.createQuery(query).getResultList();
-		session.close();
 		return phenotypeSnipletList;
 	}
 
@@ -128,14 +104,11 @@ public class SnipletsDB extends MariaConfigurations {
 
 
 	public PhenotypeSniplet getPhenotypeSniplet(String phenotypeName) {
-		Session session = sessionFactory.openSession();
-		session.beginTransaction();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<PhenotypeSniplet> query = builder.createQuery(PhenotypeSniplet.class);
 		Root<PhenotypeSniplet> root = query.from(PhenotypeSniplet.class);
 		query.select(root).where(builder.equal(root.get("phenotypeName"), phenotypeName));
 		PhenotypeSniplet sniplet = session.createQuery(query).getSingleResult();
-		session.close();
 		return sniplet;
 	}
 	
@@ -145,17 +118,9 @@ public class SnipletsDB extends MariaConfigurations {
 	
 
 	public void removeSniplet (PhenotypeSniplet sniplet) {
-		Session session = null;
-		try {
-			session = sessionFactory.openSession();
-			session.beginTransaction();
-			session.delete(sniplet);
-			session.getTransaction().commit();
-		} finally {
-			if (session != null) {
-				session.close();
-			}
-		}
+		session.beginTransaction();
+		session.delete(sniplet);
+		session.getTransaction().commit();
 	}
 
 
@@ -163,17 +128,9 @@ public class SnipletsDB extends MariaConfigurations {
 
 
 	public void removeSniplet (GeneSniplet sniplet) {
-		Session session = null;
-		try {
-			session = sessionFactory.openSession();
-			session.beginTransaction();
-			session.delete(sniplet);
-			session.getTransaction().commit();
-		} finally {
-			if (session != null) {
-				session.close();
-			}
-		}
+		session.beginTransaction();
+		session.delete(sniplet);
+		session.getTransaction().commit();
 	}
 
 

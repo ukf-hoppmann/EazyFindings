@@ -114,9 +114,13 @@ public class ReportSnipletsMainViewController implements Initializable{
 
 	@FXML
 	private void saveGeneButtonAciton() {
+		System.out.println(geneSniplet);
 		if (geneSniplet == null) {
 			geneSniplet = new GeneSniplet();
+		} else {
+//			if (geneSniplet.getGeneName())
 		}
+		
 		if (geneComboBox.getValue() != null && !geneComboBox.getValue().trim().isEmpty()) {
 			geneSniplet.setGeneName(geneComboBox.getValue());
 			geneSniplet.setSniplet(geneSnipletArea.getText());
@@ -218,6 +222,8 @@ public class ReportSnipletsMainViewController implements Initializable{
 					geneSniplet = snipletsDB.getGeneSniplet(newValue);
 					geneSnipletArea.setText(geneSniplet.getSniplet());
 				} else {
+					geneSniplet = new GeneSniplet();
+					geneSniplet.setGeneName(newValue);
 					geneSnipletArea.clear();
 				}
 			}
@@ -232,6 +238,8 @@ public class ReportSnipletsMainViewController implements Initializable{
 					phenoSniplet = snipletsDB.getPhenotypeSniplet(newValue);
 					phenotypeSnipletArea.setText(phenoSniplet.getSniplet());
 				} else {
+					phenoSniplet = new PhenotypeSniplet();
+					phenoSniplet.setPhenotypeName(newValue);
 					phenotypeSnipletArea.clear();
 				}
 			}

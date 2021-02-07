@@ -15,22 +15,19 @@ import javax.persistence.criteria.Root;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 
-import de.hoppmann.databases.dataDB.MariaConfigurations;
+import de.hoppmann.databases.dataDB.MariaDbConfigurations;
 
 /**
  *
  * @author hoppmann
  */
-public class ConfigDB extends MariaConfigurations {
+public class ConfigDB extends MariaDbConfigurations {
     
 	
 //	private static ConfigDB instance;
 	
 	
 	private User user = new User(); 
-//	private Configuration configuration = super.getConfiguration();
-//	private ServiceRegistry registry = super.getRegistry();
-//	private SessionFactory sf = super.getSf();
 	
 	
 	

@@ -81,7 +81,7 @@ public class LoadFromDbPrepareColumns {
 	private void loadRunInfo () {
 		List<RunInfo> runInfoList = DbConnectionHolder.getInstance().getSeqManagerDB().getRunInfoList(patInfo);
 		runNumberList = new LinkedList<String>();
-		VariantDB varDb = new VariantDB();
+		VariantDB varDb = DbConnectionHolder.getInstance().getVariantsDB();
 		for (RunInfo curRun : runInfoList) {
 			if (varDb.patientHasVariants(patInfo, curRun)) {
 				runNumberRunInfoMap.put(curRun.getRunNumber(), curRun);

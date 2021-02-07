@@ -20,7 +20,7 @@ import de.hoppmann.databases.dataDB.variants.AnnotationNotes;
 import de.hoppmann.databases.dataDB.variants.PatRunData;
 import de.hoppmann.databases.dataDB.variants.Variant;
 
-public class MariaConfigurations {
+public class MariaDbConfigurations {
 
 	
 	protected Configuration configuration;
@@ -36,7 +36,7 @@ public class MariaConfigurations {
 	
 	
 	
-	public MariaConfigurations() {
+	public MariaDbConfigurations() {
 		
 		
 		
