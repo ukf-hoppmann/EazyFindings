@@ -48,6 +48,40 @@ public class RunInfoEntryMaskController implements Initializable{
 	
     
     
+    
+    
+    ////////////////////////// ADD FUNKTIONALLY TO CODE
+    
+    
+	private String removeWhiteSpace (String string) {
+		string = checkNull(string);
+		string = string.replaceAll("\\s+", "");
+		return string;
+	}
+	
+	private String replaceNewLine (String string) {
+		string = checkNull(string);
+		string = string.replaceAll("\n", "<br>");
+		return string;
+	}
+	
+	private String addNewLine (String string) {
+		string = checkNull(string);
+		string = string.replaceAll("<br>", "\n");
+		return string;
+	}
+
+	private String checkNull (String string){
+		if (string == null) {
+			return "";
+		} else {
+			return string;
+		}
+	}
+
+    
+    
+    
     @FXML
     private void saveButtonAction (ActionEvent event) {
     	
@@ -167,6 +201,8 @@ public class RunInfoEntryMaskController implements Initializable{
 		
 		
 		static {
+			// Barcodes in A-Plate
+			
 			barcodeIndexMap.put("UDI_A_A01", new LinkedList<String>(Arrays.asList("TATCTTCAGC", "CGAATATTGG")));
 			barcodeIndexMap.put("UDI_A_B01", new LinkedList<String>(Arrays.asList("TGCACGGATA", "GTTGTCTGCG")));
 			barcodeIndexMap.put("UDI_A_C01", new LinkedList<String>(Arrays.asList("GGTTGATAGA", "TCTGCTCCGA")));
@@ -263,6 +299,109 @@ public class RunInfoEntryMaskController implements Initializable{
 			barcodeIndexMap.put("UDI_A_F12", new LinkedList<String>(Arrays.asList("ATCGCCACTG", "CTGACGTGAA")));
 			barcodeIndexMap.put("UDI_A_G12", new LinkedList<String>(Arrays.asList("CTGACGTGAA", "AGGCTATGTT")));
 			barcodeIndexMap.put("UDI_A_H12", new LinkedList<String>(Arrays.asList("TCAATCGTCT", "GACTATGTCA")));
+			
+			
+			//// Barcodes in B-plate
+			barcodeIndexMap.put("UDI_B_A01", new LinkedList<String>(Arrays.asList("ATCGCCTATA", "TATGAGCCAA")));
+			barcodeIndexMap.put("UDI_B_B01", new LinkedList<String>(Arrays.asList("CGGATTCCTG", "CCGTATTCTG")));
+			barcodeIndexMap.put("UDI_B_C01", new LinkedList<String>(Arrays.asList("TCACACGTGG", "GACCTATACA")));
+			barcodeIndexMap.put("UDI_B_D01", new LinkedList<String>(Arrays.asList("GCAGCATTCC", "TGTGGTATAC")));
+			barcodeIndexMap.put("UDI_B_E01", new LinkedList<String>(Arrays.asList("CCGTGGTGAA", "CCGTCCAGTT")));
+			barcodeIndexMap.put("UDI_B_F01", new LinkedList<String>(Arrays.asList("CACAGAACGG", "ATCACTCACA")));
+			barcodeIndexMap.put("UDI_B_G01", new LinkedList<String>(Arrays.asList("ATGGATCGAA", "TTGCTGAGTT")));
+			barcodeIndexMap.put("UDI_B_H01", new LinkedList<String>(Arrays.asList("GGTCTCACCT", "TCAATCGTCT")));
+			barcodeIndexMap.put("UDI_B_A02", new LinkedList<String>(Arrays.asList("CAACACCGTA", "GAACAAGCCG")));
+			barcodeIndexMap.put("UDI_B_B02", new LinkedList<String>(Arrays.asList("CGAATATTGG", "CAGCACGGAA")));
+			barcodeIndexMap.put("UDI_B_C02", new LinkedList<String>(Arrays.asList("TAATTCCAGC", "ATCGTATTCG")));
+			barcodeIndexMap.put("UDI_B_D02", new LinkedList<String>(Arrays.asList("GTCGCGGTTA", "CTGGTGAGGT")));
+			barcodeIndexMap.put("UDI_B_E02", new LinkedList<String>(Arrays.asList("TTCTGCGTCG", "GGTGTACGAA")));
+			barcodeIndexMap.put("UDI_B_F02", new LinkedList<String>(Arrays.asList("ACGCATACTT", "TCTCGTACTT")));
+			barcodeIndexMap.put("UDI_B_G02", new LinkedList<String>(Arrays.asList("GGCTGCACAA", "AGAGGTCCGA")));
+			barcodeIndexMap.put("UDI_B_H02", new LinkedList<String>(Arrays.asList("ACCAAGCCAA", "TACAAGGCGG")));
+			barcodeIndexMap.put("UDI_B_A03", new LinkedList<String>(Arrays.asList("CCAATTGTCC", "GCTCATACGC")));
+			barcodeIndexMap.put("UDI_B_B03", new LinkedList<String>(Arrays.asList("CAGACGCCTT", "CAGAGCTCAA")));
+			barcodeIndexMap.put("UDI_B_C03", new LinkedList<String>(Arrays.asList("AATTGCCAGA", "ACGGTACGTT")));
+			barcodeIndexMap.put("UDI_B_D03", new LinkedList<String>(Arrays.asList("TGATACCAGA", "TGTGAAGGCC")));
+			barcodeIndexMap.put("UDI_B_E03", new LinkedList<String>(Arrays.asList("GAGGTTGTTA", "CCAGTGCACA")));
+			barcodeIndexMap.put("UDI_B_F03", new LinkedList<String>(Arrays.asList("AGAGTATCAG", "ACCTGTATCC")));
+			barcodeIndexMap.put("UDI_B_G03", new LinkedList<String>(Arrays.asList("CTGGCGTATG", "GTAACATTGG")));
+			barcodeIndexMap.put("UDI_B_H03", new LinkedList<String>(Arrays.asList("GGTCATCTCG", "TCCGCATAGC")));
+			barcodeIndexMap.put("UDI_B_A04", new LinkedList<String>(Arrays.asList("TGTCGAACAA", "TAGATTCTGG")));
+			barcodeIndexMap.put("UDI_B_B04", new LinkedList<String>(Arrays.asList("GTGGCACGAA", "TGCTAATTGG")));
+			barcodeIndexMap.put("UDI_B_C04", new LinkedList<String>(Arrays.asList("AAGCCTTAGA", "TCATAACACG")));
+			barcodeIndexMap.put("UDI_B_D04", new LinkedList<String>(Arrays.asList("CGCTAAGGCT", "AACCGGCACA")));
+			barcodeIndexMap.put("UDI_B_E04", new LinkedList<String>(Arrays.asList("AATCACGACC", "ACTTCTGGTG")));
+			barcodeIndexMap.put("UDI_B_F04", new LinkedList<String>(Arrays.asList("GTAGCTGTCG", "TTAACGCAGA")));
+			barcodeIndexMap.put("UDI_B_G04", new LinkedList<String>(Arrays.asList("CACGTAAGGT", "CCTCTAAGCT")));
+			barcodeIndexMap.put("UDI_B_H04", new LinkedList<String>(Arrays.asList("TCACTTCATG", "GTGGTCGCAA")));
+			barcodeIndexMap.put("UDI_B_A05", new LinkedList<String>(Arrays.asList("GTTGGCGTCT", "CTAGACTTCG")));
+			barcodeIndexMap.put("UDI_B_B05", new LinkedList<String>(Arrays.asList("CACACGCCAA", "TATCTTCAGC")));
+			barcodeIndexMap.put("UDI_B_C05", new LinkedList<String>(Arrays.asList("ACACTGTGAA", "GTCTAACAGA")));
+			barcodeIndexMap.put("UDI_B_D05", new LinkedList<String>(Arrays.asList("CGATTGTTCT", "TGGTTGTACA")));
+			barcodeIndexMap.put("UDI_B_E05", new LinkedList<String>(Arrays.asList("TCGGCTACTG", "CACACAATAG")));
+			barcodeIndexMap.put("UDI_B_F05", new LinkedList<String>(Arrays.asList("TTGTAAGAGG", "CAGCTGCTTC")));
+			barcodeIndexMap.put("UDI_B_G05", new LinkedList<String>(Arrays.asList("CGAGTCCGTT", "ACTACTGCGG")));
+			barcodeIndexMap.put("UDI_B_H05", new LinkedList<String>(Arrays.asList("GTGTACTCAA", "AAGCAACCTT")));
+			barcodeIndexMap.put("UDI_B_A06", new LinkedList<String>(Arrays.asList("GCGTGACGTT", "TAGAAGAGAG")));
+			barcodeIndexMap.put("UDI_B_B06", new LinkedList<String>(Arrays.asList("AGGCGTCTGA", "CACAAGATCC")));
+			barcodeIndexMap.put("UDI_B_C06", new LinkedList<String>(Arrays.asList("ACTTACGAGG", "GTTAATCGCT")));
+			barcodeIndexMap.put("UDI_B_D06", new LinkedList<String>(Arrays.asList("CAGGTCGTAA", "TTATGCCTTC")));
+			barcodeIndexMap.put("UDI_B_E06", new LinkedList<String>(Arrays.asList("TACGCTAGTT", "TTAGTCTGCT")));
+			barcodeIndexMap.put("UDI_B_F06", new LinkedList<String>(Arrays.asList("TCTGTCGTGC", "ACTAGTGCTT")));
+			barcodeIndexMap.put("UDI_B_G06", new LinkedList<String>(Arrays.asList("GATCTTGGCA", "CGCTGTCTAA")));
+			barcodeIndexMap.put("UDI_B_H06", new LinkedList<String>(Arrays.asList("TGGAGAGCCA", "TTGTGCCTAA")));
+			barcodeIndexMap.put("UDI_B_A07", new LinkedList<String>(Arrays.asList("ACCAATCTCG", "AGTGCCGGAA")));
+			barcodeIndexMap.put("UDI_B_B07", new LinkedList<String>(Arrays.asList("GTCGTGACAC", "AGCCATACAA")));
+			barcodeIndexMap.put("UDI_B_C07", new LinkedList<String>(Arrays.asList("TCTCTAGTCG", "AATCGATCCA")));
+			barcodeIndexMap.put("UDI_B_D07", new LinkedList<String>(Arrays.asList("ATTACGGTTG", "GGTGATTCCG")));
+			barcodeIndexMap.put("UDI_B_E07", new LinkedList<String>(Arrays.asList("CGGTAAGTAA", "TAGATAGCTC")));
+			barcodeIndexMap.put("UDI_B_F07", new LinkedList<String>(Arrays.asList("TAACGTCCGG", "CTCTCGAGGT")));
+			barcodeIndexMap.put("UDI_B_G07", new LinkedList<String>(Arrays.asList("GAACACAGTT", "GTGAATTCGG")));
+			barcodeIndexMap.put("UDI_B_H07", new LinkedList<String>(Arrays.asList("AGGTCCTATA", "GCGTGACGTT")));
+			barcodeIndexMap.put("UDI_B_A08", new LinkedList<String>(Arrays.asList("TTGACCTAGC", "GGAACACCAA")));
+			barcodeIndexMap.put("UDI_B_B08", new LinkedList<String>(Arrays.asList("GCTTCAATCA", "TTCCACCTGG")));
+			barcodeIndexMap.put("UDI_B_C08", new LinkedList<String>(Arrays.asList("TGCGTGCGAA", "ATCGGTATGA")));
+			barcodeIndexMap.put("UDI_B_D08", new LinkedList<String>(Arrays.asList("AATGGTACCT", "ACAACCGTCG")));
+			barcodeIndexMap.put("UDI_B_E08", new LinkedList<String>(Arrays.asList("TGTATCGCGA", "CGTGTGAGTG")));
+			barcodeIndexMap.put("UDI_B_F08", new LinkedList<String>(Arrays.asList("GTAACATTGG", "TCGTGGCCAA")));
+			barcodeIndexMap.put("UDI_B_G08", new LinkedList<String>(Arrays.asList("CAACAATTCG", "GCGACCGATT")));
+			barcodeIndexMap.put("UDI_B_H08", new LinkedList<String>(Arrays.asList("GCGTGTCATG", "CGATTGTTCT")));
+			barcodeIndexMap.put("UDI_B_A09", new LinkedList<String>(Arrays.asList("TAGATCCGAA", "ACTTCGATAG")));
+			barcodeIndexMap.put("UDI_B_B09", new LinkedList<String>(Arrays.asList("TCTTAACTGG", "TTCAGGCCGA")));
+			barcodeIndexMap.put("UDI_B_C09", new LinkedList<String>(Arrays.asList("GTCACATCCG", "AGAACAGTGA")));
+			barcodeIndexMap.put("UDI_B_D09", new LinkedList<String>(Arrays.asList("TGAAGCATCT", "GTTAGATACC")));
+			barcodeIndexMap.put("UDI_B_E09", new LinkedList<String>(Arrays.asList("CGGACTACTT", "CCTTAATACG")));
+			barcodeIndexMap.put("UDI_B_F09", new LinkedList<String>(Arrays.asList("AACGGAGTCC", "GACACTCCTA")));
+			barcodeIndexMap.put("UDI_B_G09", new LinkedList<String>(Arrays.asList("AGGTGTGACC", "GAGTTCGGAG")));
+			barcodeIndexMap.put("UDI_B_H09", new LinkedList<String>(Arrays.asList("CCAGAGTTCC", "CGAGAGACAT")));
+			barcodeIndexMap.put("UDI_B_A10", new LinkedList<String>(Arrays.asList("CCAGTGATTG", "AAGTGCACCT")));
+			barcodeIndexMap.put("UDI_B_B10", new LinkedList<String>(Arrays.asList("GACTGACATA", "ATGCGGCCAA")));
+			barcodeIndexMap.put("UDI_B_C10", new LinkedList<String>(Arrays.asList("GCGATCCTTG", "CTCAGACACC")));
+			barcodeIndexMap.put("UDI_B_D10", new LinkedList<String>(Arrays.asList("TGTTCCACTT", "AATGGCACGG")));
+			barcodeIndexMap.put("UDI_B_E10", new LinkedList<String>(Arrays.asList("ATCCAATAGG", "TCGTCATCTT")));
+			barcodeIndexMap.put("UDI_B_F10", new LinkedList<String>(Arrays.asList("AGACCGTTAA", "TGGCAATACA")));
+			barcodeIndexMap.put("UDI_B_G10", new LinkedList<String>(Arrays.asList("ACTATTGACC", "GCCGATGGTT")));
+			barcodeIndexMap.put("UDI_B_H10", new LinkedList<String>(Arrays.asList("GCCTAATTCC", "AGGTTGCACG")));
+			barcodeIndexMap.put("UDI_B_A11", new LinkedList<String>(Arrays.asList("GTAGGTACAA", "CACTCAAGAA")));
+			barcodeIndexMap.put("UDI_B_B11", new LinkedList<String>(Arrays.asList("TGCGACTTCG", "TTGTTGCAGA")));
+			barcodeIndexMap.put("UDI_B_C11", new LinkedList<String>(Arrays.asList("TTGTCACGTT", "TGTGTAGCGG")));
+			barcodeIndexMap.put("UDI_B_D11", new LinkedList<String>(Arrays.asList("CAACGACTGA", "CCTGACAGAG")));
+			barcodeIndexMap.put("UDI_B_E11", new LinkedList<String>(Arrays.asList("GATTCGGCTA", "AGACCGTTAA")));
+			barcodeIndexMap.put("UDI_B_F11", new LinkedList<String>(Arrays.asList("TGGTGGCTAG", "AAGGTCATCG")));
+			barcodeIndexMap.put("UDI_B_G11", new LinkedList<String>(Arrays.asList("AGGCCAGGAT", "ACTCCTGCCT")));
+			barcodeIndexMap.put("UDI_B_H11", new LinkedList<String>(Arrays.asList("AACGCCTGTG", "CGAGTCCGTT")));
+			barcodeIndexMap.put("UDI_B_A12", new LinkedList<String>(Arrays.asList("CGTGTGAGTG", "GCCGAACCAA")));
+			barcodeIndexMap.put("UDI_B_B12", new LinkedList<String>(Arrays.asList("CGTATGTGAA", "AGGTAGTGCG")));
+			barcodeIndexMap.put("UDI_B_C12", new LinkedList<String>(Arrays.asList("TACGTCACAA", "CGTGGTATGG")));
+			barcodeIndexMap.put("UDI_B_D12", new LinkedList<String>(Arrays.asList("GGAAGATCCG", "TACCGAATTC")));
+			barcodeIndexMap.put("UDI_B_E12", new LinkedList<String>(Arrays.asList("CATGTCAGCT", "GTGGAGGACT")));
+			barcodeIndexMap.put("UDI_B_F12", new LinkedList<String>(Arrays.asList("ACAGCGTCAC", "CGAATGACTA")));
+			barcodeIndexMap.put("UDI_B_G12", new LinkedList<String>(Arrays.asList("TGTTACAAGG", "GCGACCTCAA")));
+			barcodeIndexMap.put("UDI_B_H12", new LinkedList<String>(Arrays.asList("CTTATAGAGG", "CATAACGTTG")));
+			
+			
+			
+			
 		}		
 		
 	}

@@ -80,7 +80,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		patIdField.setText(patInfo.getIid());
 		firstNameField.setText(patInfo.getFirstName());
 		lastNameField.setText(patInfo.getLastName());
-		notesTextArea.setText(patInfo.getNotes());
+		notesTextArea.setText(addNewLine(patInfo.getNotes()));
 		seqBox.setSelected(patInfo.getSequencing());
 		filterBox.setSelected(patInfo.getFilter());
 		checksBox.setSelected(patInfo.getChecks());
@@ -92,32 +92,23 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	}
 	
 	
-	private String cleanString (String string) {
-		if (string != null) {
-			string.replaceAll("\\s+", "");
-		}
+	private String removeWhiteSpace (String string) {
+		string = checkNull(string);
+		string = string.replaceAll("\\s+", "");
 		return string;
 	}
-
-
-
-	private void retrievFieldEntries() {
-		patInfo.setPiz(cleanString(pizField.getText()));
-		patInfo.setFid(cleanString(famIdField.getText()));
-		patInfo.setIid(cleanString(patIdField.getText()));
-		patInfo.setFirstName(checkNull(firstNameField.getText()));
-		patInfo.setLastName(checkNull(lastNameField.getText()));
-		patInfo.setNotes(checkNull(notesTextArea.getText()));
-		patInfo.setSequencing(seqBox.isSelected());
-		patInfo.setFilter(filterBox.isSelected());
-		patInfo.setChecks(checksBox.isSelected());
-		patInfo.setReported(reportBox.isSelected());
-		patInfo.setValidated(validationBox.isSelected());
-		patInfo.setUrgent(urgentBox.isSelected());
-		patInfo.setSolved(solvedBox.isSelected());
-		patInfo.setPhenotype(diseaseBox.getValue());
+	
+	private String replaceNewLine (String string) {
+		string = checkNull(string);
+		string = string.replaceAll("\n", "<br>");
+		return string;
 	}
-
+	
+	private String addNewLine (String string) {
+		string = checkNull(string);
+		string = string.replaceAll("<br>", "\n");
+		return string;
+	}
 
 	private String checkNull (String string){
 		if (string == null) {
@@ -126,6 +117,27 @@ public class PatInfoEntryMaskViewController implements Initializable {
 			return string;
 		}
 	}
+
+
+	private void retrievFieldEntries() {
+		patInfo.setPiz(removeWhiteSpace(pizField.getText()));
+		patInfo.setFid(removeWhiteSpace(famIdField.getText()));
+		patInfo.setIid(removeWhiteSpace(patIdField.getText()));
+		patInfo.setFirstName(checkNull(firstNameField.getText()));
+		patInfo.setLastName(checkNull(lastNameField.getText()));
+		patInfo.setNotes(replaceNewLine(notesTextArea.getText()));
+		patInfo.setSequencing(seqBox.isSelected());
+		patInfo.setFilter(filterBox.isSelected());
+		patInfo.setChecks(checksBox.isSelected());
+		patInfo.setReported(reportBox.isSelected());
+		patInfo.setValidated(validationBox.isSelected());
+		patInfo.setUrgent(urgentBox.isSelected());
+		patInfo.setSolved(solvedBox.isSelected());
+		patInfo.setPhenotype(replaceNewLine(diseaseBox.getValue()));
+	}
+
+
+	
 
 
 	public void init(PatientInfo patInfo) {

@@ -1,0 +1,4 @@
+sqlite3 data.db "select patientId,checks,fid,filter,firstName,iid,lastName,notes,phenotype,piz,reported,sequencing,solved,urgent,validated from PatientInfo" -separator $'\t' > patInfo.csv
+
+
+sqlite3 data.db "select runInfoId,barcode1,barcode1Index,barcode2,barcode2Index,runChemistry,runDate,runNotes,runNumber,sequencer,patientInfoId from RunInfo" -separator $'\t' > runInfo.csv
