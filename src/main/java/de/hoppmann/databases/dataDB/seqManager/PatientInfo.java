@@ -22,11 +22,11 @@ public class PatientInfo {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long patientId;
-	private String piz = "";
-	private String fid = "";
-	private String iid = "";
-	private String firstName = "";
-	private String lastName = "";
+	@Lob private String piz = "";
+	@Lob private String fid = "";
+	@Lob private String iid = "";
+	@Lob private String firstName = "";
+	@Lob private String lastName = "";
 	private Integer sequencing = 0;
 	private Integer filter = 0;
 	private Integer checks = 0;
@@ -34,9 +34,8 @@ public class PatientInfo {
 	private Integer reported = 0;
 	private Integer solved = 0;
 	private Integer urgent = 0;
-	@Lob
-	private String notes = "";
-	private String phenotype = "";
+	@Lob private String notes = "";
+	@Lob private String phenotype = "";
 	
 	/*
 	 * associations

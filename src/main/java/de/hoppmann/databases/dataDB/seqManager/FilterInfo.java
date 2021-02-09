@@ -18,14 +18,13 @@ public class FilterInfo {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long filterInfoId;
 	
-	private String panelName = "";
-	private String referral = "";
-	private String referralDate = "";
-	private String validationDate = "";
-	private String reportDate = "";
-	private String editorName = "";
-	@Lob
-	private String filterNotes = "";
+	@Lob private String panelName = "";
+	@Lob private String referral = "";
+	@Lob private String referralDate = "";
+	@Lob private String validationDate = "";
+	@Lob private String reportDate = "";
+	@Lob private String editorName = "";
+	@Lob private String filterNotes = "";
 	private Integer billed = 0;
 	
 

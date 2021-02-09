@@ -27,16 +27,15 @@ public class RunInfo {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long runInfoId;
 	
-	private String sequencer = "";
-	private String runNumber = "";
-	private String barcode1 = "";
-	private String barcode1Index = "";
-	private String barcode2 = "";
-	private String barcode2Index = "";
-	private String runChemistry = "";
-	private String runDate = "";
-	@Lob
-	private String runNotes = "";
+	@Lob private String sequencer = "";
+	@Lob private String runNumber = "";
+	@Lob private String barcode1 = "";
+	@Lob private String barcode1Index = "";
+	@Lob private String barcode2 = "";
+	@Lob private String barcode2Index = "";
+	@Lob private String runChemistry = "";
+	@Lob private String runDate = "";
+	@Lob private String runNotes = "";
 	
 	/*
 	 * associations
