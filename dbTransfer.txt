@@ -2,3 +2,20 @@ sqlite3 data.db "select patientId,checks,fid,filter,firstName,iid,lastName,notes
 
 
 sqlite3 data.db "select runInfoId,barcode1,barcode1Index,barcode2,barcode2Index,runChemistry,runDate,runNotes,runNumber,sequencer,patientInfoId from RunInfo" -separator $'\t' > runInfo.csv
+
+
+sqlite3 data.db "SELECT filterInfoId,billed,editorName,filterNotes,panelName,referral,referralDate,reportDate,validationDate,runInfoId FROM FilterInfo" -separator $'\t' --header > filterInfo.csv
+
+
+sqlite3 data.db "SELECT  FROM " -separator $'\t' > .csv
+
+
+sqlite3 data.db "SELECT  FROM " -separator $'\t' > .csv
+
+
+sqlite3 data.db "SELECT  FROM " -separator $'\t' > .csv
+
+
+
+
+sqlite3 data.db "SELECT  FROM " -separator $'\t' > .csv

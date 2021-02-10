@@ -34,6 +34,13 @@ public class PatientInfo {
 	private Integer reported = 0;
 	private Integer solved = 0;
 	private Integer urgent = 0;
+//	private Boolean sequencing = false;
+//	private Boolean filter = false;
+//	private Boolean checks = false;
+//	private Boolean validated = false;
+//	private Boolean reported = false;
+//	private Boolean solved = false;
+//	private Boolean urgent = false;
 	@Lob private String notes = "";
 	@Lob private String phenotype = "";
 	
@@ -92,6 +99,8 @@ public class PatientInfo {
 		this.lastName = lastName.toUpperCase();
 	}
 
+	
+	
 	public Boolean getSequencing() {
 		return intToBool(sequencing);
 	}
@@ -144,6 +153,77 @@ public class PatientInfo {
 	public void setUrgent(Boolean urgent) {
 		this.urgent = boolToInt(urgent);
 	}
+
+//	public Boolean getSequencing() {
+//		return sequencing;
+//	}
+//
+//	public void setSequencing(Boolean sequencing) {
+//		this.sequencing = sequencing;
+//	}
+//
+//	public Boolean getFilter() {
+//		return filter;
+//	}
+//
+//	public void setFilter(Boolean filter) {
+//		this.filter = filter;
+//	}
+//
+//	public Boolean getChecks() {
+//		return checks;
+//	}
+//
+//	public void setChecks(Boolean checks) {
+//		this.checks = checks;
+//	}
+//
+//	public Boolean getValidated() {
+//		return validated;
+//	}
+//
+//	public void setValidated(Boolean validated) {
+//		this.validated = validated;
+//	}
+//
+//	public Boolean getReported() {
+//		return reported;
+//	}
+//
+//	public void setReported(Boolean reported) {
+//		this.reported = reported;
+//	}
+//
+//	public Boolean getSolved() {
+//		return solved;
+//	}
+//
+//	public void setSolved(Boolean solved) {
+//		this.solved = solved;
+//	}
+//
+//	public Boolean getUrgent() {
+//		return urgent;
+//	}
+//
+//	public void setUrgent(Boolean urgent) {
+//		this.urgent = urgent;
+//	}
+//	
+//	
+//	
+//
+//	public List<Variant> getVariant() {
+//		return variant;
+//	}
+//
+//	public void setVariant(List<Variant> variant) {
+//		this.variant = variant;
+//	}
+
+
+
+
 
 	public String getNotes() {
 		return notes;

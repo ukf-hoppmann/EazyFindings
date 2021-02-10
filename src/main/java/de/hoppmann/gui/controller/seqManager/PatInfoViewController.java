@@ -152,20 +152,6 @@ public class PatInfoViewController implements Initializable{
 		}
 	}
 
-	
-	private String checkNull (String string){
-		if (string == null) {
-			return "";
-		} else {
-			return string;
-		}
-	}
-
-	private String addNewLine (String string) {
-		string = checkNull(string);
-		string = string.replaceAll("<br>", "\n");
-		return string;
-	}
 
 	protected void refreshTable () {
 
@@ -299,7 +285,7 @@ public class PatInfoViewController implements Initializable{
 		patIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getIid()));
 		firstNameCol.setCellValueFactory(new PropertyValueFactory<PatientInfo, String>("firstName"));
 		lastNameCol.setCellValueFactory(new PropertyValueFactory<PatientInfo, String>("lastName"));
-		notesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(addNewLine(cellData.getValue().getNotes())));
+		notesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(CheckVlaues.addNewLine(cellData.getValue().getNotes())));
 		pizCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPiz()));
 		diseaseCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPhenotype()));
 

@@ -130,7 +130,7 @@ public class FilterInfo {
 	}
 
 	public boolean wasValidated() {
-		if (validationDate != null && validationDate != "" ) {
+		if (validationDate != null && !validationDate.equals("") ) {
 			return true;
 		} else {
 			return false; 
@@ -138,7 +138,7 @@ public class FilterInfo {
 	}
 	
 	public boolean wasReported() {
-		if (reportDate != null && reportDate.equals("")) {
+		if (reportDate != null && ! reportDate.equals("")) {
 			return true;
 		} else {
 			return false;

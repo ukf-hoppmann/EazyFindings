@@ -50,36 +50,6 @@ public class RunInfoEntryMaskController implements Initializable{
     
     
     
-    ////////////////////////// ADD FUNKTIONALLY TO CODE
-    
-    
-	private String removeWhiteSpace (String string) {
-		string = checkNull(string);
-		string = string.replaceAll("\\s+", "");
-		return string;
-	}
-	
-	private String replaceNewLine (String string) {
-		string = checkNull(string);
-		string = string.replaceAll("\n", "<br>");
-		return string;
-	}
-	
-	private String addNewLine (String string) {
-		string = checkNull(string);
-		string = string.replaceAll("<br>", "\n");
-		return string;
-	}
-
-	private String checkNull (String string){
-		if (string == null) {
-			return "";
-		} else {
-			return string;
-		}
-	}
-
-    
     
     
     @FXML
@@ -108,7 +78,7 @@ public class RunInfoEntryMaskController implements Initializable{
     	barcode2IndexCBox.setValue(runInfo.getBarcode2Index());
     	barcode2Field.setText(runInfo.getBarcode2());
     	chemistryField.setText(runInfo.getRunChemistry());
-    	runNotesArea.setText(runInfo.getRunNotes());
+    	runNotesArea.setText(CheckVlaues.replaceNewLine(runInfo.getRunNotes()));
     	if (runInfo.getRunDate() != null) {
     		try {
 				runDatePicker.setValue(LocalDate.parse(runInfo.getRunDate()));
@@ -125,12 +95,12 @@ public class RunInfoEntryMaskController implements Initializable{
     	
     	runInfo.setSequencer(sequencerBox.getValue());
     	runInfo.setRunNumber(runNumberField.getText());
-    	runInfo.setBarcode1Index(barcode1IndexCBox.getValue());
-    	runInfo.setBarcode1(barcode1Field.getText());
-    	runInfo.setBarcode2Index(barcode2IndexCBox.getValue());
-    	runInfo.setBarcode2(barcode2Field.getText());
+    	runInfo.setBarcode1Index(CheckVlaues.removeWhiteSpace(barcode1IndexCBox.getValue()));
+    	runInfo.setBarcode1(CheckVlaues.removeWhiteSpace(barcode1Field.getText()));
+    	runInfo.setBarcode2Index(CheckVlaues.removeWhiteSpace(barcode2IndexCBox.getValue()));
+    	runInfo.setBarcode2(CheckVlaues.removeWhiteSpace(barcode2Field.getText()));
     	runInfo.setRunChemistry(chemistryField.getText());
-    	runInfo.setRunNotes(runNotesArea.getText());
+    	runInfo.setRunNotes(CheckVlaues.replaceNewLine(runNotesArea.getText()));
     	
     	if (runDatePicker.getValue() != null) {
     		runInfo.setRunDate(runDatePicker.getValue().toString());

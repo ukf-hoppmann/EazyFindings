@@ -80,7 +80,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		patIdField.setText(patInfo.getIid());
 		firstNameField.setText(patInfo.getFirstName());
 		lastNameField.setText(patInfo.getLastName());
-		notesTextArea.setText(addNewLine(patInfo.getNotes()));
+		notesTextArea.setText(CheckVlaues.addNewLine(patInfo.getNotes()));
 		seqBox.setSelected(patInfo.getSequencing());
 		filterBox.setSelected(patInfo.getFilter());
 		checksBox.setSelected(patInfo.getChecks());
@@ -92,40 +92,14 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	}
 	
 	
-	private String removeWhiteSpace (String string) {
-		string = checkNull(string);
-		string = string.replaceAll("\\s+", "");
-		return string;
-	}
-	
-	private String replaceNewLine (String string) {
-		string = checkNull(string);
-		string = string.replaceAll("\n", "<br>");
-		return string;
-	}
-	
-	private String addNewLine (String string) {
-		string = checkNull(string);
-		string = string.replaceAll("<br>", "\n");
-		return string;
-	}
-
-	private String checkNull (String string){
-		if (string == null) {
-			return "";
-		} else {
-			return string;
-		}
-	}
-
 
 	private void retrievFieldEntries() {
-		patInfo.setPiz(removeWhiteSpace(pizField.getText()));
-		patInfo.setFid(removeWhiteSpace(famIdField.getText()));
-		patInfo.setIid(removeWhiteSpace(patIdField.getText()));
-		patInfo.setFirstName(checkNull(firstNameField.getText()));
-		patInfo.setLastName(checkNull(lastNameField.getText()));
-		patInfo.setNotes(replaceNewLine(notesTextArea.getText()));
+		patInfo.setPiz(CheckVlaues.removeWhiteSpace(pizField.getText()));
+		patInfo.setFid(CheckVlaues.removeWhiteSpace(famIdField.getText()));
+		patInfo.setIid(CheckVlaues.removeWhiteSpace(patIdField.getText()));
+		patInfo.setFirstName(CheckVlaues.checkNull(firstNameField.getText()));
+		patInfo.setLastName(CheckVlaues.checkNull(lastNameField.getText()));
+		patInfo.setNotes(CheckVlaues.replaceNewLine(notesTextArea.getText()));
 		patInfo.setSequencing(seqBox.isSelected());
 		patInfo.setFilter(filterBox.isSelected());
 		patInfo.setChecks(checksBox.isSelected());
@@ -133,7 +107,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		patInfo.setValidated(validationBox.isSelected());
 		patInfo.setUrgent(urgentBox.isSelected());
 		patInfo.setSolved(solvedBox.isSelected());
-		patInfo.setPhenotype(replaceNewLine(diseaseBox.getValue()));
+		patInfo.setPhenotype(CheckVlaues.replaceNewLine(diseaseBox.getValue()));
 	}
 
 

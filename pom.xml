@@ -160,11 +160,11 @@
 
 		<!-- Hibernate Core -->
 		<!-- https://mvnrepository.com/artifact/org.hibernate/hibernate-core -->
-<!-- 		<dependency> -->
-<!-- 			<groupId>org.hibernate</groupId> -->
-<!-- 			<artifactId>hibernate-core</artifactId> -->
-<!-- 			<version>5.4.6.Final</version> -->
-<!-- 		</dependency> -->
+		<!-- <dependency> -->
+		<!-- <groupId>org.hibernate</groupId> -->
+		<!-- <artifactId>hibernate-core</artifactId> -->
+		<!-- <version>5.4.6.Final</version> -->
+		<!-- </dependency> -->
 		<dependency>
 			<groupId>org.hibernate</groupId>
 			<artifactId>hibernate-core</artifactId>
@@ -189,19 +189,19 @@
 
 
 		<!-- MySQL connection -->
-		
+
 		<!-- https://mvnrepository.com/artifact/mysql/mysql-connector-java -->
-<!-- 		<dependency> -->
-<!-- 		    <groupId>mysql</groupId> -->
-<!-- 		    <artifactId>mysql-connector-java</artifactId> -->
-<!-- 		    <version>8.0.22</version> -->
-<!-- 		</dependency> -->
-	
-<!-- 		<dependency> -->
-<!-- 		    <groupId>mysql</groupId> -->
-<!-- 		    <artifactId>mysql-connector-java</artifactId> -->
-<!-- 		    <version>6.0.6</version> -->
-<!-- 		</dependency> -->
+		<!-- <dependency> -->
+		<!-- <groupId>mysql</groupId> -->
+		<!-- <artifactId>mysql-connector-java</artifactId> -->
+		<!-- <version>8.0.22</version> -->
+		<!-- </dependency> -->
+
+		<!-- <dependency> -->
+		<!-- <groupId>mysql</groupId> -->
+		<!-- <artifactId>mysql-connector-java</artifactId> -->
+		<!-- <version>6.0.6</version> -->
+		<!-- </dependency> -->
 
 
 
@@ -213,44 +213,44 @@
 
 
 
-	<!-- SQLite JDBC library -->
-	<dependency>
-		<groupId>org.xerial</groupId>
-		<artifactId>sqlite-jdbc</artifactId>
-		<version>3.28.0</version>
-	</dependency>
+		<!-- SQLite JDBC library -->
+		<dependency>
+			<groupId>org.xerial</groupId>
+			<artifactId>sqlite-jdbc</artifactId>
+			<version>3.28.0</version>
+		</dependency>
 
 
-	<!-- https://mvnrepository.com/artifact/com.github.gwenn/sqlite-dialect -->
-	<dependency>
-		<groupId>com.github.gwenn</groupId>
-		<artifactId>sqlite-dialect</artifactId>
-		<version>0.1.0</version>
-	</dependency>
-
-
-
+		<!-- https://mvnrepository.com/artifact/com.github.gwenn/sqlite-dialect -->
+		<dependency>
+			<groupId>com.github.gwenn</groupId>
+			<artifactId>sqlite-dialect</artifactId>
+			<version>0.1.0</version>
+		</dependency>
 
 
 
-	<!-- https://mvnrepository.com/artifact/org.controlsfx/controlsfx (autocomplete 
-		in comboboxes) -->
-	<dependency>
-		<groupId>org.controlsfx</groupId>
-		<artifactId>controlsfx</artifactId>
-		<version>8.40.15</version>
-	</dependency>
-
-	<!-- https://mvnrepository.com/artifact/org.controlsfx/controlsfx -->
-	<!-- <dependency> -->
-	<!-- <groupId>org.controlsfx</groupId> -->
-	<!-- <artifactId>controlsfx</artifactId> -->
-	<!-- <version>9.0.0</version> -->
-	<!-- </dependency> -->
 
 
 
-</dependencies>
+		<!-- https://mvnrepository.com/artifact/org.controlsfx/controlsfx (autocomplete 
+			in comboboxes) -->
+		<dependency>
+			<groupId>org.controlsfx</groupId>
+			<artifactId>controlsfx</artifactId>
+			<version>8.40.15</version>
+		</dependency>
+
+		<!-- https://mvnrepository.com/artifact/org.controlsfx/controlsfx -->
+		<!-- <dependency> -->
+		<!-- <groupId>org.controlsfx</groupId> -->
+		<!-- <artifactId>controlsfx</artifactId> -->
+		<!-- <version>9.0.0</version> -->
+		<!-- </dependency> -->
+
+
+
+	</dependencies>
 
 
 

@@ -8,6 +8,7 @@ import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.FilterInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
@@ -219,7 +220,7 @@ public class FilterInfoViewController implements Initializable {
 		reportDateCol.setCellValueFactory(new PropertyValueFactory<FilterInfo, String>("reportDate"));
 		referralCol.setCellValueFactory(new PropertyValueFactory<FilterInfo, String>("referral"));
 		referralDateCol.setCellValueFactory(new PropertyValueFactory<FilterInfo, String>("referralDate"));
-		filterNotesCol.setCellValueFactory(new PropertyValueFactory<FilterInfo, String>("filterNotes"));
+		filterNotesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(CheckVlaues.addNewLine(cellData.getValue().getFilterNotes())));
 
 		wasValidatedCol.setCellFactory(col -> new CheckBoxTableCell<FilterInfo, Boolean>());
 		wasValidatedCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().wasValidated()));

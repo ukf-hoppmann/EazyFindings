@@ -89,7 +89,7 @@ public class FilterInfoEntryMaskViewController implements Initializable{
 		panelCBox.setValue(filterInfo.getPanelName());
 		editorField.setText(filterInfo.getEditorName());
 		billedBox.setSelected(filterInfo.getBilled());
-		filterNotesArea.setText(filterInfo.getFilterNotes());
+		filterNotesArea.setText(CheckVlaues.addNewLine(filterInfo.getFilterNotes()));
 		
 	}
 	
@@ -97,14 +97,14 @@ public class FilterInfoEntryMaskViewController implements Initializable{
 	
 	
 	private void retrieveFileds () {
-		
-		filterInfo.setReferral(referralCBox.getValue());
+		filterInfo.setEditorName(CheckVlaues.removeWhiteSpace(editorField.getText()));
+		filterInfo.setReferral(CheckVlaues.removeWhiteSpace(referralCBox.getValue()));
 		filterInfo.setReferralDate(dateToString(referralDatePicker.getValue()));
 		filterInfo.setReportDate(dateToString(reportDatePicker.getValue()));
 		filterInfo.setValidationDate(dateToString(validateDatePicker.getValue()));
-		filterInfo.setPanelName(panelCBox.getValue());
+		filterInfo.setPanelName(CheckVlaues.removeWhiteSpace(panelCBox.getValue()));
 		filterInfo.setBilled(billedBox.isSelected());
-		filterInfo.setFilterNotes(filterNotesArea.getText());
+		filterInfo.setFilterNotes(CheckVlaues.replaceNewLine(filterNotesArea.getText()));
 		
 	}
 	
