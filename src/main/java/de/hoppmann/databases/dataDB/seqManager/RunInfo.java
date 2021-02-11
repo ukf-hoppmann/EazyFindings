@@ -57,7 +57,7 @@ public class RunInfo {
 	private PatientInfo patientInfo;
 	
 	
-	@OneToMany(mappedBy = "filterInfoId", cascade = CascadeType.PERSIST)
+	@OneToMany(mappedBy = "runInfo", cascade = CascadeType.PERSIST)
 	private List<FilterInfo> filterInfo = new ArrayList<FilterInfo>(); 
 
 	
