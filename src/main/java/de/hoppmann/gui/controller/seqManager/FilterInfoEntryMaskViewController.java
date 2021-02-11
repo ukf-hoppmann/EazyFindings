@@ -1,7 +1,6 @@
 package de.hoppmann.gui.controller.seqManager;
 
 import java.net.URL;
-import java.time.LocalDate;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
@@ -55,37 +54,12 @@ public class FilterInfoEntryMaskViewController implements Initializable{
 	
 	
 	
-	private String dateToString (LocalDate date) {
-		if (date != null) {
-    		return date.toString();
-    	} else {
-    		return "";
-    	}
-	
-	}
-	
-	
-	private LocalDate stringToDate (String dateString) {
-		if (runInfo.getRunDate() != null) {
-    		try {
-    			return LocalDate.parse(dateString);
-			} catch (Exception e) {
-				return null;
-			}
-    	} else {
-    		return null;
-    	}
-	}
-	
-	
-	
-	
 	
 	private void fillFields () {
 		referralCBox.setValue(filterInfo.getReferral());
-		referralDatePicker.setValue(stringToDate(filterInfo.getReferralDate()));
-		reportDatePicker.setValue(stringToDate(filterInfo.getReportDate()));
-		validateDatePicker.setValue(stringToDate(filterInfo.getValidationDate()));
+		referralDatePicker.setValue(filterInfo.getReferralDate());
+		reportDatePicker.setValue(filterInfo.getReportDate());
+		validateDatePicker.setValue(filterInfo.getValidationDate());
 		panelCBox.setValue(filterInfo.getPanelName());
 		editorField.setText(filterInfo.getEditorName());
 		billedBox.setSelected(filterInfo.getBilled());
@@ -99,9 +73,9 @@ public class FilterInfoEntryMaskViewController implements Initializable{
 	private void retrieveFileds () {
 		filterInfo.setEditorName(CheckVlaues.removeWhiteSpace(editorField.getText()));
 		filterInfo.setReferral(CheckVlaues.removeWhiteSpace(referralCBox.getValue()));
-		filterInfo.setReferralDate(dateToString(referralDatePicker.getValue()));
-		filterInfo.setReportDate(dateToString(reportDatePicker.getValue()));
-		filterInfo.setValidationDate(dateToString(validateDatePicker.getValue()));
+		filterInfo.setReferralDate(referralDatePicker.getValue());
+		filterInfo.setReportDate(reportDatePicker.getValue());
+		filterInfo.setValidationDate(validateDatePicker.getValue());
 		filterInfo.setPanelName(CheckVlaues.removeWhiteSpace(panelCBox.getValue()));
 		filterInfo.setBilled(billedBox.isSelected());
 		filterInfo.setFilterNotes(CheckVlaues.replaceNewLine(filterNotesArea.getText()));

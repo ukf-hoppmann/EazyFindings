@@ -38,10 +38,12 @@ public class User {
 	
 	@Column(name = "userName", unique = true)
 	@NotNull
+	@Lob
 	private String userName;
 	
-	
+	@Lob
 	private String lastUsedFilePath;
+	@Lob
 	private String lastSavedFilePath;
 	private String inputFileDelimiter = "\t";
 	private String fileMakerExportListCol;

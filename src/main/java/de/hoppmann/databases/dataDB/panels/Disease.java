@@ -11,6 +11,7 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Lob;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
@@ -26,24 +27,25 @@ import com.sun.istack.NotNull;
 @Entity
 @Table(name = "disease")
 public class Disease {
-	
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long diseaseId;
-	
+
 	@Column(unique = true)
 	@NotNull
+	@Lob
 	private String diseaseName;
-	
+
 	@OneToMany(mappedBy = "disease")
 	private List<Panel> panels= new ArrayList<Panel>();
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
 	/**
 	 * @return the diseaseName
 	 */
@@ -72,15 +74,15 @@ public class Disease {
 	public void setDiseaseId(long diseaseId) {
 		this.diseaseId = diseaseId;
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
+
+
+
 
 }

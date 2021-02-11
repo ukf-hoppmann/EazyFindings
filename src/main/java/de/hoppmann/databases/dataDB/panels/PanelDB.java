@@ -1,7 +1,6 @@
 package de.hoppmann.databases.dataDB.panels;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -27,11 +26,11 @@ public class PanelDB extends MariaDbConfigurations {
 
 
 	Session session;
-	
-	
 
 
-	
+
+
+
 	public PanelDB(Session session) {
 		super();
 		this.session = session;
@@ -40,19 +39,14 @@ public class PanelDB extends MariaDbConfigurations {
 
 
 	private void storeLastModified (Panel panel) {
-		
-		DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-		LocalDate localDate = LocalDate.now();
-		
-		panel.setLastUpdate(dtf.format(localDate));
-		
+		panel.setLastUpdate(LocalDate.now());
 	}
-	
-	
-	
+
+
+
 	public void deleteDisease (Disease disease) {
 		List<Panel> panelList = getPanelList(disease);
-		
+
 		session.beginTransaction();
 		session.delete(disease);
 		for (Panel panel : panelList) {
@@ -60,22 +54,22 @@ public class PanelDB extends MariaDbConfigurations {
 		}
 		session.getTransaction().commit();
 	}
-	
-	
-	
-	
-	
+
+
+
+
+
 	public void deletePanel (Panel panel) {
 		panel.setDisease(null);
 		session.beginTransaction();
 		session.delete(panel);
 		session.getTransaction().commit();
 	}
-	
-	
-	
-	
-	
+
+
+
+
+
 
 
 	public List<String> getDiseaseNameList () {
@@ -110,10 +104,10 @@ public class PanelDB extends MariaDbConfigurations {
 		return panelNameList;
 	}
 
-	
-	
-	
-	
+
+
+
+
 	public Map<String, Long> getGenePanelsAsMap (Disease disease) {
 		Map<String, Long> panelMap = new HashMap<String, Long>();
 		if (disease == null) {
@@ -123,11 +117,11 @@ public class PanelDB extends MariaDbConfigurations {
 			panelMap.put(panel.getPanelName(), panel.getPanelId());
 		}
 		return panelMap;
-		
-		
+
+
 	}
-	
-	
+
+
 	public Set<String> getAllPanelsAsSet() {
 		Set<String> allPanels = new HashSet<String>();
 		for (Disease curDisease : getDiseaseList()) {
@@ -140,11 +134,11 @@ public class PanelDB extends MariaDbConfigurations {
 
 	public Map<String, Long> getAllPanelsAsMap() {
 		Map <String, Long> allPanels = new HashMap<String, Long>();
-		
+
 		for (Disease curDisease : getDiseaseList()) {
 			allPanels.putAll(getGenePanelsAsMap(curDisease));
 		}
-		
+
 		return allPanels;
 	}
 
@@ -155,22 +149,22 @@ public class PanelDB extends MariaDbConfigurations {
 
 		storeLastModified(panel);
 		panel.setDisease(disease);
-		
+
 		session.beginTransaction();
 		session.saveOrUpdate(panel);
 		session.saveOrUpdate(disease);
 		session.getTransaction().commit();
 
 	}
-	
-	
-	
+
+
+
 	public void persistPanel (Panel panel) {
-		
+
 		session.beginTransaction();
 		session.saveOrUpdate(panel);
 		session.getTransaction().commit();
-		
+
 	}
 
 
@@ -214,44 +208,44 @@ public class PanelDB extends MariaDbConfigurations {
 		return panelList;
 
 	}
-	
-	
-	
-	
+
+
+
+
 	public Panel getPanelByName (String panelName, Disease disease) {
-		
-		
+
+
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Panel> query = builder.createQuery(Panel.class);
 		Root<Panel> root = query.from(Panel.class);
-		
+
 		Predicate predicatePanelName =  builder.equal(root.get("panelName"), panelName);
 		Predicate predicateDiseaseId = builder.equal(root.get("disease"), disease);
 		Predicate predicateResult = builder.and(predicatePanelName, predicateDiseaseId);
-		
+
 		query.select(root).where(predicateResult);
-		
+
 		Panel panel = session.createQuery(query).getSingleResult();
 		return panel;
-		
+
 	}
 
-	
-	
+
+
 	public Set<String> getAllGenesOfDisease (String diseaseName) {
-		
+
 		Disease disease = getDiseaseByName(diseaseName);
-		
+
 		Set<String> geneSet = new HashSet<String>();
-		
+
 		for (Panel curPanel : getPanelList(disease)) {
 			geneSet.addAll(curPanel.getGeneNamesAsSet());
-			
+
 		}
-		
-		
+
+
 		return geneSet;
-		
+
 	}
 
 

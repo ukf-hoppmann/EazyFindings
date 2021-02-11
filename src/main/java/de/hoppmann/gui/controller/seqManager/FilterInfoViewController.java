@@ -224,13 +224,15 @@ public class FilterInfoViewController implements Initializable {
 
 		wasValidatedCol.setCellFactory(col -> new CheckBoxTableCell<FilterInfo, Boolean>());
 		wasValidatedCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().wasValidated()));
+		wasValidatedCol.setEditable(false);
 		
 		wasBilledCol.setCellFactory(col -> new CheckBoxTableCell<FilterInfo, Boolean>());
 		wasBilledCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().getBilled()));
+		wasBilledCol.setEditable(false);
 		
 		wasReportedCol.setCellFactory(col -> new CheckBoxTableCell<FilterInfo, Boolean>());
 		wasReportedCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().wasReported()));
-
+		wasReportedCol.setEditable(false);
 
 	}
 	

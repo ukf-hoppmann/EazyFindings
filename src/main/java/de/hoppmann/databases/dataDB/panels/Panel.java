@@ -3,13 +3,14 @@
  */
 package de.hoppmann.databases.dataDB.panels;
 
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
+import javax.persistence.Basic;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
-import javax.persistence.ForeignKey;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -41,10 +42,11 @@ public class Panel {
 	private String geneNames;
 	@Lob
 	private String requiredGenes;
-	private String lastUpdate;
+	@Basic
+	private LocalDate lastUpdate;
 
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "diseaseId", foreignKey = @ForeignKey (name = "Fk_panel_disease"))
+	@JoinColumn(name = "diseaseId")
 	private Disease disease;
 
 
@@ -102,10 +104,12 @@ public class Panel {
 	public void setDisease(Disease disease) {
 		this.disease = disease;
 	}
-	public String getLastUpdate() {
+
+	public LocalDate getLastUpdate() {
 		return lastUpdate;
 	}
-	public void setLastUpdate(String lastUpdate) {
+
+	public void setLastUpdate(LocalDate lastUpdate) {
 		this.lastUpdate = lastUpdate;
 	}
 

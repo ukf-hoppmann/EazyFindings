@@ -1,7 +1,6 @@
 package de.hoppmann.databases.dataDB.reportSniplets;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -22,9 +21,7 @@ public class SnipletsDB extends MariaDbConfigurations {
 
 
 	public void persist(GeneSniplet sniplet) {
-		DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-		LocalDate localDate = LocalDate.now();
-		sniplet.setLastModified(dtf.format(localDate));
+		sniplet.setLastModified(LocalDate.now());
 
 		session.beginTransaction();
 		session.saveOrUpdate(sniplet);
@@ -37,9 +34,7 @@ public class SnipletsDB extends MariaDbConfigurations {
 
 
 	public void persist(PhenotypeSniplet sniplet) {
-		DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-		LocalDate localDate = LocalDate.now();
-		sniplet.setLastModified(dtf.format(localDate));
+		sniplet.setLastModified(LocalDate.now());
 
 		session.beginTransaction();
 		session.saveOrUpdate(sniplet);
@@ -47,10 +42,10 @@ public class SnipletsDB extends MariaDbConfigurations {
 	}
 
 
-	
-	
-	
-	
+
+
+
+
 
 	public List<GeneSniplet> getGeneList() {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -71,7 +66,7 @@ public class SnipletsDB extends MariaDbConfigurations {
 
 
 
-	
+
 	public GeneSniplet getGeneSniplet(String geneName) {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<GeneSniplet> query = builder.createQuery(GeneSniplet.class);
@@ -80,12 +75,12 @@ public class SnipletsDB extends MariaDbConfigurations {
 		GeneSniplet sniplet = session.createQuery(query).getSingleResult();
 		return sniplet;
 	}
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
 	public List<PhenotypeSniplet> getPhenotypeList() {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<PhenotypeSniplet> query = builder.createQuery(PhenotypeSniplet.class);
@@ -111,11 +106,11 @@ public class SnipletsDB extends MariaDbConfigurations {
 		PhenotypeSniplet sniplet = session.createQuery(query).getSingleResult();
 		return sniplet;
 	}
-	
-	
-	
-	
-	
+
+
+
+
+
 
 	public void removeSniplet (PhenotypeSniplet sniplet) {
 		session.beginTransaction();
