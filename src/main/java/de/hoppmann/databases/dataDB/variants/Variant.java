@@ -6,7 +6,7 @@ import javax.persistence.Embeddable;
 import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
-import javax.persistence.ForeignKey;
+import javax.persistence.Index;
 import javax.persistence.JoinColumn;
 import javax.persistence.JoinColumns;
 import javax.persistence.ManyToOne;
@@ -155,6 +155,12 @@ public class Variant {
 
 
 	@Embeddable
+	@Table (name = "variantId", indexes = {
+			@Index(columnList = "annotation, patientInfo, runInfo", name = "variantIdIdx"),
+			@Index(columnList = "patientInfo", name = "patInfoIdx"),
+			@Index(columnList = "runInfo", name = "runInfoIdx"),
+			@Index(columnList = "annotation", name = "annotationIdx")
+			})
 	public static class VariantId implements Serializable {
 
 
@@ -184,12 +190,12 @@ public class Variant {
 
 
 		@ManyToOne(fetch = FetchType.LAZY, optional = false)
-		@JoinColumn(name = "patientInfoId", foreignKey = @ForeignKey(name = "Fk_patInfo_variant"))
+		@JoinColumn(name = "patientInfoId")
 		private PatientInfo patientInfo;
 
 
 		@ManyToOne(fetch = FetchType.LAZY, optional = false)
-		@JoinColumn(name = "runInfoId", foreignKey = @ForeignKey(name = "Fk_runInfo_variant"))
+		@JoinColumn(name = "runInfoId")
 		private RunInfo runInfo;
 
 
