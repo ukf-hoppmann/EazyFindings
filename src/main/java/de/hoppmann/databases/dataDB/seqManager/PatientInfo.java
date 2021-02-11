@@ -27,20 +27,13 @@ public class PatientInfo {
 	@Lob private String iid = "";
 	@Lob private String firstName = "";
 	@Lob private String lastName = "";
-	private Integer sequencing = 0;
-	private Integer filter = 0;
-	private Integer checks = 0;
-	private Integer validated = 0;
-	private Integer reported = 0;
-	private Integer solved = 0;
-	private Integer urgent = 0;
-//	private Boolean sequencing = false;
-//	private Boolean filter = false;
-//	private Boolean checks = false;
-//	private Boolean validated = false;
-//	private Boolean reported = false;
-//	private Boolean solved = false;
-//	private Boolean urgent = false;
+	private Boolean sequencing = false;
+	private Boolean filter = false;
+	private Boolean checks = false;
+	private Boolean validated = false;
+	private Boolean reported = false;
+	private Boolean solved = false;
+	private Boolean urgent = false;
 	@Lob private String notes = "";
 	@Lob private String phenotype = "";
 	
@@ -64,25 +57,6 @@ public class PatientInfo {
 	
 	
 	
-	
-	private Boolean intToBool (Integer i) {
-		if (i != null && i == 1) {
-			return true;
-		} else {
-			return false;
-		}
-	}
-
-	
-	private Integer boolToInt (Boolean b) {
-		
-		if (b != null && b) {
-			return 1;
-		} else {
-			return 0;
-		}
-	}
-	
 	public String getFirstName() {
 		return firstName;
 	}
@@ -101,125 +75,73 @@ public class PatientInfo {
 
 	
 	
+
 	public Boolean getSequencing() {
-		return intToBool(sequencing);
+		return sequencing;
 	}
 
 	public void setSequencing(Boolean sequencing) {
-		this.sequencing = boolToInt(sequencing);
+		this.sequencing = sequencing;
 	}
 
 	public Boolean getFilter() {
-		return intToBool(filter);
+		return filter;
 	}
 
 	public void setFilter(Boolean filter) {
-		this.filter = boolToInt(filter);
+		this.filter = filter;
 	}
 
 	public Boolean getChecks() {
-		return intToBool(checks);
+		return checks;
 	}
 
 	public void setChecks(Boolean checks) {
-		this.checks = boolToInt(checks);
+		this.checks = checks;
+	}
+
+	public Boolean getValidated() {
+		return validated;
+	}
+
+	public void setValidated(Boolean validated) {
+		this.validated = validated;
 	}
 
 	public Boolean getReported() {
-		return intToBool(reported);
+		return reported;
 	}
 
 	public void setReported(Boolean reported) {
-		this.reported = boolToInt(reported);
+		this.reported = reported;
 	}
 
 	public Boolean getSolved() {
-		return intToBool(solved);
+		return solved;
 	}
 
 	public void setSolved(Boolean solved) {
-		this.solved = boolToInt(solved);
+		this.solved = solved;
 	}
-	public Boolean getValidated() {
-		return intToBool(validated);
-	}
-	public void setValidated(Boolean validated) {
-		this.validated = boolToInt(validated);
-	}
+
 	public Boolean getUrgent() {
-		return intToBool(urgent);
+		return urgent;
 	}
 
 	public void setUrgent(Boolean urgent) {
-		this.urgent = boolToInt(urgent);
+		this.urgent = urgent;
+	}
+	
+	
+	
+
+	public List<Variant> getVariant() {
+		return variant;
 	}
 
-//	public Boolean getSequencing() {
-//		return sequencing;
-//	}
-//
-//	public void setSequencing(Boolean sequencing) {
-//		this.sequencing = sequencing;
-//	}
-//
-//	public Boolean getFilter() {
-//		return filter;
-//	}
-//
-//	public void setFilter(Boolean filter) {
-//		this.filter = filter;
-//	}
-//
-//	public Boolean getChecks() {
-//		return checks;
-//	}
-//
-//	public void setChecks(Boolean checks) {
-//		this.checks = checks;
-//	}
-//
-//	public Boolean getValidated() {
-//		return validated;
-//	}
-//
-//	public void setValidated(Boolean validated) {
-//		this.validated = validated;
-//	}
-//
-//	public Boolean getReported() {
-//		return reported;
-//	}
-//
-//	public void setReported(Boolean reported) {
-//		this.reported = reported;
-//	}
-//
-//	public Boolean getSolved() {
-//		return solved;
-//	}
-//
-//	public void setSolved(Boolean solved) {
-//		this.solved = solved;
-//	}
-//
-//	public Boolean getUrgent() {
-//		return urgent;
-//	}
-//
-//	public void setUrgent(Boolean urgent) {
-//		this.urgent = urgent;
-//	}
-//	
-//	
-//	
-//
-//	public List<Variant> getVariant() {
-//		return variant;
-//	}
-//
-//	public void setVariant(List<Variant> variant) {
-//		this.variant = variant;
-//	}
+	public void setVariant(List<Variant> variant) {
+		this.variant = variant;
+	}
 
 
 

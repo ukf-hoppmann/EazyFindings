@@ -1,8 +1,10 @@
 package de.hoppmann.databases.dataDB.seqManager;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -34,7 +36,8 @@ public class RunInfo {
 	@Lob private String barcode2 = "";
 	@Lob private String barcode2Index = "";
 	@Lob private String runChemistry = "";
-	@Lob private String runDate = "";
+	@Basic
+	private LocalDate runDate;
 	@Lob private String runNotes = "";
 	
 	/*
@@ -134,15 +137,22 @@ public class RunInfo {
 		this.runChemistry = runChemistry;
 	}
 
-
-	public String getRunDate() {
+	public LocalDate getRunDate() {
 		return runDate;
 	}
 
-
-	public void setRunDate(String runDate) {
+	public void setRunDate(LocalDate runDate) {
 		this.runDate = runDate;
 	}
+
+	public List<Variant> getVariant() {
+		return variant;
+	}
+
+	public void setVariant(List<Variant> variant) {
+		this.variant = variant;
+	}
+
 
 
 	public String getRunNotes() {
@@ -182,19 +192,5 @@ public class RunInfo {
 		this.filterInfo = filterInfo;
 	}
 
-
-
-
-	
-
-
-	
-	
-	
-	
-	
-	
-	
-	
 	
 }

@@ -79,15 +79,7 @@ public class RunInfoEntryMaskController implements Initializable{
     	barcode2Field.setText(runInfo.getBarcode2());
     	chemistryField.setText(runInfo.getRunChemistry());
     	runNotesArea.setText(CheckVlaues.replaceNewLine(runInfo.getRunNotes()));
-    	if (runInfo.getRunDate() != null) {
-    		try {
-				runDatePicker.setValue(LocalDate.parse(runInfo.getRunDate()));
-			} catch (Exception e) {
-				runDatePicker.setValue(null);
-			}
-    	}
-    	
-    	
+    	runDatePicker.setValue(runInfo.getRunDate());
     }
     
     
@@ -101,12 +93,7 @@ public class RunInfoEntryMaskController implements Initializable{
     	runInfo.setBarcode2(CheckVlaues.removeWhiteSpace(barcode2Field.getText()));
     	runInfo.setRunChemistry(chemistryField.getText());
     	runInfo.setRunNotes(CheckVlaues.replaceNewLine(runNotesArea.getText()));
-    	
-    	if (runDatePicker.getValue() != null) {
-    		runInfo.setRunDate(runDatePicker.getValue().toString());
-    	} else {
-    		runInfo.setRunDate("");
-    	}
+    	runInfo.setRunDate(runDatePicker.getValue());
     }
     
     
