@@ -1,7 +1,6 @@
 package de.hoppmann.gui.controller.seqManager;
 
 import java.net.URL;
-import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;

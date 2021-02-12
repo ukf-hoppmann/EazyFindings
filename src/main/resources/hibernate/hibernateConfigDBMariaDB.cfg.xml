@@ -14,25 +14,10 @@
 	<session-factory>
 
 
-		<!-- <property name="dialect">org.hibernate.dialect.SQLiteDialect</property> -->
-		<!-- <property name="connection.driver_class">org.sqlite.JDBC</property> -->
-		<!-- <property name="connection.url">jdbc:sqlite:databases/data.db</property> -->
-		<!-- <property name="connection.username" /> -->
-		<!-- <property name="connection.password" /> -->
-		<!-- <property name="hibernate.hbm2ddl.auto">update</property> -->
-		<!-- <property name="hibernate.connection.foreign_keys">true</property> -->
-		<!-- <property name="hibernate.jdbc.batch_size">50</property> -->
-		<!-- <property name="hibernate.order_inserts">true</property> -->
-
-
-
 		<!-- Database connection settings -->
 
-		<property name="hibernate.connection.url">jdbc:mariadb://localhost:3306/eazydata?createDatabaseIfNotExist=true</property>
-		<!-- <property name="hibernate.connection.username">root</property> -->
-		<!-- <property name="hibernate.connection.password">root</property> -->
-		
-		<!-- <property name="hibernate.connection.url">jdbc:mariadb://10.192.0.91:3306/eazydata?createDatabaseIfNotExist=true</property> -->
+<!-- 		<property name="hibernate.connection.url">jdbc:mariadb://localhost:3306/eazydata?createDatabaseIfNotExist=true</property> -->
+		<property name="hibernate.connection.url">jdbc:mariadb://10.192.0.91:3306/eazydata?createDatabaseIfNotExist=true</property>
 		<property name="hibernate.connection.username">root</property>
 		<property name="hibernate.connection.password">6enetiX</property>
 
@@ -40,21 +25,9 @@
 		<property name="format_sql">true</property>
 		<property name="hibernate.connection.driver_class">org.mariadb.jdbc.Driver</property>
 		<property name="hibernate.dialect">org.hibernate.dialect.MariaDBDialect</property>
-		<!-- <property name='dialect'>org.hibernate.dialect.MariaDB102Dialect</property> -->
-		<!-- <property name='connection.url'>jdbc:mysql://localhost:3306/DataDB</property> -->
-		<!-- <property name='dialect'>org.hibernate.dialect.MySQL5InnoDBDialect</property> -->
 		<property name="hibernate.hbm2ddl.auto">update</property>
 		<property name="hibernate.connection.foreign_keys">true</property>
 		<property name='hibernate.connection.pool_size'>10</property>
-
-
-		<!-- <property name='connection.driver_class'>com.mysql.jdbc.Driver</property> -->
-
-		<!-- <property name='connection.username'>root</property> -->
-		<!-- <property name='connection.password'>KiKli2019</property> -->
-		<!-- <property name='connection.username'>""</property> -->
-		<!-- <property name='connection.password'>""</property> -->
-
 
 	</session-factory>
 </hibernate-configuration>
