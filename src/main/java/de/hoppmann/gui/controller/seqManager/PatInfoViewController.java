@@ -48,6 +48,7 @@ public class PatInfoViewController implements Initializable{
 	@FXML private TableColumn<PatientInfo, Boolean> reportedCol;
 	@FXML private TableColumn<PatientInfo, Boolean> validationCol;
 	@FXML private TableColumn<PatientInfo, Boolean> solvedCol;
+	@FXML private TableColumn<PatientInfo, Boolean> trioCol;
 	@FXML private TableColumn<PatientInfo, String> pizCol;
 	@FXML private TableColumn<PatientInfo, String> diseaseCol;
 
@@ -307,6 +308,9 @@ public class PatInfoViewController implements Initializable{
 
 		validationCol.setCellFactory(col -> new CheckBoxTableCell<PatientInfo, Boolean>());
 		validationCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().getValidated()));
+		
+		trioCol.setCellFactory(col -> new CheckBoxTableCell<PatientInfo, Boolean>());
+		trioCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().getTrio()));
 
 
 	}

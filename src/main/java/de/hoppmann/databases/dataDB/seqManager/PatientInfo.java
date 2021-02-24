@@ -34,6 +34,7 @@ public class PatientInfo {
 	private Boolean reported = false;
 	private Boolean solved = false;
 	private Boolean urgent = false;
+	private Boolean trio = false;
 	@Lob private String notes = "";
 	@Lob private String phenotype = "";
 	
@@ -55,6 +56,13 @@ public class PatientInfo {
 	public PatientInfo() {}
 	
 	
+	private Boolean checkNull(Boolean bool) {
+		if (bool == null)
+			return false;
+		else
+			return true;
+	}
+	
 	
 	
 	public String getFirstName() {
@@ -72,8 +80,6 @@ public class PatientInfo {
 	public void setLastName(String lastName) {
 		this.lastName = lastName.toUpperCase();
 	}
-
-	
 	
 
 	public Boolean getSequencing() {
@@ -131,9 +137,14 @@ public class PatientInfo {
 	public void setUrgent(Boolean urgent) {
 		this.urgent = urgent;
 	}
-	
-	
-	
+
+	public Boolean getTrio() {
+		return checkNull(trio);
+	}
+
+	public void setTrio(Boolean trio) {
+		this.trio = trio;
+	}
 
 	public List<Variant> getVariant() {
 		return variant;

@@ -27,8 +27,7 @@ public class Variant {
 	private Integer gtType = 2;
 	private Integer gtDepth = -1;
 	private String notes = "";
-	private Integer selected = 0;
-
+	private Boolean selected = false;
 
 	public Variant() {}
 
@@ -49,24 +48,6 @@ public class Variant {
 	}
 
 
-
-	private Boolean intToBool (Integer i) {
-		if (i != null && i == 1) {
-			return true;
-		} else {
-			return false;
-		}
-	}
-
-
-	private Integer boolToInt (Boolean b) {
-
-		if (b != null && b) {
-			return 1;
-		} else {
-			return 0;
-		}
-	}
 
 
 
@@ -145,11 +126,11 @@ public class Variant {
 	}
 
 	public Boolean getSelected() {
-		return intToBool(selected);
+		return selected;
 	}
 
 	public void setSelected(Boolean selected) {
-		this.selected = boolToInt(selected);
+		this.selected = selected;
 	}
 
 

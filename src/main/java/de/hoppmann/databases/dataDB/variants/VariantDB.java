@@ -108,11 +108,9 @@ public class VariantDB extends MariaDbConfigurations {
 			i++;
 			if (i % 1000 == 0) {
 				session.flush();
-				session.clear();
 			}
 		}
 		session.flush();
-		session.clear();
 		session.getTransaction().commit();
 	}
 
@@ -124,22 +122,14 @@ public class VariantDB extends MariaDbConfigurations {
 		session.beginTransaction();
 		int i = 0;
 		for (Variant var : varList) {
-			//			if (checkIfAnnotationExists(var)) {
-			//				session.saveOrUpdate(var.getVariantId().getAnnotation());
-			//			} else {
-			//				session.saveOrUpdate(var.getVariantId().getAnnotation());
-			//				session.saveOrUpdate(var.getVariantId().getAnnotation().getAnnotationNotes());
-			//			}
 			session.saveOrUpdate(var.getVariantId().getAnnotation());
 			session.saveOrUpdate(var);
 			i++;
 			if (i % 1000 == 0) {
 				session.flush();
-				session.clear();
 			}
 		}
 		session.flush();
-		session.clear();
 		session.getTransaction().commit();
 	}
 
@@ -188,38 +178,6 @@ public class VariantDB extends MariaDbConfigurations {
 
 
 
-	//	public List<Variants> retrieveVariantByAnnotation (VariantId varId) {
-	//		session = sf.openSession();
-	//		session.beginTransaction();
-	//		CriteriaBuilder builder = session.getCriteriaBuilder();
-	//		CriteriaQuery<Variants> query = builder.createQuery(Variants.class);
-	//		Root<Variants> root = query.from(Variants.class);
-	//		
-	//		query.select(root).where(builder.equal(root.get("variantId"), varId));
-	//		
-	//		List<Variants> varList = session.createQuery(query).getResultList();
-	//		session.close();
-	//		
-	//		return varList;
-	//	}
-	//	
-	//	
-	//	
-	//	
-	//	
-	//	public List<Variants> retrieveVariantByPosition (String chr, Integer start, Integer end, String ref, String alt) {
-	//		session = sf.openSession();
-	//		session.beginTransaction();
-	//		CriteriaBuilder builder = session.getCriteriaBuilder();
-	//		CriteriaQuery<Variants> query = builder.createQuery(Variants.class);
-	//		Root<Variants> root = query.from(Variants.class);
-	//		query.select(root).where(builder.equal(root.get("start"), start));
-	//		
-	//		List<Variants> varList = session.createQuery(query).getResultList();
-	//		session.close();
-	//		
-	//		return varList;
-	//	}
 
 
 

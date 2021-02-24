@@ -66,6 +66,10 @@ public class MainViewController implements Initializable {
 		menuItemActions.fileCloseProgramItem();
 	}
 
+	@FXML
+	private void clearInputItemAction () {
+		menuItemActions.fileClearInputItem();
+	}
 
 	@FXML
 	private void openFileItemAction () {

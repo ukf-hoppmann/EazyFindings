@@ -31,6 +31,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	@FXML private CheckBox validationBox;
 	@FXML private CheckBox solvedBox;
 	@FXML private CheckBox urgentBox;
+	@FXML private CheckBox trioBox;
 	@FXML private ComboBox<String> diseaseBox;
 
 
@@ -89,6 +90,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		solvedBox.setSelected(patInfo.getSolved());
 		urgentBox.setSelected(patInfo.getUrgent());
 		diseaseBox.getSelectionModel().select(patInfo.getPhenotype());
+		trioBox.setSelected(patInfo.getTrio());
 	}
 	
 	
@@ -108,6 +110,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		patInfo.setUrgent(urgentBox.isSelected());
 		patInfo.setSolved(solvedBox.isSelected());
 		patInfo.setPhenotype(CheckVlaues.replaceNewLine(diseaseBox.getValue()));
+		patInfo.setTrio(trioBox.isSelected());
 	}
 
 

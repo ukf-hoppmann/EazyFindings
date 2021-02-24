@@ -146,7 +146,7 @@ public class InputTableViewController  implements Initializable {
 
 
 
-	private void sortColumns (Boolean isMainTable, List<String> columnSortOrder) {
+	private void sortColumns ( List<String> columnSortOrder) {
 
 
 		List<TableColumn<InputRepositoryData, ?>> sortedColumns = new LinkedList<TableColumn<InputRepositoryData,?>>();
@@ -166,7 +166,7 @@ public class InputTableViewController  implements Initializable {
 		inputTable.getColumns().clear();
 		inputTable.getColumns().addAll(sortedColumns);
 		for (TableColumn<InputRepositoryData, ?> col : sortedColumns) {
-			if (!columnSortOrder.contains(col.getText())) {
+			if (!columnSortOrder.contains(col.getText()) && !gtColList.contains(col)) {
 				col.setVisible(false);
 			} else {
 				col.setVisible(true);
@@ -207,7 +207,7 @@ public class InputTableViewController  implements Initializable {
 			}
 		}
 
-		sortColumns(true, columnSortOrder);
+		sortColumns( columnSortOrder);
 		return numberofVariants;
 	}
 
@@ -235,7 +235,7 @@ public class InputTableViewController  implements Initializable {
 			}
 		}
 
-		sortColumns(true, columnSortOrder);
+		sortColumns(columnSortOrder);
 
 		return numberOfVariants;
 
@@ -246,7 +246,7 @@ public class InputTableViewController  implements Initializable {
 
 	public void fillBillingTable(List<String> columSortOrder, List<InputRepositoryData> billingList) {
 		inputTable.getItems().clear();
-		sortColumns(false, columSortOrder);
+		sortColumns(columSortOrder);
 		billingList.stream().forEach(curRow -> inputTable.getItems().add(curRow));
 
 	}
@@ -312,25 +312,37 @@ public class InputTableViewController  implements Initializable {
 
 
 
-
+	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public void addGtColumns () {
 
 		inputTable.getColumns().removeAll(gtColList);
+		List<TableColumn> depthList = new LinkedList<>();
+		List<TableColumn> typeList = new LinkedList<>();
 
 		for (String patId : InputRepository.getInstance().getPatIds()) {
 
 			TableColumn<InputRepositoryData, Number> depthCol = new TableColumn<InputRepositoryData, Number>("Depth " + patId);
-			depthCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getPatIdVariantsMap().get(patId).getGtDepth())); 
+			depthCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getPatIdVariantsMap().get(patId).getGtDepth()));
 
 			TableColumn<InputRepositoryData, Number> typeCol = new TableColumn<InputRepositoryData, Number>("Type " + patId);
 			typeCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getPatIdVariantsMap().get(patId).getGtType()));
-
-			inputTable.getColumns().add(depthCol);
+			
+			depthList.add(depthCol);
+			typeList.add(typeCol);
 			gtColList.add(depthCol);
-			inputTable.getColumns().add(typeCol);
 			gtColList.add(typeCol);
 
 		}
+		
+		for (TableColumn curCol : typeList) {
+			curCol.setVisible(true);
+			inputTable.getColumns().add(curCol);
+		}
+		for (TableColumn curCol : depthList) {
+			curCol.setVisible(true);
+			inputTable.getColumns().add(curCol);
+		}
+		
 	}
 
 

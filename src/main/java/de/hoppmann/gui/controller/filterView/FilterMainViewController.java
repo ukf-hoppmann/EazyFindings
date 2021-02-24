@@ -79,7 +79,6 @@ public class FilterMainViewController implements Initializable {
 		}
 
 		for (TableColumn curCol : dataTableTabViewController.getInputTableViewController().getGtColList()) {
-
 			if (curCol.getText().contains("Depth") || curCol.getText().contains("Type")) {
 				curCol.setVisible(false);
 			}

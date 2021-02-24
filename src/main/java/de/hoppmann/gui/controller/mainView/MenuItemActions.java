@@ -67,6 +67,12 @@ public class MenuItemActions {
 	
 	
 	
+	protected void fileClearInputItem() {
+		InputRepository.getInstance().clear();
+		mainViewController.dataTableTabViewController.refreshTable();
+	}
+	
+	
 
 
 
