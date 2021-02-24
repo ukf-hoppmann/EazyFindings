@@ -152,6 +152,7 @@ public class PatInfoViewController implements Initializable{
 				}
 			}
 		}
+		patTable.getSelectionModel().selectFirst();
 	}
 
 	

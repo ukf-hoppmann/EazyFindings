@@ -1,10 +1,7 @@
 package de.hoppmann.gui.controller.seqManager;
 
 import java.net.URL;
-import java.util.List;
 import java.util.ResourceBundle;
-
-import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import javafx.beans.value.ChangeListener;
@@ -42,6 +39,8 @@ public class SeqManagerMainViewController implements Initializable {
 	private void refreshButtonAction (ActionEvent event) {
 		
 		patInfoViewController.refreshTable();
+		runNumberFilterBox.setValue(null);
+		searchField.setText(null);
 		
 	}
 	
