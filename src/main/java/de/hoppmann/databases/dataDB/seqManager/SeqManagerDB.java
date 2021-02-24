@@ -1,5 +1,6 @@
 package de.hoppmann.databases.dataDB.seqManager;
 
+import java.util.Collections;
 import java.util.List;
 
 import javax.persistence.criteria.CriteriaBuilder;
@@ -39,6 +40,7 @@ public class SeqManagerDB extends MariaDbConfigurations {
 	
 	
 	
+	
 	public PatientInfo getPatInfoByPatId (String fid, String iid) {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<PatientInfo> query = builder.createQuery(PatientInfo.class);
@@ -65,6 +67,7 @@ public class SeqManagerDB extends MariaDbConfigurations {
 		Root<RunInfo> root = query.from(RunInfo.class);
 		query.select(root.get("runNumber")).distinct(true);
 		List runNumberList = session.createQuery(query).getResultList();
+		Collections.sort(runNumberList);
 		return runNumberList;
 	}
 	

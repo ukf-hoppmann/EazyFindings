@@ -8,6 +8,7 @@ import java.util.ResourceBundle;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
+import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.databases.dataDB.seqManager.SeqManagerDB;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -153,6 +154,25 @@ public class PatInfoViewController implements Initializable{
 		}
 	}
 
+	
+	protected void fillTableByRunNumber (String runNumber) {
+		
+		if (runNumber == null || runNumber.equals("")) {
+			refreshTable();
+			return;
+		}
+		
+		patTable.getItems().clear();
+		for (RunInfo curRun : DbConnectionHolder.getInstance().getSeqManagerDB().getRunsByRunNumber(runNumber)) {
+			patTable.getItems().add(curRun.getPatientInfo());
+		}
+		
+		if (patTable.getItems().size() > 0) {
+			patTable.getSelectionModel().selectFirst();
+		}
+	}
+	
+	
 
 	protected void refreshTable () {
 
