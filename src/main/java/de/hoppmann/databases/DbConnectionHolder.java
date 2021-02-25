@@ -1,5 +1,8 @@
 package de.hoppmann.databases;
 
+import org.hibernate.Session;
+
+import de.hoppmann.databases.dataDB.MariaDbConfigurations;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
 import de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB;
@@ -7,7 +10,7 @@ import de.hoppmann.databases.dataDB.seqManager.SeqManagerDB;
 import de.hoppmann.databases.dataDB.variants.VariantDB;
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
 
-public class DbConnectionHolder {
+public class DbConnectionHolder extends MariaDbConfigurations {
 
 	private static DbConnectionHolder instance;
 	private static PanelDB panelDB;
@@ -16,19 +19,29 @@ public class DbConnectionHolder {
 	private static SeqManagerDB seqManagerDB;
 	private static ConfigDB configDB;
 	private static VariantDB variantsDB;
+	private Session session = sessionFactory.openSession();
 	
 	
-	private DbConnectionHolder () {}
+	
+	private DbConnectionHolder() {}
+	
+	
+	
 	
 	
 	public static synchronized DbConnectionHolder getInstance() {
+		
 		if (DbConnectionHolder.instance == null) {
 			DbConnectionHolder.instance = new DbConnectionHolder();
 		}
-
 		return DbConnectionHolder.instance;
 	}
 
+	public void closeSession () {
+		if (session != null) {
+			session.close();
+		}
+	}
 	
 	public ConfigDB getConfigDB () {
 		if (configDB == null) {
@@ -41,7 +54,7 @@ public class DbConnectionHolder {
 	public PanelDB getPanelDB() {
 
 		if (panelDB == null) {
-			panelDB = new PanelDB();
+			panelDB = new PanelDB(session);
 		}
 		return panelDB;
 	}
@@ -71,7 +84,7 @@ public class DbConnectionHolder {
 	public SeqManagerDB getSeqManagerDB() {
 		
 		if (seqManagerDB == null) {
-			seqManagerDB = new SeqManagerDB();
+			seqManagerDB = new SeqManagerDB(session);
 		}
 		return seqManagerDB;
 	}
@@ -80,7 +93,7 @@ public class DbConnectionHolder {
 	public VariantDB getVariantsDB() {
 		
 		if (variantsDB == null) {
-			variantsDB = new VariantDB();
+			variantsDB = new VariantDB(session);
 		}
 		return variantsDB;
 	}

@@ -17,7 +17,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.MenuItem;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.layout.AnchorPane;
@@ -51,7 +50,6 @@ public class MainViewController implements Initializable {
 	@FXML private Tab snipletTab;
 	@FXML private Tab seqManagerTab;
 	@FXML protected Label openedFileLable;
-	@FXML private MenuItem remarksMItem;
 
 	private MenuItemActions menuItemActions;
 
@@ -68,6 +66,10 @@ public class MainViewController implements Initializable {
 		menuItemActions.fileCloseProgramItem();
 	}
 
+	@FXML
+	private void clearInputItemAction () {
+		menuItemActions.fileClearInputItem();
+	}
 
 	@FXML
 	private void openFileItemAction () {
@@ -99,6 +101,11 @@ public class MainViewController implements Initializable {
 	@FXML
 	private void saveItemAction () {
 		menuItemActions.fileSaveItem();
+	}
+	
+	@FXML
+	private void sampleSheetItemAction() {
+		menuItemActions.createSampleSheetItem();
 	}
 
 

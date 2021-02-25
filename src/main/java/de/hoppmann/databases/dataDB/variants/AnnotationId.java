@@ -3,8 +3,11 @@ package de.hoppmann.databases.dataDB.variants;
 import java.io.Serializable;
 
 import javax.persistence.Embeddable;
+import javax.persistence.Index;
+import javax.persistence.Table;
 
 @Embeddable
+@Table(name = "annotationId",  indexes = {@Index(columnList = "chr,start,end,ref,alt", name = "annotationIdIdx")})
 public class AnnotationId implements Serializable {
 	
 

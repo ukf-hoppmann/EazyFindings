@@ -8,31 +8,35 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Lob;
 import javax.persistence.OneToMany;
+import javax.persistence.Table;
 
 import de.hoppmann.databases.dataDB.variants.Variant;
 
 
 @Entity
+@Table(name = "patientInfo")
 public class PatientInfo {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long patientId;
-	private String piz = "";
-	private String fid = "";
-	private String iid = "";
-	private String firstName = "";
-	private String lastName = "";
-	private Integer sequencing = 0;
-	private Integer filter = 0;
-	private Integer checks = 0;
-	private Integer validated = 0;
-	private Integer reported = 0;
-	private Integer solved = 0;
-	private Integer urgent = 0;
-	private String notes = "";
-	private String disease = "";
+	@Lob private String piz = "";
+	@Lob private String fid = "";
+	@Lob private String iid = "";
+	@Lob private String firstName = "";
+	@Lob private String lastName = "";
+	private Boolean sequencing = false;
+	private Boolean filter = false;
+	private Boolean checks = false;
+	private Boolean validated = false;
+	private Boolean reported = false;
+	private Boolean solved = false;
+	private Boolean urgent = false;
+	private Boolean trio = false;
+	@Lob private String notes = "";
+	@Lob private String phenotype = "";
 	
 	/*
 	 * associations
@@ -52,26 +56,14 @@ public class PatientInfo {
 	public PatientInfo() {}
 	
 	
-	
-	
-	
-	private Boolean intToBool (Integer i) {
-		if (i != null && i == 1) {
-			return true;
-		} else {
+	private Boolean checkNull(Boolean bool) {
+		if (bool == null)
 			return false;
-		}
+		else
+			return true;
 	}
-
 	
-	private Integer boolToInt (Boolean b) {
-		
-		if (b != null && b) {
-			return 1;
-		} else {
-			return 0;
-		}
-	}
+	
 	
 	public String getFirstName() {
 		return firstName;
@@ -88,59 +80,83 @@ public class PatientInfo {
 	public void setLastName(String lastName) {
 		this.lastName = lastName.toUpperCase();
 	}
+	
 
 	public Boolean getSequencing() {
-		return intToBool(sequencing);
+		return sequencing;
 	}
 
 	public void setSequencing(Boolean sequencing) {
-		this.sequencing = boolToInt(sequencing);
+		this.sequencing = sequencing;
 	}
 
 	public Boolean getFilter() {
-		return intToBool(filter);
+		return filter;
 	}
 
 	public void setFilter(Boolean filter) {
-		this.filter = boolToInt(filter);
+		this.filter = filter;
 	}
 
 	public Boolean getChecks() {
-		return intToBool(checks);
+		return checks;
 	}
 
 	public void setChecks(Boolean checks) {
-		this.checks = boolToInt(checks);
+		this.checks = checks;
+	}
+
+	public Boolean getValidated() {
+		return validated;
+	}
+
+	public void setValidated(Boolean validated) {
+		this.validated = validated;
 	}
 
 	public Boolean getReported() {
-		return intToBool(reported);
+		return reported;
 	}
 
 	public void setReported(Boolean reported) {
-		this.reported = boolToInt(reported);
+		this.reported = reported;
 	}
 
 	public Boolean getSolved() {
-		return intToBool(solved);
+		return solved;
 	}
 
 	public void setSolved(Boolean solved) {
-		this.solved = boolToInt(solved);
+		this.solved = solved;
 	}
-	public Boolean getValidated() {
-		return intToBool(validated);
-	}
-	public void setValidated(Boolean validated) {
-		this.validated = boolToInt(validated);
-	}
+
 	public Boolean getUrgent() {
-		return intToBool(urgent);
+		return urgent;
 	}
 
 	public void setUrgent(Boolean urgent) {
-		this.urgent = boolToInt(urgent);
+		this.urgent = urgent;
 	}
+
+	public Boolean getTrio() {
+		return checkNull(trio);
+	}
+
+	public void setTrio(Boolean trio) {
+		this.trio = trio;
+	}
+
+	public List<Variant> getVariant() {
+		return variant;
+	}
+
+	public void setVariant(List<Variant> variant) {
+		this.variant = variant;
+	}
+
+
+
+
 
 	public String getNotes() {
 		return notes;
@@ -198,12 +214,12 @@ public class PatientInfo {
 		this.piz = piz;
 	}
 
-	public String getDisease() {
-		return disease;
+	public String getPhenotype() {
+		return phenotype;
 	}
 
-	public void setDisease(String disease) {
-		this.disease = disease;
+	public void setPhenotype(String phenotype) {
+		this.phenotype = phenotype;
 	}
 
 	

@@ -20,6 +20,7 @@ import java.util.stream.Collectors;
 
 import org.controlsfx.control.textfield.TextFields;
 
+import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.panels.Disease;
 import de.hoppmann.databases.dataDB.panels.Panel;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
@@ -49,8 +50,8 @@ public class PanelTabViewController implements Initializable {
 	@FXML private ComboBox<String> panelCBox;
 	@FXML private TextArea geneTextArea;
 	@FXML private Label lastModLable;
-	
-	protected PanelDB panelDB = new PanelDB();
+
+	protected PanelDB panelDB = DbConnectionHolder.getInstance().getPanelDB();
 	protected Panel panel = new Panel();
 	protected Disease disease = new Disease();
 
@@ -70,7 +71,7 @@ public class PanelTabViewController implements Initializable {
 			panelDB.deletePanel(panel);
 			panel = new Panel();
 			geneTextArea.clear();
-			
+
 			fillPanelBox();
 		}
 
@@ -86,7 +87,7 @@ public class PanelTabViewController implements Initializable {
 	@FXML
 	private void removeDiseaseButtonAction (ActionEvent event) {
 		if (diseaseCBox.getValue() != null && checkDiseseInDiseaseList(diseaseCBox.getValue())) {
-			
+
 			disease = panelDB.getDiseaseByName(diseaseCBox.getValue());
 			panelDB.deleteDisease(disease);
 			disease = new Disease();
@@ -94,9 +95,9 @@ public class PanelTabViewController implements Initializable {
 			diseaseCBox.getItems().clear();
 			panelCBox.getItems().clear();
 			geneTextArea.clear();
-			
+
 			fillDiseaseBox();
-			
+
 		}
 	}
 
@@ -104,7 +105,7 @@ public class PanelTabViewController implements Initializable {
 
 
 	private Set<String> getGeneSetFromField () {
-		
+
 		Set<String> geneSet = new HashSet<String>(Arrays.asList(geneTextArea.getText().toUpperCase().split("\n")));
 
 		// remove empty lines
@@ -113,7 +114,7 @@ public class PanelTabViewController implements Initializable {
 				iterator.remove();
 			}
 		}
-		
+
 		return geneSet;
 	}
 
@@ -137,12 +138,8 @@ public class PanelTabViewController implements Initializable {
 				alert.showAndWait();
 				return;
 			}
-			
+
 			panel.setPanelName(panelCBox.getValue());
-			
-//			if (panelAlreadyExists()) {
-//				return;
-//			}
 
 			panel.setGeneNamesAsSet(getGeneSetFromField());
 			panel.setDisease(disease);
@@ -153,25 +150,8 @@ public class PanelTabViewController implements Initializable {
 		fillDiseaseBox();
 	}
 
-	
-	
-	
-	
-//	protected boolean panelAlreadyExists() {
-//		// check if panelname allready exists
-//		Map<String, Long> allPanelsMap = panelDB.getAllPanelsAsMap();
-//		
-//		if (allPanelsMap.containsKey(panel.getPanelName()) && allPanelsMap.get(panel.getPanelName()) != panel.getPanelId()) {
-//			Alert alert = new Alert(AlertType.WARNING);
-//			alert.setHeaderText(null);
-//			alert.setContentText("Panel name allready exists.");
-//			alert.showAndWait();
-//			fillDiseaseBox();
-//			return true;
-//		}
-//		
-//		return false;
-//	}
+
+
 
 
 
@@ -179,7 +159,7 @@ public class PanelTabViewController implements Initializable {
 
 	@FXML
 	private void newDiseaseButtonAction (ActionEvent event) {
-		
+
 
 
 		try {
@@ -190,14 +170,14 @@ public class PanelTabViewController implements Initializable {
 			Stage stage = new Stage();
 			stage.setTitle("Create new Panel");
 			stage.setScene(new Scene(root));
-			
+
 			NewPanelViewController newPanelViewController = fxmlLoader.getController();
 			newPanelViewController.init(this);
-			
+
 			stage.showAndWait();
-			
-			
-			
+
+
+
 			fillDiseaseBox();
 
 		} catch (IOException e) {
@@ -222,31 +202,31 @@ public class PanelTabViewController implements Initializable {
 	private void billingTableButtonAction (ActionEvent event) {
 
 		try {
-			
+
 			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/panel/PrepareBillingTableView.fxml"));
 
 			Parent root;
 			root = loader.load();
-			
+
 			Stage stage = new Stage();
 			stage.setTitle("Prepare billing table.");
 			stage.setScene(new Scene(root));
-			
+
 			PrepareBillingTableViewController prepareBillingTableViewController = loader.getController();
 			prepareBillingTableViewController.init(panel);
-			
+
 			stage.showAndWait();
-			
+
 		} catch (Exception e) {
 			Logger.getLogger(PanelTabViewController.class.getName()).log(Level.SEVERE, null, e);
 		}
-		
+
 	}
 
 
-	
-	
-	
+
+
+
 
 
 
@@ -260,12 +240,12 @@ public class PanelTabViewController implements Initializable {
 		if (panel == null) {
 			return;
 		}
-		
+
 		panelCBox.setEditable(true);
 		panelCBox.getSelectionModel().clearSelection();
 		panelCBox.getItems().clear();
 		panelCBox.getItems().addAll(panelNameList);
-		
+
 		if (panelNameList.size() > 0) {
 			if (panel != null && panelNameList.contains(panel.getPanelName())) {
 				panelCBox.getSelectionModel().select(panel.getPanelName());
@@ -273,9 +253,9 @@ public class PanelTabViewController implements Initializable {
 				panelCBox.getSelectionModel().selectFirst();
 			}
 		} 
-		
+
 		TextFields.bindAutoCompletion(panelCBox.getEditor(), panelNameList);
-		
+
 	}
 
 
@@ -350,9 +330,9 @@ public class PanelTabViewController implements Initializable {
 	}
 
 
-	
-	
-	
+
+
+
 
 	/**
 	 * Initializes the controller class.
@@ -377,10 +357,10 @@ public class PanelTabViewController implements Initializable {
 			}
 		});
 
-		
-		
-		
-		
+
+
+
+
 		panelCBox.valueProperty().addListener(new ChangeListener<String>() {
 			@Override
 			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {

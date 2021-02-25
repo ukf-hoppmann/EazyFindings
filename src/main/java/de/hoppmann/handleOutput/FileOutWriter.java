@@ -6,7 +6,6 @@ import java.io.FileWriter;
 import java.util.LinkedList;
 import java.util.List;
 
-import de.hoppmann.dataReadIn.HeaderNaming;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.modelsAndData.InputRepository;
@@ -34,9 +33,9 @@ public class FileOutWriter {
 
 			// add additional columns
 			List<String> outHeader = new LinkedList<String>();
-			outHeader.add(HeaderNaming.STORE_COL);
-			outHeader.add(HeaderNaming.NOTES_COL);
-			outHeader.add(HeaderNaming.EVIDENCE_COL);
+//			outHeader.add(HeaderNaming.STORE_COL);
+//			outHeader.add(HeaderNaming.NOTES_COL);
+//			outHeader.add(HeaderNaming.EVIDENCE_COL);
 //			outHeader.addAll(findings.getHeader());
 
 			writer.write(String.join(user.getInputFileDelimiter(), outHeader));

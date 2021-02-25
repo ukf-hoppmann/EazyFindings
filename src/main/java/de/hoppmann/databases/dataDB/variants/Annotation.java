@@ -5,10 +5,13 @@ import java.util.List;
 import javax.persistence.CascadeType;
 import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
+import javax.persistence.Lob;
 import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
+import javax.persistence.Table;
 
 @Entity
+@Table(name = "annotation")
 public class Annotation {
 
 
@@ -28,76 +31,113 @@ public class Annotation {
 	@OneToOne (mappedBy = "annotation")
 	private AnnotationNotes annotationNotes;
 
+	@Lob
 	private String geneName = "";
+	@Lob
 	private String acmg = "";
+	@Lob
 	private String acmgEvidence = "";
+	@Lob
 	private String gNomen = "";
+	@Lob
 	private String cNomen = "";
+	@Lob
 	private String pNomen = "";
+	@Lob
 	private String rsId = "";
+	@Lob
 	private String clinVarSIgnificance = "";
+	@Lob
 	private String clinVarPhenotypes = "";
+	@Lob
 	private String impactSeverity = "";
+	@Lob
 	private String impact = "";
+	@Lob
 	private String varType = "";
+	@Lob
 	private String codingEffect = "";
+	@Lob
 	private String exon = "";
+	@Lob
 	private String intron = "";
+	@Lob
 	private String transcriptLength = "";
+	@Lob
 	private String localSpliceEffect = "";
+	@Lob
 	private String isConserved = "";
+	@Lob
 	private String pubmedId = "";
+	@Lob
 	private String rmsk = "";
+	@Lob
 	private String refSeqId = "";
 
 
 	//// variant impact prediction scores
-	private Double percentDamagingPredictions;
-	private Integer totalVariantPredictions;
-	private Integer damagingVariantsPredictions;
+	private Double percentDamagingPredictions = null;
+	private Integer totalVariantPredictions = null;
+	private Integer damagingVariantsPredictions = null;
 
-	private Double siftScore;
+	private Double siftScore = null;
+	@Lob
 	private String siftPred = "";
-	private Double polyPhenScore;
+	private Double polyPhenScore = null;
+	@Lob
 	private String polyPhenPred = "";
-	private Double fathmmScore;
+	private Double fathmmScore = null;
+	@Lob
 	private String fathmmPred = "";
-	private Double metaLrScore;
+	private Double metaLrScore = null;
+	@Lob
 	private String metaLrPred = "";
-	private Double metaSvmScore;
+	private Double metaSvmScore = null;
+	@Lob
 	private String metaSvmPred = "";
-	private Double revelScore;
+	private Double revelScore = null;
+	@Lob
 	private String revelPred = "";
-	private Double caddScaledScore;
+	private Double caddScaledScore = null;
+	@Lob
 	private String caddPred = "";
 
 	//// Splice side prediction scores
-	private Double wtMaxEntScore;
-	private Double varMaxEntScore;
-	private Double wtNnsScore;
-	private Double varNnsScore;
-	private Double wtGsScore;
-	private Double varGsScore;
-	private Double wtSsfScore;
-	private Double varSsfScore;
-	private Integer allSSPredictions;
-	private Integer ssPred15;
-	private Integer ssPred45;
-	private Double ssPred15Dec;
-	private Double ssPred45Dec;
+	@Lob
+	private String wtMaxEntScore = null;
+	@Lob
+	private String varMaxEntScore = null;
+	@Lob
+	private String wtNnsScore = null;
+	@Lob
+	private String varNnsScore = null;
+	@Lob
+	private String wtGsScore = null;
+	@Lob
+	private String varGsScore = null;
+	@Lob
+	private String wtSsfScore = null;
+	@Lob
+	private String varSsfScore = null;
+	
+	protected Integer ssPred15 = 0;
+	protected Integer ssPred45 = 0;
+	protected Integer allSSPredictions = 0;
+	protected Double ssPred15Dec = 0.0;
+	protected Double ssPred45Dec = 0.0;
 
 	//// alleleFrequencies
-	private Double gnomadAltFreqAll;
-	private Double gnomadAltFreqNfe;
-	private Double gnomadAltFreqAfr;
-	private Double gnomadAltFreqEas;
-	private Double gnomadAltFreqSas;
+	private Double gnomadAltFreqAll = null;
+	private Double gnomadAltFreqNfe = null;
+	private Double gnomadAltFreqAfr = null;
+	private Double gnomadAltFreqEas = null;
+	private Double gnomadAltFreqSas = null;
 
-	private Double exacAll;
-	private Double exacAfr;
-	private Double exacEas;
-	private Double exacNfe;
-	private Double exacSas;
+	private Double exacAll = null;
+	private Double exacAfr = null;
+	private Double exacEas = null;
+	private Double exacNfe = null;
+	private Double exacSas = null;
 
 
 	public Annotation() {}
@@ -141,14 +181,6 @@ public class Annotation {
 
 
 
-
-
-
-
-
-	public String getSiftPred() {
-		return siftPred;
-	}
 	public Double getSsPred15Dec() {
 		return ssPred15Dec;
 	}
@@ -160,6 +192,31 @@ public class Annotation {
 	}
 	public void setSsPred45Dec(Double ssPred45Dec) {
 		this.ssPred45Dec = ssPred45Dec;
+	}
+	public Integer getAllSSPredictions() {
+		return allSSPredictions;
+	}
+	public void setAllSSPredictions(Integer allSSPredictions) {
+		this.allSSPredictions = allSSPredictions;
+	}
+	public Integer getSsPred15() {
+		return ssPred15;
+	}
+	public void setSsPred15(Integer ssPred15) {
+		this.ssPred15 = ssPred15;
+	}
+	public Integer getSsPred45() {
+		return ssPred45;
+	}
+	public void setSsPred45(Integer ssPred45) {
+		this.ssPred45 = ssPred45;
+	}
+
+
+
+
+	public String getSiftPred() {
+		return siftPred;
 	}
 	public void setSiftPred(String siftPred) {
 		this.siftPred = siftPred;
@@ -193,24 +250,6 @@ public class Annotation {
 	}
 	public void setDamagingVariantsPredictions(Integer damagingVariantsPredictions) {
 		this.damagingVariantsPredictions = damagingVariantsPredictions;
-	}
-	public Integer getAllSSPredictions() {
-		return allSSPredictions;
-	}
-	public void setAllSSPredictions(Integer allSSPredictions) {
-		this.allSSPredictions = allSSPredictions;
-	}
-	public Integer getSsPred15() {
-		return ssPred15;
-	}
-	public void setSsPred15(Integer ssPred15) {
-		this.ssPred15 = ssPred15;
-	}
-	public Integer getSsPred45() {
-		return ssPred45;
-	}
-	public void setSsPred45(Integer ssPred45) {
-		this.ssPred45 = ssPred45;
 	}
 
 
@@ -416,54 +455,6 @@ public class Annotation {
 	public void setCaddScaledScore(Double caddScaledScore) {
 		this.caddScaledScore = caddScaledScore;
 	}
-	public Double getWtMaxEntScore() {
-		return wtMaxEntScore;
-	}
-	public void setWtMaxEntScore(Double wtMaxEntScore) {
-		this.wtMaxEntScore = wtMaxEntScore;
-	}
-	public Double getVarMaxEntScore() {
-		return varMaxEntScore;
-	}
-	public void setVarMaxEntScore(Double varMaxEntScore) {
-		this.varMaxEntScore = varMaxEntScore;
-	}
-	public Double getWtNnsScore() {
-		return wtNnsScore;
-	}
-	public void setWtNnsScore(Double wtNnsScore) {
-		this.wtNnsScore = wtNnsScore;
-	}
-	public Double getVarNnsScore() {
-		return varNnsScore;
-	}
-	public void setVarNnsScore(Double varNnsScore) {
-		this.varNnsScore = varNnsScore;
-	}
-	public Double getWtGsScore() {
-		return wtGsScore;
-	}
-	public void setWtGsScore(Double wtGsScore) {
-		this.wtGsScore = wtGsScore;
-	}
-	public Double getVarGsScore() {
-		return varGsScore;
-	}
-	public void setVarGsScore(Double varGsScore) {
-		this.varGsScore = varGsScore;
-	}
-	public Double getWtSsfScore() {
-		return wtSsfScore;
-	}
-	public void setWtSsfScore(Double wtSsfScore) {
-		this.wtSsfScore = wtSsfScore;
-	}
-	public Double getVarSsfScore() {
-		return varSsfScore;
-	}
-	public void setVarSsfScore(Double varSsfScore) {
-		this.varSsfScore = varSsfScore;
-	}
 	public Double getGnomadAltFreqAll() {
 		return gnomadAltFreqAll;
 	}
@@ -485,6 +476,82 @@ public class Annotation {
 	public Double getGnomadAltFreqEas() {
 		return gnomadAltFreqEas;
 	}
+	public String getWtMaxEntScore() {
+		return wtMaxEntScore;
+	}
+	public void setWtMaxEntScore(String wtMaxEntScore) {
+		this.wtMaxEntScore = wtMaxEntScore;
+	}
+	public String getVarMaxEntScore() {
+		return varMaxEntScore;
+	}
+
+
+	public void setVarMaxEntScore(String varMaxEntScore) {
+		this.varMaxEntScore = varMaxEntScore;
+	}
+
+
+	public String getWtNnsScore() {
+		return wtNnsScore;
+	}
+
+
+	public void setWtNnsScore(String wtNnsScore) {
+		this.wtNnsScore = wtNnsScore;
+	}
+
+
+	public String getVarNnsScore() {
+		return varNnsScore;
+	}
+
+
+	public void setVarNnsScore(String varNnsScore) {
+		this.varNnsScore = varNnsScore;
+	}
+
+
+	public String getWtGsScore() {
+		return wtGsScore;
+	}
+
+
+	public void setWtGsScore(String wtGsScore) {
+		this.wtGsScore = wtGsScore;
+	}
+
+
+	public String getVarGsScore() {
+		return varGsScore;
+	}
+
+
+	public void setVarGsScore(String varGsScore) {
+		this.varGsScore = varGsScore;
+	}
+
+
+	public String getWtSsfScore() {
+		return wtSsfScore;
+	}
+
+
+	public void setWtSsfScore(String wtSsfScore) {
+		this.wtSsfScore = wtSsfScore;
+	}
+
+
+	public String getVarSsfScore() {
+		return varSsfScore;
+	}
+
+
+	public void setVarSsfScore(String varSsfScore) {
+		this.varSsfScore = varSsfScore;
+	}
+
+
 	public void setGnomadAltFreqEas(Double gnomadAltFreqEas) {
 		this.gnomadAltFreqEas = gnomadAltFreqEas;
 	}

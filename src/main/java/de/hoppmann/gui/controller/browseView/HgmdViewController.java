@@ -37,50 +37,50 @@ public class HgmdViewController implements Initializable {
 	@FXML private TableColumn<HGMD, String> variantClassVolCol;
 	@FXML private TableColumn<HGMD, String> reportedPhenotypeCol;
 	@FXML private TableColumn<HGMD, String> referenceCol;
-	
-	
-	
-	
-	
+
+
+
+
+
 	private List<HGMD> getGeneInfos (String geneName) {
-		
+
 		GeneInfoDB geneInfoDB = new GeneInfoDB();
 		List<HGMD> resultList = geneInfoDB.getHGMDInfoByGene(geneName);
 		return resultList;
 	}
-	
-	
-	
-public void fillTable (Set<String> geneNameSet) {
-		
+
+
+
+	public void fillTable (Set<String> geneNameSet) {
+
 		ObservableList<HGMD> resultList = FXCollections.observableArrayList();
 		for (String geneName : geneNameSet) {
 			resultList.addAll(getGeneInfos(geneName));
 		}
 		hgmdTableView.setItems(resultList);
 	}
-	
-	
-	
-	
-	
-	
-	
-    /**
-     * Initializes the controller class.
-     */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
 
-    	geneCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("geneName"));
-    	accessionCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("HGMD_accession"));
-    	codonChangeCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("HGMD_codon_change"));
-    	aaChangeCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("HGMD_amino_acid_change"));
-    	cNomenCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("cNomen"));
-    	pNomenCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("pNomen"));
-    	variantClassVolCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("Variant_Class"));
-    	reportedPhenotypeCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("Reported_phenotype"));
-    	referenceCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("Reference"));
-    }    
-    
+
+
+
+
+
+
+	/**
+	 * Initializes the controller class.
+	 */
+	@Override
+	public void initialize(URL url, ResourceBundle rb) {
+
+		geneCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("geneName"));
+		accessionCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("HGMD_accession"));
+		codonChangeCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("HGMD_codon_change"));
+		aaChangeCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("HGMD_amino_acid_change"));
+		cNomenCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("cNomen"));
+		pNomenCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("pNomen"));
+		variantClassVolCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("Variant_Class"));
+		reportedPhenotypeCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("Reported_phenotype"));
+		referenceCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("Reference"));
+	}    
+
 }

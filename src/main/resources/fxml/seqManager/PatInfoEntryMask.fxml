@@ -8,7 +8,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane id="AnchorPane" prefHeight="433.0" prefWidth="487.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController">
+<AnchorPane id="AnchorPane" prefHeight="433.0" prefWidth="487.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController">
    <children>
       <Label layoutX="23.0" layoutY="22.0" prefHeight="25.0" prefWidth="90.0" text="Family ID" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="40.0" />
       <TextField fx:id="famIdField" layoutX="109.0" layoutY="22.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="80.0" AnchorPane.topAnchor="40.0" />
@@ -23,6 +23,7 @@
       <CheckBox fx:id="checksBox" layoutX="307.0" layoutY="75.0" mnemonicParsing="false" prefHeight="25.0" text="Check" AnchorPane.leftAnchor="280.0" AnchorPane.topAnchor="50.0" />
       <CheckBox fx:id="validationBox" layoutX="391.0" layoutY="10.0" mnemonicParsing="false" prefHeight="25.0" text="Sanger" AnchorPane.leftAnchor="360.0" AnchorPane.topAnchor="10.0" />
       <CheckBox fx:id="reportBox" layoutX="391.0" layoutY="63.0" mnemonicParsing="false" prefHeight="25.0" text="Report" AnchorPane.leftAnchor="360.0" AnchorPane.topAnchor="30.0" />
+      <CheckBox fx:id="trioBox" layoutX="356.0" layoutY="54.0" mnemonicParsing="false" prefHeight="25.0" text="Trio" AnchorPane.leftAnchor="360.0" AnchorPane.topAnchor="50.0" />
       <CheckBox fx:id="urgentBox" layoutX="308.0" layoutY="107.0" mnemonicParsing="false" prefHeight="25.0" text="Urgent" AnchorPane.leftAnchor="280.0" AnchorPane.topAnchor="70.0" />
       <CheckBox fx:id="solvedBox" layoutX="387.0" layoutY="118.0" mnemonicParsing="false" prefHeight="25.0" text="Finished" AnchorPane.leftAnchor="360.0" AnchorPane.topAnchor="70.0" />
       <Label layoutY="143.0" prefHeight="25.0" text="Notes" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="150.0" />

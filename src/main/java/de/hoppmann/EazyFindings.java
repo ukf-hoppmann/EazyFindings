@@ -11,10 +11,10 @@ import java.io.PrintStream;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Optional;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
-import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -66,6 +66,10 @@ public class EazyFindings extends Application {
 	@Override
 	public void start(Stage stage) throws Exception {
 
+		
+		
+		
+		
 		String databaseDir = "databases";
 		File file = new File(databaseDir);
 		if (!file.exists()) {
@@ -75,32 +79,30 @@ public class EazyFindings extends Application {
 		
 		
 		stage.setOnCloseRequest(event -> {
-//			DbConnectionHolder.getInstance().getVariantsDB().closeSessions();
+			
+			DbConnectionHolder.getInstance().closeSession();
 			Platform.exit();
 		});
 
-//		    	redirectToLog();
+//		redirectToLog();
 
 		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
 		
 		
-//		ObservableList<String> choices = FXCollections.observableArrayList(config.getNameList());
-//		ChoiceDialog<String> dialog = new ChoiceDialog<String>();
-//		dialog.getItems().addAll(choices);
-//		dialog.setTitle("Choose User");
-//		dialog.setHeaderText(null);
-//		dialog.setContentText("Choose User!");
-//
-//		dialog.showAndWait();
-//
-//		if (dialog.getSelectedItem() != null) {
-//			config.getData(dialog.getSelectedItem());
-//		}
+		ObservableList<String> choices = FXCollections.observableArrayList(config.getNameList());
+		ChoiceDialog<String> dialog = new ChoiceDialog<String>();
+		dialog.getItems().addAll(choices);
+		if (config.getNameList().iterator().hasNext())
+			dialog.setSelectedItem(config.getNameList().iterator().next());
+		dialog.setTitle("Choose User");
+		dialog.setHeaderText(null);
+		dialog.setContentText("Choose User:");
 
-		if (config.getNameList().iterator().hasNext()) {
-			config.getData(config.getNameList().iterator().next());
+		Optional<String> result = dialog.showAndWait();
+
+		if (result.isPresent()) {
+			config.getData(dialog.getSelectedItem());
 		}
-
 
 
 

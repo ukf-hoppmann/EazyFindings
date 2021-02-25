@@ -1,28 +1,34 @@
 package de.hoppmann.databases.dataDB.seqManager;
 
+import java.time.LocalDate;
+
+import javax.persistence.Basic;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
+import javax.persistence.Table;
 
 @Entity
+@Table(name = "filterInfo")
 public class FilterInfo {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long filterInfoId;
 	
-	private String panelName;
-	private String referral;
-	private String referralDate;
-	private String validationDate;
-	private String reportDate;
-	private String editorName;
-	private String filterNotes;
-	private Integer billed;
+	@Lob private String panelName = "";
+	@Lob private String referral = "";
+	@Basic private LocalDate referralDate;
+	@Basic private LocalDate validationDate;
+	@Basic private LocalDate reportDate;
+	@Lob private String editorName = "";
+	@Lob private String filterNotes = "";
+	private Boolean billed = false;
 	
 
 	
@@ -62,27 +68,27 @@ public class FilterInfo {
 		this.referral = referral;
 	}
 
-	public String getReferralDate() {
+	public LocalDate getReferralDate() {
 		return referralDate;
 	}
 
-	public void setReferralDate(String referralDate) {
+	public void setReferralDate(LocalDate referralDate) {
 		this.referralDate = referralDate;
 	}
 
-	public String getValidationDate() {
+	public LocalDate getValidationDate() {
 		return validationDate;
 	}
 
-	public void setValidationDate(String validationDate) {
+	public void setValidationDate(LocalDate validationDate) {
 		this.validationDate = validationDate;
 	}
 
-	public String getReportDate() {
+	public LocalDate getReportDate() {
 		return reportDate;
 	}
 
-	public void setReportDate(String reportDate) {
+	public void setReportDate(LocalDate reportDate) {
 		this.reportDate = reportDate;
 	}
 
@@ -109,25 +115,15 @@ public class FilterInfo {
 	public void setRunInfo(RunInfo runInfo) {
 		this.runInfo = runInfo;
 	}
-
-	public boolean getBilled() {
-		if (billed != null && billed == 1) {
-			return true;
-		} else {
-			return false;
-		}
+	public Boolean getBilled() {
+		return billed;
 	}
-
 	public void setBilled(Boolean billed) {
-		if (billed == true) {
-			this.billed = 1;
-		} else {
-			this.billed = 0;
-		}
+		this.billed = billed;
 	}
-
 	public boolean wasValidated() {
-		if (validationDate != null && validationDate != "" ) {
+		
+		if (validationDate != null) {
 			return true;
 		} else {
 			return false; 
@@ -135,7 +131,7 @@ public class FilterInfo {
 	}
 	
 	public boolean wasReported() {
-		if (reportDate != null && reportDate.equals("")) {
+		if (reportDate != null) {
 			return true;
 		} else {
 			return false;

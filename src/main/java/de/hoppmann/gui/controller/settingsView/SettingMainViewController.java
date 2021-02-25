@@ -73,6 +73,8 @@ public class SettingMainViewController implements Initializable {
 			DbConnectionHolder.getInstance().getConfigDB().persist();
 			configViewController.updateNameList();
 		} catch (Exception e) {
+			
+			e.printStackTrace();
 			Alert alert = new Alert(AlertType.WARNING);
 			alert.setTitle("WARNING");
 			alert.setHeaderText(null);

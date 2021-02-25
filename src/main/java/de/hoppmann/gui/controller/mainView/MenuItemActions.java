@@ -2,6 +2,8 @@ package de.hoppmann.gui.controller.mainView;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.List;
+import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -16,12 +18,14 @@ import de.hoppmann.gui.controller.tableToDbConnection.LoadFromDbViewController;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.handleOutput.FileOutWriter;
+import de.hoppmann.handleOutput.SaveSampleSheet;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ChoiceDialog;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
 import javafx.stage.Stage;
@@ -39,6 +43,36 @@ public class MenuItemActions {
 
 
 
+	
+	
+	protected void createSampleSheetItem() {
+		
+		List<String> runNumberList = DbConnectionHolder.getInstance().getSeqManagerDB().getRunNumberList();
+		
+		ChoiceDialog<String> dialog = new ChoiceDialog<String>();
+		dialog.getItems().addAll(runNumberList);
+		dialog.setTitle("Create SampleSheet");
+		dialog.setHeaderText(null);
+		dialog.setContentText("Choose run: ");
+		
+		Optional<String> result = dialog.showAndWait();
+		if (result.isPresent()) {
+			new SaveSampleSheet(result.get());
+		}
+		
+		
+		
+		
+	}
+	
+	
+	
+	protected void fileClearInputItem() {
+		InputRepository.getInstance().clear();
+		mainViewController.dataTableTabViewController.refreshTable();
+	}
+	
+	
 
 
 

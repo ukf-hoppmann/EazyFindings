@@ -5,10 +5,13 @@ import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.JoinColumn;
 import javax.persistence.JoinColumns;
+import javax.persistence.Lob;
 import javax.persistence.MapsId;
 import javax.persistence.OneToOne;
+import javax.persistence.Table;
 
 @Entity
+@Table(name = "annotationNotes")
 public class AnnotationNotes {
 
 	@EmbeddedId
@@ -16,10 +19,11 @@ public class AnnotationNotes {
 
 	private Integer artifact = 0;
 	private Integer causal = 0;
+	@Lob
 	private String notes = "";
 
 	@MapsId
-	@OneToOne(fetch = FetchType.EAGER, optional = false)
+	@OneToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumns({
 		@JoinColumn(name = "chr", referencedColumnName = "chr"),
 		@JoinColumn(name = "start", referencedColumnName = "start"),

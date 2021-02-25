@@ -1,16 +1,20 @@
 package de.hoppmann.databases.dataDB.seqManager;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
+import javax.persistence.ForeignKey;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Index;
 import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
@@ -18,22 +22,23 @@ import javax.persistence.Table;
 import de.hoppmann.databases.dataDB.variants.Variant;
 
 @Entity
-@Table(indexes = {@Index(columnList = "runNumber", name = "runNumberIndex")})
+@Table(indexes = {@Index(columnList = "runNumber", name = "runNumberIndex")}, name = "runInfo")
 public class RunInfo {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long runInfoId;
 	
-	private String sequencer;
-	private String runNumber;
-	private String barcode1;
-	private String barcode1Index;
-	private String barcode2;
-	private String barcode2Index;
-	private String runChemistry;
-	private String runDate;
-	private String runNotes;
+	@Lob private String sequencer = "";
+	@Lob private String runNumber = "";
+	@Lob private String barcode1 = "";
+	@Lob private String barcode1Index = "";
+	@Lob private String barcode2 = "";
+	@Lob private String barcode2Index = "";
+	@Lob private String runChemistry = "";
+	@Basic
+	private LocalDate runDate;
+	@Lob private String runNotes = "";
 	
 	/*
 	 * associations
@@ -48,11 +53,11 @@ public class RunInfo {
 	 */
 	
 	@ManyToOne (fetch = FetchType.LAZY)
-	@JoinColumn(name = "patientInfoId")
+	@JoinColumn(name = "patientInfoId", foreignKey = @ForeignKey(name = "Fk_runInfo_patInfo"))
 	private PatientInfo patientInfo;
 	
 	
-	@OneToMany(mappedBy = "filterInfoId", cascade = CascadeType.PERSIST)
+	@OneToMany(mappedBy = "runInfo", cascade = CascadeType.PERSIST)
 	private List<FilterInfo> filterInfo = new ArrayList<FilterInfo>(); 
 
 	
@@ -132,15 +137,22 @@ public class RunInfo {
 		this.runChemistry = runChemistry;
 	}
 
-
-	public String getRunDate() {
+	public LocalDate getRunDate() {
 		return runDate;
 	}
 
-
-	public void setRunDate(String runDate) {
+	public void setRunDate(LocalDate runDate) {
 		this.runDate = runDate;
 	}
+
+	public List<Variant> getVariant() {
+		return variant;
+	}
+
+	public void setVariant(List<Variant> variant) {
+		this.variant = variant;
+	}
+
 
 
 	public String getRunNotes() {
@@ -180,19 +192,5 @@ public class RunInfo {
 		this.filterInfo = filterInfo;
 	}
 
-
-
-
-	
-
-
-	
-	
-	
-	
-	
-	
-	
-	
 	
 }

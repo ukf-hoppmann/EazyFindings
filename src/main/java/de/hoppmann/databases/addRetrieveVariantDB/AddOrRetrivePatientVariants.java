@@ -25,19 +25,20 @@ public class AddOrRetrivePatientVariants {
 
 
 
-	public void addNewVariants (List<AddToDbTableData> tableColumnList) {
-
+	public void addNewVariants (List<AddToDbTableData> tableColumnList) throws Exception {
 		for (AddToDbTableData col : tableColumnList) {
+			List<Variant> varList = new LinkedList<Variant>();
 			String curPatInput = col.getPatIdInTable();
 			for (InputRepositoryData curRow : InputRepository.getInstance().getRowDataList()) {
 				Variant variant = curRow.getPatIdVariantsMap().get(curPatInput);
-				if (variant.getGtType() != 2) {
+				if (variant.getGtType() != 2 && variant.getGtType() != 0) {
 					variant.getVariantId().setAnnotation(curRow.getAnnotation());
 					variant.getVariantId().setPatientInfo(col.getPatInfo());
 					variant.getVariantId().setRunInfo(col.getRunInfo());
-					DbConnectionHolder.getInstance().getVariantsDB().persistNewVariant(variant);
+					varList.add(variant);
 				}
-			}		
+			}
+			DbConnectionHolder.getInstance().getVariantsDB().persistNewVariantAsBatch(varList);
 		}
 	}
 
@@ -63,6 +64,7 @@ public class AddOrRetrivePatientVariants {
 
 		String indexPatient = FilterSettings.getInstance().getIndexIdCol();
 		if (indexPatient != null) {
+			List<Variant> varListToPersist = new LinkedList<Variant>();
 			for (InputRepositoryData curRow : InputRepository.getInstance().getRowDataList()) {
 				for (String curPatId : curRow.getPatIdVariantsMap().keySet()) {
 					Variant variant = curRow.getPatIdVariantsMap().get(curPatId);
@@ -71,10 +73,12 @@ public class AddOrRetrivePatientVariants {
 						variant.setSelected(curRow.getSelected());
 					}
 					if (variant.getGtType() != 2 && variant.getGtType() != 0) {
-						DbConnectionHolder.getInstance().getVariantsDB().persistVariant(variant);
+						varListToPersist.add(variant);
 					}
 				}	
 			}
+			
+			DbConnectionHolder.getInstance().getVariantsDB().persistVariantAsBatch(varListToPersist);
 		}
 	}
 

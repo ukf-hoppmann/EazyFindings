@@ -5,7 +5,7 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane id="AnchorPane" fx:id="patInfoView" prefHeight="400.0" prefWidth="652.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.PatInfoViewController">
+<AnchorPane id="AnchorPane" fx:id="patInfoView" prefHeight="400.0" prefWidth="652.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.PatInfoViewController">
    <children>
       <TableView fx:id="patTable" layoutX="300.0" layoutY="162.0" prefHeight="400.0" prefWidth="653.0" tableMenuButtonVisible="true" AnchorPane.bottomAnchor="35.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <columns>
@@ -21,6 +21,7 @@
             <TableColumn fx:id="validationCol" prefWidth="10.0" text="S" />
             <TableColumn fx:id="reportedCol" prefWidth="10.0" text="R" />
             <TableColumn fx:id="solvedCol" prefWidth="10.0" text="F" />
+            <TableColumn fx:id="trioCol" prefWidth="75.0" text="T" />
             <TableColumn fx:id="notesCol" prefWidth="-1.0" text="Notes" />
          </columns>
          <columnResizePolicy>

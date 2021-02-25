@@ -12,11 +12,24 @@ public final class HeaderNaming {
 	 * Namings in TableView and Database
 	 */
 
+	// own annotations
 	public static String STORE = "Store";
 	public static String NOTES = "Notes";
 	public static String EVIDENCE = "Evidence";
 	public static String ARTIFACT = "Artifact";
+	public static String OWN_MAF = "Own MAF";
 	public static String CAUSAL = "Causal";
+	
+
+	// variant defining annotations
+	public static String START = "Start";
+	public static String END = "End";
+	public static String CHR = "Chr";
+	public static String REF = "Ref";
+	public static String ALT = "alt";
+	
+	
+	// annotations
 	public static String GENE = "Gene";
 	public static String ACMG = "ACMG";
 	public static String GNOMEN = "gNomen";
@@ -60,11 +73,6 @@ public final class HeaderNaming {
 	public static String GNOMAD_AFR = "GnomAD AFR";
 	public static String GNOMAD_EAS = "GnomAD EAS";
 	public static String GNOMAD_SAS = "GnomAD SAS";
-	public static String START = "Start";
-	public static String END = "End";
-	public static String CHR = "Chr";
-	public static String REF = "Ref";
-	public static String ALT = "alt";
 	public static String IMPACT_SEVERITY = "Impact Severity";
 	public static String IMPACT = "Impact";
 	public static String VARTYPE = "VarType";
@@ -76,6 +84,8 @@ public final class HeaderNaming {
 	public static String IS_CONSERVED = "Is Conserved";
 	public static String PUBMED = "Pubmed";
 
+	
+	// header from internal databases
 	public static String OMIM_GENE_ID = "OMIM ID";
 	public static String OMIM_PHENOTYPES = "OMIM Phenotypes";
 	public static String OMIM_PHENO_ID = "OMIM Pheno ID";
@@ -97,16 +107,22 @@ public final class HeaderNaming {
 	 * Naming in input Table
 	 */
 
-	public static String STORE_COL = "Store";
-	public static String NOTES_COL = "Notes";
-	public static String EVIDENCE_COL = "Evidence";
-	public static String ARTIFACT_COL = "Artifact";
-	public static String CAUSAL_COL = "Causal";
+//	// own annotations
+//	public static String STORE_COL = "Store";
+//	public static String NOTES_COL = "Notes";
+//	public static String EVIDENCE_COL = "Evidence";
+//	public static String ARTIFACT_COL = "Artifact";
+//	public static String CAUSAL_COL = "Causal";
+//	public static String OWN_MAF_COL = "Own MAF";
+	
+	// variant defining annotations
 	public static String INPUT_CHROM = "chrom";
 	public static String INPUT_START = "start";
 	public static String INPUT_END = "end";
 	public static String INPUT_REF = "ref";
 	public static String INPUT_ALT = "alt";
+	
+	// annotations
 	public static String INPUT_ALAMUT_GENE = "alamut_gene";
 	public static String INPUT_ACMG = "ACMG";
 	public static String INPUT_ALAMUT_GNOMEN = "alamut_gNomen";
@@ -166,6 +182,24 @@ public final class HeaderNaming {
 
 	public static List<String> GET_ALL_VAR_LIST () {
 		List<String> ALL_VAR_LIST = new LinkedList<String>();
+		
+		// own annotations
+		ALL_VAR_LIST.add(OWN_MAF);
+		ALL_VAR_LIST.add(STORE);
+		ALL_VAR_LIST.add(NOTES);
+		ALL_VAR_LIST.add(EVIDENCE);
+		ALL_VAR_LIST.add(ARTIFACT);
+		ALL_VAR_LIST.add(CAUSAL);
+		
+		// variant defining columns
+		ALL_VAR_LIST.add(START);
+		ALL_VAR_LIST.add(END);
+		ALL_VAR_LIST.add(CHR);
+		ALL_VAR_LIST.add(REF);
+		ALL_VAR_LIST.add(ALT);
+
+		
+		// annotations
 		ALL_VAR_LIST.add(GENE);
 		ALL_VAR_LIST.add(ACMG);
 		ALL_VAR_LIST.add(GNOMEN);
@@ -209,11 +243,6 @@ public final class HeaderNaming {
 		ALL_VAR_LIST.add(GNOMAD_AFR);
 		ALL_VAR_LIST.add(GNOMAD_EAS);
 		ALL_VAR_LIST.add(GNOMAD_SAS);
-		ALL_VAR_LIST.add(START);
-		ALL_VAR_LIST.add(END);
-		ALL_VAR_LIST.add(CHR);
-		ALL_VAR_LIST.add(REF);
-		ALL_VAR_LIST.add(ALT);
 		ALL_VAR_LIST.add(IMPACT_SEVERITY);
 		ALL_VAR_LIST.add(IMPACT);
 		ALL_VAR_LIST.add(VARTYPE);
@@ -225,7 +254,8 @@ public final class HeaderNaming {
 		ALL_VAR_LIST.add(IS_CONSERVED);
 		ALL_VAR_LIST.add(PUBMED);
 
-
+		
+		// header from internal databases
 		ALL_VAR_LIST.add(OMIM_GENE_ID);
 		ALL_VAR_LIST.add(OMIM_PHENOTYPES);
 		ALL_VAR_LIST.add(OMIM_PHENO_ID);
@@ -253,11 +283,15 @@ public final class HeaderNaming {
 		 */
 		Map<String, String> INPUT_TO_TABLE_HEADER_MAP = new HashMap<String, String>();
 
+		// variant defining annotations
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_CHROM, CHR);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_START, START);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_END, END);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_REF, REF);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALT, ALT);
+		
+		
+		// annotations
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALAMUT_GENE, GENE);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ACMG, ACMG);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALAMUT_GNOMEN, GNOMEN);
@@ -326,11 +360,15 @@ public final class HeaderNaming {
 		 * prepare map mapping table entries to in/putput header
 		 */
 		Map<String, String> TABLE_TO_INPUT_HEADER_MAP = new HashMap<String, String>();
+		
+		// variant defining annotations
 		TABLE_TO_INPUT_HEADER_MAP.put(CHR, INPUT_CHROM);
 		TABLE_TO_INPUT_HEADER_MAP.put(START, INPUT_START);
 		TABLE_TO_INPUT_HEADER_MAP.put(END, INPUT_END);
 		TABLE_TO_INPUT_HEADER_MAP.put(REF, INPUT_REF);
 		TABLE_TO_INPUT_HEADER_MAP.put(ALT, INPUT_ALT);
+		
+		// annotations
 		TABLE_TO_INPUT_HEADER_MAP.put(GENE, INPUT_ALAMUT_GENE);
 		TABLE_TO_INPUT_HEADER_MAP.put(ACMG, INPUT_ACMG);
 		TABLE_TO_INPUT_HEADER_MAP.put(GNOMEN, INPUT_ALAMUT_GNOMEN);

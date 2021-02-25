@@ -5,7 +5,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ResourceBundle;
 
-import de.hoppmann.dataReadIn.HeaderNaming;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
@@ -44,6 +43,9 @@ public class InputTableViewController  implements Initializable {
 	@FXML private TableColumn<InputRepositoryData, Boolean> storeCol;
 	@FXML private TableColumn<InputRepositoryData, Boolean> notesCol;
 	@FXML private TableColumn<InputRepositoryData, String> evidenceCol;
+	@FXML private TableColumn<InputRepositoryData, String> ownMafCol;
+	@FXML private TableColumn<InputRepositoryData, Boolean> artifactCol;
+	@FXML private TableColumn<InputRepositoryData, Boolean> causalCol;
 
 
 
@@ -52,12 +54,16 @@ public class InputTableViewController  implements Initializable {
 
 
 
-	// InputRepositoryData
+	//// InputRepositoryData
+	// variant defining 
 	@FXML private TableColumn<InputRepositoryData, String> chrCol;
 	@FXML private TableColumn<InputRepositoryData, String> startCol;
 	@FXML private TableColumn<InputRepositoryData, String> endCol;
 	@FXML private TableColumn<InputRepositoryData, String> refCol;
 	@FXML private TableColumn<InputRepositoryData, String> altCol;
+	
+	
+	// annotations
 	@FXML private TableColumn<InputRepositoryData, String> percentDamagingPredictionsCol;
 	@FXML private TableColumn<InputRepositoryData, String> totalPredictionsCol;
 	@FXML private TableColumn<InputRepositoryData, String> damagingPredictionsCol;
@@ -140,30 +146,17 @@ public class InputTableViewController  implements Initializable {
 
 
 
-	private void sortColumns (Boolean isMainTable, List<String> columnSortOrder) {
+	private void sortColumns ( List<String> columnSortOrder) {
 
 
 		List<TableColumn<InputRepositoryData, ?>> sortedColumns = new LinkedList<TableColumn<InputRepositoryData,?>>();
 		List<TableColumn<InputRepositoryData, ?>> origOrder = inputTable.getColumns();
 
-
-		addCol(HeaderNaming.STORE, sortedColumns);
-		addCol(HeaderNaming.NOTES, sortedColumns);
-		addCol(HeaderNaming.EVIDENCE, sortedColumns);
-		addCol(HeaderNaming.CAUSAL, sortedColumns);
-		addCol(HeaderNaming.ARTIFACT, sortedColumns);
-
+		
 		for (String curSortOrderCol : columnSortOrder) {
 			addCol(curSortOrderCol, sortedColumns);
 		}
 
-		if (isMainTable) {
-			columnSortOrder.add(HeaderNaming.STORE);
-			columnSortOrder.add(HeaderNaming.NOTES);
-			columnSortOrder.add(HeaderNaming.EVIDENCE);
-			columnSortOrder.add(HeaderNaming.ARTIFACT);
-			columnSortOrder.add(HeaderNaming.CAUSAL);
-		}
 
 
 		List<TableColumn<InputRepositoryData, ?>> remainingCol = new LinkedList<TableColumn<InputRepositoryData,?>>(origOrder);
@@ -172,9 +165,8 @@ public class InputTableViewController  implements Initializable {
 
 		inputTable.getColumns().clear();
 		inputTable.getColumns().addAll(sortedColumns);
-
 		for (TableColumn<InputRepositoryData, ?> col : sortedColumns) {
-			if (!columnSortOrder.contains(col.getText())) {
+			if (!columnSortOrder.contains(col.getText()) && !gtColList.contains(col)) {
 				col.setVisible(false);
 			} else {
 				col.setVisible(true);
@@ -186,7 +178,6 @@ public class InputTableViewController  implements Initializable {
 
 
 	private void addCol (String colNameToAdd, List<TableColumn<InputRepositoryData, ?>> sortedColumns) {
-
 		for (TableColumn<InputRepositoryData, ?> curOrigCol : inputTable.getColumns()) {
 			if (curOrigCol.getText().matches(colNameToAdd)) {
 				sortedColumns.add(curOrigCol);
@@ -216,7 +207,7 @@ public class InputTableViewController  implements Initializable {
 			}
 		}
 
-		sortColumns(true, columnSortOrder);
+		sortColumns( columnSortOrder);
 		return numberofVariants;
 	}
 
@@ -244,7 +235,7 @@ public class InputTableViewController  implements Initializable {
 			}
 		}
 
-		sortColumns(true, columnSortOrder);
+		sortColumns(columnSortOrder);
 
 		return numberOfVariants;
 
@@ -255,7 +246,7 @@ public class InputTableViewController  implements Initializable {
 
 	public void fillBillingTable(List<String> columSortOrder, List<InputRepositoryData> billingList) {
 		inputTable.getItems().clear();
-		sortColumns(false, columSortOrder);
+		sortColumns(columSortOrder);
 		billingList.stream().forEach(curRow -> inputTable.getItems().add(curRow));
 
 	}
@@ -321,25 +312,37 @@ public class InputTableViewController  implements Initializable {
 
 
 
-
+	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public void addGtColumns () {
 
 		inputTable.getColumns().removeAll(gtColList);
+		List<TableColumn> depthList = new LinkedList<>();
+		List<TableColumn> typeList = new LinkedList<>();
 
 		for (String patId : InputRepository.getInstance().getPatIds()) {
 
 			TableColumn<InputRepositoryData, Number> depthCol = new TableColumn<InputRepositoryData, Number>("Depth " + patId);
-			depthCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getPatIdVariantsMap().get(patId).getGtDepth())); 
+			depthCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getPatIdVariantsMap().get(patId).getGtDepth()));
 
 			TableColumn<InputRepositoryData, Number> typeCol = new TableColumn<InputRepositoryData, Number>("Type " + patId);
 			typeCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getPatIdVariantsMap().get(patId).getGtType()));
-
-			inputTable.getColumns().add(depthCol);
+			
+			depthList.add(depthCol);
+			typeList.add(typeCol);
 			gtColList.add(depthCol);
-			inputTable.getColumns().add(typeCol);
 			gtColList.add(typeCol);
 
 		}
+		
+		for (TableColumn curCol : typeList) {
+			curCol.setVisible(true);
+			inputTable.getColumns().add(curCol);
+		}
+		for (TableColumn curCol : depthList) {
+			curCol.setVisible(true);
+			inputTable.getColumns().add(curCol);
+		}
+		
 	}
 
 

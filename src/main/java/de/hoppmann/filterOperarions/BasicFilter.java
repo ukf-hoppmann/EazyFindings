@@ -16,6 +16,7 @@ import java.util.Set;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.panels.Panel;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
+import de.hoppmann.databases.dataDB.variants.Variant;
 import de.hoppmann.databases.dataDB.variants.VariantDB;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
@@ -31,6 +32,7 @@ public class BasicFilter {
 
 
 	private FilterSettings filterSettings = FilterSettings.getInstance();
+	private PanelDB panelDB = DbConnectionHolder.getInstance().getPanelDB();
 
 
 
@@ -119,9 +121,16 @@ public class BasicFilter {
 			curRow.getAnnotation().getAnnotationId();
 			VariantDB varDB = DbConnectionHolder.getInstance().getVariantsDB();
 			int numberOfPatients = varDB.getNumberOfPatientsWithEntries();
-			int numberOfVariants = varDB.getVariantCount(curRow.getAnnotation());
-
-			Double ownMaf = numberOfVariants * 1.0 / numberOfPatients;
+			List<Variant> varList = varDB.getVariantByAnnotation(curRow.getAnnotation());
+			int alleleCount = 0;
+			for (Variant curVar : varList) {
+				if (curVar.getGtType() == 1) {
+					alleleCount++;
+				} else if (curVar.getGtType() == 3) {
+					alleleCount += 2;
+				}
+			}
+			Double ownMaf = (alleleCount) / (numberOfPatients * 2.0);
 			if (ownMaf > filterSettings.getOwnMafThreshold()) {
 				curRow.setKeep(false);
 			}
@@ -849,7 +858,7 @@ public class BasicFilter {
 		/*
 		 * screen through map containing genes and corresponding indeces
 		 * take first index -> check if other rows match criteria
-		 * second row -> check if remaining rows match cirteria
+		 * second row -> check if remaining rows match criteria
 		 * -> set to keep false if no criteria match
 		 * COMP HET
 		 * index = 1; pat = 1; mat = 0/2
@@ -952,7 +961,6 @@ public class BasicFilter {
 		}
 
 
-		PanelDB panelDB = new PanelDB();
 		Set<String> geneNameSet = new HashSet<String>();
 		if (filterSettings.getPanelName() == "ALL") {
 			geneNameSet = panelDB.getAllGenesOfDisease(filterSettings.getDiseaseName());
@@ -975,39 +983,6 @@ public class BasicFilter {
 		}
 
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

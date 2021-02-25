@@ -11,6 +11,8 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Lob;
+import javax.persistence.Table;
 
 import com.sun.istack.NotNull;
 
@@ -25,6 +27,7 @@ import com.sun.istack.NotNull;
 
 
 @Entity
+@Table(name = "user")
 public class User {
 
 	
@@ -35,13 +38,16 @@ public class User {
 	
 	@Column(name = "userName", unique = true)
 	@NotNull
+	@Lob
 	private String userName;
 	
-	
+	@Lob
 	private String lastUsedFilePath;
+	@Lob
 	private String lastSavedFilePath;
 	private String inputFileDelimiter = "\t";
 	private String fileMakerExportListCol;
+	@Lob
 	private String visibleColumns;
 	
 	

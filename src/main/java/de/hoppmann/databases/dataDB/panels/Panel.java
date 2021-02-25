@@ -3,17 +3,19 @@
  */
 package de.hoppmann.databases.dataDB.panels;
 
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-import javax.persistence.CascadeType;
+import javax.persistence.Basic;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 import javax.persistence.UniqueConstraint;
@@ -26,26 +28,29 @@ import com.sun.istack.NotNull;
  */
 
 
-@Table(uniqueConstraints = @UniqueConstraint(columnNames = {"panelName", "panelId"}))
+@Table(uniqueConstraints = @UniqueConstraint(columnNames = {"panelName", "panelId"}), name = "panel")
 @Entity
 public class Panel {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long panelId;
-	
+
 	@NotNull
 	private String panelName;
+	@Lob
 	private String geneNames;
+	@Lob
 	private String requiredGenes;
-	private String lastUpdate;
-	
-	@ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+	@Basic
+	private LocalDate lastUpdate;
+
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "diseaseId")
 	private Disease disease;
-	
-	
-	
+
+
+
 	public Set<String> getRequiredGenesAsSet () {
 		if (requiredGenes != null) {
 			return new HashSet<String>(Arrays.asList(requiredGenes.split(";")));
@@ -53,20 +58,20 @@ public class Panel {
 			return new HashSet<String>();
 		}
 	}
-	
+
 	public void setRequiredGenesAsSet(Set<String> geneNames) {
 		if (geneNames != null) {
-		Set<String> requiredGenesSet = new HashSet<String>();
-		for (String curGeneName : geneNames) {
-			String cleanGeneName = curGeneName.replaceAll("\\s+", "");
-			requiredGenesSet.add(cleanGeneName);
-		}
-		this.requiredGenes = String.join(";", requiredGenesSet);
+			Set<String> requiredGenesSet = new HashSet<String>();
+			for (String curGeneName : geneNames) {
+				String cleanGeneName = curGeneName.replaceAll("\\s+", "");
+				requiredGenesSet.add(cleanGeneName);
+			}
+			this.requiredGenes = String.join(";", requiredGenesSet);
 		} else {
 			this.requiredGenes = null;
 		}
 	}
-	
+
 	public String getPanelName() {
 		return panelName;
 	}
@@ -82,11 +87,11 @@ public class Panel {
 			String cleanGeneName = curGeneName.replaceAll("\\s+", "");
 			cleanGeneNameSet.add(cleanGeneName);
 		}
-		
+
 		this.geneNames = String.join(";", cleanGeneNameSet);
 	}
 
-	
+
 	public long getPanelId() {
 		return panelId;
 	}
@@ -99,20 +104,22 @@ public class Panel {
 	public void setDisease(Disease disease) {
 		this.disease = disease;
 	}
-	public String getLastUpdate() {
+
+	public LocalDate getLastUpdate() {
 		return lastUpdate;
 	}
-	public void setLastUpdate(String lastUpdate) {
+
+	public void setLastUpdate(LocalDate lastUpdate) {
 		this.lastUpdate = lastUpdate;
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
+
+
+
 }

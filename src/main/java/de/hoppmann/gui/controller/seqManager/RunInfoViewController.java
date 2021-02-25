@@ -1,12 +1,14 @@
 package de.hoppmann.gui.controller.seqManager;
 
 import java.net.URL;
+import java.time.LocalDate;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
+import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -35,7 +37,8 @@ public class RunInfoViewController implements Initializable{
     @FXML private TableColumn<RunInfo, String> barcode2Col;
     @FXML private TableColumn<RunInfo, String> barcode2FieldCol;
     @FXML private TableColumn<RunInfo, String> chemistryCol;
-    @FXML private TableColumn<RunInfo, String> runDateCol;
+    @FXML private TableColumn<RunInfo, LocalDate> runDateCol;
+//    @FXML private TableColumn<RunInfo, String> runDateCol;
     @FXML private TableColumn<RunInfo, String> runNotesCol;
 
 	private RunInfoEntryMaskController runInfoEntryMaskController;
@@ -234,8 +237,9 @@ public class RunInfoViewController implements Initializable{
 		barcode2Col.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getBarcode2()));
 		barcode2FieldCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getBarcode2Index()));
 		chemistryCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getRunChemistry()));
-		runDateCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getRunDate()));
-		runNotesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getRunNotes()));
+		runDateCol.setCellValueFactory(cellData -> new ReadOnlyObjectWrapper<LocalDate>(cellData.getValue().getRunDate()));
+//		runDateCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getRunDate()));
+		runNotesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(CheckVlaues.addNewLine(cellData.getValue().getRunNotes())));
 		
 		
 		

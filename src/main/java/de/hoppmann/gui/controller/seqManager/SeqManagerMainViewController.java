@@ -3,12 +3,14 @@ package de.hoppmann.gui.controller.seqManager;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import de.hoppmann.databases.DbConnectionHolder;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 
 public class SeqManagerMainViewController implements Initializable {
@@ -26,6 +28,7 @@ public class SeqManagerMainViewController implements Initializable {
     @FXML protected CheckBox validationBox = new CheckBox();
     @FXML protected CheckBox solvedBox = new CheckBox();
     @FXML protected CheckBox urgentBox = new CheckBox();
+    @FXML protected ComboBox<String> runNumberFilterBox;
     
     @FXML private TextField searchField;
 	
@@ -36,35 +39,11 @@ public class SeqManagerMainViewController implements Initializable {
 	private void refreshButtonAction (ActionEvent event) {
 		
 		patInfoViewController.refreshTable();
+		runNumberFilterBox.setValue(null);
+		searchField.setText(null);
 		
 	}
 	
-//	@FXML
-//	private void newButtonAction (ActionEvent event) {
-//		if (chosenView != null) {
-//			chosenView.newEntry();
-//			refreshButtonAction(new ActionEvent());
-//		}
-//	}
-//	
-//	@FXML
-//	private void editButtonAction (ActionEvent event) {
-//
-//		if (chosenView != null) {
-//			chosenView.editEntry();
-//			refreshButtonAction(new ActionEvent());
-//		}
-//	}
-//	
-//	@FXML
-//	protected void removeButtonAction (ActionEvent event) {
-//		
-//		if (chosenView != null) {
-//			chosenView.removeEntry();
-//            refreshButtonAction(new ActionEvent());
-//        }
-//
-//	}
 	
 	
 	
@@ -80,6 +59,18 @@ public class SeqManagerMainViewController implements Initializable {
 	}
 	
 	
+	
+	private void prepareRunNumberFilterBox () {
+		runNumberFilterBox.getItems().addAll(DbConnectionHolder.getInstance().getSeqManagerDB().getRunNumberList());
+	}
+	
+	
+	
+	
+	
+	
+	
+	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 	
@@ -90,18 +81,33 @@ public class SeqManagerMainViewController implements Initializable {
 		prepareCheckBox(validationBox);
 		prepareCheckBox(solvedBox);
 		prepareCheckBox(urgentBox);
+		prepareRunNumberFilterBox();
 		
 		searchField.textProperty().addListener(new ChangeListener<String>() {
 			@Override
 			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
 				if (newValue != null) {
 					patInfoViewController.fillTablesBySearchText(newValue);
+					runNumberFilterBox.setValue(null);;
 				}
 			}
 		});
 		
+		runNumberFilterBox.focusedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				if (oldValue && DbConnectionHolder.getInstance().getSeqManagerDB().getRunNumberList().contains(runNumberFilterBox.getValue())) {
+					patInfoViewController.fillTableByRunNumber(runNumberFilterBox.getValue());
+					searchField.setText(null);
+				}
+				
+			}
+		});
+		runNumberFilterBox.setEditable(false);
 		
 	}
+
+	
 	
 	public void init() {
 		patInfoViewController.inject(this);
