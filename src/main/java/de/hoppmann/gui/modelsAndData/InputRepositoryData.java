@@ -2,6 +2,7 @@ package de.hoppmann.gui.modelsAndData;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -12,9 +13,9 @@ import de.hoppmann.dataReadIn.HeaderNaming;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.variants.Annotation;
 import de.hoppmann.databases.dataDB.variants.Variant;
-import de.hoppmann.databases.geneInfoDB.CCDS;
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
 import de.hoppmann.databases.geneInfoDB.OMIM;
+import de.hoppmann.databases.geneInfoDB.RefSeqCCDS;
 
 public class InputRepositoryData {
 
@@ -37,7 +38,8 @@ public class InputRepositoryData {
 	private String omimGeneId;
 
 
-	private Integer transLen;
+	private Integer transLen = 0;
+	private String refSeqId = "";
 
 
 
@@ -164,23 +166,29 @@ public class InputRepositoryData {
 	private void retrieveCcdsData () {
 		GeneInfoDB geneInfoDB = DbConnectionHolder.getInstance().getGeneInfoDB();
 		Set<String> geneSet = new HashSet<String>(Arrays.asList(annotations.getGeneName().split(",")));
-		Set<Integer> geneLengthSet = new HashSet<Integer>();
+		Map<Integer, RefSeqCCDS> geneLengthMap = new HashMap<Integer, RefSeqCCDS>();
+		Map<Integer, RefSeqCCDS> hgmdLengthMap = new HashMap<Integer, RefSeqCCDS>();
 
 
 		for (String curGene : geneSet) {
-			List<CCDS> ccdsList = geneInfoDB.getCCDSinfoByGene(curGene);
-			for (CCDS curCcds : ccdsList) {
-
-				if (curCcds.getCds_length() != null)
-					geneLengthSet.add(curCcds.getCds_length());
-
-
+			List<RefSeqCCDS> ccdsList = geneInfoDB.getRefSeqCcdsInfoByGene(curGene);
+			for (RefSeqCCDS curCcds : ccdsList) {
+				if (curCcds.getTranscriptLength() != null) {
+					geneLengthMap.put(curCcds.getTranscriptLength(), curCcds);
+					if (curCcds.getInHgmd()) {
+						hgmdLengthMap.put(curCcds.getTranscriptLength(), curCcds);
+					}
+				}
 			}
 		}
 
-		if (geneLengthSet.size() > 0)
-			transLen = Collections.max(geneLengthSet);
-
+		if (hgmdLengthMap.keySet().size() > 0) {
+			transLen = Collections.max(hgmdLengthMap.keySet());
+			refSeqId = hgmdLengthMap.get(transLen).getRefSeqId();
+		} else if (geneLengthMap.keySet().size() > 0) {
+			transLen = Collections.max(geneLengthMap.keySet());
+			refSeqId = geneLengthMap.get(transLen).getRefSeqId();
+		}
 	}
 
 
@@ -307,7 +315,7 @@ public class InputRepositoryData {
 		else if (varName.matches(HeaderNaming.OMIM_PHENO_ID))
 			return omimPhenoId;
 		else if (varName.matches(HeaderNaming.REFSEQ_ID))
-			return String.valueOf(annotations.getRefSeqId());
+			return String.valueOf(refSeqId);
 		else return "";
 
 
@@ -413,6 +421,14 @@ public class InputRepositoryData {
 
 	public void setTransLen(Integer transLen) {
 		this.transLen = transLen;
+	}
+
+	public String getRefSeqId() {
+		return refSeqId;
+	}
+
+	public void setRefSeqId(String refSeqId) {
+		this.refSeqId = refSeqId;
 	}
 
 	public Annotation getAnnotation() {

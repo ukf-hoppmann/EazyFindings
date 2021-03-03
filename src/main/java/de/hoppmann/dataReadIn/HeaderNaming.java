@@ -19,7 +19,7 @@ public final class HeaderNaming {
 	public static String ARTIFACT = "Artifact";
 	public static String OWN_MAF = "Own MAF";
 	public static String CAUSAL = "Causal";
-	
+
 
 	// variant defining annotations
 	public static String START = "Start";
@@ -27,8 +27,8 @@ public final class HeaderNaming {
 	public static String CHR = "Chr";
 	public static String REF = "Ref";
 	public static String ALT = "alt";
-	
-	
+
+
 	// annotations
 	public static String GENE = "Gene";
 	public static String ACMG = "ACMG";
@@ -84,7 +84,7 @@ public final class HeaderNaming {
 	public static String IS_CONSERVED = "Is Conserved";
 	public static String PUBMED = "Pubmed";
 
-	
+
 	// header from internal databases
 	public static String OMIM_GENE_ID = "OMIM ID";
 	public static String OMIM_PHENOTYPES = "OMIM Phenotypes";
@@ -107,21 +107,14 @@ public final class HeaderNaming {
 	 * Naming in input Table
 	 */
 
-//	// own annotations
-//	public static String STORE_COL = "Store";
-//	public static String NOTES_COL = "Notes";
-//	public static String EVIDENCE_COL = "Evidence";
-//	public static String ARTIFACT_COL = "Artifact";
-//	public static String CAUSAL_COL = "Causal";
-//	public static String OWN_MAF_COL = "Own MAF";
-	
+
 	// variant defining annotations
 	public static String INPUT_CHROM = "chrom";
 	public static String INPUT_START = "start";
 	public static String INPUT_END = "end";
 	public static String INPUT_REF = "ref";
 	public static String INPUT_ALT = "alt";
-	
+
 	// annotations
 	public static String INPUT_ALAMUT_GENE = "alamut_gene";
 	public static String INPUT_ACMG = "ACMG";
@@ -172,7 +165,6 @@ public final class HeaderNaming {
 	public static String INPUT_ALAMUT_CODINGEFFECT = "alamut_codingEffect";
 	public static String INPUT_ALAMUT_EXON = "alamut_exon";
 	public static String INPUT_ALAMUT_INTRON = "alamut_intron";
-	public static String INPUT_ALAMUT_TRANSLEN = "alamut_transLen";
 	public static String INPUT_ALAMUT_LOCALSPLICEEFFECT = "alamut_localSpliceEffect";
 	public static String INPUT_RMSK = "rmsk";
 	public static String INPUT_IS_CONSERVED = "is_conserved";
@@ -182,7 +174,7 @@ public final class HeaderNaming {
 
 	public static List<String> GET_ALL_VAR_LIST () {
 		List<String> ALL_VAR_LIST = new LinkedList<String>();
-		
+
 		// own annotations
 		ALL_VAR_LIST.add(OWN_MAF);
 		ALL_VAR_LIST.add(STORE);
@@ -190,7 +182,7 @@ public final class HeaderNaming {
 		ALL_VAR_LIST.add(EVIDENCE);
 		ALL_VAR_LIST.add(ARTIFACT);
 		ALL_VAR_LIST.add(CAUSAL);
-		
+
 		// variant defining columns
 		ALL_VAR_LIST.add(START);
 		ALL_VAR_LIST.add(END);
@@ -198,7 +190,7 @@ public final class HeaderNaming {
 		ALL_VAR_LIST.add(REF);
 		ALL_VAR_LIST.add(ALT);
 
-		
+
 		// annotations
 		ALL_VAR_LIST.add(GENE);
 		ALL_VAR_LIST.add(ACMG);
@@ -254,7 +246,7 @@ public final class HeaderNaming {
 		ALL_VAR_LIST.add(IS_CONSERVED);
 		ALL_VAR_LIST.add(PUBMED);
 
-		
+
 		// header from internal databases
 		ALL_VAR_LIST.add(OMIM_GENE_ID);
 		ALL_VAR_LIST.add(OMIM_PHENOTYPES);
@@ -289,8 +281,8 @@ public final class HeaderNaming {
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_END, END);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_REF, REF);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALT, ALT);
-		
-		
+
+
 		// annotations
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALAMUT_GENE, GENE);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ACMG, ACMG);
@@ -343,7 +335,6 @@ public final class HeaderNaming {
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALAMUT_CODINGEFFECT, CODING_EFFECT);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALAMUT_EXON, EXON);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALAMUT_INTRON, INTRON);
-		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALAMUT_TRANSLEN, TRANSCRIPT_LENGTH);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALAMUT_LOCALSPLICEEFFECT, LOCAL_SPLICE_EFFECT);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_RMSK, RMSK);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_IS_CONSERVED, IS_CONSERVED);
@@ -360,14 +351,14 @@ public final class HeaderNaming {
 		 * prepare map mapping table entries to in/putput header
 		 */
 		Map<String, String> TABLE_TO_INPUT_HEADER_MAP = new HashMap<String, String>();
-		
+
 		// variant defining annotations
 		TABLE_TO_INPUT_HEADER_MAP.put(CHR, INPUT_CHROM);
 		TABLE_TO_INPUT_HEADER_MAP.put(START, INPUT_START);
 		TABLE_TO_INPUT_HEADER_MAP.put(END, INPUT_END);
 		TABLE_TO_INPUT_HEADER_MAP.put(REF, INPUT_REF);
 		TABLE_TO_INPUT_HEADER_MAP.put(ALT, INPUT_ALT);
-		
+
 		// annotations
 		TABLE_TO_INPUT_HEADER_MAP.put(GENE, INPUT_ALAMUT_GENE);
 		TABLE_TO_INPUT_HEADER_MAP.put(ACMG, INPUT_ACMG);
@@ -420,7 +411,6 @@ public final class HeaderNaming {
 		TABLE_TO_INPUT_HEADER_MAP.put(CODING_EFFECT, INPUT_ALAMUT_CODINGEFFECT);
 		TABLE_TO_INPUT_HEADER_MAP.put(EXON, INPUT_ALAMUT_EXON);
 		TABLE_TO_INPUT_HEADER_MAP.put(INTRON, INPUT_ALAMUT_INTRON);
-		TABLE_TO_INPUT_HEADER_MAP.put(TRANSCRIPT_LENGTH, INPUT_ALAMUT_TRANSLEN);
 		TABLE_TO_INPUT_HEADER_MAP.put(LOCAL_SPLICE_EFFECT, INPUT_ALAMUT_LOCALSPLICEEFFECT);
 		TABLE_TO_INPUT_HEADER_MAP.put(RMSK, INPUT_RMSK);
 		TABLE_TO_INPUT_HEADER_MAP.put(IS_CONSERVED, INPUT_IS_CONSERVED);

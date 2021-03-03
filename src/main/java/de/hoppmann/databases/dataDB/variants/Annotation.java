@@ -62,8 +62,6 @@ public class Annotation {
 	@Lob
 	private String intron = "";
 	@Lob
-	private String transcriptLength = "";
-	@Lob
 	private String localSpliceEffect = "";
 	@Lob
 	private String isConserved = "";
@@ -119,7 +117,7 @@ public class Annotation {
 	private String wtSsfScore = null;
 	@Lob
 	private String varSsfScore = null;
-	
+
 	protected Integer ssPred15 = 0;
 	protected Integer ssPred45 = 0;
 	protected Integer allSSPredictions = 0;
@@ -394,12 +392,6 @@ public class Annotation {
 	}
 	public void setIntron(String intron) {
 		this.intron = intron;
-	}
-	public String getTranscriptLength() {
-		return transcriptLength;
-	}
-	public void setTranscriptLength(String transcriptLength) {
-		this.transcriptLength = transcriptLength;
 	}
 	public String getLocalSpliceEffect() {
 		return localSpliceEffect;

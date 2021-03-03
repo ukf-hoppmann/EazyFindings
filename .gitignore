@@ -2,3 +2,4 @@ logs/
 databases/*.db
 target/
 databases/data.db
+databases/geneInfo.db

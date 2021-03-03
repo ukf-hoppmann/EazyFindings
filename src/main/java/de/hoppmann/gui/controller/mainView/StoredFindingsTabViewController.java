@@ -16,7 +16,7 @@ import java.util.logging.Logger;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
-import de.hoppmann.gui.controller.outputTableView.BillingTableViewController;
+import de.hoppmann.gui.controller.panel.BillingTableViewController;
 import de.hoppmann.gui.controller.panel.PanelTabViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;

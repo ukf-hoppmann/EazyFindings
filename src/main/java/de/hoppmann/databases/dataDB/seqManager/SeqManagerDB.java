@@ -20,13 +20,13 @@ public class SeqManagerDB extends MariaDbConfigurations {
 		this.session = session;
 	}
 
-	
+
 	public void closeSession() {
 		if (session != null) {
 			session.close();
 		}
 	}
-	
+
 	public List<RunInfo> getRunsByRunNumber(String runNumber) {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<RunInfo> query = builder.createQuery(RunInfo.class);
@@ -35,31 +35,31 @@ public class SeqManagerDB extends MariaDbConfigurations {
 		List<RunInfo> runInfoList = session.createQuery(query).getResultList();
 		return runInfoList;
 	}
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
 	public PatientInfo getPatInfoByPatId (String fid, String iid) {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<PatientInfo> query = builder.createQuery(PatientInfo.class);
 		Root<PatientInfo> root = query.from(PatientInfo.class);
-		
+
 		Predicate finalPred = builder.conjunction();
 		finalPred = builder.and(finalPred, builder.equal(root.get("fid"), fid));
 		finalPred = builder.and(finalPred, builder.equal(root.get("iid"), iid));
-		
+
 		query.where(finalPred);
 		PatientInfo patInfo = session.createQuery(query).getSingleResult();
 		return patInfo;
 	}
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public List<String> getRunNumberList() {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -70,11 +70,11 @@ public class SeqManagerDB extends MariaDbConfigurations {
 		Collections.sort(runNumberList);
 		return runNumberList;
 	}
-	
-	
-	
-	
-	
+
+
+
+
+
 
 	public List<FilterInfo> getFilterInfoList (RunInfo runInfo) {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -94,7 +94,7 @@ public class SeqManagerDB extends MariaDbConfigurations {
 		Root<RunInfo> root = query.from(RunInfo.class);
 		query.select(root).where(builder.equal(root.get("patientInfo"), patInfo));
 		List<RunInfo> runInfoList = session.createQuery(query).list();
-		
+
 		return runInfoList;
 	}
 
