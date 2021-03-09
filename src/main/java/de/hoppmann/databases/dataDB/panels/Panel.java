@@ -6,6 +6,8 @@ package de.hoppmann.databases.dataDB.panels;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Set;
 
 import javax.persistence.Basic;
@@ -44,6 +46,8 @@ public class Panel {
 	private String requiredGenes;
 	@Basic
 	private LocalDate lastUpdate;
+	@Lob
+	private String hpoTerms;
 
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "diseaseId")
@@ -113,7 +117,19 @@ public class Panel {
 		this.lastUpdate = lastUpdate;
 	}
 
+	public List<String> getHpoTermsAsList() {
+		if (hpoTerms != null) {
+			return Arrays.asList(hpoTerms.split(";"));
+		} else {
+			return new LinkedList<>();
+		}
+	}
 
+	public void setHpoTerms(List<String> hpoTermsList) {
+		this.hpoTerms = String.join(";", hpoTermsList);
+	}
+	
+	
 
 
 

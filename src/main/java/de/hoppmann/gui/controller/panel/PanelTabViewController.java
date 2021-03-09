@@ -156,7 +156,6 @@ public class PanelTabViewController implements Initializable {
 
 
 
-
 	@FXML
 	private void newDiseaseButtonAction (ActionEvent event) {
 
@@ -164,15 +163,17 @@ public class PanelTabViewController implements Initializable {
 
 		try {
 
-			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/panel/NewPanelView.fxml"));
+			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/panel/NewPanelMainView.fxml"));
 			Parent root = fxmlLoader.load();
 
 			Stage stage = new Stage();
 			stage.setTitle("Create new Panel");
 			stage.setScene(new Scene(root));
 
-			NewPanelViewController newPanelViewController = fxmlLoader.getController();
-			newPanelViewController.init(this);
+			NewPanelMainViewController newPanelMainViewController = fxmlLoader.getController();
+			newPanelMainViewController.init(this);
+//			NewPanelViewController newPanelViewController = fxmlLoader.getController();
+//			newPanelViewController.init(this);
 
 			stage.showAndWait();
 

@@ -66,20 +66,20 @@ public class EazyFindings extends Application {
 	@Override
 	public void start(Stage stage) throws Exception {
 
-		
-		
-		
-		
+
+
+
+
 		String databaseDir = "databases";
 		File file = new File(databaseDir);
 		if (!file.exists()) {
 			file.mkdir();
 		}
 
-		
-		
+
+
 		stage.setOnCloseRequest(event -> {
-			
+
 			DbConnectionHolder.getInstance().closeSession();
 			Platform.exit();
 		});
@@ -87,8 +87,8 @@ public class EazyFindings extends Application {
 //		redirectToLog();
 
 		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
-		
-		
+
+
 		ObservableList<String> choices = FXCollections.observableArrayList(config.getNameList());
 		ChoiceDialog<String> dialog = new ChoiceDialog<String>();
 		dialog.getItems().addAll(choices);

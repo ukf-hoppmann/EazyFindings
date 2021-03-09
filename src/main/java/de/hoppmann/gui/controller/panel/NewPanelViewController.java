@@ -32,13 +32,14 @@ import javafx.stage.Stage;
 
 public class NewPanelViewController extends PanelTabViewController implements Initializable  {
 	
-	@FXML ComboBox<String> diseaseCBox;
-	@FXML ComboBox<String> panelCBox;
-	@FXML TextArea geneTextArea;
+	@FXML protected ComboBox<String> diseaseCBox;
+	@FXML protected ComboBox<String> panelCBox;
+	@FXML protected TextArea geneTextArea;
 	
 	private List<String> diseaseNameList = panelDB.getDiseaseNameList();
 	private List<String> panelNameList;
 	private PanelTabViewController panelTabViewController;
+	private HpoPanelViewController hpoPanelViewController;
 	
 	
 	
@@ -90,12 +91,12 @@ public class NewPanelViewController extends PanelTabViewController implements In
 		
 		panel.setGeneNamesAsSet(getGeneSetFromField());
 		panel.setDisease(disease);
+		panel.setHpoTerms(hpoPanelViewController.panelTermsListView.getItems());
 		
 		panelDB.persist(disease, panel);
 		
 		panelTabViewController.setDisease(disease);
 		panelTabViewController.setPanel(panel);
-		
 		
 		cancelButtonAction(new ActionEvent());
 		
@@ -163,8 +164,9 @@ public class NewPanelViewController extends PanelTabViewController implements In
 	
 	
 	
-	public void init (PanelTabViewController panelTabViewController) {
+	public void init (PanelTabViewController panelTabViewController, HpoPanelViewController hpoPanelViewController) {
 		this.panelTabViewController = panelTabViewController;
+		this.hpoPanelViewController = hpoPanelViewController;
 		diseaseNameList = panelDB.getDiseaseNameList();
 		prepareDiseaseCBox();
 		preparePanelCBox();
@@ -208,6 +210,10 @@ public class NewPanelViewController extends PanelTabViewController implements In
 				
 				if (panelNameList != null && panelNameList.contains(newValue)) {
 					panel = panelDB.getPanelByName(newValue, disease);
+					List<String> panelHpoTermList = panel.getHpoTermsAsList();
+					Collections.sort(panelHpoTermList);
+					hpoPanelViewController.panelTermsListView.getItems().clear();
+					hpoPanelViewController.panelTermsListView.getItems().addAll(panelHpoTermList);
 					
 					geneTextArea.setText(String.join("\n", panel.getGeneNamesAsSet()));
 				} else {

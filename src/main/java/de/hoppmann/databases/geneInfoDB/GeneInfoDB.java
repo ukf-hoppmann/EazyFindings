@@ -36,8 +36,8 @@ public class GeneInfoDB {
 		configuration = new Configuration().configure("hibernate/hibernateGeneInfoDBSqlite.cfg.xml")
 				.addAnnotatedClass(HGMD.class)
 				.addAnnotatedClass(OMIM.class)
-				//				.addAnnotatedClass(CCDS.class)
 				.addAnnotatedClass(RefSeqCCDS.class)
+				.addAnnotatedClass(HPO.class)
 				.addAnnotatedClass(DbNSFP.class);
 
 		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
@@ -46,12 +46,35 @@ public class GeneInfoDB {
 
 
 
+	
+	public List<String> getHpoTermList () {
+		Session session = sf.openSession();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<String> query = builder.createQuery(String.class);
+		Root<HPO> root = query.from(HPO.class);
+		query.select(root.get("hpoTerm")).distinct(true);
+		List<String> hpoTermList = session.createQuery(query).getResultList();
+		session.close();
+		return hpoTermList;
+	}
 
+	
+	public List<HPO> getHpoInfoByHpoTerm (String hpoTerm){
+		Session session = sf.openSession();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<HPO> query = builder.createQuery(HPO.class);
+		Root<HPO> root = query.from(HPO.class);
+		query.select(root).where(builder.equal(root.get("hpoTerm"), hpoTerm));
+		List<HPO> hpoList = session.createQuery(query).getResultList();
+		session.close();
+		return hpoList;
+	}
+	
+	
 
 
 
 	public List<RefSeqCCDS> getRefSeqCcdsInfoByGene(String geneName){
-
 		Session session = sf.openSession();
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<RefSeqCCDS> query = builder.createQuery(RefSeqCCDS.class);
@@ -60,8 +83,6 @@ public class GeneInfoDB {
 		List<RefSeqCCDS> ccdsList = session.createQuery(query).getResultList();
 		session.close();
 		return ccdsList;
-
-
 	}
 
 
