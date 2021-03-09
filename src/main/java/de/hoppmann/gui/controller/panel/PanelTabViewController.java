@@ -172,8 +172,6 @@ public class PanelTabViewController implements Initializable {
 
 			NewPanelMainViewController newPanelMainViewController = fxmlLoader.getController();
 			newPanelMainViewController.init(this);
-//			NewPanelViewController newPanelViewController = fxmlLoader.getController();
-//			newPanelViewController.init(this);
 
 			stage.showAndWait();
 

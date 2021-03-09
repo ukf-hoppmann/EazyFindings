@@ -1,6 +1,7 @@
 package de.hoppmann.gui.controller.panel;
 
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -214,8 +215,9 @@ public class NewPanelViewController extends PanelTabViewController implements In
 					Collections.sort(panelHpoTermList);
 					hpoPanelViewController.panelTermsListView.getItems().clear();
 					hpoPanelViewController.panelTermsListView.getItems().addAll(panelHpoTermList);
-					
-					geneTextArea.setText(String.join("\n", panel.getGeneNamesAsSet()));
+					List<String> panelGeneList =  new ArrayList<String>(panel.getGeneNamesAsSet());
+					Collections.sort(panelGeneList);
+					geneTextArea.setText(String.join("\n", panelGeneList));
 				} else {
 					geneTextArea.clear();
 					panel = new Panel();
