@@ -13,7 +13,6 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.panel.HpoPanelViewController">
    <children>
       <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="361.0" prefWidth="556.0" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="0.0">
@@ -32,13 +31,13 @@
             </ListView>
          </right>
          <center>
-            <AnchorPane BorderPane.alignment="CENTER">
+            <AnchorPane minWidth="70.0" BorderPane.alignment="CENTER">
                <children>
                   <Button layoutX="5.0" layoutY="73.0" maxWidth="0.0" minWidth="60.0" mnemonicParsing="false" onAction="#addToPanelTermsListButtonAction" prefHeight="25.0" prefWidth="60.0" text="&gt;&gt;" AnchorPane.topAnchor="60.0" />
-                  <Button layoutX="5.0" layoutY="104.0" minWidth="60.0" mnemonicParsing="false" onAction="#removeFromPanelTermsListButtonAction" prefHeight="25.0" prefWidth="60.0" text="&lt;&lt;" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="90.0" />
+                  <Button layoutX="5.0" layoutY="104.0" minWidth="60.0" mnemonicParsing="false" onAction="#removeFromPanelTermsListButtonAction" prefHeight="25.0" prefWidth="60.0" text="&lt;&lt;" AnchorPane.topAnchor="90.0" />
                   <Slider fx:id="overlapSlider" layoutX="19.0" layoutY="184.0" majorTickUnit="1.0" max="5.0" min="1.0" minorTickCount="0" orientation="VERTICAL" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="1.0" AnchorPane.topAnchor="140.0" />
                   <Label layoutX="10.0" layoutY="149.0" text="Overlap" AnchorPane.topAnchor="120.0" />
-                  <Button layoutX="5.0" layoutY="292.0" mnemonicParsing="false" onAction="#createPanelButtonAction" prefWidth="60.0" text="Create" />
+                  <Button layoutX="5.0" layoutY="14.0" mnemonicParsing="false" onAction="#createPanelButtonAction" prefWidth="60.0" text="Create" AnchorPane.topAnchor="14.0" />
                </children>
             </AnchorPane>
          </center>

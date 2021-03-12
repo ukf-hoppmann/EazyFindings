@@ -31,7 +31,7 @@ import javafx.stage.Stage;
 
 
 
-public class NewPanelViewController extends PanelTabViewController implements Initializable  {
+public class NewPanelViewController extends PanelViewController implements Initializable  {
 	
 	@FXML protected ComboBox<String> diseaseCBox;
 	@FXML protected ComboBox<String> panelCBox;
@@ -39,14 +39,20 @@ public class NewPanelViewController extends PanelTabViewController implements In
 	
 	private List<String> diseaseNameList = panelDB.getDiseaseNameList();
 	private List<String> panelNameList;
-	private PanelTabViewController panelTabViewController;
+	private PanelViewController panelTabViewController;
 	private HpoPanelViewController hpoPanelViewController;
 	
 	
 	
 	
 	
-	
+	private void createAlert (String text) {
+		Alert alert = new Alert(AlertType.WARNING);
+		alert.setTitle("WARNING");
+		alert.setHeaderText(null);
+		alert.setContentText(text);
+		alert.showAndWait();
+	}
 	
 	
 	
@@ -58,21 +64,18 @@ public class NewPanelViewController extends PanelTabViewController implements In
 		
 		
 		if (diseaseCBox.getValue() == null || panelCBox.getValue() == null) {
-			Alert alert = new Alert(AlertType.WARNING);
-			alert.setTitle("WARNING");
-			alert.setHeaderText(null);
-			alert.setContentText("No disease or panel specified.");
-			alert.showAndWait();
+			createAlert("No disease or panel specified.");
 			return;
 		}
 		
 		
 		if (newDiseaseName.replaceAll("\\s", "").isEmpty() || newPanelName.replaceAll("\\s", "").isEmpty()) {
-			Alert alert = new Alert(AlertType.WARNING);
-			alert.setTitle("WARNING");
-			alert.setHeaderText(null);
-			alert.setContentText("Diseaname and panelname musn't be empty or only whitespaces.");
-			alert.showAndWait();
+			createAlert("Diseaname and panelname musn't be empty or only whitespaces.");
+			return;
+		}
+		
+		if (panelDB.panelExists(newDiseaseName, newPanelName)) {
+			createAlert("Panel already exists. Can't be overwritten.");
 			return;
 		}
 		
@@ -165,7 +168,7 @@ public class NewPanelViewController extends PanelTabViewController implements In
 	
 	
 	
-	public void init (PanelTabViewController panelTabViewController, HpoPanelViewController hpoPanelViewController) {
+	public void init (PanelViewController panelTabViewController, HpoPanelViewController hpoPanelViewController) {
 		this.panelTabViewController = panelTabViewController;
 		this.hpoPanelViewController = hpoPanelViewController;
 		diseaseNameList = panelDB.getDiseaseNameList();

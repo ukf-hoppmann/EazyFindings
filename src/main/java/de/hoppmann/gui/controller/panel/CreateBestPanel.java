@@ -218,7 +218,8 @@ public class CreateBestPanel {
 				fullMap.remove(requiredGene);
 			}
 		}
-
+		// remove genelength 0 if not in required genes
+		fullMap.values().removeIf(value -> value == 0);
 
 		// reduce map by genes that are to long to be added
 		Integer difference = initialMaxSize - initialLength;

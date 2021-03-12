@@ -1,5 +1,10 @@
 package de.hoppmann.handleOutput;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
@@ -16,6 +21,8 @@ import javafx.scene.input.Clipboard;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 
 public class CreateBillingTables {
 
@@ -131,6 +138,53 @@ public class CreateBillingTables {
 
 	}
 
+	
+	
+	public static void exportBillingTable (InputTableViewController inputTableViewController, Set<String> geneNameSet, TextField panleSizeField, TextField sumMultiplyerField) {
+		List<List<String>> outData = new LinkedList<>();
+		outData.add(prepareBillingColumns());
+		
+		for (InputRepositoryData curInput : inputTableViewController.getInputTableView().getItems()) {
+			List<String> phenoIdList = new LinkedList<>(Arrays.asList(curInput.getOmimPhenoId().split(";")));
+			List<String> phenotypesList = new LinkedList<>(Arrays.asList(curInput.getOmimPhenotypes().split(";")));
+
+			for (int i = 0; i < phenoIdList.size(); i++) {
+				List<String> outLine = new LinkedList<>();
+				outLine.add(curInput.getAnnotation().getGeneName());
+				outLine.add(curInput.getOmimGeneId());
+				outLine.add(curInput.getFullMoiAsString());
+				outLine.add(curInput.getRefSeqId());
+				outLine.add(curInput.getTransLen().toString());
+				outLine.add(curInput.getGeneMultiplyer().toString());
+				outLine.add(phenotypesList.get(i));
+				outLine.add(phenoIdList.get(i));
+				outData.add(outLine);
+			}
+		}
+		outData.add(new LinkedList<>(Arrays.asList("", "", "", "", panleSizeField.getText(), sumMultiplyerField.getText())));
+		
+		String outString = new String();
+		for (List<String> curLine : outData)
+			outString += String.join("\t", curLine) + "\n";
+		
+		FileChooser chooser = new FileChooser();
+		chooser.setInitialFileName("BillingTabel.txt");
+		File fileOut = chooser.showSaveDialog(new Stage());
+		if (fileOut != null) {
+			BufferedWriter writer;
+			try {
+				writer = new BufferedWriter(new FileWriter(fileOut));
+				writer.write(outString);
+				writer.close();
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			
+		}
+		
+		
+	}
 
 
 

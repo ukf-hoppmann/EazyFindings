@@ -47,6 +47,11 @@ public class BillingTableViewController implements Initializable {
 	}
 
 
+	@FXML
+	private void exportButtonAction () {
+		CreateBillingTables.exportBillingTable(inputTableViewController, null, panelSizeTextField, sumMultiplyerTextField);
+	}
+	
 
 	public void prepareBillingTable (Set<String> geneSet) {
 

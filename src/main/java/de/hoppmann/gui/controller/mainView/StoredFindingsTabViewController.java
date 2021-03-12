@@ -17,7 +17,7 @@ import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
 import de.hoppmann.gui.controller.panel.BillingTableViewController;
-import de.hoppmann.gui.controller.panel.PanelTabViewController;
+import de.hoppmann.gui.controller.panel.PanelViewController;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 import de.hoppmann.handleOutput.FileOutWriter;
@@ -86,7 +86,7 @@ public class StoredFindingsTabViewController implements Initializable {
 			stage.show();
 
 		} catch (IOException e) {
-			Logger.getLogger(PanelTabViewController.class.getName()).log(Level.SEVERE, null, e);
+			Logger.getLogger(PanelViewController.class.getName()).log(Level.SEVERE, null, e);
 		}
 
 	}

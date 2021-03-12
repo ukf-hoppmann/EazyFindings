@@ -14,10 +14,10 @@ public class NewPanelMainViewController implements Initializable {
 	@FXML private HpoPanelViewController hpoPanelViewController;
 //	private PanelTabViewController panelTabViewController;
 	
-	protected void init(PanelTabViewController panelTabViewController) {
+	protected void init(PanelViewController panelTabViewController) {
 //		this.panelTabViewController = panelTabViewController;
 		newPanelViewController.init(panelTabViewController, hpoPanelViewController);
-		hpoPanelViewController.init(newPanelViewController);
+		hpoPanelViewController.init(newPanelViewController.geneTextArea);
 		
 	}
 	

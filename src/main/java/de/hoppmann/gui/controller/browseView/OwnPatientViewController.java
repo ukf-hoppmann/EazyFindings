@@ -58,7 +58,6 @@ public class OwnPatientViewController implements Initializable {
 		List<Variant> varList = varDb.getVariantByAnnotation(curRow.getAnnotation());
 		int alleleCount = 0;
 		for (Variant curVar : varList) {
-			System.out.println(curVar.getGtType());
 			if (curVar.getGtType() == 1) {
 				alleleCount++;
 			} else if (curVar.getGtType() == 3) {
