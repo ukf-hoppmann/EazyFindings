@@ -28,6 +28,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.CheckBoxTableCell;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseButton;
@@ -115,6 +116,15 @@ public class PatInfoViewController implements Initializable{
 			return;
 		}
 
+		if (!DbConnectionHolder.getInstance().getConfigDB().getUser().getAdmin()) {
+			Alert alert = new Alert(AlertType.WARNING);
+			alert.setTitle("WARNING");
+			alert.setHeaderText(null);
+			alert.setContentText("This action can be done by admin only.");
+			alert.showAndWait();
+			return;
+		}
+		
 		Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
 		alert.setTitle("Remove Entry?");
 		alert.setHeaderText(null);
@@ -128,8 +138,10 @@ public class PatInfoViewController implements Initializable{
 	}
 
 
-
-
+	
+	
+	
+	
 	protected void fillTablesBySearchText (String searchString) {
 
 		if (searchString == null || searchString.equals("")) {

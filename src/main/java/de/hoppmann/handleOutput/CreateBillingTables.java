@@ -168,7 +168,7 @@ public class CreateBillingTables {
 			outString += String.join("\t", curLine) + "\n";
 		
 		FileChooser chooser = new FileChooser();
-		chooser.setInitialFileName("BillingTabel.txt");
+		chooser.setInitialFileName("BillingTabel.csv");
 		File fileOut = chooser.showSaveDialog(new Stage());
 		if (fileOut != null) {
 			BufferedWriter writer;
@@ -177,7 +177,6 @@ public class CreateBillingTables {
 				writer.write(outString);
 				writer.close();
 			} catch (IOException e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
 			

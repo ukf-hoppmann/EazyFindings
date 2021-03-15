@@ -139,7 +139,7 @@ public class PatientInfo {
 	}
 
 	public Boolean getTrio() {
-		return checkNull(trio);
+		return trio;
 	}
 
 	public void setTrio(Boolean trio) {

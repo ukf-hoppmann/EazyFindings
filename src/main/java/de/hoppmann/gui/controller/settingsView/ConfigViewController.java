@@ -19,6 +19,7 @@ import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 
 /**
@@ -30,6 +31,7 @@ public class ConfigViewController implements Initializable {
 
 	@FXML private ComboBox<String> userNameCBox;
 	@FXML private ComboBox<String> delimiterCBox;
+	@FXML private CheckBox adminCheckBox;
 	
 	private ColumnSelectionViewController columnSelectionViewController;
 	private FilemakerColumnsViewController filemakerColumnsViewController;
@@ -96,6 +98,7 @@ public class ConfigViewController implements Initializable {
 		} else {
 			user.setInputFileDelimiter(delimiterCBox.getValue());
 		}
+		user.setAdmin(adminCheckBox.isSelected());
 		DbConnectionHolder.getInstance().getConfigDB().setUser(user);
 	}
 	
@@ -164,6 +167,7 @@ public class ConfigViewController implements Initializable {
 
 			if (curUser != null && nameList.contains(curUser)) {
 				userNameCBox.getSelectionModel().select(curUser);
+				adminCheckBox.setSelected(user.getAdmin());
 				loadConfig(curUser);
 
 			} else {
@@ -189,6 +193,7 @@ public class ConfigViewController implements Initializable {
 	
 	private void clearFields() {
 		userNameCBox.getItems().clear();
+		adminCheckBox.setSelected(false);
 		delimiterCBox.getSelectionModel().select(null);;
 		
 		

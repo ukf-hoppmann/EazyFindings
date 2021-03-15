@@ -37,6 +37,10 @@ public class DbConnectionHolder extends MariaDbConfigurations {
 		return DbConnectionHolder.instance;
 	}
 
+	public void clearSession() {
+		session.clear();
+	}
+	
 	public void closeSession () {
 		if (session != null) {
 			session.close();

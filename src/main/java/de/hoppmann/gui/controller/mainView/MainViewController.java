@@ -35,7 +35,6 @@ public class MainViewController implements Initializable {
 	@FXML private Button closeButton;
 	@FXML private Label userLable;
 	@FXML protected DataTableTabViewController dataTableTabViewController;
-	@FXML protected StoredFindingsTabViewController storedFindingsTabViewController;
 	@FXML private PanelTabViewController panelTabViewController;
 	@FXML private ReportSnipletsMainViewController reportSnipletsMainViewController;
 	@FXML private SeqManagerMainViewController seqManagerMainViewController;
@@ -105,7 +104,6 @@ public class MainViewController implements Initializable {
 	}
 
 
-
 	public Label getUserLable() {
 		return userLable;
 	}
@@ -138,9 +136,7 @@ public class MainViewController implements Initializable {
 			@Override
 			public void changed(ObservableValue<? extends Tab> observable, Tab oldValue, Tab newValue) {
 				if (newValue != null) {
-					if (newValue == findingsTab) {
-						storedFindingsTabViewController.init();
-					} else if (newValue == dataTab) {
+					if (newValue == dataTab) {
 						dataTableTabViewController.refreshTable();
 					} else if (newValue == panelTab) {
 						panelTabViewController.getPanelViewController().fillDiseaseBox();

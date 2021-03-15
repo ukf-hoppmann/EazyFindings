@@ -8,6 +8,8 @@ import java.util.ResourceBundle;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
+import de.hoppmann.databases.dataDB.seqManager.SeqManagerDB;
+import de.hoppmann.databases.dataDB.variants.VariantDB;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.value.ChangeListener;
@@ -20,6 +22,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -38,8 +42,8 @@ public class RunInfoViewController implements Initializable{
     @FXML private TableColumn<RunInfo, String> barcode2FieldCol;
     @FXML private TableColumn<RunInfo, String> chemistryCol;
     @FXML private TableColumn<RunInfo, LocalDate> runDateCol;
-//    @FXML private TableColumn<RunInfo, String> runDateCol;
     @FXML private TableColumn<RunInfo, String> runNotesCol;
+    @FXML private Button removeVariantsButton;
 
 	private RunInfoEntryMaskController runInfoEntryMaskController;
 	private FilterInfoViewController filterInfoViewController;
@@ -50,20 +54,54 @@ public class RunInfoViewController implements Initializable{
 
 	
 	
+	
+	
+	
+	@FXML
+	private void removeVariantsButtonAction () {
+		if (runInfo == null) {return;}
+		
+		
+		Alert alert = new Alert(AlertType.CONFIRMATION);
+		alert.setTitle("Remove Variants?");
+		alert.setHeaderText(null);
+		alert.setContentText("Remove all variants for Run " + runInfo.getRunNumber() + "?");
+		Optional<ButtonType> result = alert.showAndWait();
+		
+		if (result.get() == ButtonType.OK) {
+			SeqManagerDB seqDb = DbConnectionHolder.getInstance().getSeqManagerDB();
+			seqDb.removeVariantsByRunInfo(runInfo);
+		}
+		
+	}
+	
+	
+	
+	
+	
 	@FXML
 	private void removeButtonAction(ActionEvent event) {
 		if (runInfo == null) {
 			return;
 		}
 		
-		Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+		if (!DbConnectionHolder.getInstance().getConfigDB().getUser().getAdmin()) {
+			Alert alert = new Alert(AlertType.WARNING);
+			alert.setTitle("WARNING");
+			alert.setHeaderText(null);
+			alert.setContentText("This action can be done by admin only.");
+			alert.showAndWait();
+			return;
+		}
+		
+		Alert alert = new Alert(AlertType.CONFIRMATION);
 		alert.setTitle("Remove Entry?");
 		alert.setHeaderText(null);
-		alert.setContentText("Remove Run" + runInfo.getRunNumber() + " from run table?");
+		alert.setContentText("Remove Run" + runInfo.getRunNumber() + " from run table?\nThis will also delete all related variants from the table.");
 		Optional<ButtonType> result = alert.showAndWait();
 		
 		if (result.get() == ButtonType.OK) {
-			DbConnectionHolder.getInstance().getSeqManagerDB().remove(runInfo);
+			DbConnectionHolder.getInstance().getSeqManagerDB().remove(patInfo, runInfo);
 			refreshTable();
 		}		
 	}
@@ -163,6 +201,11 @@ public class RunInfoViewController implements Initializable{
 	
 	public void init(PatientInfo patInfo) {
 		this.patInfo = patInfo;
+		if (!DbConnectionHolder.getInstance().getConfigDB().getUser().getAdmin()) {
+			removeVariantsButton.setVisible(false);
+		} else {
+			removeVariantsButton.setVisible(true);
+		}
 		refreshTable();
 	}
 	
