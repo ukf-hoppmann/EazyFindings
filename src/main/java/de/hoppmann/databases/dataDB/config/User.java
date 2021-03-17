@@ -55,6 +55,14 @@ public class User {
 	
 	
 	
+	private Boolean checkNull (Boolean bool) {
+		if (bool == null) {
+			return false;
+		} else {
+			return bool;
+		}
+	}
+	
 	
 	
 	public long getUserId() {
@@ -112,7 +120,7 @@ public class User {
 		this.visibleColumns = String.join(";", visibleColumns);
 	}
 	public Boolean getAdmin() {
-		return admin;
+		return checkNull(admin);
 	}
 	public void setAdmin(Boolean admin) {
 		this.admin = admin;

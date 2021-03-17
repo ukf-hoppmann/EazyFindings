@@ -201,7 +201,7 @@ public class RunInfoViewController implements Initializable{
 	
 	public void init(PatientInfo patInfo) {
 		this.patInfo = patInfo;
-		if (!DbConnectionHolder.getInstance().getConfigDB().getUser().getAdmin()) {
+		if (DbConnectionHolder.getInstance().getConfigDB().getUser().getAdmin() != null && !DbConnectionHolder.getInstance().getConfigDB().getUser().getAdmin() ) {
 			removeVariantsButton.setVisible(false);
 		} else {
 			removeVariantsButton.setVisible(true);

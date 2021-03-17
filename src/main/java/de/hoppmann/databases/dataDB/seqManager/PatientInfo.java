@@ -60,7 +60,7 @@ public class PatientInfo {
 		if (bool == null)
 			return false;
 		else
-			return true;
+			return bool;
 	}
 	
 	
@@ -139,7 +139,7 @@ public class PatientInfo {
 	}
 
 	public Boolean getTrio() {
-		return trio;
+		return checkNull(trio);
 	}
 
 	public void setTrio(Boolean trio) {
