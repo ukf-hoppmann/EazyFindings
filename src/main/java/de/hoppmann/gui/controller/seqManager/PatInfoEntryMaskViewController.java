@@ -13,6 +13,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import javafx.scene.control.Alert.AlertType;
 import javafx.stage.Stage;
 
@@ -141,8 +142,22 @@ public class PatInfoEntryMaskViewController implements Initializable {
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		// TODO Auto-generated method stub
 
+		famIdField.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		patIdField.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		firstNameField.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		lastNameField.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		pizField.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		seqBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		filterBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		checksBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		reportBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		validationBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		solvedBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		urgentBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		trioBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		diseaseBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		
 	}
 
 

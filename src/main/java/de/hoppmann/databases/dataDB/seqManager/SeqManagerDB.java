@@ -54,8 +54,11 @@ public class SeqManagerDB extends MariaDbConfigurations {
 		finalPred = builder.and(finalPred, builder.equal(root.get("iid"), iid));
 
 		query.where(finalPred);
-		PatientInfo patInfo = session.createQuery(query).getSingleResult();
-		return patInfo;
+		try {
+			return session.createQuery(query).getSingleResult();
+		} catch (Exception e) {
+			return null;
+		}
 	}
 
 

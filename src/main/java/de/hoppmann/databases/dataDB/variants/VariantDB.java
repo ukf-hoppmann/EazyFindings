@@ -157,7 +157,7 @@ public class VariantDB extends MariaDbConfigurations {
 			session.saveOrUpdate(var.getVariantId().getAnnotation());
 			session.saveOrUpdate(var);
 			i++;
-			if (i % 1000 == 0) {
+			if (i % 5000 == 0) {
 				session.flush();
 			}
 		}
