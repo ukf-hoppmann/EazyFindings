@@ -15,6 +15,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
 public class PatInfoEntryMaskViewController implements Initializable {
@@ -34,10 +35,13 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	@FXML private CheckBox urgentBox;
 	@FXML private CheckBox trioBox;
 	@FXML private ComboBox<String> diseaseBox;
+	@FXML private Button saveButton;
+	@FXML private Button cancelButton;
 
 
 	private PatientInfo patInfo;
 	private PatInfoViewController patInfoViewController;
+	private Boolean newPatient;
 
 	
 	
@@ -50,7 +54,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	}
 	
 	@FXML
-	private void saveButtonAction (ActionEvent event) {
+	protected void saveButtonAction (ActionEvent event) {
 
 		if (patIdField.getText() != null && famIdField.getText() != null) {
 			String patId = patIdField.getText().replaceAll("\\s+", "");
@@ -60,8 +64,10 @@ public class PatInfoEntryMaskViewController implements Initializable {
 			} else {
 				retrievFieldEntries();
 				DbConnectionHolder.getInstance().getSeqManagerDB().persist(patInfo);
-				cancelButtonAction(new ActionEvent());
-				patInfoViewController.setPatInfo(patInfo);
+				if (!newPatient) {
+					cancelButtonAction(new ActionEvent());
+					patInfoViewController.setPatInfo(patInfo);
+				}
 			}
 		} else {
 			nullAlert();
@@ -118,10 +124,12 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	
 
 
-	public void init(PatientInfo patInfo) {
-		this.patInfo = patInfo;
-		fillFields();
-	}
+//	public void init(PatientInfo patInfo) {
+//		this.patInfo = patInfo;
+//		fillFields();
+//		this.patInfoViewController = patInfoViewController;
+//		diseaseBox.setEditable(true);
+//	}
 
 
 
@@ -135,9 +143,19 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	}
 
 	
-	public void init(PatInfoViewController patInfoViewController) {
+	public void init(PatInfoViewController patInfoViewController,PatientInfo patInfo, Boolean newPat) {
 		this.patInfoViewController = patInfoViewController;
 		diseaseBox.setEditable(true);
+		this.patInfo = patInfo;
+		fillFields();
+		this.patInfoViewController = patInfoViewController;
+		diseaseBox.setEditable(true);
+		this.newPatient = newPat;
+
+		if (newPat) {
+			saveButton.setVisible(false);
+			cancelButton.setVisible(false);
+		}
 	}
 
 	@Override

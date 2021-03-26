@@ -21,6 +21,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextArea;
@@ -39,11 +40,13 @@ public class RunInfoEntryMaskController implements Initializable{
     @FXML private TextField chemistryField;
     @FXML private TextArea runNotesArea;
     @FXML private DatePicker runDatePicker;
+    @FXML private Button saveButton;
+    @FXML private Button cancelButton;
 
     private RunInfo runInfo;
     private PatientInfo patInfo;
-    private final ObservableList<String> seqBoxOptions = 
-            FXCollections.observableArrayList("NextSeq", "Proton", "SOLiD"); 
+    private final ObservableList<String> seqBoxOptions = FXCollections.observableArrayList("NextSeq", "Proton", "SOLiD");
+    private Boolean newPatient;
 
 	
     
@@ -53,12 +56,14 @@ public class RunInfoEntryMaskController implements Initializable{
     
     
     @FXML
-    private void saveButtonAction (ActionEvent event) {
+    protected void saveButtonAction (ActionEvent event) {
     	
     	retrieveEntries();
     	DbConnectionHolder.getInstance().getSeqManagerDB().persist(patInfo, runInfo);
-    	Stage stage = (Stage) runNotesArea.getScene().getWindow();
-    	stage.close();
+    	if (!newPatient) {
+	    	Stage stage = (Stage) runNotesArea.getScene().getWindow();
+	    	stage.close();
+    	}
     }
 	
     
@@ -98,11 +103,17 @@ public class RunInfoEntryMaskController implements Initializable{
     
     
     
-    public void init(PatientInfo patInfo, RunInfo runInfo) {
+    public void init(PatientInfo patInfo, RunInfo runInfo, Boolean newPatient) {
     	this.runInfo = runInfo;
     	this.patInfo = patInfo;
+    	this.newPatient = newPatient;
+    	if (newPatient) {
+    		saveButton.setVisible(false);
+    		cancelButton.setVisible(false);
+    	}
     	fillFields();
     }
+    
     
     
     

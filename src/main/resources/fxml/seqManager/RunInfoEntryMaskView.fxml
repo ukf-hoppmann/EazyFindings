@@ -8,7 +8,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane id="AnchorPane" prefHeight="300.0" prefWidth="618.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController">
+<AnchorPane id="AnchorPane" prefHeight="413.0" prefWidth="300.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController">
    <children>
       <Label layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="90.0" text="Sequencer" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
       <ComboBox fx:id="sequencerBox" layoutX="110.0" layoutY="10.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="10.0" />
@@ -26,9 +26,9 @@
       <TextField fx:id="chemistryField" layoutX="120.0" layoutY="204.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="190.0" />
       <Label layoutX="20.0" layoutY="229.0" prefHeight="25.0" prefWidth="90.0" text="Run Date" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="220.0" />
       <DatePicker fx:id="runDatePicker" layoutX="120.0" layoutY="229.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="220.0" />
-      <Label layoutX="306.0" layoutY="24.0" prefHeight="25.0" prefWidth="90.0" text="Notes" AnchorPane.leftAnchor="300.0" AnchorPane.topAnchor="10.0" />
-      <TextArea fx:id="runNotesArea" layoutX="296.0" layoutY="37.0" prefHeight="211.0" prefWidth="303.0" AnchorPane.leftAnchor="300.0" AnchorPane.topAnchor="40.0" />
-      <Button layoutX="14.0" layoutY="309.0" mnemonicParsing="false" onAction="#saveButtonAction" prefHeight="25.0" prefWidth="110.0" text="Save" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="250.0" />
-      <Button layoutX="140.0" layoutY="309.0" mnemonicParsing="false" onAction="#cancelButtonAction" prefHeight="25.0" prefWidth="110.0" text="Cancel" AnchorPane.leftAnchor="130.0" AnchorPane.topAnchor="250.0" />
+      <Label layoutX="10.0" layoutY="251.0" prefHeight="25.0" prefWidth="90.0" text="Notes" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="250.0" />
+      <TextArea fx:id="runNotesArea" layoutX="10.0" layoutY="275.0" prefHeight="95.0" prefWidth="271.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="275.0" />
+      <Button fx:id="saveButton" layoutX="14.0" layoutY="379.0" mnemonicParsing="false" onAction="#saveButtonAction" prefHeight="25.0" prefWidth="110.0" text="Save" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="379.0" />
+      <Button fx:id="cancelButton" layoutX="130.0" layoutY="379.0" mnemonicParsing="false" onAction="#cancelButtonAction" prefHeight="25.0" prefWidth="110.0" text="Cancel" AnchorPane.leftAnchor="130.0" AnchorPane.topAnchor="379.0" />
    </children>
 </AnchorPane>

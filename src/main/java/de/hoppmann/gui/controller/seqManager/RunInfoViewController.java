@@ -140,10 +140,10 @@ public class RunInfoViewController implements Initializable{
 			runInfoEntryMaskController = loader.getController();
 			if (newRun) {
 				stage.setTitle("Create new run");
-				runInfoEntryMaskController.init(patInfo, new RunInfo());
+				runInfoEntryMaskController.init(patInfo, new RunInfo(), newRun);
 			} else {
 				stage.setTitle("Edit run");
-				runInfoEntryMaskController.init(patInfo, runInfo);
+				runInfoEntryMaskController.init(patInfo, runInfo, newRun);
 			}
 			stage.showAndWait();
 			

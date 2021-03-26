@@ -24,11 +24,11 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.CheckBoxTableCell;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseButton;
@@ -56,6 +56,7 @@ public class PatInfoViewController implements Initializable{
 
 	private SeqManagerMainViewController seqManagerMainViewController;
 	private PatInfoEntryMaskViewController patInfoEntryMaskViewController;
+	private PatInfoEntryMaskMainViewController patInfoEntryMaskMainViewController;
 	private RunInfoViewController runInfoViewController;
 	private FilterInfoViewController filterInfoViewController;
 
@@ -67,23 +68,29 @@ public class PatInfoViewController implements Initializable{
 
 	private void openEntryMask (Boolean newPat) {
 		try {
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/seqManager/PatInfoEntryMask.fxml"));
-			Parent root = loader.load();
-
+			
 			Stage stage = new Stage();
-			stage.setScene(new Scene(root));
-
-			patInfoEntryMaskViewController = loader.getController();
-			patInfoEntryMaskViewController.init(this);
-
 			if (newPat) {
-				stage.setTitle("Create new patient!");
-				patInfoEntryMaskViewController.init(new PatientInfo());
-			} else {
-				stage.setTitle("Edit patient!");
-				patInfoEntryMaskViewController.init(patInfo);
-			}
+				FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/seqManager/PatInfoEntryMaskMainView.fxml"));
+				Parent root = loader.load();
 
+				
+				stage.setScene(new Scene(root));
+
+				patInfoEntryMaskMainViewController = loader.getController();
+				stage.setTitle("Create new patient!");
+				patInfoEntryMaskMainViewController.init(this, new PatientInfo());
+			} else {
+				FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/seqManager/PatInfoEntryMaskView.fxml"));
+				Parent root = loader.load();
+
+				stage.setScene(new Scene(root));
+				stage.setTitle("Edit patient!");
+				patInfoEntryMaskViewController = loader.getController();
+				patInfoEntryMaskViewController.init(this, patInfo, false);
+			}
+			
+			
 			stage.showAndWait();
 
 			refreshTable();
