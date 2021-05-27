@@ -92,8 +92,8 @@ public class PatInfoEntryMaskViewController implements Initializable {
 				entryExistsAlert();
 				isSaved = false;
 				
-			} else if (!newPatient && DbConnectionHolder.getInstance().getSeqManagerDB().patIdExists(patId, famId)) {
-				PatientInfo patInfoToCheck = DbConnectionHolder.getInstance().getSeqManagerDB().getPatInfoByPatId(patId, famId);
+			} else if (!newPatient && DbConnectionHolder.getInstance().getSeqManagerDB().patIdExists(famId, patId)) {
+				PatientInfo patInfoToCheck = DbConnectionHolder.getInstance().getSeqManagerDB().getPatInfoByPatId(famId, patId);
 				if (patInfoToCheck.getPatientId().equals(patInfo.getPatientId())) {
 					savePatient();
 				} else {
