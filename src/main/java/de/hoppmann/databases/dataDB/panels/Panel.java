@@ -95,7 +95,7 @@ public class Panel {
 		this.geneNames = String.join(";", cleanGeneNameSet);
 	}
 
-
+	
 	public long getPanelId() {
 		return panelId;
 	}
