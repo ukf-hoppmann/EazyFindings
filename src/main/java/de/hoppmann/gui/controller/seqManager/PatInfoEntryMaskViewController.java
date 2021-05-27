@@ -53,25 +53,62 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		alert.showAndWait();
 	}
 	
+	
+	private void entryExistsAlert () {
+		Alert alert = new Alert(AlertType.WARNING);
+		alert.setTitle("WARNING:");
+		alert.setHeaderText(null);
+		alert.setContentText("Patient ID already exists.");
+		alert.showAndWait();
+	}
+	
+	
+	
+	private void savePatient() {
+		retrievFieldEntries();
+		DbConnectionHolder.getInstance().getSeqManagerDB().persist(patInfo);
+		if (!newPatient) {
+			cancelButtonAction(new ActionEvent());
+			patInfoViewController.setPatInfo(patInfo);
+		}
+	}
+	
+	
+	
 	@FXML
-	protected void saveButtonAction (ActionEvent event) {
-
+	protected boolean saveButtonAction (ActionEvent event) {
+		boolean isSaved = true;
 		if (patIdField.getText() != null && famIdField.getText() != null) {
 			String patId = patIdField.getText().replaceAll("\\s+", "");
 			String famId = famIdField.getText().replaceAll("\\s+", "");
+			
+			// check if patient ID is already in use
+			
 			if (patId.isEmpty() || famId.isEmpty()) {
 				nullAlert();
-			} else {
-				retrievFieldEntries();
-				DbConnectionHolder.getInstance().getSeqManagerDB().persist(patInfo);
-				if (!newPatient) {
-					cancelButtonAction(new ActionEvent());
-					patInfoViewController.setPatInfo(patInfo);
+				isSaved = false;
+				
+			} else if (newPatient && DbConnectionHolder.getInstance().getSeqManagerDB().patIdExists(famId, patId)) {
+				entryExistsAlert();
+				isSaved = false;
+				
+			} else if (!newPatient && DbConnectionHolder.getInstance().getSeqManagerDB().patIdExists(patId, famId)) {
+				PatientInfo patInfoToCheck = DbConnectionHolder.getInstance().getSeqManagerDB().getPatInfoByPatId(patId, famId);
+				if (patInfoToCheck.getPatientId().equals(patInfo.getPatientId())) {
+					savePatient();
+				} else {
+					entryExistsAlert();
+					isSaved = false;
 				}
+				
+			} else {
+				savePatient();
 			}
 		} else {
 			nullAlert();
+			isSaved = false;
 		}
+		return isSaved;
 	}
 
 
@@ -122,15 +159,6 @@ public class PatInfoEntryMaskViewController implements Initializable {
 
 
 	
-
-
-//	public void init(PatientInfo patInfo) {
-//		this.patInfo = patInfo;
-//		fillFields();
-//		this.patInfoViewController = patInfoViewController;
-//		diseaseBox.setEditable(true);
-//	}
-
 
 
 

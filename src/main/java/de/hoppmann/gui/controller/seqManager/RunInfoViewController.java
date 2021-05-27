@@ -9,7 +9,6 @@ import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.databases.dataDB.seqManager.SeqManagerDB;
-import de.hoppmann.databases.dataDB.variants.VariantDB;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.value.ChangeListener;
@@ -143,7 +142,7 @@ public class RunInfoViewController implements Initializable{
 				runInfoEntryMaskController.init(patInfo, new RunInfo(), false);
 			} else {
 				stage.setTitle("Edit run");
-				runInfoEntryMaskController.init(patInfo, runInfo, true);
+				runInfoEntryMaskController.init(patInfo, runInfo, false);
 			}
 			stage.showAndWait();
 			

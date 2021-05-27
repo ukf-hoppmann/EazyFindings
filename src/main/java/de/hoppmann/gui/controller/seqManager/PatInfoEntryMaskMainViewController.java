@@ -25,10 +25,12 @@ public class PatInfoEntryMaskMainViewController implements Initializable {
 	@FXML 
 	private void saveButtonAction () {
 		
-		patInfoEntryMaskViewController.saveButtonAction(new ActionEvent());
-		runInfoEntryMaskController.saveButtonAction(new ActionEvent());
-		patInfoViewController.setPatInfo(patInfo);
-		cancelButtonAction();
+		boolean isSaved = patInfoEntryMaskViewController.saveButtonAction(new ActionEvent());
+		if (isSaved) {
+			runInfoEntryMaskController.saveButtonAction(new ActionEvent());
+			patInfoViewController.setPatInfo(patInfo);
+			cancelButtonAction();
+		}
 	}
 	
 	@FXML
