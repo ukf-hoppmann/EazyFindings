@@ -103,6 +103,16 @@ public class PanelDB extends MariaDbConfigurations {
 
 		return panelNameList;
 	}
+	
+	
+	public boolean panelExists (String diseaseName, String panelName) {
+		Disease disease = getDiseaseByName(diseaseName);
+		Panel panel = getPanelByName(panelName, disease);
+		if (disease != null && panel != null)
+			return true;
+		else
+			return false;
+	}
 
 
 
@@ -188,8 +198,11 @@ public class PanelDB extends MariaDbConfigurations {
 		CriteriaQuery<Disease> query = builder.createQuery(Disease.class);
 		Root<Disease> root = query.from(Disease.class);
 		query.select(root).where(builder.equal(root.get("diseaseName"), diseaseName));
-		Disease disease = session.createQuery(query).getSingleResult();
-		return disease;
+		try {
+			return session.createQuery(query).getSingleResult();	
+		} catch (Exception e) {
+			return null;
+		}
 	}
 
 
@@ -214,7 +227,7 @@ public class PanelDB extends MariaDbConfigurations {
 
 	public Panel getPanelByName (String panelName, Disease disease) {
 
-
+	
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Panel> query = builder.createQuery(Panel.class);
 		Root<Panel> root = query.from(Panel.class);
@@ -224,9 +237,12 @@ public class PanelDB extends MariaDbConfigurations {
 		Predicate predicateResult = builder.and(predicatePanelName, predicateDiseaseId);
 
 		query.select(root).where(predicateResult);
-
-		Panel panel = session.createQuery(query).getSingleResult();
-		return panel;
+		
+		try {
+			return session.createQuery(query).getSingleResult();	
+		} catch (Exception e) {
+			return null;
+		}
 
 	}
 

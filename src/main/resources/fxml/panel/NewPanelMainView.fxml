@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.layout.AnchorPane?>
+
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.panel.NewPanelMainViewController">
+   <children>
+      <SplitPane fx:id="searchField" dividerPositions="0.5" layoutX="85.0" layoutY="64.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <items>
+            <fx:include fx:id="newPanelView" source="NewPanelView.fxml" />
+            <fx:include fx:id="hpoPanelView" source="HpoPanelView.fxml" />
+        </items>
+      </SplitPane>
+   </children>
+</AnchorPane>

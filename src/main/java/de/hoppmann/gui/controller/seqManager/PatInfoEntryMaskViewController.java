@@ -13,7 +13,9 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
 public class PatInfoEntryMaskViewController implements Initializable {
@@ -33,10 +35,13 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	@FXML private CheckBox urgentBox;
 	@FXML private CheckBox trioBox;
 	@FXML private ComboBox<String> diseaseBox;
+	@FXML private Button saveButton;
+	@FXML private Button cancelButton;
 
 
 	private PatientInfo patInfo;
 	private PatInfoViewController patInfoViewController;
+	private Boolean newPatient;
 
 	
 	
@@ -48,23 +53,62 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		alert.showAndWait();
 	}
 	
+	
+	private void entryExistsAlert () {
+		Alert alert = new Alert(AlertType.WARNING);
+		alert.setTitle("WARNING:");
+		alert.setHeaderText(null);
+		alert.setContentText("Patient ID already exists.");
+		alert.showAndWait();
+	}
+	
+	
+	
+	private void savePatient() {
+		retrievFieldEntries();
+		DbConnectionHolder.getInstance().getSeqManagerDB().persist(patInfo);
+		if (!newPatient) {
+			cancelButtonAction(new ActionEvent());
+			patInfoViewController.setPatInfo(patInfo);
+		}
+	}
+	
+	
+	
 	@FXML
-	private void saveButtonAction (ActionEvent event) {
-
+	protected boolean saveButtonAction (ActionEvent event) {
+		boolean isSaved = true;
 		if (patIdField.getText() != null && famIdField.getText() != null) {
 			String patId = patIdField.getText().replaceAll("\\s+", "");
 			String famId = famIdField.getText().replaceAll("\\s+", "");
+			
+			// check if patient ID is already in use
+			
 			if (patId.isEmpty() || famId.isEmpty()) {
 				nullAlert();
+				isSaved = false;
+				
+			} else if (newPatient && DbConnectionHolder.getInstance().getSeqManagerDB().patIdExists(famId, patId)) {
+				entryExistsAlert();
+				isSaved = false;
+				
+			} else if (!newPatient && DbConnectionHolder.getInstance().getSeqManagerDB().patIdExists(famId, patId)) {
+				PatientInfo patInfoToCheck = DbConnectionHolder.getInstance().getSeqManagerDB().getPatInfoByPatId(famId, patId);
+				if (patInfoToCheck.getPatientId().equals(patInfo.getPatientId())) {
+					savePatient();
+				} else {
+					entryExistsAlert();
+					isSaved = false;
+				}
+				
 			} else {
-				retrievFieldEntries();
-				DbConnectionHolder.getInstance().getSeqManagerDB().persist(patInfo);
-				cancelButtonAction(new ActionEvent());
-				patInfoViewController.setPatInfo(patInfo);
+				savePatient();
 			}
 		} else {
 			nullAlert();
+			isSaved = false;
 		}
+		return isSaved;
 	}
 
 
@@ -117,13 +161,6 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	
 
 
-	public void init(PatientInfo patInfo) {
-		this.patInfo = patInfo;
-		fillFields();
-	}
-
-
-
 
 	public PatientInfo getPatInfo() {
 		if (patInfo.getPatientId() != null) {
@@ -134,15 +171,39 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	}
 
 	
-	public void init(PatInfoViewController patInfoViewController) {
+	public void init(PatInfoViewController patInfoViewController,PatientInfo patInfo, Boolean newPat) {
 		this.patInfoViewController = patInfoViewController;
 		diseaseBox.setEditable(true);
+		this.patInfo = patInfo;
+		fillFields();
+		this.patInfoViewController = patInfoViewController;
+		diseaseBox.setEditable(true);
+		this.newPatient = newPat;
+
+		if (newPat) {
+			saveButton.setVisible(false);
+			cancelButton.setVisible(false);
+		}
 	}
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		// TODO Auto-generated method stub
 
+		famIdField.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		patIdField.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		firstNameField.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		lastNameField.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		pizField.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		seqBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		filterBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		checksBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		reportBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		validationBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		solvedBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		urgentBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		trioBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		diseaseBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
+		
 	}
 
 

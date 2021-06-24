@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package de.hoppmann.gui.controller.outputTableView;
+package de.hoppmann.gui.controller.panel;
 
 import java.net.URL;
 import java.util.List;
@@ -36,52 +36,57 @@ public class BillingTableViewController implements Initializable {
 	@FXML private TextField sumMultiplyerTextField;
 	@FXML private Label panelSizeLable;
 	@FXML private Label sumMultiplyerLabel;
-	
-	
-	
-	
+
+
+
+
 	@FXML
 	private void closeButtonAction (ActionEvent event) {
 		Stage stage = (Stage) closeButton.getScene().getWindow();
 		stage.close();
 	}
+
+
+	@FXML
+	private void exportButtonAction () {
+		CreateBillingTables.exportBillingTable(inputTableViewController, null, panelSizeTextField, sumMultiplyerTextField);
+	}
 	
-	
-	
+
 	public void prepareBillingTable (Set<String> geneSet) {
 
 		panelSizeTextField.setEditable(false);
-    	sumMultiplyerTextField.setEditable(false);
-    	CreateBillingTables.createBillingTable(inputTableViewController, geneSet, panelSizeTextField, sumMultiplyerTextField);
-    	
-    }
-    
-    
-    
+		sumMultiplyerTextField.setEditable(false);
+		CreateBillingTables.createBillingTable(inputTableViewController, geneSet, panelSizeTextField, sumMultiplyerTextField);
+
+	}
+
+
+
 	public void prepareFilemakerTable (List<String> headerList) {
-    	panelSizeTextField.setVisible(false);
-    	panelSizeLable.setVisible(false);
-    	sumMultiplyerLabel.setVisible(false);
-    	sumMultiplyerTextField.setVisible(false);
-    	
-    	List<String> columnSortOrder = DbConnectionHolder.getInstance().getConfigDB().getUser().getFileMakerExportListColAsList();
-    	
-    	inputTableViewController.fillFileMakerTable(columnSortOrder);
-    	
-    }
-	
-	
-	
-    
-    
-    /**
-     * Initializes the controller class.
-     */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-    	
-    	
-        
-    }    
-    
+		panelSizeTextField.setVisible(false);
+		panelSizeLable.setVisible(false);
+		sumMultiplyerLabel.setVisible(false);
+		sumMultiplyerTextField.setVisible(false);
+
+		List<String> columnSortOrder = DbConnectionHolder.getInstance().getConfigDB().getUser().getFileMakerExportListColAsList();
+
+		inputTableViewController.fillFileMakerTable(columnSortOrder);
+
+	}
+
+
+
+
+
+	/**
+	 * Initializes the controller class.
+	 */
+	@Override
+	public void initialize(URL url, ResourceBundle rb) {
+
+
+
+	}    
+
 }

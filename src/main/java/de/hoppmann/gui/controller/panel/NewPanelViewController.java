@@ -1,6 +1,7 @@
 package de.hoppmann.gui.controller.panel;
 
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -30,21 +31,28 @@ import javafx.stage.Stage;
 
 
 
-public class NewPanelViewController extends PanelTabViewController implements Initializable  {
+public class NewPanelViewController extends PanelViewController implements Initializable  {
 	
-	@FXML ComboBox<String> diseaseCBox;
-	@FXML ComboBox<String> panelCBox;
-	@FXML TextArea geneTextArea;
+	@FXML protected ComboBox<String> diseaseCBox;
+	@FXML protected ComboBox<String> panelCBox;
+	@FXML protected TextArea geneTextArea;
 	
 	private List<String> diseaseNameList = panelDB.getDiseaseNameList();
 	private List<String> panelNameList;
-	private PanelTabViewController panelTabViewController;
+	private PanelViewController panelTabViewController;
+	private HpoPanelViewController hpoPanelViewController;
 	
 	
 	
 	
 	
-	
+	private void createAlert (String text) {
+		Alert alert = new Alert(AlertType.WARNING);
+		alert.setTitle("WARNING");
+		alert.setHeaderText(null);
+		alert.setContentText(text);
+		alert.showAndWait();
+	}
 	
 	
 	
@@ -56,21 +64,18 @@ public class NewPanelViewController extends PanelTabViewController implements In
 		
 		
 		if (diseaseCBox.getValue() == null || panelCBox.getValue() == null) {
-			Alert alert = new Alert(AlertType.WARNING);
-			alert.setTitle("WARNING");
-			alert.setHeaderText(null);
-			alert.setContentText("No disease or panel specified.");
-			alert.showAndWait();
+			createAlert("No disease or panel specified.");
 			return;
 		}
 		
 		
 		if (newDiseaseName.replaceAll("\\s", "").isEmpty() || newPanelName.replaceAll("\\s", "").isEmpty()) {
-			Alert alert = new Alert(AlertType.WARNING);
-			alert.setTitle("WARNING");
-			alert.setHeaderText(null);
-			alert.setContentText("Diseaname and panelname musn't be empty or only whitespaces.");
-			alert.showAndWait();
+			createAlert("Diseaname and panelname musn't be empty or only whitespaces.");
+			return;
+		}
+		
+		if (panelDB.panelExists(newDiseaseName, newPanelName)) {
+			createAlert("Panel already exists. Can't be overwritten.");
 			return;
 		}
 		
@@ -90,12 +95,12 @@ public class NewPanelViewController extends PanelTabViewController implements In
 		
 		panel.setGeneNamesAsSet(getGeneSetFromField());
 		panel.setDisease(disease);
+		panel.setHpoTerms(hpoPanelViewController.panelTermsListView.getItems());
 		
 		panelDB.persist(disease, panel);
 		
 		panelTabViewController.setDisease(disease);
 		panelTabViewController.setPanel(panel);
-		
 		
 		cancelButtonAction(new ActionEvent());
 		
@@ -163,8 +168,9 @@ public class NewPanelViewController extends PanelTabViewController implements In
 	
 	
 	
-	public void init (PanelTabViewController panelTabViewController) {
+	public void init (PanelViewController panelTabViewController, HpoPanelViewController hpoPanelViewController) {
 		this.panelTabViewController = panelTabViewController;
+		this.hpoPanelViewController = hpoPanelViewController;
 		diseaseNameList = panelDB.getDiseaseNameList();
 		prepareDiseaseCBox();
 		preparePanelCBox();
@@ -208,8 +214,13 @@ public class NewPanelViewController extends PanelTabViewController implements In
 				
 				if (panelNameList != null && panelNameList.contains(newValue)) {
 					panel = panelDB.getPanelByName(newValue, disease);
-					
-					geneTextArea.setText(String.join("\n", panel.getGeneNamesAsSet()));
+					List<String> panelHpoTermList = panel.getHpoTermsAsList();
+					Collections.sort(panelHpoTermList);
+					hpoPanelViewController.panelTermsListView.getItems().clear();
+					hpoPanelViewController.panelTermsListView.getItems().addAll(panelHpoTermList);
+					List<String> panelGeneList =  new ArrayList<String>(panel.getGeneNamesAsSet());
+					Collections.sort(panelGeneList);
+					geneTextArea.setText(String.join("\n", panelGeneList));
 				} else {
 					geneTextArea.clear();
 					panel = new Panel();

@@ -60,7 +60,7 @@ public class PatientInfo {
 		if (bool == null)
 			return false;
 		else
-			return true;
+			return bool;
 	}
 	
 	

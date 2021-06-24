@@ -15,8 +15,6 @@ import java.util.stream.Collectors;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.panels.Panel;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
-import de.hoppmann.gui.controller.mainView.InputTableViewController;
-import de.hoppmann.gui.controller.outputTableView.BillingTableViewController;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.ListChangeListener;
@@ -39,9 +37,9 @@ import javafx.stage.Stage;
 import javafx.util.Callback;
 
 public class PrepareBillingTableViewController implements Initializable {
-	
 
-	@FXML private InputTableViewController inputTableViewController;
+
+	//	@FXML private InputTableViewController inputTableViewController;
 	@FXML private TextField maxPanelSizeField;
 	@FXML private TextField maxMultiplyerField;
 	@FXML private TextField searchGeneField;
@@ -53,19 +51,19 @@ public class PrepareBillingTableViewController implements Initializable {
 	@FXML private ListView<String> findingsGenesListView;
 	@FXML private RadioButton findingsGeneListRadioB;
 	@FXML private CheckBox bothRestrictions;
-	
+
 	private PanelDB panelDB = DbConnectionHolder.getInstance().getPanelDB();
 	private Panel panel;
 	private List<String> optimizationRulePossiblities = Arrays.asList("Panel Size", "Multiplyer");
 	private Integer maxPanelSize = 25000;
 	private Integer maxMultiplyer = 100;
-	
-	
-	
-	
+
+
+
+
 	@FXML
 	private void addGeneButtonAction (ActionEvent event) {
-		
+
 		String curSelection = panelListView.getSelectionModel().getSelectedItem();
 		if (curSelection != null) {
 			if (requiredGeneListRadioB.isSelected()) {
@@ -77,18 +75,18 @@ public class PrepareBillingTableViewController implements Initializable {
 				}
 			}
 		}
-		
+
 	}
-	
-	
-	
-	
+
+
+
+
 	@FXML
 	private void removeGeneButtonAction (ActionEvent event) {
-		
+
 		if (requiredGeneListRadioB.isSelected()) {
 			if (requiredGenesListView.getSelectionModel().getSelectedItem() != null) {
-					requiredGenesListView.getItems().remove(requiredGenesListView.getSelectionModel().getSelectedIndex());
+				requiredGenesListView.getItems().remove(requiredGenesListView.getSelectionModel().getSelectedIndex());
 			}
 		} else if (findingsGeneListRadioB.isSelected()) {
 			if (findingsGenesListView.getSelectionModel().getSelectedItem() != null) {
@@ -96,17 +94,17 @@ public class PrepareBillingTableViewController implements Initializable {
 			}
 		}
 	}
-	
-	
-	
-	
+
+
+
+
 	@FXML
 	private void closeButtonAction (ActionEvent event) {
 		Stage stage = (Stage) maxPanelSizeField.getScene().getWindow();
 		stage.close();
 	}
-	
-	
+
+
 	@FXML
 	private void createBillingTableButtonAction (ActionEvent event) {
 
@@ -136,8 +134,8 @@ public class PrepareBillingTableViewController implements Initializable {
 		}
 
 	}
-	
-	
+
+
 	private Set<String> fillPanel () {
 
 		Alert alert = new Alert(AlertType.ERROR);
@@ -148,7 +146,7 @@ public class PrepareBillingTableViewController implements Initializable {
 			alert.showAndWait();
 			return null;
 		}
-		
+
 		try {
 			maxPanelSize = Integer.valueOf(maxPanelSizeField.getText());
 			maxMultiplyer = Integer.valueOf(maxMultiplyerField.getText());
@@ -157,47 +155,47 @@ public class PrepareBillingTableViewController implements Initializable {
 			alert.showAndWait();
 			return null;
 		}
-		
+
 		CreateBestPanel bestPanel = new CreateBestPanel();
 		Set<String> bestGeneSet = bestPanel.create(panel, findingsGenesListView.getItems(), maxPanelSize, maxMultiplyer ,optimizationRuleChooser.getValue(), bothRestrictions.isSelected());
-		
+
 		return bestGeneSet;
-		
-		
+
+
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
+
+
+
 	private void fillPanelGenes (String reduction) {
-		
-		
+
+
 		List<String> panelGenes = new LinkedList<String>();
 		if (reduction != "") {
 			panelGenes = panel.getGeneNamesAsSet().stream().filter(Pattern.compile(reduction.toUpperCase()).asPredicate()).collect(Collectors.toList());
 		} else {
 			panelGenes.addAll(panel.getGeneNamesAsSet());
 		}
-		
-		
+
+
 		Collections.sort(panelGenes);
-		
+
 		panelListView.getItems().clear();
 		panelListView.getItems().addAll(panelGenes);
-		
-		
+
+
 	}
-	
-	
-	
+
+
+
 	private void fillRequiredGenes(String curSelection) {
-		
+
 		if (curSelection == null) {
 			requiredGenesListView.getItems().addAll(panel.getRequiredGenesAsSet());
 		} else {
@@ -205,23 +203,23 @@ public class PrepareBillingTableViewController implements Initializable {
 				requiredGenesListView.getItems().add(curSelection);
 			}
 		}
-		
+
 		Collections.sort(requiredGenesListView.getItems());
-		
+
 	}
-	
-	
-	
-	
+
+
+
+
 	private boolean checkIfChosenEntriesInPanel () {
-		
+
 		String goodEntriesTextColor = "-fx-text-fill: black;";
 		String falseEntriesTextColor = "-fx-text-fill: red";
-		
+
 		Set<String> fullPanelSet = new HashSet<String>(panelListView.getItems());
 		Set<String> falseEntries = new HashSet<String>(requiredGenesListView.getItems());
 		falseEntries.removeAll(fullPanelSet);
-		
+
 		requiredGenesListView.setCellFactory(new Callback<ListView<String>, ListCell<String>>() {
 			@Override
 			public ListCell<String> call(ListView<String> param) {
@@ -241,25 +239,25 @@ public class PrepareBillingTableViewController implements Initializable {
 				};
 			}
 		});
-		
+
 		if (falseEntries.size() > 0) {
 			return false;
 		} else {
 			return true;
 		}
-		
+
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
+
+
+
+
 	public void init(Panel panel) {
 		if (panel == null) {
 			return;
@@ -271,16 +269,16 @@ public class PrepareBillingTableViewController implements Initializable {
 		maxMultiplyerField.setText(maxMultiplyer.toString());
 		checkIfChosenEntriesInPanel();
 		curPanelLabel.setText(panel.getPanelName());
-		
-		
-		
+
+
+
 	}
-	
-	
+
+
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		
-		
+
+
 		optimizationRuleChooser.getItems().addAll(optimizationRulePossiblities);
 		optimizationRuleChooser.getSelectionModel().select("Multiplyer");
 		optimizationRuleChooser.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
@@ -293,11 +291,11 @@ public class PrepareBillingTableViewController implements Initializable {
 				}				
 			}
 		});
-		
-		
+
+
 		bothRestrictions.setSelected(true);
-		
-		
+
+
 
 		searchGeneField.textProperty().addListener(new ChangeListener<String>() {
 			@Override
@@ -305,9 +303,9 @@ public class PrepareBillingTableViewController implements Initializable {
 				fillPanelGenes(newValue);
 			}
 		});
-		
-		
-		
+
+
+
 		requiredGenesListView.focusedProperty().addListener(new ChangeListener<Boolean>() {
 			@Override
 			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
@@ -317,9 +315,9 @@ public class PrepareBillingTableViewController implements Initializable {
 				}
 			}
 		});
-		
-		
-		
+
+
+
 		findingsGeneListRadioB.setSelected(true);
 		findingsGenesListView.focusedProperty().addListener(new ChangeListener<Boolean>() {
 			@Override
@@ -330,8 +328,8 @@ public class PrepareBillingTableViewController implements Initializable {
 				}
 			}
 		});
-		
-		
+
+
 		requiredGenesListView.getItems().addListener(new ListChangeListener<String>(){
 			@Override
 			public void onChanged(Change<? extends String> c) {
@@ -340,12 +338,12 @@ public class PrepareBillingTableViewController implements Initializable {
 						panel.setRequiredGenesAsSet(new HashSet<String>(requiredGenesListView.getItems()));
 					}
 				}
-				
+
 			}
 		});
 	}
-	
-	
-	
+
+
+
 
 }

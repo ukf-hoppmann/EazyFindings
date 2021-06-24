@@ -19,7 +19,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
-import javafx.scene.layout.AnchorPane;
 
 /**	
  * FXML Controller class
@@ -35,11 +34,7 @@ public class MainViewController implements Initializable {
 
 	@FXML private Button closeButton;
 	@FXML private Label userLable;
-	@FXML private AnchorPane dataTableTabView;
 	@FXML protected DataTableTabViewController dataTableTabViewController;
-	@FXML protected AnchorPane storedFindingsTabView;
-	@FXML protected StoredFindingsTabViewController storedFindingsTabViewController;
-	@FXML private AnchorPane panelTabView;
 	@FXML private PanelTabViewController panelTabViewController;
 	@FXML private ReportSnipletsMainViewController reportSnipletsMainViewController;
 	@FXML private SeqManagerMainViewController seqManagerMainViewController;
@@ -109,7 +104,6 @@ public class MainViewController implements Initializable {
 	}
 
 
-
 	public Label getUserLable() {
 		return userLable;
 	}
@@ -142,12 +136,10 @@ public class MainViewController implements Initializable {
 			@Override
 			public void changed(ObservableValue<? extends Tab> observable, Tab oldValue, Tab newValue) {
 				if (newValue != null) {
-					if (newValue == findingsTab) {
-						storedFindingsTabViewController.init();
-					} else if (newValue == dataTab) {
+					if (newValue == dataTab) {
 						dataTableTabViewController.refreshTable();
 					} else if (newValue == panelTab) {
-						panelTabViewController.fillDiseaseBox();
+						panelTabViewController.getPanelViewController().fillDiseaseBox();
 					} else if (newValue == snipletTab) {
 						reportSnipletsMainViewController.init();
 					} else if (newValue == seqManagerTab) {
@@ -156,21 +148,6 @@ public class MainViewController implements Initializable {
 				}
 			}
 		});
-
-
-
-
-		//    	File fileIn = new File("D:\\tmp\\test.out");
-		//    	fileIn = new File("C:\\Data\\test\\test.out");
-		//    	new OpenFile(fileIn);
-		//		new CheckCatagories();
-		//		dataTableTabViewController.refreshTable();
-		//		dataTableTabViewController.reInitFilterMainView();
-		//		
-		//		openedFileLable.setText(fileIn.getName());
-
-
-
 
 	}
 

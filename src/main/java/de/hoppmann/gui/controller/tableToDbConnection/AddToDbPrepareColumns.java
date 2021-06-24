@@ -20,8 +20,7 @@ public class AddToDbPrepareColumns {
 
 	private AddToDbTableData tableData;
 	private TableView tableView;
-
-
+	
 
 	public AddToDbPrepareColumns(AddToDbTableData tableData, TableView tableView) {
 		this.tableData = tableData;
@@ -36,7 +35,9 @@ public class AddToDbPrepareColumns {
 
 
 
-
+	
+	
+	
 
 	private void addListener () {
 
@@ -58,7 +59,6 @@ public class AddToDbPrepareColumns {
 		});
 
 	}
-
 
 
 
@@ -95,7 +95,7 @@ public class AddToDbPrepareColumns {
 	}
 
 
-	private boolean isInDb () {
+	protected boolean hasVariantsInDb () {
 		if (tableData.getPatInfo() != null && tableData.getRunInfo() != null && !DbConnectionHolder.getInstance().getVariantsDB().patientHasVariants(tableData.getPatInfo(), tableData.getRunInfo())) {
 			return true;
 		} else {
@@ -105,7 +105,7 @@ public class AddToDbPrepareColumns {
 
 
 	private void prepareAddToDbBox () {
-		if (isInDb()) {
+		if (hasVariantsInDb()) {
 			addToDbBox.setSelected(true);
 			addToDbBox.setDisable(false);
 		} else {
@@ -158,6 +158,7 @@ public class AddToDbPrepareColumns {
 	public AddToDbTableData getTableData() {
 		return tableData;
 	}
+
 
 
 

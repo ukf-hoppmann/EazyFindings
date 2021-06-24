@@ -10,7 +10,10 @@ import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
 
+import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.MariaDbConfigurations;
+import de.hoppmann.databases.dataDB.variants.Variant;
+import de.hoppmann.databases.dataDB.variants.VariantDB;
 
 public class SeqManagerDB extends MariaDbConfigurations {
 
@@ -20,13 +23,13 @@ public class SeqManagerDB extends MariaDbConfigurations {
 		this.session = session;
 	}
 
-	
+
 	public void closeSession() {
 		if (session != null) {
 			session.close();
 		}
 	}
-	
+
 	public List<RunInfo> getRunsByRunNumber(String runNumber) {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<RunInfo> query = builder.createQuery(RunInfo.class);
@@ -35,31 +38,55 @@ public class SeqManagerDB extends MariaDbConfigurations {
 		List<RunInfo> runInfoList = session.createQuery(query).getResultList();
 		return runInfoList;
 	}
+
+
+
 	
 	
+	public boolean patIdExists(String fid, String iid) {
+		
+//		if (patInfoId == null) {
+			if (getPatInfoByPatId(fid, iid) != null) {
+				return true;
+			} else {
+				return false;
+			}
+//		} else {
+//			PatientInfo patInfo = getPatInfoByPatId(fid, iid);
+//			if (patInfo.getFid().equals(fid) && patInfo.getIid().equals(iid) && patInfo.getPatientId().equals(patInfoId)) {
+//				return true;
+//			} else {
+//				return false;
+//			}
+//		}
+	}
+
 	
 	
-	
-	
+
+
 	public PatientInfo getPatInfoByPatId (String fid, String iid) {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<PatientInfo> query = builder.createQuery(PatientInfo.class);
 		Root<PatientInfo> root = query.from(PatientInfo.class);
-		
+
 		Predicate finalPred = builder.conjunction();
 		finalPred = builder.and(finalPred, builder.equal(root.get("fid"), fid));
 		finalPred = builder.and(finalPred, builder.equal(root.get("iid"), iid));
-		
+
 		query.where(finalPred);
-		PatientInfo patInfo = session.createQuery(query).getSingleResult();
-		return patInfo;
+		try {
+			return session.createQuery(query).getSingleResult();
+		} catch (Exception e) {
+			return null;
+		}
 	}
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public List<String> getRunNumberList() {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -70,11 +97,11 @@ public class SeqManagerDB extends MariaDbConfigurations {
 		Collections.sort(runNumberList);
 		return runNumberList;
 	}
-	
-	
-	
-	
-	
+
+
+
+
+
 
 	public List<FilterInfo> getFilterInfoList (RunInfo runInfo) {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -94,7 +121,7 @@ public class SeqManagerDB extends MariaDbConfigurations {
 		Root<RunInfo> root = query.from(RunInfo.class);
 		query.select(root).where(builder.equal(root.get("patientInfo"), patInfo));
 		List<RunInfo> runInfoList = session.createQuery(query).list();
-		
+
 		return runInfoList;
 	}
 
@@ -115,19 +142,29 @@ public class SeqManagerDB extends MariaDbConfigurations {
 	public void remove (PatientInfo patInfo) {
 		List<RunInfo> runInfoList = getRunInfoList(patInfo);
 		for (RunInfo curRunInfo : runInfoList) {
-			remove(curRunInfo);
+			remove(patInfo, curRunInfo);
 		}
 		session.beginTransaction();
 		session.remove(patInfo);
 		session.getTransaction().commit();
 	}
 
-
-	public void remove (RunInfo runInfo) {
+	
+	public void removeVariantsByRunInfo (RunInfo runInfo) {
+		VariantDB varDb = DbConnectionHolder.getInstance().getVariantsDB();
+		for (Variant curVar : varDb.getVariantListByPatientAndRun(runInfo.getPatientInfo(), runInfo)) {
+			varDb.removeVariant(curVar);
+		}
+	}
+	
+	public void remove (PatientInfo patInfo, RunInfo runInfo) {
 		List<FilterInfo> filterInfoList = getFilterInfoList(runInfo);
 		for (FilterInfo curFilterInfo : filterInfoList) {
 			remove(curFilterInfo);
 		}
+		
+		removeVariantsByRunInfo(runInfo);
+		
 		session.beginTransaction();
 		session.remove(runInfo);
 		session.getTransaction().commit();;

@@ -21,10 +21,12 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 
 public class RunInfoEntryMaskController implements Initializable{
@@ -38,11 +40,13 @@ public class RunInfoEntryMaskController implements Initializable{
     @FXML private TextField chemistryField;
     @FXML private TextArea runNotesArea;
     @FXML private DatePicker runDatePicker;
+    @FXML private Button saveButton;
+    @FXML private Button cancelButton;
 
     private RunInfo runInfo;
     private PatientInfo patInfo;
-    private final ObservableList<String> seqBoxOptions = 
-            FXCollections.observableArrayList("NextSeq", "Proton", "SOLiD"); 
+    private final ObservableList<String> seqBoxOptions = FXCollections.observableArrayList("NextSeq", "Proton", "SOLiD");
+    private Boolean newPatient;
 
 	
     
@@ -52,12 +56,14 @@ public class RunInfoEntryMaskController implements Initializable{
     
     
     @FXML
-    private void saveButtonAction (ActionEvent event) {
+    protected void saveButtonAction (ActionEvent event) {
     	
     	retrieveEntries();
     	DbConnectionHolder.getInstance().getSeqManagerDB().persist(patInfo, runInfo);
-    	Stage stage = (Stage) runNotesArea.getScene().getWindow();
-    	stage.close();
+    	if (!newPatient) {
+	    	Stage stage = (Stage) runNotesArea.getScene().getWindow();
+	    	stage.close();
+    	}
     }
 	
     
@@ -96,11 +102,22 @@ public class RunInfoEntryMaskController implements Initializable{
     }
     
     
-    public void init(PatientInfo patInfo, RunInfo runInfo) {
+    
+    public void init(PatientInfo patInfo, RunInfo runInfo, Boolean newPatient) {
     	this.runInfo = runInfo;
     	this.patInfo = patInfo;
+    	this.newPatient = newPatient;
+    	if (newPatient) {
+    		saveButton.setVisible(false);
+    		cancelButton.setVisible(false);
+    	}
     	fillFields();
     }
+    
+    
+    
+    
+    
     
     
 	@Override
@@ -127,17 +144,51 @@ public class RunInfoEntryMaskController implements Initializable{
 		});
 		
 		
-//		barcode2IndexCBox.setEditable(false);
-//		barcode2IndexCBox.getItems().addAll(IndexMaps.barcode2IndexMap.keySet());
-//		TextFields.bindAutoCompletion(barcode2IndexCBox.getEditor(), IndexMaps.barcode2IndexMap.keySet());
-//		barcode2IndexCBox.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
-//			@Override
-//			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-//				if (IndexMaps.barcode2IndexMap.containsKey(newValue)) {
-//					barcode2Field.setText(IndexMaps.barcode2IndexMap.get(newValue));
-//				}
-//			}
-//		});
+		
+		sequencerBox.setOnKeyPressed(event -> {
+			if (event.getCode() == KeyCode.ENTER) {
+				saveButtonAction(new ActionEvent());
+			}
+		});
+		runNumberField.setOnKeyPressed(event -> {
+			if (event.getCode() == KeyCode.ENTER) {
+				saveButtonAction(new ActionEvent());
+			}
+		});
+		barcode1Field.setOnKeyPressed(event -> {
+			if (event.getCode() == KeyCode.ENTER) {
+				saveButtonAction(new ActionEvent());
+			}
+		});
+		barcode1IndexCBox.setOnKeyPressed(event -> {
+			if (event.getCode() == KeyCode.ENTER) {
+				saveButtonAction(new ActionEvent());
+			}
+		});
+		barcode2Field.setOnKeyPressed(event -> {
+			if (event.getCode() == KeyCode.ENTER) {
+				saveButtonAction(new ActionEvent());
+			}
+		});
+		barcode2IndexCBox.setOnKeyPressed(event -> {
+			if (event.getCode() == KeyCode.ENTER) {
+				saveButtonAction(new ActionEvent());
+			}
+		});
+		chemistryField.setOnKeyPressed(event -> {
+			if (event.getCode() == KeyCode.ENTER) {
+				saveButtonAction(new ActionEvent());
+			}
+		});
+		runDatePicker.setOnKeyPressed(event -> {
+			if (event.getCode() == KeyCode.ENTER) {
+				saveButtonAction(new ActionEvent());
+			}
+		});
+
+		
+		
+		
 		
 		
 		

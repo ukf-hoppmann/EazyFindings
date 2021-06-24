@@ -69,11 +69,13 @@ public class MenuItemActions {
 	
 	protected void fileClearInputItem() {
 		InputRepository.getInstance().clear();
+		DbConnectionHolder.getInstance().clearSession();
 		mainViewController.dataTableTabViewController.refreshTable();
 	}
 	
 	
 
+	
 
 
 	protected void settingsRemarksItem () {
@@ -164,6 +166,7 @@ public class MenuItemActions {
 
 	protected void fileAddToDbItem () {
 		if (openFile()) {
+			DbConnectionHolder.getInstance().clearSession();
 			try {
 				FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/tableToDbConnection/AddToDbView.fxml"));
 
@@ -181,7 +184,6 @@ public class MenuItemActions {
 				if (addToDbController.isOkButtonPressed()) {
 					InputRepository.getInstance().clear();
 					mainViewController.dataTableTabViewController.refreshTable();
-					mainViewController.storedFindingsTabViewController.refreshTable();
 				}
 
 			} catch (IOException ex) {
@@ -229,8 +231,6 @@ public class MenuItemActions {
 		// save in configDB	
 		if (fileIn != null) {
 
-//			DbConnectionHolder.getInstance().getVariantsDB().closeSessions();
-
 			// remember folder
 			DbConnectionHolder.getInstance().getConfigDB().getUser().setLastUsedFilePath(fileIn.getAbsoluteFile().getParent());
 			DbConnectionHolder.getInstance().getConfigDB().persistFileInPath();
@@ -257,45 +257,7 @@ public class MenuItemActions {
 			mainViewController.dataTableTabViewController.refreshTable();
 			mainViewController.dataTableTabViewController.reInitFilterMainView();
 
-			//			mainViewController.openedFileLable.setText(fileIn.getName());
-
 		}
-
-
-		//		FileChooser chooser = new FileChooser();
-		//		chooser.setTitle("Choose file to open");
-		//
-		//		// open previous directory if available
-		//		String lastUsedDir = DbConnectionHolder.getInstance().getConfigDB().getUser().getLastUsedFilePath(); 
-		//
-		//		// choose last used directory
-		//		if (lastUsedDir != null ) {
-		//			if (new File(lastUsedDir).exists()) {
-		//				chooser.setInitialDirectory(new File(lastUsedDir));
-		//			}
-		//		}
-		//
-		//
-		//		File fileIn = chooser.showOpenDialog(new Stage());
-		//
-		//
-		//		// save in configDB	
-		//		if (fileIn != null) {
-		//
-		//			DbConnectionHolder.getInstance().getVariantsDB().closeSessions();
-		//
-		//			// remember folder
-		//			DbConnectionHolder.getInstance().getConfigDB().getUser().setLastUsedFilePath(fileIn.getAbsoluteFile().getParent());
-		//			DbConnectionHolder.getInstance().getConfigDB().persistFileInPath();
-		//
-		//			new OpenFile(fileIn);
-		//			new CheckCatagories();
-		//			mainViewController.dataTableTabViewController.refreshTable();
-		//			mainViewController.dataTableTabViewController.reInitFilterMainView();
-		//
-		//			mainViewController.openedFileLable.setText(fileIn.getName());
-		//
-		//		}
 
 	}
 
@@ -318,13 +280,8 @@ public class MenuItemActions {
 			settingMainViewController.inject(mainViewController);
 			settingMainViewController.init();
 
-
-
 			stage.showAndWait();
-
-
-
-			mainViewController.storedFindingsTabViewController.refreshTable();
+			
 			mainViewController.dataTableTabViewController.refreshTable();
 
 		} catch (IOException ex) {

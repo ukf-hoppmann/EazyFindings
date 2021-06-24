@@ -53,7 +53,6 @@ public class SettingMainViewController implements Initializable {
 
 	@FXML
 	private void cancelButtonAction (ActionEvent event) {
-//		mainViewController.perpareUserNameCBox(DbConnectionHolder.getInstance().getConfigDB().getUser().getUserName());
 		Stage stage = (Stage) cancelButton.getScene().getWindow();
 		stage.close();
 	}

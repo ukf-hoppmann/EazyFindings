@@ -5,6 +5,10 @@ package de.hoppmann.databases.geneInfoDB;
 
 import java.util.List;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
+
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
@@ -32,7 +36,8 @@ public class GeneInfoDB {
 		configuration = new Configuration().configure("hibernate/hibernateGeneInfoDBSqlite.cfg.xml")
 				.addAnnotatedClass(HGMD.class)
 				.addAnnotatedClass(OMIM.class)
-				.addAnnotatedClass(CCDS.class)
+				.addAnnotatedClass(RefSeqCCDS.class)
+				.addAnnotatedClass(HPO.class)
 				.addAnnotatedClass(DbNSFP.class);
 
 		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
@@ -41,21 +46,44 @@ public class GeneInfoDB {
 
 
 
-
-
-
-
-
-	public List<CCDS> getCCDSinfoByGene (String geneName) {
+	
+	public List<String> getHpoTermList () {
 		Session session = sf.openSession();
-		Query<CCDS> q = session.createQuery("from CCDS where geneName = :geneName");
-		q.setParameter("geneName", geneName);
-		List<CCDS> ccdsResultLists = q.getResultList(); 
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<String> query = builder.createQuery(String.class);
+		Root<HPO> root = query.from(HPO.class);
+		query.select(root.get("hpoTerm")).distinct(true);
+		List<String> hpoTermList = session.createQuery(query).getResultList();
 		session.close();
-		return ccdsResultLists;
+		return hpoTermList;
 	}
 
+	
+	public List<HPO> getHpoInfoByHpoTerm (String hpoTerm){
+		Session session = sf.openSession();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<HPO> query = builder.createQuery(HPO.class);
+		Root<HPO> root = query.from(HPO.class);
+		query.select(root).where(builder.equal(root.get("hpoTerm"), hpoTerm));
+		List<HPO> hpoList = session.createQuery(query).getResultList();
+		session.close();
+		return hpoList;
+	}
+	
+	
 
+
+
+	public List<RefSeqCCDS> getRefSeqCcdsInfoByGene(String geneName){
+		Session session = sf.openSession();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<RefSeqCCDS> query = builder.createQuery(RefSeqCCDS.class);
+		Root<RefSeqCCDS> root = query.from(RefSeqCCDS.class);
+		query.select(root).where(builder.equal(root.get("geneName"), geneName));
+		List<RefSeqCCDS> ccdsList = session.createQuery(query).getResultList();
+		session.close();
+		return ccdsList;
+	}
 
 
 

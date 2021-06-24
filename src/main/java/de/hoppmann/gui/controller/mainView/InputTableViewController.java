@@ -61,8 +61,8 @@ public class InputTableViewController  implements Initializable {
 	@FXML private TableColumn<InputRepositoryData, String> endCol;
 	@FXML private TableColumn<InputRepositoryData, String> refCol;
 	@FXML private TableColumn<InputRepositoryData, String> altCol;
-	
-	
+
+
 	// annotations
 	@FXML private TableColumn<InputRepositoryData, String> percentDamagingPredictionsCol;
 	@FXML private TableColumn<InputRepositoryData, String> totalPredictionsCol;
@@ -152,7 +152,7 @@ public class InputTableViewController  implements Initializable {
 		List<TableColumn<InputRepositoryData, ?>> sortedColumns = new LinkedList<TableColumn<InputRepositoryData,?>>();
 		List<TableColumn<InputRepositoryData, ?>> origOrder = inputTable.getColumns();
 
-		
+
 		for (String curSortOrderCol : columnSortOrder) {
 			addCol(curSortOrderCol, sortedColumns);
 		}
@@ -326,14 +326,14 @@ public class InputTableViewController  implements Initializable {
 
 			TableColumn<InputRepositoryData, Number> typeCol = new TableColumn<InputRepositoryData, Number>("Type " + patId);
 			typeCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getPatIdVariantsMap().get(patId).getGtType()));
-			
+
 			depthList.add(depthCol);
 			typeList.add(typeCol);
 			gtColList.add(depthCol);
 			gtColList.add(typeCol);
 
 		}
-		
+
 		for (TableColumn curCol : typeList) {
 			curCol.setVisible(true);
 			inputTable.getColumns().add(curCol);
@@ -342,7 +342,7 @@ public class InputTableViewController  implements Initializable {
 			curCol.setVisible(true);
 			inputTable.getColumns().add(curCol);
 		}
-		
+
 	}
 
 
@@ -505,7 +505,6 @@ public class InputTableViewController  implements Initializable {
 		rmskCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getRmsk()));
 		isConservedCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getIsConserved()));
 		pubmedCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getPubmedId()));
-		refSeqIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getRefSeqId()));
 
 
 		// OMIM
@@ -522,6 +521,7 @@ public class InputTableViewController  implements Initializable {
 
 		//CCDS
 		transcriptLengthCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getTransLen())));
+		refSeqIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getRefSeqId()));
 
 
 		// Calculated

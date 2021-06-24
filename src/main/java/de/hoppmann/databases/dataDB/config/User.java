@@ -49,10 +49,19 @@ public class User {
 	private String fileMakerExportListCol;
 	@Lob
 	private String visibleColumns;
+	private Boolean admin = false;
 	
 	
 	
 	
+	
+	private Boolean checkNull (Boolean bool) {
+		if (bool == null) {
+			return false;
+		} else {
+			return bool;
+		}
+	}
 	
 	
 	
@@ -109,6 +118,12 @@ public class User {
 	public void setVisibleColumns(List<String> visibleColumns) {
 		Collections.replaceAll(visibleColumns, ";", ",");
 		this.visibleColumns = String.join(";", visibleColumns);
+	}
+	public Boolean getAdmin() {
+		return checkNull(admin);
+	}
+	public void setAdmin(Boolean admin) {
+		this.admin = admin;
 	}
 		
 	

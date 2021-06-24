@@ -1,5 +1,6 @@
 package de.hoppmann.databases.dataDB.variants;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.persistence.criteria.CriteriaBuilder;
@@ -70,6 +71,28 @@ public class VariantDB extends MariaDbConfigurations {
 		return varList;
 	}
 
+	
+	
+	public List<Variant> getVariantListByPatientAndRun (PatientInfo patInfo, RunInfo runInfo) {
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
+		Root<Variant> root = query.from(Variant.class);
+		
+		List<Predicate> predicates = new ArrayList<Predicate>();
+		predicates.add(builder.equal(root.get("variantId").get("patientInfo"), patInfo));
+		predicates.add(builder.equal(root.get("variantId").get("runInfo"), runInfo));
+		
+		query.select(root).where(predicates.toArray(new Predicate[] {}));
+		try {
+			return session.createQuery(query).getResultList();	
+		} catch (Exception e) {
+			return null;
+		}
+	}
+	
+	
+	
+	
 
 	public int getVariantCount (Annotation annotation) {
 		return getVariantByAnnotation(annotation).size();
@@ -87,6 +110,15 @@ public class VariantDB extends MariaDbConfigurations {
 		return exists;
 	}
 
+	
+	
+	public void removeVariant(Variant var) {
+		
+		session.beginTransaction();
+		session.remove(var);
+		session.getTransaction().commit();
+		
+	}
 
 
 
@@ -125,7 +157,7 @@ public class VariantDB extends MariaDbConfigurations {
 			session.saveOrUpdate(var.getVariantId().getAnnotation());
 			session.saveOrUpdate(var);
 			i++;
-			if (i % 1000 == 0) {
+			if (i % 5000 == 0) {
 				session.flush();
 			}
 		}

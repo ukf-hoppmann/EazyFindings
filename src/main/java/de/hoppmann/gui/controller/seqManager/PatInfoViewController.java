@@ -24,6 +24,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
@@ -55,6 +56,7 @@ public class PatInfoViewController implements Initializable{
 
 	private SeqManagerMainViewController seqManagerMainViewController;
 	private PatInfoEntryMaskViewController patInfoEntryMaskViewController;
+	private PatInfoEntryMaskMainViewController patInfoEntryMaskMainViewController;
 	private RunInfoViewController runInfoViewController;
 	private FilterInfoViewController filterInfoViewController;
 
@@ -66,23 +68,29 @@ public class PatInfoViewController implements Initializable{
 
 	private void openEntryMask (Boolean newPat) {
 		try {
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/seqManager/PatInfoEntryMask.fxml"));
-			Parent root = loader.load();
-
+			
 			Stage stage = new Stage();
-			stage.setScene(new Scene(root));
-
-			patInfoEntryMaskViewController = loader.getController();
-			patInfoEntryMaskViewController.init(this);
-
 			if (newPat) {
-				stage.setTitle("Create new patient!");
-				patInfoEntryMaskViewController.init(new PatientInfo());
-			} else {
-				stage.setTitle("Edit patient!");
-				patInfoEntryMaskViewController.init(patInfo);
-			}
+				FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/seqManager/PatInfoEntryMaskMainView.fxml"));
+				Parent root = loader.load();
 
+				
+				stage.setScene(new Scene(root));
+
+				patInfoEntryMaskMainViewController = loader.getController();
+				stage.setTitle("Create new patient!");
+				patInfoEntryMaskMainViewController.init(this, new PatientInfo());
+			} else {
+				FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/seqManager/PatInfoEntryMaskView.fxml"));
+				Parent root = loader.load();
+
+				stage.setScene(new Scene(root));
+				stage.setTitle("Edit patient!");
+				patInfoEntryMaskViewController = loader.getController();
+				patInfoEntryMaskViewController.init(this, patInfo, false);
+			}
+			
+			
 			stage.showAndWait();
 
 			refreshTable();
@@ -115,6 +123,15 @@ public class PatInfoViewController implements Initializable{
 			return;
 		}
 
+		if (!DbConnectionHolder.getInstance().getConfigDB().getUser().getAdmin()) {
+			Alert alert = new Alert(AlertType.WARNING);
+			alert.setTitle("WARNING");
+			alert.setHeaderText(null);
+			alert.setContentText("This action can be done by admin only.");
+			alert.showAndWait();
+			return;
+		}
+		
 		Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
 		alert.setTitle("Remove Entry?");
 		alert.setHeaderText(null);
@@ -128,8 +145,10 @@ public class PatInfoViewController implements Initializable{
 	}
 
 
-
-
+	
+	
+	
+	
 	protected void fillTablesBySearchText (String searchString) {
 
 		if (searchString == null || searchString.equals("")) {
