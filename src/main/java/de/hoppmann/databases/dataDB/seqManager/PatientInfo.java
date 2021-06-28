@@ -38,6 +38,21 @@ public class PatientInfo {
 	@Lob private String notes = "";
 	@Lob private String phenotype = "";
 	
+	
+	
+	// Report stuff
+	private String refDocName = "";
+	private String refDocAddress = "";
+	private String refgDocCity = "";
+	private String correspondingPhysician = "";
+	private String disease = "";
+	private String indication = "";
+	private String probe = "";
+	
+	
+	
+	
+	
 	/*
 	 * associations
 	 * 
@@ -222,10 +237,76 @@ public class PatientInfo {
 		this.phenotype = phenotype;
 	}
 
-	
-	
-	
-	
+
+	public String getCorrespondingPhysician() {
+		return correspondingPhysician;
+	}
+
+
+	public void setCorrespondingPhysician(String correspondingPhysician) {
+		this.correspondingPhysician = correspondingPhysician;
+	}
+
+
+	public String getDisease() {
+		return disease;
+	}
+
+
+	public void setDisease(String disease) {
+		this.disease = disease;
+	}
+
+
+	public String getIndication() {
+		return indication;
+	}
+
+
+	public void setIndication(String indication) {
+		this.indication = indication;
+	}
+
+
+	public String getRefDocName() {
+		return refDocName;
+	}
+
+
+	public void setRefDocName(String refDocName) {
+		this.refDocName = refDocName;
+	}
+
+
+	public String getRefDocAddress() {
+		return refDocAddress;
+	}
+
+
+	public void setRefDocAddress(String refDocAddress) {
+		this.refDocAddress = refDocAddress;
+	}
+
+
+	public String getRefgDocCity() {
+		return refgDocCity;
+	}
+
+
+	public void setRefgDocCity(String refgDocCity) {
+		this.refgDocCity = refgDocCity;
+	}
+
+
+	public String getProbe() {
+		return probe;
+	}
+
+
+	public void setProbe(String probe) {
+		this.probe = probe;
+	}
+
 	
 	
 	

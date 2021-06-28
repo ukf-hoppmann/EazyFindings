@@ -15,6 +15,8 @@ import java.util.Optional;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
+import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
+import de.hoppmann.prepareReport.PrepareReport;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -67,6 +69,9 @@ public class EazyFindings extends Application {
 	public void start(Stage stage) throws Exception {
 
 
+		
+		new PrepareReport(new PatientInfo());
+		
 
 
 
@@ -76,46 +81,46 @@ public class EazyFindings extends Application {
 			file.mkdir();
 		}
 
-
-
-		stage.setOnCloseRequest(event -> {
-
-			DbConnectionHolder.getInstance().closeSession();
-			Platform.exit();
-		});
-
-//		redirectToLog();
-
-		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
-
-
-		ObservableList<String> choices = FXCollections.observableArrayList(config.getNameList());
-		ChoiceDialog<String> dialog = new ChoiceDialog<String>();
-		dialog.getItems().addAll(choices);
-		if (config.getNameList().iterator().hasNext())
-			dialog.setSelectedItem(config.getNameList().iterator().next());
-		dialog.setTitle("Choose User");
-		dialog.setHeaderText(null);
-		dialog.setContentText("Choose User:");
-
-		Optional<String> result = dialog.showAndWait();
-
-		if (result.isPresent()) {
-			config.getData(dialog.getSelectedItem());
-		}
-
-
-
-
-
-		FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/MainView.fxml")); 
-		Parent root = fxmlLoader.load();
-
-		Scene scene = new Scene(root);
-		stage.setTitle("EazyFindings");
-		stage.setScene(scene);
-
-		stage.show();
+//		Platform.exit();
+//
+//		stage.setOnCloseRequest(event -> {
+//
+//			DbConnectionHolder.getInstance().closeSession();
+//			Platform.exit();
+//		});
+//
+////		redirectToLog();
+//
+//		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
+//
+//
+//		ObservableList<String> choices = FXCollections.observableArrayList(config.getNameList());
+//		ChoiceDialog<String> dialog = new ChoiceDialog<String>();
+//		dialog.getItems().addAll(choices);
+//		if (config.getNameList().iterator().hasNext())
+//			dialog.setSelectedItem(config.getNameList().iterator().next());
+//		dialog.setTitle("Choose User");
+//		dialog.setHeaderText(null);
+//		dialog.setContentText("Choose User:");
+//
+//		Optional<String> result = dialog.showAndWait();
+//
+//		if (result.isPresent()) {
+//			config.getData(dialog.getSelectedItem());
+//		}
+//
+//
+//
+//
+//
+//		FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/MainView.fxml")); 
+//		Parent root = fxmlLoader.load();
+//
+//		Scene scene = new Scene(root);
+//		stage.setTitle("EazyFindings");
+//		stage.setScene(scene);
+//
+//		stage.show();
 
 
 

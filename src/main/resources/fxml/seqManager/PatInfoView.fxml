@@ -31,5 +31,6 @@
       <Button layoutX="14.0" layoutY="360.0" mnemonicParsing="false" onAction="#newButtonAction" prefHeight="25.0" prefWidth="50.0" text="+" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="10.0" />
       <Button layoutX="132.0" layoutY="365.0" mnemonicParsing="false" onAction="#editButtonAction" prefHeight="25.0" prefWidth="50.0" text="Edit" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="70.0" />
       <Button layoutX="274.0" layoutY="365.0" mnemonicParsing="false" onAction="#removeButtonAction" prefHeight="25.0" prefWidth="50.0" text="-" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="130.0" />
+      <Button layoutX="586.0" layoutY="370.0" mnemonicParsing="false" onAction="#createReportButtonAction" text="Report" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="190.0" />
    </children>
 </AnchorPane>

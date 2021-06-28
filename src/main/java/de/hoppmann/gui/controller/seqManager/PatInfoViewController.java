@@ -10,6 +10,7 @@ import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.databases.dataDB.seqManager.SeqManagerDB;
+import de.hoppmann.prepareReport.PrepareReport;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.value.ChangeListener;
@@ -100,6 +101,16 @@ public class PatInfoViewController implements Initializable{
 		}
 	}
 
+	
+	@FXML
+	private void createReportButtonAction (ActionEvent event) {
+		if (patInfo != null) {
+			new PrepareReport(patInfo);
+		}
+	}
+	
+	
+	
 
 	@FXML
 	private void editButtonAction(ActionEvent event) {
@@ -326,7 +337,7 @@ public class PatInfoViewController implements Initializable{
 		patIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getIid()));
 		firstNameCol.setCellValueFactory(new PropertyValueFactory<PatientInfo, String>("firstName"));
 		lastNameCol.setCellValueFactory(new PropertyValueFactory<PatientInfo, String>("lastName"));
-		notesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(CheckVlaues.addNewLine(cellData.getValue().getNotes())));
+		notesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(CheckValues.addNewLine(cellData.getValue().getNotes())));
 		pizCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPiz()));
 		diseaseCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getPhenotype()));
 
