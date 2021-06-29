@@ -70,18 +70,23 @@ public class EazyFindings extends Application {
 
 
 		
-		new PrepareReport(new PatientInfo());
+		
 		
 
+		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
+		config.getData(config.getNameList().get(0));
+//		System.out.println(config.getUser().getUserName());
+
+		new PrepareReport(new PatientInfo());
+		Platform.exit();
 
 
-		String databaseDir = "databases";
-		File file = new File(databaseDir);
-		if (!file.exists()) {
-			file.mkdir();
-		}
-
-//		Platform.exit();
+//		String databaseDir = "databases";
+//		File file = new File(databaseDir);
+//		if (!file.exists()) {
+//			file.mkdir();
+//		}
+//
 //
 //		stage.setOnCloseRequest(event -> {
 //

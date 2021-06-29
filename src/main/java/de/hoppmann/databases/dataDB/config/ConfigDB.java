@@ -82,6 +82,22 @@ public class ConfigDB extends MariaDbConfigurations {
 	
 	
 	
+	@SuppressWarnings("rawtypes")
+	public void persistReportOutPath () {
+		
+		
+		Session session = sessionFactory.openSession();
+		session.beginTransaction();
+		
+		Query q = session.createQuery("update User set lastSavedReportPath = :newPath where id = :id");
+		q.setParameter("newPath", user.getLastSavedReportPath());
+		q.setParameter("id", user.getUserId());
+		q.executeUpdate();
+		
+		session.close();
+		
+	}
+
 	
 	
 	
