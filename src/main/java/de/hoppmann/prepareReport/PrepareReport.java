@@ -8,14 +8,9 @@ import java.io.OutputStream;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.swing.filechooser.FileNameExtensionFilter;
-
-import org.jfree.io.FileUtilities;
-
 import com.google.common.io.Files;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
@@ -106,10 +101,9 @@ public class PrepareReport {
 			chooser.setInitialDirectory(new File(lastSavedReport));
 
 		chooser.getExtensionFilters().addAll(
-				new FileChooser.ExtensionFilter("PDF", "*.pdf"),
-				new FileChooser.ExtensionFilter("Word", "*.docx")
+				new FileChooser.ExtensionFilter("Word", "*.docx"),
+				new FileChooser.ExtensionFilter("PDF", "*.pdf")
 				);
-		
 		File outFile = chooser.showSaveDialog(new Stage());
 		return outFile;
 	}
@@ -121,38 +115,34 @@ public class PrepareReport {
 	
 	private void createReport () throws Exception {
 		
-		String template = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
+//		String template = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
+		String template = "C:\\Users\\hoppmann\\Documents\\GitHub\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
 		File templateFile = new File(template);
+		
 		InputStream input = new FileInputStream(templateFile);
 		
 		File outFile = chooseOutFile();
 		
-		System.out.println(outFile.getAbsolutePath());
 		
+		JasperDesign jDesign = JRXmlLoader.load(input);
+		JasperReport jReport = JasperCompileManager.compileReport(jDesign);
+		JasperPrint jPrint = JasperFillManager.fillReport(jReport, parameters, new JREmptyDataSource());
 		
-//		JasperDesign jDesign = JRXmlLoader.load(input);
-//		JasperReport jReport = JasperCompileManager.compileReport(jDesign);
-//		JasperPrint jPrint = JasperFillManager.fillReport(jReport, parameters, new JREmptyDataSource());
-//		
-//		if (outFile != null) {
-//			DbConnectionHolder.getInstance().getConfigDB().getUser().setLastSavedReportPath(outFile.getParent());
-//			DbConnectionHolder.getInstance().getConfigDB().persistReportOutPath();
-//			System.out.println(DbConnectionHolder.getInstance().getConfigDB().getUser().getLastSavedReportPath());
-//			
-//			if (Files.getFileExtension(outFile.getAbsolutePath()).equalsIgnoreCase(".pdf")) {
-//				System.out.println(outFile.getAbsolutePath());
-//			}
-//			
-////			OutputStream outputStream = new FileOutputStream(outFile);
-////			JasperExportManager.exportReportToPdfStream(jPrint, outputStream);
-////			
-////			JRDocxExporter exporter = new JRDocxExporter();
-////			exporter.setExporterInput(new SimpleExporterInput(jPrint));
-////			exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outFile));
-////			exporter.exportReport();
-//		} else {
-////			JasperViewer.viewReport(jPrint);
-//		}
+		if (outFile != null) {
+			DbConnectionHolder.getInstance().getConfigDB().getUser().setLastSavedReportPath(outFile.getParent());
+			DbConnectionHolder.getInstance().getConfigDB().persistReportOutPath();
+			if (Files.getFileExtension(outFile.getAbsolutePath()).equalsIgnoreCase("pdf")) {
+				OutputStream outputStream = new FileOutputStream(outFile);
+				JasperExportManager.exportReportToPdfStream(jPrint, outputStream);
+			} else if (Files.getFileExtension(outFile.getAbsolutePath()).equalsIgnoreCase("docx")) {
+				JRDocxExporter exporter = new JRDocxExporter();
+				exporter.setExporterInput(new SimpleExporterInput(jPrint));
+				exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outFile));
+				exporter.exportReport();	
+			}
+		} else {
+			JasperViewer.viewReport(jPrint);
+		}
 		
 	}
 	
