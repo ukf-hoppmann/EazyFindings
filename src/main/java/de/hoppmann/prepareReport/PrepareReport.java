@@ -69,22 +69,63 @@ public class PrepareReport {
 		
 		
 		
-		String receiver = "Herr<br></br>"
+		String receiver = "<style size='11'>Herr<br></br>"
 				+ "Anselm Hoppmann<br></br>"
 				+ "Fachbioinformatiker<br></br>"
 				+ "Uferst. 67<br></br>"
-				+ "<b>D-79115 Freiburg</b>";
+				+ "<b>D-79115 Freiburg</b></style>";
 		
 		
 		String receiverHeader = "<b>MVZ des Universitätsklinikums Freiburg</b><br></br>"
-				+ "Robert-Koch-Str. 3, 79106 Freiburg";
+				+ "Robert-Koch-Str. 3, 79106 Freiburg<br></br><br></br>";
+		
+		
+		
+		String patFullName = "MUSTERMANN, Max";
+		String dob = "12.06.2025";
+		String ourRef = "1221-1";
+		String indication = "Genialität";
+		String sex = "Männlich";
+		String probe = "EDTA-Blut";
+		String probeDate = "29.06.2034";
+		
+		
+		String disease = "Kleinwuchs";
+		String introductionText = "Sehr geehrte Kollegin, sehr geehrter Kollege,\r\n"
+				+ "wir bedanken uns für die Zusendung einer Probe des o.g. Patienten / der o.g. Patientin "
+				+ "zur molekulargenetischen diagnostischen Untersuchung bei klinischem erheblichem <b>"+ disease + "</b>.<br></br>";
+
+		String examination = "<b>Multi-Gen-Panel-Analyse</b> mittels Next Generation Sequencing (NGS)";
+		String result = "Nachweis zweier Varianten im NPR2-Gen, die mit dem Vorliegen einer akromesomelen Dysplasie Typ Maroteaux vereinbar sind.";
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 		
 		
 		parameters.put("Sender", senderHeader + sender);
-		parameters.put("Receiver", receiver);
-		parameters.put("ReceiverHeader", receiverHeader);
-//		parameters.put("SenderHeader", senderHeader);
-		
+		parameters.put("ReceiverHeader", receiverHeader + receiver);
+		parameters.put("PatFullName", patFullName);
+		parameters.put("PatDOB", dob);
+		parameters.put("ReferenceId", ourRef);
+		parameters.put("Indication", indication);
+		parameters.put("Sex", sex);
+		parameters.put("Probe", probe);
+		parameters.put("ProbeDate", probeDate);
+		parameters.put("Introduction", introductionText);
+		parameters.put("Examination", examination);
+		parameters.put("Result", result);
+
 		
 		
 	}
@@ -121,7 +162,10 @@ public class PrepareReport {
 		
 		InputStream input = new FileInputStream(templateFile);
 		
-		File outFile = chooseOutFile();
+//		File outFile = chooseOutFile();
+		File outFile = new File("C:\\data\\JasperReport\\test.docx");
+		outFile = new File("C:\\data\\JasperReport\\test.pdf");
+//		outFile = null;
 		
 		
 		JasperDesign jDesign = JRXmlLoader.load(input);
