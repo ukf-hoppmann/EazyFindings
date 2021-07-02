@@ -84,7 +84,7 @@ public class PrepareReport {
 		String patFullName = "MUSTERMANN, Max";
 		String dob = "12.06.2025";
 		String ourRef = "1221-1";
-		String indication = "Genialität";
+		String indication = "Corona / Covid-19";
 		String sex = "Männlich";
 		String probe = "EDTA-Blut";
 		String probeDate = "29.06.2034";
@@ -114,7 +114,7 @@ public class PrepareReport {
 		
 		
 		parameters.put("Sender", senderHeader + sender);
-		parameters.put("ReceiverHeader", receiverHeader + receiver);
+		parameters.put("Receiver", receiverHeader + receiver);
 		parameters.put("PatFullName", patFullName);
 		parameters.put("PatDOB", dob);
 		parameters.put("ReferenceId", ourRef);
@@ -156,8 +156,8 @@ public class PrepareReport {
 	
 	private void createReport () throws Exception {
 		
-//		String template = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
-		String template = "C:\\Users\\hoppmann\\Documents\\GitHub\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
+		String template = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
+//		String template = "C:\\Users\\hoppmann\\Documents\\GitHub\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
 		File templateFile = new File(template);
 		
 		InputStream input = new FileInputStream(templateFile);
