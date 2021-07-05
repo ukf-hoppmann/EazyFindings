@@ -2,6 +2,7 @@ package de.hoppmann.prepareReport;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -15,6 +16,7 @@ import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -31,6 +33,7 @@ public class PrepareReport {
 	
 	private PatientInfo patInfo;
 	Map<String, Object> parameters = new HashMap<String, Object>();
+	Map<String, Object> subParams = new HashMap<>();
 	
 	
 	public PrepareReport (PatientInfo patInfo) {
@@ -100,9 +103,29 @@ public class PrepareReport {
 		
 		
 		
+		String subReport = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyReport\\Gene_SubReport_A4.jrxml";
+
 		
 		
 		
+		
+		
+		String geneText = "Dunkel war’s, der Mond schien helle,\r\n"
+				+ "schneebedeckt die grüne Flur,\r\n"
+				+ "als ein Wagen blitzesschnelle,\r\n"
+				+ "langsam um die Ecke fuhr.";
+		
+		
+
+//		prepareGeneText();
+//		JasperReport subReport = null;
+//		try {
+//			subReport = prepareSubreport();
+//		} catch (Exception e) {
+//			// TODO Auto-generated catch block
+//			e.printStackTrace();
+//		}
+//		
 		
 		
 		
@@ -125,6 +148,9 @@ public class PrepareReport {
 		parameters.put("Introduction", introductionText);
 		parameters.put("Examination", examination);
 		parameters.put("Result", result);
+		parameters.put("GeneText", geneText);
+//		parameters.put("Subreport", subReport);
+//		parameters.put("{REPORT_CONNECTION}", subReport);
 
 		
 		
@@ -153,10 +179,29 @@ public class PrepareReport {
 	
 	
 	
+	private JasperReport prepareSubreport () throws Exception {
+		
+//		String template = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyReport\\Gene_SubReport_A4.jrxml";
+		String template = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyReport\\Gene_SubReport_A4.jrxml";
+		File templateFile = new File(template);
+		InputStream input = new FileInputStream(templateFile);
+		JasperDesign jDesign = JRXmlLoader.load(input);
+		
+		JasperReport jSubReport = JasperCompileManager.compileReport(jDesign);
+//		JasperPrint jPrint = JasperFillManager.fillReport(jSubReport, subParams, new JREmptyDataSource());
+		
+		return jSubReport;
+		
+	}
+	
+	
+	
+	
+	
 	
 	private void createReport () throws Exception {
 		
-		String template = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
+		String template = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
 //		String template = "C:\\Users\\hoppmann\\Documents\\GitHub\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
 		File templateFile = new File(template);
 		
