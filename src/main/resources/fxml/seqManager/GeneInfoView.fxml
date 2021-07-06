@@ -5,7 +5,7 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane id="AnchorPane" fx:id="geneInfoView" prefHeight="400.0" prefWidth="753.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.GeneInfoViewController">
+<AnchorPane id="AnchorPane" fx:id="geneInfoView" prefHeight="400.0" prefWidth="753.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.GeneInfoViewController">
    <children>
       <TableView fx:id="geneTable" layoutX="149.0" layoutY="100.0" prefHeight="400.0" prefWidth="600.0" tableMenuButtonVisible="true" AnchorPane.bottomAnchor="35.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <columns>
@@ -24,6 +24,7 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
-      <Button layoutX="14.0" layoutY="365.0" mnemonicParsing="false" onAction="#prepareSnipletsButtonAction" prefHeight="25.0" prefWidth="110.0" text="Prepare Sniplets" AnchorPane.bottomAnchor="5.0" />
+      <Button layoutX="14.0" layoutY="365.0" mnemonicParsing="false" onAction="#prepareSnipletsButtonAction" prefHeight="25.0" prefWidth="110.0" text="Prepare Sniplets" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="10.0" />
+      <Button layoutX="131.0" layoutY="370.0" mnemonicParsing="false" onAction="#createReportButtonAction" prefHeight="25.0" prefWidth="110.0" text="Create Report" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="130.0" />
    </children>
 </AnchorPane>

@@ -35,6 +35,7 @@ public class PrepareReport {
 	private Map<String, Object> parameters = new HashMap<String, Object>();
 	private Map<String, Object> subParams = new HashMap<>();
 	private List<ReportDataItemBean> geneItems = new LinkedList<>();
+	private JRBeanCollectionDataSource dataSource;
 	
 	
 	public PrepareReport (PatientInfo patInfo) {
@@ -143,6 +144,7 @@ public class PrepareReport {
 		
 		geneItems.add(new ReportDataItemBean(gene1));
 		geneItems.add(new ReportDataItemBean(gene2));
+		dataSource = new JRBeanCollectionDataSource(geneItems);
 		
 	}
 	
@@ -158,30 +160,11 @@ public class PrepareReport {
 			chooser.setInitialDirectory(new File(lastSavedReport));
 
 		chooser.getExtensionFilters().addAll(
-				new FileChooser.ExtensionFilter("Word", "*.docx"),
-				new FileChooser.ExtensionFilter("PDF", "*.pdf")
+				new FileChooser.ExtensionFilter("PDF", "*.pdf"),
+				new FileChooser.ExtensionFilter("Word", "*.docx")
 				);
 		File outFile = chooser.showSaveDialog(new Stage());
 		return outFile;
-	}
-	
-	
-	
-	
-	
-	private JasperReport prepareSubreport () throws Exception {
-		
-//		String template = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyReport\\Gene_SubReport_A4.jrxml";
-		String template = "C:\\Users\\hoppmann\\Documents\\GitHub\\EazyReport\\EazyReport\\Gene_SubReport_A4.jrxml";
-		File templateFile = new File(template);
-		InputStream input = new FileInputStream(templateFile);
-		JasperDesign jDesign = JRXmlLoader.load(input);
-		
-		JasperReport jSubReport = JasperCompileManager.compileReport(jDesign);
-//		JasperPrint jPrint = JasperFillManager.fillReport(jSubReport, subParams, new JREmptyDataSource());
-		
-		return jSubReport;
-		
 	}
 	
 	
@@ -192,48 +175,34 @@ public class PrepareReport {
 	private void createReport () throws Exception {
 		
 //		String template = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
-//		String template = "C:\\Users\\hoppmann\\Documents\\GitHub\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
 		String template = "C:\\Users\\hoppmann\\Documents\\GitHub\\EazyReport\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
 		File templateFile = new File(template);
 		
 		InputStream input = new FileInputStream(templateFile);
 		
-//		File outFile = chooseOutFile();
-		File outFile = new File("C:\\data\\JasperReport\\test.docx");
-		outFile = new File("C:\\data\\JasperReport\\test.pdf");
+		File outFile = chooseOutFile();
+//		File outFile = new File("C:\\data\\JasperReport\\test.docx");
+//		outFile = new File("C:\\data\\JasperReport\\test.pdf");
 //		outFile = null;
-		
-		
-		
-		
-//		List<ReportDataItemBean> items = new LinkedList<>();
-//		items.add(new ReportDataItemBean("Gen 1"));
-//		items.add(new ReportDataItemBean("Gen 2"));
-		JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(geneItems);
-		
-		
 		
 		
 		
 		JasperDesign jDesign = JRXmlLoader.load(input);
 		JasperReport jReport = JasperCompileManager.compileReport(jDesign);
-		JasperPrint jPrint = JasperFillManager.fillReport(jReport, parameters, 
-				
-				// hier muss die Datenquelle hin
-				dataSource
-				/*new JREmptyDataSource()*/);
+		JasperPrint jPrint = JasperFillManager.fillReport(jReport, parameters, dataSource);
 		
 		if (outFile != null) {
 			DbConnectionHolder.getInstance().getConfigDB().getUser().setLastSavedReportPath(outFile.getParent());
 			DbConnectionHolder.getInstance().getConfigDB().persistReportOutPath();
 			if (Files.getFileExtension(outFile.getAbsolutePath()).equalsIgnoreCase("pdf")) {
 				OutputStream outputStream = new FileOutputStream(outFile);
-				JasperExportManager.exportReportToPdfStream(jPrint, outputStream);
+				JasperExportManager.exportReportToPdfStream(jPrint, new FileOutputStream(outFile));
+				outputStream.close();
 			} else if (Files.getFileExtension(outFile.getAbsolutePath()).equalsIgnoreCase("docx")) {
 				JRDocxExporter exporter = new JRDocxExporter();
 				exporter.setExporterInput(new SimpleExporterInput(jPrint));
 				exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outFile));
-				exporter.exportReport();	
+				exporter.exportReport();
 			}
 		} else {
 			JasperViewer.viewReport(jPrint);

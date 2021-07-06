@@ -11,6 +11,7 @@ import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.databases.dataDB.variants.Variant;
 import de.hoppmann.databases.dataDB.variants.VariantDB;
+import de.hoppmann.prepareReport.PrepareReport;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXML;
@@ -46,6 +47,23 @@ public class GeneInfoViewController implements Initializable{
 	private List<Variant> varList;
 
 
+	
+	
+	
+	
+	
+	
+	
+	
+	@FXML
+	private void createReportButtonAction () {
+		
+		new PrepareReport(patInfo);
+		
+	}
+	
+	
+	
 	
 	
 	
