@@ -1,5 +1,7 @@
 package de.hoppmann.prepareReport;
 
+import java.util.List;
+
 public class ReportDataBean {
 	
 	
@@ -9,7 +11,7 @@ public class ReportDataBean {
 	
 	
 	
-	
+	//private List<ReportDataItemBean> items;
 	
 	
 	

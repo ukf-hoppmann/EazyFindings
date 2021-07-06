@@ -2,11 +2,12 @@ package de.hoppmann.prepareReport;
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
 
 import com.google.common.io.Files;
@@ -15,13 +16,12 @@ import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-import net.sf.jasperreports.engine.JREmptyDataSource;
-import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import net.sf.jasperreports.engine.design.JasperDesign;
 import net.sf.jasperreports.engine.export.ooxml.JRDocxExporter;
 import net.sf.jasperreports.engine.xml.JRXmlLoader;
@@ -32,8 +32,9 @@ import net.sf.jasperreports.view.JasperViewer;
 public class PrepareReport {
 	
 	private PatientInfo patInfo;
-	Map<String, Object> parameters = new HashMap<String, Object>();
-	Map<String, Object> subParams = new HashMap<>();
+	private Map<String, Object> parameters = new HashMap<String, Object>();
+	private Map<String, Object> subParams = new HashMap<>();
+	private List<ReportDataItemBean> geneItems = new LinkedList<>();
 	
 	
 	public PrepareReport (PatientInfo patInfo) {
@@ -62,6 +63,7 @@ public class PrepareReport {
 		
 		String senderHeader = "<b>Medizinisches Versorgunszenztum</b><br></br>"
 				+ "Strahlentherapie<br></br>Humangenetik<br></br>Transfusionsmedizin<br></br><br></br>";
+		
 		String sender = "<style size='11'><b>Humangenetik</b></style><br></br>"
 				+ "<b>PD Dr. Ekkehart Lausch</b><br></br>"
 				+ "Sektionsleiter Pädiatrische Genetik<br></br>"
@@ -72,16 +74,14 @@ public class PrepareReport {
 		
 		
 		
+		String receiverHeader = "<b>MVZ des Universitätsklinikums Freiburg</b><br></br>"
+				+ "Robert-Koch-Str. 3, 79106 Freiburg<br></br><br></br>";
+		
 		String receiver = "<style size='11'>Herr<br></br>"
 				+ "Anselm Hoppmann<br></br>"
 				+ "Fachbioinformatiker<br></br>"
 				+ "Uferst. 67<br></br>"
 				+ "<b>D-79115 Freiburg</b></style>";
-		
-		
-		String receiverHeader = "<b>MVZ des Universitätsklinikums Freiburg</b><br></br>"
-				+ "Robert-Koch-Str. 3, 79106 Freiburg<br></br><br></br>";
-		
 		
 		
 		String patFullName = "MUSTERMANN, Max";
@@ -110,32 +110,6 @@ public class PrepareReport {
 		
 		
 		
-		String geneText = "Dunkel war’s, der Mond schien helle,\r\n"
-				+ "schneebedeckt die grüne Flur,\r\n"
-				+ "als ein Wagen blitzesschnelle,\r\n"
-				+ "langsam um die Ecke fuhr.";
-		
-		
-
-//		prepareGeneText();
-//		JasperReport subReport = null;
-//		try {
-//			subReport = prepareSubreport();
-//		} catch (Exception e) {
-//			// TODO Auto-generated catch block
-//			e.printStackTrace();
-//		}
-//		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
 		parameters.put("Sender", senderHeader + sender);
 		parameters.put("Receiver", receiverHeader + receiver);
 		parameters.put("PatFullName", patFullName);
@@ -148,11 +122,27 @@ public class PrepareReport {
 		parameters.put("Introduction", introductionText);
 		parameters.put("Examination", examination);
 		parameters.put("Result", result);
-		parameters.put("GeneText", geneText);
+//		parameters.put("GeneText", gene1 + "\n\n" + gene2);
 //		parameters.put("Subreport", subReport);
 //		parameters.put("{REPORT_CONNECTION}", subReport);
 
 		
+		
+		String gene1 = "<b>NPR2</b>\n"
+				+ "Dunkel war’s, der Mond schien helle,\r\n"
+				+ "schneebedeckt die grüne Flur,\r\n"
+				+ "als ein Wagen blitzesschnelle,\r\n"
+				+ "langsam um die Ecke fuhr.";
+		
+		
+		String gene2 = "<b>NPR2</b><br></br>"
+				+ "Drinnen saßen stehend Leute\r\n"
+				+ "schweigend ins Gespräch vertieft\r\n"
+				+ "als ein totgeschossener Hase\r\n"
+				+ "auf der Sandbank Schlittschuh lief";
+		
+		geneItems.add(new ReportDataItemBean(gene1));
+		geneItems.add(new ReportDataItemBean(gene2));
 		
 	}
 	
@@ -182,7 +172,7 @@ public class PrepareReport {
 	private JasperReport prepareSubreport () throws Exception {
 		
 //		String template = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyReport\\Gene_SubReport_A4.jrxml";
-		String template = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyReport\\Gene_SubReport_A4.jrxml";
+		String template = "C:\\Users\\hoppmann\\Documents\\GitHub\\EazyReport\\EazyReport\\Gene_SubReport_A4.jrxml";
 		File templateFile = new File(template);
 		InputStream input = new FileInputStream(templateFile);
 		JasperDesign jDesign = JRXmlLoader.load(input);
@@ -201,8 +191,9 @@ public class PrepareReport {
 	
 	private void createReport () throws Exception {
 		
-		String template = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
+//		String template = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
 //		String template = "C:\\Users\\hoppmann\\Documents\\GitHub\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
+		String template = "C:\\Users\\hoppmann\\Documents\\GitHub\\EazyReport\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
 		File templateFile = new File(template);
 		
 		InputStream input = new FileInputStream(templateFile);
@@ -213,9 +204,24 @@ public class PrepareReport {
 //		outFile = null;
 		
 		
+		
+		
+//		List<ReportDataItemBean> items = new LinkedList<>();
+//		items.add(new ReportDataItemBean("Gen 1"));
+//		items.add(new ReportDataItemBean("Gen 2"));
+		JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(geneItems);
+		
+		
+		
+		
+		
 		JasperDesign jDesign = JRXmlLoader.load(input);
 		JasperReport jReport = JasperCompileManager.compileReport(jDesign);
-		JasperPrint jPrint = JasperFillManager.fillReport(jReport, parameters, new JREmptyDataSource());
+		JasperPrint jPrint = JasperFillManager.fillReport(jReport, parameters, 
+				
+				// hier muss die Datenquelle hin
+				dataSource
+				/*new JREmptyDataSource()*/);
 		
 		if (outFile != null) {
 			DbConnectionHolder.getInstance().getConfigDB().getUser().setLastSavedReportPath(outFile.getParent());
