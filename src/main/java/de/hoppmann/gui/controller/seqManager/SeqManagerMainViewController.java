@@ -7,11 +7,14 @@ import de.hoppmann.databases.DbConnectionHolder;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 
 public class SeqManagerMainViewController implements Initializable {
 
@@ -65,7 +68,13 @@ public class SeqManagerMainViewController implements Initializable {
 	}
 	
 	
-	
+	private void searchFieldAction() {
+		if (searchField.getText() != null) {
+			patInfoViewController.fillTablesBySearchText(searchField.getText());
+			runNumberFilterBox.setValue(null);
+		}
+
+	}
 	
 	
 	
@@ -83,15 +92,25 @@ public class SeqManagerMainViewController implements Initializable {
 		prepareCheckBox(urgentBox);
 		prepareRunNumberFilterBox();
 		
-		searchField.textProperty().addListener(new ChangeListener<String>() {
+		
+		searchField.focusedProperty().addListener(new ChangeListener<Boolean>() {
 			@Override
-			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-				if (newValue != null) {
-					patInfoViewController.fillTablesBySearchText(newValue);
-					runNumberFilterBox.setValue(null);;
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean gainedFocus) {
+				if (!gainedFocus) {
+					searchFieldAction();
 				}
 			}
 		});
+		
+		searchField.setOnKeyPressed(new EventHandler<KeyEvent>() {
+			@Override
+			public void handle(KeyEvent event) {
+				if (event.getCode().equals(KeyCode.ENTER)) {
+					searchFieldAction();
+				}
+			}
+		});
+		
 		
 		runNumberFilterBox.focusedProperty().addListener(new ChangeListener<Boolean>() {
 			@Override
