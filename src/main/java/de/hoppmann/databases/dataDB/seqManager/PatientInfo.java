@@ -5,6 +5,7 @@ import java.util.List;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -60,10 +61,10 @@ public class PatientInfo {
 	 * 
 	 */
 	
-	@OneToMany(mappedBy = "patientInfo", cascade = CascadeType.PERSIST)
+	@OneToMany(mappedBy = "patientInfo", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
 	private List<RunInfo> runInfos = new ArrayList<RunInfo>();
 	
-	@OneToMany (mappedBy = "variantId.patientInfo", cascade = CascadeType.PERSIST)
+	@OneToMany (mappedBy = "variantId.patientInfo", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
 	private List<Variant> variant;
 	
 	

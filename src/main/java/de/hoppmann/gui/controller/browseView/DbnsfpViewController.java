@@ -12,6 +12,7 @@ import java.util.Set;
 
 import de.hoppmann.databases.geneInfoDB.DbNSFP;
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -76,7 +77,10 @@ public class DbnsfpViewController implements Initializable {
 
 
 
-
+	private String newLineOnSemicolon (String string) {
+		return string.replaceAll(";", "\n");
+		
+	}
 
 	/**
 	 * Initializes the controller class.
@@ -93,13 +97,17 @@ public class DbnsfpViewController implements Initializable {
 		mimId.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("mimId"));
 		functionDescriptionCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("functionDescription"));
 		diseaseDescriptionCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("diseaseDescription"));
-		gwasAssociationCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("traitAssociationGwas"));
-		biologicalProcessCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("goBiologicalProcess"));
-		cellularComponentCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("goCellularComponent"));
-		molecularFunctionCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("goMolecularFunction"));
-		mouseGeneCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("mgiMouseGene"));
-		mousePhenotypeCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("mgiMousePhenotype"));
-
+//		gwasAssociationCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("traitAssociationGwas"));
+		gwasAssociationCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(newLineOnSemicolon(cellData.getValue().getTraitAssociationGwas())));
+//		biologicalProcessCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("goBiologicalProcess"));
+		biologicalProcessCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(newLineOnSemicolon(cellData.getValue().getGoBiologicalProcess())));
+//		cellularComponentCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("goCellularComponent"));
+		cellularComponentCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(newLineOnSemicolon(cellData.getValue().getGoCellularComponent())));
+//		molecularFunctionCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("goMolecularFunction"));
+		molecularFunctionCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(newLineOnSemicolon(cellData.getValue().getGoMolecularFunction())));
+//		mouseGeneCol.setCellValueFactory(new PropertyValueFactory<DbNSFP, String>("mgiMouseGene"));
+		mouseGeneCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(newLineOnSemicolon(cellData.getValue().getMgiMouseGene())));
+		mousePhenotypeCol.setCellValueFactory (cellData -> new ReadOnlyStringWrapper(newLineOnSemicolon(cellData.getValue().getMgiMousePhenotype())));
 
 	}    
 

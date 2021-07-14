@@ -57,11 +57,11 @@ public class RunInfo {
 	private PatientInfo patientInfo;
 	
 	
-	@OneToMany(mappedBy = "runInfo", cascade = CascadeType.PERSIST)
+	@OneToMany(mappedBy = "runInfo", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
 	private List<FilterInfo> filterInfo = new ArrayList<FilterInfo>(); 
 
 	
-	@OneToMany(mappedBy = "variantId.runInfo", cascade = CascadeType.PERSIST)
+	@OneToMany(mappedBy = "variantId.runInfo", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
 	private List<Variant> variant = new ArrayList<Variant>();
 	
 	

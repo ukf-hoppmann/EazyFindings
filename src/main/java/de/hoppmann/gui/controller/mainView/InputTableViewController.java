@@ -281,30 +281,58 @@ public class InputTableViewController  implements Initializable {
 	private void copySelectionToClipboard () {
 
 		ObservableList<TablePosition> posList = inputTable.getSelectionModel().getSelectedCells();
+		int old_r = -1;
+		
 		StringBuilder clipboardString = new StringBuilder();
-		int oldRow = -1;
-
+		
 		for (TablePosition p : posList) {
-			int row = p.getRow();
-			int col = p.getColumn();
-
-			Object cell = inputTable.getColumns().get(col).getCellData(row);
-
-			if (cell == null) {
+			int r = p.getRow();
+			int c = p.getColumn();
+			Object cell = inputTable.getColumns().get(c).getCellData(r);
+			if (cell == null)
 				cell = "";
-			}
-
-			if (oldRow == row)
-				clipboardString.append('\t');
-			else if (oldRow != -1)
-				clipboardString.append('\n');
-
+			if (old_r == r)
+				clipboardString.append("\t");
+			else  if (old_r != -1)
+				clipboardString.append("\n");
 			clipboardString.append(cell);
-			oldRow = row;
+			old_r = r;
 		}
 		final ClipboardContent content = new ClipboardContent();
 		content.putString(clipboardString.toString());
 		Clipboard.getSystemClipboard().setContent(content);
+		
+		
+		
+		
+		
+		
+		
+//		ObservableList<TablePosition> posList = inputTable.getSelectionModel().getSelectedCells();
+//		StringBuilder clipboardString = new StringBuilder();
+//		int oldRow = -1;
+//
+//		for (TablePosition p : posList) {
+//			int row = p.getRow();
+//			int col = p.getColumn();
+//
+//			Object cell = inputTable.getColumns().get(col).getCellData(row);
+//
+//			if (cell == null) {
+//				cell = "";
+//			}
+//
+//			if (oldRow == row)
+//				clipboardString.append('\t');
+//			else if (oldRow != -1)
+//				clipboardString.append('\n');
+//
+//			clipboardString.append(cell);
+//			oldRow = row;
+//		}
+//		final ClipboardContent content = new ClipboardContent();
+//		content.putString(clipboardString.toString());
+//		Clipboard.getSystemClipboard().setContent(content);
 	}
 
 
@@ -373,6 +401,7 @@ public class InputTableViewController  implements Initializable {
 	public void initialize(URL location, ResourceBundle resources) {
 
 		inputTable.setEditable(true);
+		inputTable.getSelectionModel().setCellSelectionEnabled(true);
 		inputTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 
 		final KeyCodeCombination keyCodeCopy = new KeyCodeCombination(KeyCode.C, KeyCodeCombination.CONTROL_ANY);

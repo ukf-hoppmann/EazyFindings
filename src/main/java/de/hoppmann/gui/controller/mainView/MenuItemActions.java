@@ -133,33 +133,43 @@ public class MenuItemActions {
 
 
 	protected void fileExportItem() {
-		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
-
-		FileChooser chooser = new FileChooser();
-		if (user.getLastSavedFilePath() != null && new File(user.getLastSavedFilePath()).exists()) {
-			chooser.setInitialDirectory(new File(user.getLastSavedFilePath()));
-		}
-		chooser.setTitle("Export to file");
-		chooser.getExtensionFilters().add(new ExtensionFilter("Eazy Findings output format", "*.ez"));
-
-
-
-		File fileOut = chooser.showSaveDialog(new Stage());
-		if (fileOut != null) {
-			if (!fileOut.getName().endsWith(".ez")) {
-				fileOut = new File(fileOut.getAbsoluteFile().toString() + ".ez");
-			}
-		}
-
-
-		try {
-			new FileOutWriter().exportToFile(fileOut, true);
-		} catch (Exception e) {
-			Alert errorAlert = new Alert(AlertType.ERROR);
-			errorAlert.setHeaderText(null);
-			errorAlert.setContentText("An error occured while saving the file!");
-			errorAlert.showAndWait();
-		}
+		
+		
+		
+		Alert alert = new Alert(AlertType.ERROR);
+		alert.setHeaderText(null);
+		alert.setContentText("This option is currently functionless. Might be reintegrated in a later version.");
+		alert.show();
+		
+//		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
+//
+//		String suffix = ".csv";
+//		
+//		FileChooser chooser = new FileChooser();
+//		if (user.getLastSavedFilePath() != null && new File(user.getLastSavedFilePath()).exists()) {
+//			chooser.setInitialDirectory(new File(user.getLastSavedFilePath()));
+//		}
+//		chooser.setTitle("Export to file");
+//		chooser.getExtensionFilters().add(new ExtensionFilter("Eazy Findings output format", "*" + suffix));
+//
+//
+//
+//		File fileOut = chooser.showSaveDialog(new Stage());
+//		if (fileOut != null) {
+//			if (!fileOut.getName().endsWith(suffix)) {
+//				fileOut = new File(fileOut.getAbsoluteFile().toString() + suffix);
+//			}
+//		}
+//
+//
+//		try {
+//			new FileOutWriter().exportToFile(fileOut, false);
+//		} catch (Exception e) {
+//			Alert errorAlert = new Alert(AlertType.ERROR);
+//			errorAlert.setHeaderText(null);
+//			errorAlert.setContentText("An error occured while saving the file!");
+//			errorAlert.showAndWait();
+//		}
 	}
 
 
