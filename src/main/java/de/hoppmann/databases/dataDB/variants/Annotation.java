@@ -137,6 +137,9 @@ public class Annotation {
 	private Double exacNfe = null;
 	private Double exacSas = null;
 
+	private Double ownMaf = null;
+	
+	
 
 	public Annotation() {}
 
@@ -478,72 +481,47 @@ public class Annotation {
 		return varMaxEntScore;
 	}
 
-
 	public void setVarMaxEntScore(String varMaxEntScore) {
 		this.varMaxEntScore = varMaxEntScore;
 	}
-
 
 	public String getWtNnsScore() {
 		return wtNnsScore;
 	}
 
-
 	public void setWtNnsScore(String wtNnsScore) {
 		this.wtNnsScore = wtNnsScore;
 	}
-
-
 	public String getVarNnsScore() {
 		return varNnsScore;
 	}
-
-
 	public void setVarNnsScore(String varNnsScore) {
 		this.varNnsScore = varNnsScore;
 	}
-
-
 	public String getWtGsScore() {
 		return wtGsScore;
 	}
-
-
 	public void setWtGsScore(String wtGsScore) {
 		this.wtGsScore = wtGsScore;
 	}
-
-
 	public String getVarGsScore() {
 		return varGsScore;
 	}
-
-
 	public void setVarGsScore(String varGsScore) {
 		this.varGsScore = varGsScore;
 	}
-
-
 	public String getWtSsfScore() {
 		return wtSsfScore;
 	}
-
-
 	public void setWtSsfScore(String wtSsfScore) {
 		this.wtSsfScore = wtSsfScore;
 	}
-
-
 	public String getVarSsfScore() {
 		return varSsfScore;
 	}
-
-
 	public void setVarSsfScore(String varSsfScore) {
 		this.varSsfScore = varSsfScore;
 	}
-
-
 	public void setGnomadAltFreqEas(Double gnomadAltFreqEas) {
 		this.gnomadAltFreqEas = gnomadAltFreqEas;
 	}
@@ -583,4 +561,11 @@ public class Annotation {
 	public void setExacSas(Double exacSas) {
 		this.exacSas = exacSas;
 	}
+	public Double getOwnMaf() {
+		return ownMaf;
+	}
+	public void setOwnMaf(Double ownMaf) {
+		this.ownMaf = ownMaf;
+	}
+	
 }

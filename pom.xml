@@ -25,10 +25,8 @@
 
 	<build>
 		<plugins>
-
-
-
-			<plugin>
+		
+					<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-dependency-plugin</artifactId>
 				<!-- <version>2.6</version> -->
@@ -121,6 +119,10 @@
 					</additionalClasspathElements>
 				</configuration>
 			</plugin>
+		
+			
+		
+		
 		</plugins>
 	</build>
 
@@ -190,31 +192,6 @@
 
 
 
-		<!-- MySQL connection -->
-
-		<!-- https://mvnrepository.com/artifact/mysql/mysql-connector-java -->
-		<!-- <dependency> -->
-		<!-- <groupId>mysql</groupId> -->
-		<!-- <artifactId>mysql-connector-java</artifactId> -->
-		<!-- <version>8.0.22</version> -->
-		<!-- </dependency> -->
-
-		<!-- <dependency> -->
-		<!-- <groupId>mysql</groupId> -->
-		<!-- <artifactId>mysql-connector-java</artifactId> -->
-		<!-- <version>6.0.6</version> -->
-		<!-- </dependency> -->
-
-
-
-
-
-
-
-
-
-
-
 		<!-- SQLite JDBC library -->
 		<dependency>
 			<groupId>org.xerial</groupId>
@@ -232,9 +209,6 @@
 
 
 
-
-
-
 		<!-- https://mvnrepository.com/artifact/org.controlsfx/controlsfx (autocomplete 
 			in comboboxes) -->
 		<dependency>
@@ -242,13 +216,6 @@
 			<artifactId>controlsfx</artifactId>
 			<version>8.40.15</version>
 		</dependency>
-
-		<!-- https://mvnrepository.com/artifact/org.controlsfx/controlsfx -->
-<!-- 		<dependency> -->
-<!-- 		<groupId>org.controlsfx</groupId> -->
-<!-- 		<artifactId>controlsfx</artifactId> -->
-<!-- 		<version>9.0.0</version> -->
-<!-- 		</dependency> -->
 
 
 
@@ -270,26 +237,12 @@
 
 
 
-
-
-		<!-- https://mvnrepository.com/artifact/net.sf.jasperreports/jasperreports -->
-<!-- 		<dependency> -->
-<!-- 		    <groupId>net.sf.jasperreports</groupId> -->
-<!-- 		    <artifactId>jasperreports</artifactId> -->
-<!-- 		    <version>6.1.0</version> -->
-<!-- 		</dependency> -->
-
-
-
 		<!-- https://mvnrepository.com/artifact/com.lowagie/itext -->
 		<dependency>
 		    <groupId>com.lowagie</groupId>
 		    <artifactId>itext</artifactId>
 		    <version>2.1.7</version>
 		</dependency>
-
-
-
 
 
 

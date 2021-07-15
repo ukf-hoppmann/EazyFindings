@@ -16,8 +16,6 @@ import java.util.Set;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.panels.Panel;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
-import de.hoppmann.databases.dataDB.variants.Variant;
-import de.hoppmann.databases.dataDB.variants.VariantDB;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
@@ -112,28 +110,11 @@ public class BasicFilter {
 
 
 	private void filterOwnMaf () {
-
 		for (InputRepositoryData curRow : InputRepository.getInstance().getRowDataList()) {
-
-			if (curRow.getKeep() == false) {
+			if (!curRow.getKeep())
 				continue;
-			}
-			curRow.getAnnotation().getAnnotationId();
-			VariantDB varDB = DbConnectionHolder.getInstance().getVariantsDB();
-			int numberOfPatients = varDB.getNumberOfPatientsWithEntries();
-			List<Variant> varList = varDB.getVariantByAnnotation(curRow.getAnnotation());
-			int alleleCount = 0;
-			for (Variant curVar : varList) {
-				if (curVar.getGtType() == 1) {
-					alleleCount++;
-				} else if (curVar.getGtType() == 3) {
-					alleleCount += 2;
-				}
-			}
-			Double ownMaf = (alleleCount) / (numberOfPatients * 2.0);
-			if (ownMaf > filterSettings.getOwnMafThreshold()) {
-				curRow.setKeep(false);
-			}
+			Double ownMafThresh = filterSettings.getOwnMafThreshold();
+			curRow.setKeep(filterCurMafCol(curRow.getAnnotation().getOwnMaf(), ownMafThresh));
 		}
 	}
 
@@ -177,10 +158,8 @@ public class BasicFilter {
 
 		for (InputRepositoryData curRow : input.getRowDataList()) {
 
-			if (!curRow.getKeep()) {
+			if (!curRow.getKeep())
 				continue;
-			}
-
 
 			for (String curPat : excludingIds) {
 				Integer compareZygocity = curRow.getPatIdVariantsMap().get(curPat).getGtType();
@@ -189,13 +168,7 @@ public class BasicFilter {
 					curRow.setKeep(false);
 				}
 			}
-
-
-
-
 		}
-
-
 	}
 
 
@@ -212,11 +185,12 @@ public class BasicFilter {
 			}
 
 			Boolean keep = true;
-			if (!filterCurMafCol(curRow.getAnnotation().getGnomadAltFreqAll())) {keep = false;}
-			if (!filterCurMafCol(curRow.getAnnotation().getGnomadAltFreqAfr())) {keep = false;}
-			if (!filterCurMafCol(curRow.getAnnotation().getGnomadAltFreqEas())) {keep = false;}
-			if (!filterCurMafCol(curRow.getAnnotation().getGnomadAltFreqNfe())) {keep = false;}
-			if (!filterCurMafCol(curRow.getAnnotation().getGnomadAltFreqSas())) {keep = false;}
+			Double mafThreshold = filterSettings.getPublicMafThreshold();
+			if (!filterCurMafCol(curRow.getAnnotation().getGnomadAltFreqAll(), mafThreshold)) {keep = false;}
+			if (!filterCurMafCol(curRow.getAnnotation().getGnomadAltFreqAfr(), mafThreshold)) {keep = false;}
+			if (!filterCurMafCol(curRow.getAnnotation().getGnomadAltFreqEas(), mafThreshold)) {keep = false;}
+			if (!filterCurMafCol(curRow.getAnnotation().getGnomadAltFreqNfe(), mafThreshold)) {keep = false;}
+			if (!filterCurMafCol(curRow.getAnnotation().getGnomadAltFreqSas(), mafThreshold)) {keep = false;}
 
 			if (keep == false) {
 				curRow.setKeep(keep);
@@ -227,24 +201,13 @@ public class BasicFilter {
 
 
 
-	private boolean filterCurMafCol (Double mafAsString) {
-
-
-
-		Double mafThreshold = filterSettings.getPublicMafThreshold();
-		Double maf;
-
+	private boolean filterCurMafCol (Double maf, Double mafThreshold) {
 		try {
-			maf = mafAsString;
-
-			if (maf <= mafThreshold) {
+			if (maf <= mafThreshold)
 				return true;
-			}
-
 		} catch (Exception e) {
 			return true;
 		}
-
 		return false;
 	}
 

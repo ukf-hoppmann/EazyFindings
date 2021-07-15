@@ -151,7 +151,7 @@ public class InputTableViewController  implements Initializable {
 
 		List<TableColumn<InputRepositoryData, ?>> sortedColumns = new LinkedList<TableColumn<InputRepositoryData,?>>();
 		List<TableColumn<InputRepositoryData, ?>> origOrder = inputTable.getColumns();
-
+		
 
 		for (String curSortOrderCol : columnSortOrder) {
 			addCol(curSortOrderCol, sortedColumns);
@@ -162,6 +162,9 @@ public class InputTableViewController  implements Initializable {
 		List<TableColumn<InputRepositoryData, ?>> remainingCol = new LinkedList<TableColumn<InputRepositoryData,?>>(origOrder);
 		remainingCol.removeAll(sortedColumns);
 		sortedColumns.addAll(remainingCol);
+		
+//		remainingCol.stream().forEach(data -> System.out.println(data.getText()));
+//		sortedColumns.stream().forEach(data -> System.out.println(data.getText()));
 
 		inputTable.getColumns().clear();
 		inputTable.getColumns().addAll(sortedColumns);
@@ -555,6 +558,7 @@ public class InputTableViewController  implements Initializable {
 
 		// Calculated
 		multiplyerCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getGeneMultiplyer())));
+		ownMafCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getOwnMaf())));
 
 	}
 

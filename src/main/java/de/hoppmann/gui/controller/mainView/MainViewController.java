@@ -103,7 +103,7 @@ public class MainViewController implements Initializable {
 		menuItemActions.createSampleSheetItem();
 	}
 
-
+	
 	public Label getUserLable() {
 		return userLable;
 	}

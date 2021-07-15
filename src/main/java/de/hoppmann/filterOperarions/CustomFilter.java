@@ -125,7 +125,8 @@ public class CustomFilter {
 
 	}
 
-
+	
+	
 
 	private void applyStringFilter (String filterType, String colName, String filterValue) {
 
@@ -160,7 +161,8 @@ public class CustomFilter {
 	}
 
 
-
+	
+	
 
 	private void filterContainsNot (String colEntry, String filterValue, InputRepositoryData curRow) {
 		if (colEntry.toLowerCase().contains(filterValue.toLowerCase())) {

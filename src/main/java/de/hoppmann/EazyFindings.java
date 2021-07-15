@@ -15,8 +15,6 @@ import java.util.Optional;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
-import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
-import de.hoppmann.prepareReport.PrepareReport;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -70,7 +68,7 @@ public class EazyFindings extends Application {
 
 
 		
-		
+//		redirectToLog();
 		
 
 //		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
@@ -94,7 +92,7 @@ public class EazyFindings extends Application {
 			Platform.exit();
 		});
 
-//		redirectToLog();
+		
 
 		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
 

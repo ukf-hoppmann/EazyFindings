@@ -42,6 +42,19 @@ public class VariantDB extends MariaDbConfigurations {
 
 
 
+	
+	
+	
+	public List <Annotation> getAllAnnotations () {
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<Annotation> query = builder.createQuery(Annotation.class);
+		Root<Annotation> root = query.from(Annotation.class);
+		query.select(root);
+		return session.createQuery(query).getResultList();
+	}
+	
+	
+	
 
 
 
@@ -110,6 +123,21 @@ public class VariantDB extends MariaDbConfigurations {
 		return exists;
 	}
 
+	
+	
+	public void persistAnnotationsAsBatch (List<Annotation> annoList) {
+		session.beginTransaction();
+		int i = 0;
+		for (Annotation curAnno : annoList) {
+			session.saveOrUpdate(curAnno);
+			i++;
+			if (i % 1000 == 0)
+				session.flush();
+		}
+		session.flush();
+		session.getTransaction().commit();
+	}
+	
 	
 	
 	public void removeVariant(Variant var) {
@@ -200,7 +228,18 @@ public class VariantDB extends MariaDbConfigurations {
 
 	public boolean patientHasVariants (PatientInfo patInfo, RunInfo runInfo) {
 
-		if (retrieveVariantsByPatient(patInfo, runInfo).size() > 0)
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<Long> query = builder.createQuery(Long.class);
+		Root<Variant> root = query.from(Variant.class);
+		
+		Predicate finalPred = builder.conjunction();
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("patientInfo"), patInfo));
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("runInfo"), runInfo));
+
+		query.select(builder.count(root));
+		query.where(finalPred);
+		
+		if (session.createQuery(query).getSingleResult() > 0)
 			return true;
 		else
 			return false;

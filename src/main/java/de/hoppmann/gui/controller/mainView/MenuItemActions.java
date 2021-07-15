@@ -9,15 +9,14 @@ import java.util.logging.Logger;
 
 import de.hoppmann.dataReadIn.CheckForEvidences;
 import de.hoppmann.dataReadIn.OpenFile;
+import de.hoppmann.dataReadIn.PrepareOwnMaf;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants;
-import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
 import de.hoppmann.gui.controller.tableToDbConnection.AddToDbController;
 import de.hoppmann.gui.controller.tableToDbConnection.LoadFromDbViewController;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.handleOutput.FileOutWriter;
 import de.hoppmann.handleOutput.SaveSampleSheet;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -27,7 +26,6 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ChoiceDialog;
 import javafx.stage.FileChooser;
-import javafx.stage.FileChooser.ExtensionFilter;
 import javafx.stage.Stage;
 
 public class MenuItemActions {
@@ -43,7 +41,6 @@ public class MenuItemActions {
 
 
 
-	
 	
 	protected void createSampleSheetItem() {
 		
@@ -193,6 +190,7 @@ public class MenuItemActions {
 
 				if (addToDbController.isOkButtonPressed()) {
 					InputRepository.getInstance().clear();
+					new PrepareOwnMaf();
 					mainViewController.dataTableTabViewController.refreshTable();
 				}
 

@@ -113,14 +113,6 @@ public class CustomFilterTabViewController implements Initializable {
 		columnCol.setCellValueFactory(new PropertyValueFactory<CustomFilterPrepareColumns, String>("columnBox"));
 		filterTypeCol.setCellValueFactory(new PropertyValueFactory<CustomFilterPrepareColumns, String>("filterTypeBox"));
 		valueCol.setCellValueFactory(new PropertyValueFactory<CustomFilterPrepareColumns, String>("valueField"));
-		tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-		//    	tableView.setStyle("-fx-base: transparent;-fx-background-color: white;");
-		//    	tableView.setStyle("-fx-background-color: transparent;");
-
-		//    	.table-view {
-		//    	    -fx-base: transparent;
-		//    	    -fx-background-color: transparent;
-		//    	}
 
 	}
 
