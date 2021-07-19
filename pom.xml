@@ -48,41 +48,51 @@
 
 
 			<plugin>
-				<groupId>org.codehaus.mojo</groupId>
-				<artifactId>exec-maven-plugin</artifactId>
-				<version>1.2.1</version>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.8.1</version>
+				<configuration>
+<!-- 				<source>1.8</source> -->
+<!-- 				<target>1.8</target> -->
+				<release>11</release>
+<!-- 					<maven.compiler.source>11</maven.compiler.source> -->
+<!-- 					<maven.compiler.target>11</maven.compiler.target> -->
+<!-- 					<javafx.version>11.0.1</javafx.version> -->
+				</configuration>
+			</plugin>
+		
+		
+		
+		
+			<!-- Maven Shade Plugin -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-shade-plugin</artifactId>
+				<version>2.3</version>
 				<executions>
+					<!-- Run shade goal on package phase -->
 					<execution>
-						<id>unpack-dependencies</id>
-
 						<phase>package</phase>
 						<goals>
-							<goal>exec</goal>
+							<goal>shade</goal>
 						</goals>
 						<configuration>
-							<executable>${java.home}/../bin/javapackager</executable>
-							<arguments>
-								<argument>-createjar</argument>
-								<argument>-nocss2bin</argument>
-								<argument>-appclass</argument>
-								<argument>${mainClass}</argument>
-								<argument>-srcdir</argument>
-								<argument>${project.build.directory}/classes</argument>
-								<argument>-outdir</argument>
-								<argument>${project.build.directory}</argument>
-								<argument>-outfile</argument>
-								<argument>${project.build.finalName}.jar</argument>
-							</arguments>
-						</configuration>
-					</execution>
-					<execution>
-						<id>default-cli</id>
-						<goals>
-							<goal>exec</goal>
-						</goals>
-						<configuration>
-							<executable>${java.home}/bin/java</executable>
-							<commandlineArgs>${runfx.args}</commandlineArgs>
+							<transformers>
+								<!-- add Main-Class to manifest file -->
+								<transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+									<mainClass>de.hoppmann.SuperMain</mainClass>
+								</transformer>
+							</transformers>
+							<filters>
+								<filter>
+									<artifact>*:*</artifact>
+									<excludes>
+										<exclude>META-INF/*.SF</exclude>
+										<exclude>META-INF/*.DSA</exclude>
+										<exclude>META-INF/*.RSA</exclude>
+									</excludes>
+								</filter>
+							</filters>
 						</configuration>
 					</execution>
 				</executions>
@@ -90,37 +100,25 @@
 
 
 
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.1</version>
-				<configuration>
-					<source>1.8</source>
-					<target>1.8</target>
-					<compilerArguments>
-						<bootclasspath>${sun.boot.class.path}${path.separator}${java.home}/lib/jfxrt.jar</bootclasspath>
-					</compilerArguments>
-				</configuration>
-			</plugin>
 
-
-
-
-
-
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-surefire-plugin</artifactId>
-				<version>2.16</version>
-				<configuration>
-					<additionalClasspathElements>
-						<additionalClasspathElement>${java.home}/lib/jfxrt.jar</additionalClasspathElement>
-					</additionalClasspathElements>
-				</configuration>
-			</plugin>
+		   <plugin>
+		       <groupId>org.apache.maven.plugins</groupId>
+		       <artifactId>maven-jar-plugin</artifactId>
+		       <version>2.4</version>
+		       <configuration>
+		           <archive>
+		               <index>true</index>
+		               <manifest>
+<!-- 		               		<addClasspath>true</addClasspath> -->
+		                   <mainClass>de.hoppmann.SuperMain</mainClass>
+		               </manifest>
+<!-- 		               <manifestEntries> -->
+<!-- 		                    <Class-Path>.</Class-Path> -->
+<!-- 		                </manifestEntries> -->
+		           </archive>
+		       </configuration>
+		   </plugin>
 			
-
-
 
 		
 		</plugins>
@@ -135,12 +133,12 @@
 
 
 
-	<repositories>
-		<repository>
-			<id>jitpack.io</id>
-			<url>https://jitpack.io</url>
-		</repository>
-	</repositories>
+<!-- 	<repositories> -->
+<!-- 		<repository> -->
+<!-- 			<id>jitpack.io</id> -->
+<!-- 			<url>https://jitpack.io</url> -->
+<!-- 		</repository> -->
+<!-- 	</repositories> -->
 
 
 
@@ -152,18 +150,16 @@
 	<dependencies>
 
 
+
 		<dependency>
-			<groupId>junit</groupId>
-			<artifactId>junit</artifactId>
-			<version>3.8.1</version>
-			<scope>test</scope>
+			<groupId>com.google.guava</groupId>
+			<artifactId>guava</artifactId>
+			<version>24.1.1-jre</version>
 		</dependency>
 
 
 
-
 		<!-- Hibernate Core -->
-		<!-- https://mvnrepository.com/artifact/org.hibernate/hibernate-core -->
 		<dependency>
 			<groupId>org.hibernate</groupId>
 			<artifactId>hibernate-core</artifactId>
@@ -172,20 +168,12 @@
 
 
 
-
-
-
-
 		<!-- MariaDB connection -->
-
 		<dependency>
 			<groupId>org.mariadb.jdbc</groupId>
 			<artifactId>mariadb-java-client</artifactId>
 			<version>2.1.2</version>
 		</dependency>
-
-
-
 
 		<!-- SQLite JDBC library -->
 		<dependency>
@@ -202,8 +190,10 @@
 
 
 
-		<!-- https://mvnrepository.com/artifact/org.controlsfx/controlsfx (autocomplete 
-			in comboboxes) -->
+
+
+
+		<!-- JavaFX -->
 		<dependency>
 			<groupId>org.controlsfx</groupId>
 			<artifactId>controlsfx</artifactId>
@@ -211,22 +201,69 @@
 		</dependency>
 
 
+		<dependency>
+		    <groupId>org.openjfx</groupId>
+		    <artifactId>javafx-base</artifactId>
+		    <version>11</version>
+		</dependency>
+		
+		<dependency>
+		    <groupId>org.openjfx</groupId>
+		    <artifactId>javafx-controls</artifactId>
+		    <version>11</version>
+		</dependency>
+		
+		<dependency>
+		    <groupId>org.openjfx</groupId>
+		    <artifactId>javafx-fxml</artifactId>
+		    <version>11</version>
+		</dependency>
+		
+		<dependency>
+		    <groupId>org.openjfx</groupId>
+		    <artifactId>javafx-graphics</artifactId>
+		    <version>11</version>
+		</dependency>
+		
+		<!-- adding all the platform libs only adds a couple more MB -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>11</version>
+            <classifier>win</classifier>
+        </dependency>
+        
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>11</version>
+            <classifier>mac</classifier>
+        </dependency>
+        
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>11</version>
+            <classifier>linux</classifier>
+        </dependency>
 
-		<!-- https://mvnrepository.com/artifact/net.sf.jasperreports/jasperreports -->
+
+
+
+
+		<!-- Jasper Report -->
 		<dependency>
 		    <groupId>net.sf.jasperreports</groupId>
 		    <artifactId>jasperreports</artifactId>
 		    <version>6.17.0</version>
 		</dependency>
 
-		<!-- https://mvnrepository.com/artifact/net.sf.jasperreports/jasperreports-fonts -->
 		<dependency>
 		    <groupId>net.sf.jasperreports</groupId>
 		    <artifactId>jasperreports-fonts</artifactId>
 		    <version>6.17.0</version>
 		</dependency>
 
-		<!-- https://mvnrepository.com/artifact/com.lowagie/itext -->
 		<dependency>
 		    <groupId>com.lowagie</groupId>
 		    <artifactId>itext</artifactId>
@@ -237,12 +274,7 @@
 
 
 
-		<dependency>
-			<groupId>com.google.guava</groupId>
-			<artifactId>guava</artifactId>
-			<version>24.1.1-jre</version>
-		</dependency>
-
+		
 
 	</dependencies>
 
