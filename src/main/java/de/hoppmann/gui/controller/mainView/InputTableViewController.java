@@ -525,7 +525,7 @@ public class InputTableViewController  implements Initializable {
 		cNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getcNomen()));
 		pNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getpNomen()));
 		rsIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getRsId()));
-		clinVarClinSignifsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getClinVarSIgnificance()));
+		clinVarClinSignifsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getClinVarSignificance()));
 		clinVarPhenotypesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getClinVarPhenotypes()));
 		impactSeverityCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getImpactSeverity()));
 		impactCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getImpact()));

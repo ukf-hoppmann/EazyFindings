@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-import de.hoppmann.dataReadIn.PrepareOwnMaf;
+import de.hoppmann.dataReadIn.CalculateOwnMaf;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
@@ -71,7 +71,7 @@ public class RunInfoViewController implements Initializable{
 		if (result.get() == ButtonType.OK) {
 			SeqManagerDB seqDb = DbConnectionHolder.getInstance().getSeqManagerDB();
 			seqDb.removeVariantsByRunInfo(runInfo);
-			new PrepareOwnMaf();
+			new CalculateOwnMaf();
 			refreshTable();
 		}
 		

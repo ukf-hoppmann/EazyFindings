@@ -125,11 +125,6 @@ public class EazyFindings extends Application {
 
 		stage.show();
 
-
-
-
-
-
 	}
 
 

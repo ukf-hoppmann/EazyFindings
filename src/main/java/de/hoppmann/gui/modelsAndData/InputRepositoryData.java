@@ -213,7 +213,7 @@ public class InputRepositoryData {
 		else if (varName.matches(HeaderNaming.RSID))		
 			return annotations.getRsId();
 		else if (varName.matches(HeaderNaming.CLINVAR_CLINSIGNIFS))		
-			return annotations.getClinVarSIgnificance();
+			return annotations.getClinVarSignificance();
 		else if (varName.matches(HeaderNaming.CLINVAR_PHENOTYPES))		
 			return annotations.getClinVarPhenotypes();
 		else if (varName.matches(HeaderNaming.PERCENT_DAMAGING_PREDICTIONS))		

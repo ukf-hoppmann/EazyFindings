@@ -6,6 +6,8 @@
 
 package de.hoppmann.dataReadIn;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.StringJoiner;
 
 import de.hoppmann.gui.modelsAndData.InputRepository;
@@ -91,20 +93,16 @@ public class CheckForEvidences {
 	
 	
 	private boolean checkClinVar (InputRepositoryData curRow) {
-		String filterValue = "Patho";
-
-		if (curRow.getAnnotation().getClinVarSIgnificance().toLowerCase().contains(filterValue.toLowerCase()))
+		String filterValue = "Pathogenic";
+		String fullClinVarString = curRow.getAnnotation().getClinVarSignificance();
+		List<String> clinVarSigSplit = Arrays.asList(fullClinVarString.split(",|\\|"));
+		if (clinVarSigSplit.contains(filterValue)) {
 			return true;
-		else
+		}else {
 			return false;
+		}
+		
 	}
-	
-	
-	
-	
-	
-	
-	
 	
 	
 	

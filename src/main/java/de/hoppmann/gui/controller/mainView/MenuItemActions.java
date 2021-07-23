@@ -9,7 +9,7 @@ import java.util.logging.Logger;
 
 import de.hoppmann.dataReadIn.CheckForEvidences;
 import de.hoppmann.dataReadIn.OpenFile;
-import de.hoppmann.dataReadIn.PrepareOwnMaf;
+import de.hoppmann.dataReadIn.CalculateOwnMaf;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
@@ -190,7 +190,7 @@ public class MenuItemActions {
 
 				if (addToDbController.isOkButtonPressed()) {
 					InputRepository.getInstance().clear();
-					new PrepareOwnMaf();
+					new CalculateOwnMaf();
 					mainViewController.dataTableTabViewController.refreshTable();
 				}
 

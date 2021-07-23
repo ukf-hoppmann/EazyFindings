@@ -112,9 +112,9 @@ public class PrepareBillingTableViewController implements Initializable {
 			panel.setRequiredGenesAsSet(null);
 		}
 		panelDB.persistPanel(panel);
-		Set<String> bestGenSet = fillPanel();
+		Set<String> bestGeneSet = fillPanel();
 
-		if (bestGenSet != null) {
+		if (bestGeneSet != null) {
 			try {
 
 				FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/panel/BillingTableView.fxml"));
@@ -126,7 +126,7 @@ public class PrepareBillingTableViewController implements Initializable {
 				stage.setScene(new Scene(root));
 
 				BillingTableViewController billingTableViewController = loader.getController();
-				billingTableViewController.prepareBillingTable(bestGenSet);
+				billingTableViewController.prepareBillingTable(bestGeneSet);
 				stage.show();
 
 			} catch (IOException e) {

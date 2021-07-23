@@ -94,7 +94,7 @@ public class OwnPatientViewController implements Initializable {
 	protected static class TableData {
 
 		private String patId;
-		private String phenotype;
+		private String phenotype = "";
 		private String gtDepth;
 		private String gtType;
 		

@@ -5,10 +5,14 @@ import java.util.List;
 import javax.persistence.CascadeType;
 import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Lob;
 import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
+import javax.persistence.Transient;
+
+import de.hoppmann.dataReadIn.CalculateOwnMaf;
 
 @Entity
 @Table(name = "annotation")
@@ -25,10 +29,10 @@ public class Annotation {
 	 */
 
 
-	@OneToMany (mappedBy = "variantId.annotation", cascade = CascadeType.PERSIST)
+	@OneToMany (mappedBy = "variantId.annotation", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
 	private List<Variant> variant;
 
-	@OneToOne (mappedBy = "annotation")
+	@OneToOne (mappedBy = "annotation", fetch = FetchType.LAZY)
 	private AnnotationNotes annotationNotes;
 
 	@Lob
@@ -46,7 +50,7 @@ public class Annotation {
 	@Lob
 	private String rsId = "";
 	@Lob
-	private String clinVarSIgnificance = "";
+	private String clinVarSignificance = "";
 	@Lob
 	private String clinVarPhenotypes = "";
 	@Lob
@@ -137,6 +141,7 @@ public class Annotation {
 	private Double exacNfe = null;
 	private Double exacSas = null;
 
+	@Transient
 	private Double ownMaf = null;
 	
 	
@@ -348,11 +353,11 @@ public class Annotation {
 	public void setRsId(String rsId) {
 		this.rsId = rsId;
 	}
-	public String getClinVarSIgnificance() {
-		return clinVarSIgnificance;
+	public String getClinVarSignificance() {
+		return clinVarSignificance;
 	}
-	public void setClinVarSIgnificance(String clinVarSIgnificance) {
-		this.clinVarSIgnificance = clinVarSIgnificance;
+	public void setClinVarSignificance(String clinVarSIgnificance) {
+		this.clinVarSignificance = clinVarSIgnificance;
 	}
 	public String getClinVarPhenotypes() {
 		return clinVarPhenotypes;
@@ -562,10 +567,11 @@ public class Annotation {
 		this.exacSas = exacSas;
 	}
 	public Double getOwnMaf() {
-		return ownMaf;
+		if (ownMaf == null) {
+			this.ownMaf = CalculateOwnMaf.run(this); 
+			return ownMaf;
+		} else { 
+			return ownMaf;
+		}
 	}
-	public void setOwnMaf(Double ownMaf) {
-		this.ownMaf = ownMaf;
-	}
-	
 }

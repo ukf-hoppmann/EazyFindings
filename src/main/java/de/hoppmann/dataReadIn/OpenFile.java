@@ -235,7 +235,7 @@ public class OpenFile {
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_RSID))				
 				annotations.setRsId(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_CLINVARCLINSIGNIFS))				
-				annotations.setClinVarSIgnificance(inputLine.get(index));
+				annotations.setClinVarSignificance(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_CLINVARPHENOTYPES))				
 				annotations.setClinVarPhenotypes(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_PERCENTDAMAGINGPREDICTIONS))				
