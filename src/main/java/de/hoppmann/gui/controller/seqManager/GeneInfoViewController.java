@@ -99,19 +99,21 @@ public class GeneInfoViewController implements Initializable{
 	private void retrieveDate () {
 
 		VariantDB varDB = DbConnectionHolder.getInstance().getVariantsDB();
-		varList = varDB.retrieveVariantsByPatient(patInfo, runInfo);
-	}
-
-
-
-	private void fillTable() {	
+		varList = varDB.getStoredVariantByPatientAndRun(patInfo, runInfo);
 		geneTable.getItems().clear();
-		for (Variant curVar : varList) {
-			if (curVar.getSelected()) {
-				geneTable.getItems().add(curVar);
-			}
-		}
+		geneTable.getItems().addAll(varList);
 	}
+
+
+
+//	private void fillTable() {	
+//		geneTable.getItems().clear();
+//		for (Variant curVar : varList) {
+//			if (curVar.getSelected()) {
+//				geneTable.getItems().add(curVar);
+//			}
+//		}
+//	}
 
 
 
@@ -123,7 +125,7 @@ public class GeneInfoViewController implements Initializable{
 		this.runInfo = runInfo;
 
 		retrieveDate();
-		fillTable();
+//		fillTable();
 	}
 
 

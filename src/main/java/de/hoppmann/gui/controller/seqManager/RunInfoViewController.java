@@ -283,7 +283,6 @@ public class RunInfoViewController implements Initializable{
 		barcode2FieldCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getBarcode2Index()));
 		chemistryCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getRunChemistry()));
 		runDateCol.setCellValueFactory(cellData -> new ReadOnlyObjectWrapper<LocalDate>(cellData.getValue().getRunDate()));
-//		runDateCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getRunDate()));
 		runNotesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(CheckValues.addNewLine(cellData.getValue().getRunNotes())));
 		
 		

@@ -97,7 +97,7 @@ public class AddOrRetrivePatientVariants {
 		// retrieve all variants
 		for (LoadFromDbPrepareColumns curRow : rowList) {
 //			fullVarList.addAll(DbConnectionHolder.getInstance().getVariantsDB().retrieveVariantsByPatient(curRow.getPatInfo(), curRow.getRunInfo()));
-			fullVarList.addAll(DbConnectionHolder.getInstance().getVariantsDB().retrieveVariantsByPatientWithRestrictions(curRow.getPatInfo(), curRow.getRunInfo(), curRow.getMafFilter(), curRow.getImpact()));
+			fullVarList.addAll(DbConnectionHolder.getInstance().getVariantsDB().retrieveVariantsByPatientWithPrefilter(curRow.getPatInfo(), curRow.getRunInfo(), curRow.getMafFilter(), curRow.getImpact()));
 			allPatIds.add(curRow.getPatId());
 		}
 

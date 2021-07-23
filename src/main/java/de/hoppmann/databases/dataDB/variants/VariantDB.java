@@ -30,30 +30,27 @@ public class VariantDB extends MariaDbConfigurations {
 
 	
 	
-	
-	
-//	public Boolean isVariantKnownCausal (Annotation annotation) {
-//		
-//		CriteriaBuilder builder = session.getCriteriaBuilder();
-//		CriteriaQuery<Long> query = builder.createQuery(Long.class);
-//		Root<Variant> root = query.from(Variant.class);
-//		
-//		Predicate finalPred = builder.conjunction();
-//		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("annotation"), annotation));
-//		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("annotation").get("annotationNotes"), true));
-//		
-//		query.select(builder.count(root));
-//		query.where(finalPred);
-//		
-//		if (session.createQuery(query).getSingleResult() > 0)
-//			return true;
-//		else
-//			return false;
-//	}
+	public List<Variant> getStoredVariantByPatientAndRun (PatientInfo patInfo, RunInfo runInfo) {
+		
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
+		Root<Variant> root = query.from(Variant.class);
+		
+		Predicate finalPred = builder.conjunction();
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("patientInfo"), patInfo));
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("runInfo"), runInfo));
+		finalPred = builder.and(finalPred, builder.isTrue(root.get("selected")));
+		
+		query.select(root).where(finalPred);
+		return session.createQuery(query).getResultList();
+	}
 	
 	
 	
-
+	
+	
+	
+	
 	public List<PatientInfo> getPatientByVariant(VariantId varId) {
 
 		CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -186,7 +183,7 @@ public class VariantDB extends MariaDbConfigurations {
 	}
 
 
-	public List<Variant> retrieveVariantsByPatientWithRestrictions (PatientInfo patInfo, RunInfo runInfo, Double mafFilter, String impact){
+	public List<Variant> retrieveVariantsByPatientWithPrefilter (PatientInfo patInfo, RunInfo runInfo, Double mafFilter, String impact){
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
 		Root<Variant> root = query.from(Variant.class);
