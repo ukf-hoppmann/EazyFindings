@@ -106,17 +106,6 @@ public class GeneInfoViewController implements Initializable{
 
 
 
-//	private void fillTable() {	
-//		geneTable.getItems().clear();
-//		for (Variant curVar : varList) {
-//			if (curVar.getSelected()) {
-//				geneTable.getItems().add(curVar);
-//			}
-//		}
-//	}
-
-
-
 
 
 	protected void init (PatientInfo patInfo, RunInfo runInfo) {
@@ -125,7 +114,6 @@ public class GeneInfoViewController implements Initializable{
 		this.runInfo = runInfo;
 
 		retrieveDate();
-//		fillTable();
 	}
 
 

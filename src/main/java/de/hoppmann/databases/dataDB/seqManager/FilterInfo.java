@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import javax.persistence.Basic;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
+import javax.persistence.ForeignKey;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -33,7 +34,7 @@ public class FilterInfo {
 
 	
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "runInfoId")
+	@JoinColumn(name = "runInfoId", foreignKey = @ForeignKey(name = "Fk_runInfo_filterInfo"))
 	private RunInfo runInfo;
 	
 	

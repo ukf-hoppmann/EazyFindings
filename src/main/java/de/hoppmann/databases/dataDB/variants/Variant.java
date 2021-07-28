@@ -6,6 +6,7 @@ import javax.persistence.Embeddable;
 import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
+import javax.persistence.ForeignKey;
 import javax.persistence.Index;
 import javax.persistence.JoinColumn;
 import javax.persistence.JoinColumns;
@@ -16,7 +17,10 @@ import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 
 @Entity
-@Table(name = "variant")
+@Table(
+		name = "variant",
+		indexes = {@Index(name = "patInfo_runInfo_selected_idx", columnList = "patientInfoId, runInfoId, selected")}
+)
 public class Variant {
 
 
@@ -171,12 +175,12 @@ public class Variant {
 
 
 		@ManyToOne(fetch = FetchType.LAZY, optional = false)
-		@JoinColumn(name = "patientInfoId")
+		@JoinColumn(name = "patientInfoId", foreignKey = @ForeignKey(name = "Fk_patienInfo_variants"))
 		private PatientInfo patientInfo;
 
 
 		@ManyToOne(fetch = FetchType.LAZY, optional = false)
-		@JoinColumn(name = "runInfoId")
+		@JoinColumn(name = "runInfoId", foreignKey = @ForeignKey(name = "Fk_runInfo_variants"))
 		private RunInfo runInfo;
 
 
