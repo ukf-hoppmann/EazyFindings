@@ -48,7 +48,7 @@ public class EazyFindings extends Application {
 
 		DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss");
 		Date date = new Date();
-		String errorOut = logDir + File.separator + dateFormat.format(date) + "_ERROR";
+		String errorOut = logDir + File.separator + dateFormat.format(date) + "_ERROR.txt";
 
 		PrintStream errorStream = new PrintStream(errorOut);
 		System.setErr(errorStream);

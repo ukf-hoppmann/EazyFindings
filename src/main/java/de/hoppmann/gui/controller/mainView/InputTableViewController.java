@@ -37,8 +37,6 @@ public class InputTableViewController  implements Initializable {
 	//New Columns
 	@FXML private TableView<InputRepositoryData> inputTable;
 
-
-
 	// Variants Table
 	@FXML private TableColumn<InputRepositoryData, Boolean> storeCol;
 	@FXML private TableColumn<InputRepositoryData, Boolean> notesCol;
@@ -163,11 +161,9 @@ public class InputTableViewController  implements Initializable {
 		remainingCol.removeAll(sortedColumns);
 		sortedColumns.addAll(remainingCol);
 		
-//		remainingCol.stream().forEach(data -> System.out.println(data.getText()));
-//		sortedColumns.stream().forEach(data -> System.out.println(data.getText()));
-
 		inputTable.getColumns().clear();
 		inputTable.getColumns().addAll(sortedColumns);
+		
 		for (TableColumn<InputRepositoryData, ?> col : sortedColumns) {
 			if (!columnSortOrder.contains(col.getText()) && !gtColList.contains(col)) {
 				col.setVisible(false);

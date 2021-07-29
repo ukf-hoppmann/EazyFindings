@@ -519,9 +519,9 @@ public class BasicFilter {
 			boolean isParental = isPatInheritance(parentalZygocity, 0);
 			boolean isDenovo = isDeNovo(parentalZygocity, 0);
 
-			System.out.println(parentalZygocity);
-			System.out.println(isDenovo);
-			System.out.println(isParental);
+//			System.out.println(parentalZygocity);
+//			System.out.println(isDenovo);
+//			System.out.println(isParental);
 
 
 
@@ -869,6 +869,7 @@ public class BasicFilter {
 							// check that second variant is het. 
 							if (innerPaternalInheritance || innerMaternalInheritance) {
 
+								// check that second variant is not in same parent as first variant
 								if ((outerPaternalInheritance && innerPaternalInheritance) || (outerMaternalInheritance && innerMaternalInheritance)) {
 									toKeep = false;
 								}
