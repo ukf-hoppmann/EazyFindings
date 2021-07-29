@@ -6,6 +6,7 @@ import javax.persistence.Embeddable;
 import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
+import javax.persistence.ForeignKey;
 import javax.persistence.Index;
 import javax.persistence.JoinColumn;
 import javax.persistence.JoinColumns;
@@ -171,12 +172,12 @@ public class Variant {
 
 
 		@ManyToOne(fetch = FetchType.LAZY, optional = false)
-		@JoinColumn(name = "patientInfoId")
+		@JoinColumn(name = "patientInfoId", foreignKey = @ForeignKey(name = "Fk_variant_patInfo"))
 		private PatientInfo patientInfo;
 
 
 		@ManyToOne(fetch = FetchType.LAZY, optional = false)
-		@JoinColumn(name = "runInfoId")
+		@JoinColumn(name = "runInfoId", foreignKey = @ForeignKey(name = "Fk_variant_runInfo"))
 		private RunInfo runInfo;
 
 
