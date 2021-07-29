@@ -17,7 +17,10 @@ import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 
 @Entity
-@Table(name = "variant")
+@Table(
+		name = "variant",
+		indexes = {@Index(name = "patInfo_runInfo_selected_idx", columnList = "patientInfoId, runInfoId, selected")}
+)
 public class Variant {
 
 
@@ -76,7 +79,7 @@ public class Variant {
 
 
 	public String getPatId () {
-		if (variantId != null) { 
+		if (variantId != null) {
 			return variantId.getPatientInfo().getFid() + "_" + variantId.getPatientInfo().getIid();
 		} else {
 			return null;
@@ -152,10 +155,10 @@ public class Variant {
 		/*
 		 * associate with run table
 		 * many variants one run
-		 * 
+		 *
 		 * associate with annotation table
 		 * many variants one annotation
-		 * 
+		 *
 		 * associate with patient annotations
 		 * 	one variant one patient annotation
 		 */
@@ -166,18 +169,18 @@ public class Variant {
 			@JoinColumn(name = "start", referencedColumnName = "start"),
 			@JoinColumn(name = "end", referencedColumnName = "end"),
 			@JoinColumn(name = "ref", referencedColumnName = "ref"),
-			@JoinColumn(name = "alt", referencedColumnName = "alt"), 
+			@JoinColumn(name = "alt", referencedColumnName = "alt"),
 		})
 		private Annotation annotation;
 
 
 		@ManyToOne(fetch = FetchType.LAZY, optional = false)
-		@JoinColumn(name = "patientInfoId", foreignKey = @ForeignKey(name = "Fk_variant_patInfo"))
+		@JoinColumn(name = "patientInfoId", foreignKey = @ForeignKey(name = "Fk_patienInfo_variants"))
 		private PatientInfo patientInfo;
 
 
 		@ManyToOne(fetch = FetchType.LAZY, optional = false)
-		@JoinColumn(name = "runInfoId", foreignKey = @ForeignKey(name = "Fk_variant_runInfo"))
+		@JoinColumn(name = "runInfoId", foreignKey = @ForeignKey(name = "Fk_runInfo_variants"))
 		private RunInfo runInfo;
 
 

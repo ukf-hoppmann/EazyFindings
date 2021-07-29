@@ -21,7 +21,7 @@ public class FilterInfo {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long filterInfoId;
-	
+
 	@Lob private String panelName = "";
 	@Lob private String referral = "";
 	@Basic private LocalDate referralDate;
@@ -30,17 +30,17 @@ public class FilterInfo {
 	@Lob private String editorName = "";
 	@Lob private String filterNotes = "";
 	private Boolean billed = false;
-	
 
-	
+
+
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "runInfoId", foreignKey = @ForeignKey(name = "Fk_filterInfo_runInfo"))
 	private RunInfo runInfo;
-	
-	
-	
-	
-	
+
+
+
+
+
 	public FilterInfo() {}
 
 
@@ -123,14 +123,14 @@ public class FilterInfo {
 		this.billed = billed;
 	}
 	public boolean wasValidated() {
-		
+
 		if (validationDate != null) {
 			return true;
 		} else {
-			return false; 
+			return false;
 		}
 	}
-	
+
 	public boolean wasReported() {
 		if (reportDate != null) {
 			return true;
@@ -138,10 +138,10 @@ public class FilterInfo {
 			return false;
 		}
 	}
-	
 
-	
-	
-	
-	
+
+
+
+
+
 }

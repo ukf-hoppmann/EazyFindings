@@ -102,7 +102,7 @@ public class MainViewController implements Initializable {
 	private void sampleSheetItemAction() {
 		menuItemActions.createSampleSheetItem();
 	}
-
+	
 	
 	public Label getUserLable() {
 		return userLable;
@@ -112,8 +112,14 @@ public class MainViewController implements Initializable {
 		this.userLable = userLable;
 	}
 
+	public Label getOpenedFileLable() {
+		return openedFileLable;
+	}
 
 
+	public void setOpenedFileLable(Label openedFileLable) {
+		this.openedFileLable = openedFileLable;
+	}
 
 
 	public DataTableTabViewController getDataTableTabViewController() {
@@ -128,6 +134,7 @@ public class MainViewController implements Initializable {
 	public void initialize(URL url, ResourceBundle rb) {
 
 		menuItemActions = new MenuItemActions(this);
+		dataTableTabViewController.init(this);
 
 
 		userLable.setText(DbConnectionHolder.getInstance().getConfigDB().getUser().getUserName());
