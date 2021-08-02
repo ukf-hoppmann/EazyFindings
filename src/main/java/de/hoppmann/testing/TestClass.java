@@ -8,12 +8,16 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.Optional;
 
+import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.dataDB.config.User;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextInputDialog;
 import javafx.scene.layout.TilePane;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 
@@ -119,16 +123,31 @@ public class TestClass {
 	
 	
 	private void jumpTo (String var) throws Exception{
-		
+		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
 		if (!tryConnection())
 			connect();
 //			tryConnection();
 //			connect();
 		
+		FileChooser chooser = new FileChooser();
+		chooser.setTitle("Select BAM-file");
+		chooser.getExtensionFilters().addAll(
+				new FileChooser.ExtensionFilter("BAM", "*.bam")
+				);
+		String lastBamPath = user.getLastUsedBamPath(); 
+		if ( lastBamPath != null && new File(lastBamPath).exists()) 
+			chooser.setInitialDirectory(new File(lastBamPath));
+	
+		File bamFile = chooser.showOpenDialog(new Stage());
+		
+		if (bamFile != null) {
+//			user.setLastUsedBamPath(bamFile.getAbsoluteFile().getParent());
+			DbConnectionHolder.getInstance().getConfigDB().persistBamPath(bamFile.getAbsoluteFile().getParent());
+		}
 		
 		
-		
-		out.println("load E:\\NeuerOrdner\\Run93\\1134_1.bam,E:\\NeuerOrdner\\Run93\\1134_1.tdf");
+//		out.println("load E:\\NeuerOrdner\\Run93\\1134_1.bam,E:\\NeuerOrdner\\Run93\\1134_1.tdf");
+		out.println("load " + bamFile);
 		response = in.readLine();
 		System.out.println(response);
 		
@@ -148,7 +167,7 @@ public class TestClass {
 
 		private void startIGV () throws InterruptedException  {
 			String igv = "igv.bat";
-			File igvPath = new File("C:\\Program Files\\IGV_2.10.2\\");
+			File igvPath = new File("./IGV");
 			System.out.println(igvPath.exists());
 			
 			pb = new ProcessBuilder("cmd", "/c", igv);

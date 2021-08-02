@@ -66,8 +66,6 @@ public class ConfigDB extends MariaDbConfigurations {
 
 	@SuppressWarnings("rawtypes")
 	public void persistFileOutPath () {
-		
-		
 		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		
@@ -84,8 +82,6 @@ public class ConfigDB extends MariaDbConfigurations {
 	
 	@SuppressWarnings("rawtypes")
 	public void persistReportOutPath () {
-		
-		
 		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		
@@ -95,7 +91,22 @@ public class ConfigDB extends MariaDbConfigurations {
 		q.executeUpdate();
 		
 		session.close();
+	}
+	
+	
+	
+	@SuppressWarnings("rawtypes")
+	public void persistBamPath(String bamPath) {
+		Session session = sessionFactory.openSession();
+		session.beginTransaction();
 		
+		Query q = session.createQuery("update User set lastUsedBamPath = :newPath where id = :id");
+		q.setParameter("newPath", bamPath);
+		q.setParameter("id", user.getUserId());
+		q.executeUpdate();
+		
+		session.close();
+
 	}
 
 	

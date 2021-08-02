@@ -1,8 +1,6 @@
 logs/
-databases/*.db
+/databases\
 target/
-databases/data.db
-databases/geneInfo.db
+IGV
 *.db
-databases/geneInfo.db
 databases/geneInfo.db

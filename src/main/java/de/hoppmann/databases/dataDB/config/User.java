@@ -47,6 +47,8 @@ public class User {
 	private String lastSavedFilePath;
 	@Lob
 	private String lastSavedReportPath;
+	@Lob
+	private String lastUsedBamPath = "";
 	private String inputFileDelimiter = "\t";
 	private String fileMakerExportListCol;
 	@Lob
@@ -128,13 +130,19 @@ public class User {
 		this.admin = admin;
 	}
 
-
-
 	public String getLastSavedReportPath() {
 		return lastSavedReportPath;
 	}
 	public void setLastSavedReportPath(String lastSavedReportPath) {
 		this.lastSavedReportPath = lastSavedReportPath;
+	}
+
+	public String getLastUsedBamPath() {
+		return lastUsedBamPath;
+	}
+
+	public void setLastUsedBamPath(String lastUsedBamPath) {
+		this.lastUsedBamPath = lastUsedBamPath;
 	}
 		
 	

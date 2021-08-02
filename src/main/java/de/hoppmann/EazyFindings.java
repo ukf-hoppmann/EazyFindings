@@ -69,16 +69,18 @@ public class EazyFindings extends Application {
 	@Override
 	public void start(Stage stage) throws Exception {
 
-		new TestClass();
+		
 
 		
 //		redirectToLog();
 		
 
-//		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
-//		config.getData(config.getNameList().get(0));
-////		System.out.println(config.getUser().getUserName());
-//
+		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
+		config.getData(config.getNameList().get(0));
+		System.out.println(config.getUser().getUserName());
+
+		new TestClass();
+		
 //		new PrepareReport(new PatientInfo());
 //		Platform.exit();
 
