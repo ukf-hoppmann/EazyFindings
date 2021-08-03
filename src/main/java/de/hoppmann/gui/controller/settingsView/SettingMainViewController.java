@@ -30,6 +30,7 @@ public class SettingMainViewController implements Initializable {
 	@FXML private ColumnSelectionViewController columnSelectionViewController;
 	@FXML private FilemakerColumnsViewController filemakerColumnsViewController;
 	@FXML private MainViewController mainViewController;
+	@FXML private ExternalProgramsViewController externalProgramsViewController;
 	@FXML private Button cancelButton;
 	@FXML private ComboBox<String> userNameCBox = new ComboBox<>();
 
@@ -67,6 +68,7 @@ public class SettingMainViewController implements Initializable {
 		configViewController.storeSettings();
 		columnSelectionViewController.storeSettings();
 		filemakerColumnsViewController.storeSettings();
+		externalProgramsViewController.storeSettings();
 
 		try {
 			DbConnectionHolder.getInstance().getConfigDB().persist();
@@ -95,6 +97,7 @@ public class SettingMainViewController implements Initializable {
 		configViewController.init(columnSelectionViewController, filemakerColumnsViewController);
 		columnSelectionViewController.init(	);
 		filemakerColumnsViewController.init();
+		externalProgramsViewController.init();
 
 	}
 
@@ -106,7 +109,6 @@ public class SettingMainViewController implements Initializable {
 
 	public void inject(MainViewController mainViewController) {
 		this.mainViewController = mainViewController;
-
 	}
 
 

@@ -54,6 +54,9 @@ public class User {
 	@Lob
 	private String visibleColumns;
 	private Boolean admin = false;
+	private Integer igvPort;
+	private String igvPath;
+	private String igvStarter;
 	
 	
 	
@@ -144,7 +147,31 @@ public class User {
 	public void setLastUsedBamPath(String lastUsedBamPath) {
 		this.lastUsedBamPath = lastUsedBamPath;
 	}
-		
+
+	public Integer getIgvPort() {
+		return igvPort;
+	}
+
+	public void setIgvPort(Integer igvPort) {
+		this.igvPort = igvPort;
+	}
+
+	public String getIgvPath() {
+		return igvPath;
+	}
+
+	public void setIgvPath(String igvPath) {
+		this.igvPath = igvPath;
+	}
+
+	public String getIgvStarter() {
+		return igvStarter;
+	}
+
+	public void setIgvStarter(String igvStarter) {
+		this.igvStarter = igvStarter;
+	}
+	
 	
 	
 	

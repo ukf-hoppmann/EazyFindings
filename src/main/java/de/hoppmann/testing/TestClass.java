@@ -10,7 +10,6 @@ import java.util.Optional;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.User;
-import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
@@ -33,69 +32,132 @@ public class TestClass {
 	
 	
 	public TestClass() throws Exception{
-		createTestButton();
+		connect();
+//		createTestEnvironment();
 //		test();
 		
 	}
 	
 	
 	
-	
-	
-	private void createTestButton () {
-		Stage s = new Stage();
-        s.setTitle("creating textInput dialog");
-  
-        TilePane r = new TilePane();
-        TextInputDialog dialog = new TextInputDialog("chr1:1133098");
-        dialog.setHeaderText("enter your name");
-        Button d = new Button("click");
-
-        EventHandler<ActionEvent> event = new EventHandler<ActionEvent>() {
-            public void handle(ActionEvent e)
-            {
-                // show the text input dialog
-            	Optional<String> result = dialog.showAndWait();
-            	
-            	try {
-					jumpTo(dialog.getEditor().getText());
-				} catch (Exception e1) {
-					// TODO Auto-generated catch block
-					e1.printStackTrace();
-				}
-            }
-        };
-  
-        d.setOnAction(event);
-        r.getChildren().add(d);
-        Scene sc = new Scene(r, 500, 300);
-        s.setScene(sc);
-        s.show();
-        
-		
-		
-		
+	private void exitRequest() throws Exception{
+		out.println("exit");
+		response = in.readLine();
+		System.out.println(response);
 	}
 	
-	// chr1:1133098
-	// chr1:12326932
+	
+	
+	
+	private Button createJumpButton() {
+		TextInputDialog dialog = new TextInputDialog("chr1:1133098");
+        dialog.setHeaderText("enter your name");
+		Button b = new Button("JumpTo");
+		EventHandler<ActionEvent> event = new EventHandler<ActionEvent>() {
+			@Override
+			public void handle(ActionEvent event) {
+				Optional<String> result = dialog.showAndWait();
+				try {
+					jumpTo(dialog.getEditor().getText());
+				} catch (Exception e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+			}
+		};
+		b.setOnAction(event);
+		return b;
+	}
+	
+	
+	
+	
+	private Button createExitButton() {
+		Button b = new Button("Exit");
+		EventHandler<ActionEvent> event = new EventHandler<ActionEvent>() {
+			@Override
+			public void handle(ActionEvent event) {
+				try {
+					exitRequest();
+				} catch (Exception e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+			}
+		};
+		b.setOnAction(event);
+		return b;
+	}
+	
+	
+	
+	
+	private Button createTryConnectionButton() {
+		Button b = new Button("Try Connection");
+		EventHandler<ActionEvent> event = new EventHandler<ActionEvent>() {
+			@Override
+			public void handle(ActionEvent event) {
+				try {
+					tryConnection();
+				} catch (Exception e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+			}
+		};
+		b.setOnAction(event);
+		return b;
+	}
+	
+	
+	
+	private void createTestEnvironment () throws Exception{
+		Stage stage = new Stage();
+        stage.setTitle("creating textInput dialog");
+  
+        TilePane pane = new TilePane();
+        
+        
+        
+        Button jumpButton = createJumpButton();
+        Button exitButton = createExitButton();
+        Button tryButton = createTryConnectionButton();
+        
+        
+        pane.getChildren().addAll(jumpButton, exitButton, tryButton);
+        Scene scene = new Scene(pane);
+        stage.setScene(scene);
+        stage.show();
+        
+        
+
+    	// chr1:1133098
+    	// chr1:12326932
+        
+	}
+	
 	
 	
 	private void connect() throws Exception {
 		int numberOfTrys = 0;
+		boolean wasStarted = false;
 		while (socket == null && numberOfTrys < 10) {
 			try {
 				socket = new Socket("127.0.0.1", 60151);
 			} catch (Exception e) {
-				try {
-					startIGV();
-				} catch (InterruptedException e1) {
-					// TODO Auto-generated catch block
-					e1.printStackTrace();
+				if (!wasStarted) {
+					try {
+						startIGV();
+						wasStarted = true;
+					} catch (InterruptedException e1) {
+						e1.printStackTrace();
+					}
 				}
+				System.out.println(numberOfTrys);
 				numberOfTrys++;
+				Thread.sleep(5000);
 			}
-		
+			
 		}
 		out = new PrintWriter(socket.getOutputStream(), true);
 		in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
@@ -122,12 +184,11 @@ public class TestClass {
 	}
 	
 	
+	
 	private void jumpTo (String var) throws Exception{
 		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
 		if (!tryConnection())
 			connect();
-//			tryConnection();
-//			connect();
 		
 		FileChooser chooser = new FileChooser();
 		chooser.setTitle("Select BAM-file");
@@ -141,12 +202,10 @@ public class TestClass {
 		File bamFile = chooser.showOpenDialog(new Stage());
 		
 		if (bamFile != null) {
-//			user.setLastUsedBamPath(bamFile.getAbsoluteFile().getParent());
 			DbConnectionHolder.getInstance().getConfigDB().persistBamPath(bamFile.getAbsoluteFile().getParent());
 		}
 		
 		
-//		out.println("load E:\\NeuerOrdner\\Run93\\1134_1.bam,E:\\NeuerOrdner\\Run93\\1134_1.tdf");
 		out.println("load " + bamFile);
 		response = in.readLine();
 		System.out.println(response);
@@ -166,7 +225,7 @@ public class TestClass {
 	
 
 		private void startIGV () throws InterruptedException  {
-			String igv = "igv.bat";
+			String igv = "igv-launcher.bat";
 			File igvPath = new File("./IGV");
 			System.out.println(igvPath.exists());
 			
@@ -178,8 +237,6 @@ public class TestClass {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
-			
-			Thread.sleep(5000);
 		}
 		
 	
