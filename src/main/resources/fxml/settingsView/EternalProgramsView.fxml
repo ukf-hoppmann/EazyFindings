@@ -16,8 +16,8 @@
       <Label layoutX="10.0" layoutY="95.0" prefHeight="25.0" prefWidth="81.0" text="Bam Directory" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="100.0" />
       <TextField fx:id="bamFileDirectoryField" layoutX="80.0" layoutY="95.0" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="100.0" />
       <Button layoutX="239.0" layoutY="100.0" mnemonicParsing="false" onAction="#chooseDirectoryButtonAction" prefHeight="25.0" prefWidth="110.0" text="Choose directory" AnchorPane.leftAnchor="260.0" AnchorPane.topAnchor="100.0" />
-      <Label layoutX="10.0" layoutY="130.0" prefHeight="25.0" prefWidth="81.0" text="Referece File" />
-      <TextField fx:id="refFileField" layoutX="100.0" layoutY="130.0" />
-      <Button layoutX="260.0" layoutY="130.0" mnemonicParsing="false" onAction="#chooseRefFileButtonAction" prefHeight="25.0" prefWidth="110.0" text="Choose directory" />
+      <Label layoutX="10.0" layoutY="130.0" prefHeight="25.0" prefWidth="81.0" text="Referece File" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="130.0" />
+      <TextField fx:id="refFileField" layoutX="100.0" layoutY="130.0" AnchorPane.leftAnchor="100.0" AnchorPane.topAnchor="130.0" />
+      <Button layoutX="260.0" layoutY="130.0" mnemonicParsing="false" onAction="#chooseRefFileButtonAction" prefHeight="25.0" prefWidth="110.0" text="Choose directory" AnchorPane.leftAnchor="260.0" AnchorPane.topAnchor="130.0" />
    </children>
 </AnchorPane>
