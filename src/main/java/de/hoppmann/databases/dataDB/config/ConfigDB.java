@@ -95,25 +95,6 @@ public class ConfigDB extends MariaDbConfigurations {
 	
 	
 	
-	@SuppressWarnings("rawtypes")
-	public void persistBamPath(String bamPath) {
-		Session session = sessionFactory.openSession();
-		session.beginTransaction();
-		
-		Query q = session.createQuery("update User set lastUsedBamPath = :newPath where id = :id");
-		q.setParameter("newPath", bamPath);
-		q.setParameter("id", user.getUserId());
-		q.executeUpdate();
-		
-		session.close();
-
-	}
-
-	
-	
-	
-	
-	
 	public void removeUser(User user) {
 		
 		Session session = sessionFactory.openSession();

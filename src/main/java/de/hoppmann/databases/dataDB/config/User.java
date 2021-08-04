@@ -47,8 +47,6 @@ public class User {
 	private String lastSavedFilePath;
 	@Lob
 	private String lastSavedReportPath;
-	@Lob
-	private String lastUsedBamPath = "";
 	private String inputFileDelimiter = "\t";
 	private String fileMakerExportListCol;
 	@Lob
@@ -57,6 +55,8 @@ public class User {
 	private Integer igvPort;
 	private String igvPath;
 	private String igvStarter;
+	private String bamFileDirectory;
+	private String igvRefFilePath;
 	
 	
 	
@@ -140,13 +140,6 @@ public class User {
 		this.lastSavedReportPath = lastSavedReportPath;
 	}
 
-	public String getLastUsedBamPath() {
-		return lastUsedBamPath;
-	}
-
-	public void setLastUsedBamPath(String lastUsedBamPath) {
-		this.lastUsedBamPath = lastUsedBamPath;
-	}
 
 	public Integer getIgvPort() {
 		return igvPort;
@@ -170,6 +163,22 @@ public class User {
 
 	public void setIgvStarter(String igvStarter) {
 		this.igvStarter = igvStarter;
+	}
+
+	public String getBamFileDirectory() {
+		return bamFileDirectory;
+	}
+
+	public void setBamFileDirectory(String bamFileDirectory) {
+		this.bamFileDirectory = bamFileDirectory;
+	}
+
+	public String getIgvRefFilePath() {
+		return igvRefFilePath;
+	}
+
+	public void setIgvRefFilePath(String igvRefFilePath) {
+		this.igvRefFilePath = igvRefFilePath;
 	}
 	
 	

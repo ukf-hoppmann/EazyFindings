@@ -7,15 +7,10 @@ package de.hoppmann.gui.controller.browseView;
 
 import java.net.URL;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
 import java.util.HashSet;
-import java.util.LinkedList;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.Set;
-
-import com.sun.openpisces.TransformingPathConsumer2D.FilterSet;
 
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
@@ -81,7 +76,6 @@ public class BrowseMainViewController implements Initializable {
 		dialog.getItems().addAll(selectedRow.getPatIdVariantsMap().keySet());
 		Optional<String> result = dialog.showAndWait();
 		result.ifPresent(index -> {
-			System.out.println(index);
 			FilterSettings.getInstance().setIndexIdCol(index);
 		});
 	}

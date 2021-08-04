@@ -32,8 +32,8 @@ public class TestClass {
 	
 	
 	public TestClass() throws Exception{
-		connect();
-//		createTestEnvironment();
+//		connect();
+		createTestEnvironment();
 //		test();
 		
 	}
@@ -195,15 +195,11 @@ public class TestClass {
 		chooser.getExtensionFilters().addAll(
 				new FileChooser.ExtensionFilter("BAM", "*.bam")
 				);
-		String lastBamPath = user.getLastUsedBamPath(); 
+		String lastBamPath = user.getBamFileDirectory(); 
 		if ( lastBamPath != null && new File(lastBamPath).exists()) 
 			chooser.setInitialDirectory(new File(lastBamPath));
 	
 		File bamFile = chooser.showOpenDialog(new Stage());
-		
-		if (bamFile != null) {
-			DbConnectionHolder.getInstance().getConfigDB().persistBamPath(bamFile.getAbsoluteFile().getParent());
-		}
 		
 		
 		out.println("load " + bamFile);

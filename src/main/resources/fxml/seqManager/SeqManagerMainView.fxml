@@ -13,8 +13,8 @@
       <CheckBox fx:id="seqBox" layoutX="10.0" layoutY="5.0" mnemonicParsing="false" prefHeight="25.0" text="NGS" AnchorPane.leftAnchor="5.0" AnchorPane.topAnchor="5.0" />
       <CheckBox fx:id="filterBox" layoutX="45.0" layoutY="5.0" mnemonicParsing="false" prefHeight="25.0" text="Filter" AnchorPane.leftAnchor="55.0" AnchorPane.topAnchor="5.0" />
       <CheckBox fx:id="checksBox" layoutX="98.0" layoutY="5.0" mnemonicParsing="false" prefHeight="25.0" text="Check" AnchorPane.leftAnchor="108.0" AnchorPane.topAnchor="5.0" />
-      <CheckBox fx:id="reportsBox" layoutX="157.0" layoutY="5.0" mnemonicParsing="false" prefHeight="25.0" text="Sanger" AnchorPane.leftAnchor="167.0" AnchorPane.topAnchor="5.0" />
-      <CheckBox fx:id="validationBox" layoutX="220.0" layoutY="5.0" mnemonicParsing="false" prefHeight="25.0" text="Report" AnchorPane.leftAnchor="230.0" AnchorPane.topAnchor="5.0" />
+      <CheckBox fx:id="validationBox" layoutX="157.0" layoutY="5.0" mnemonicParsing="false" prefHeight="25.0" text="Sanger" AnchorPane.leftAnchor="167.0" AnchorPane.topAnchor="5.0" />
+      <CheckBox fx:id="reportsBox" layoutX="220.0" layoutY="5.0" mnemonicParsing="false" prefHeight="25.0" text="Report" AnchorPane.leftAnchor="230.0" AnchorPane.topAnchor="5.0" />
       <CheckBox fx:id="solvedBox" layoutX="282.0" layoutY="5.0" mnemonicParsing="false" prefHeight="25.0" text="Finished" AnchorPane.leftAnchor="292.0" AnchorPane.topAnchor="5.0" />
       <CheckBox fx:id="urgentBox" layoutX="352.0" layoutY="5.0" mnemonicParsing="false" prefHeight="25.0" text="Urgent" AnchorPane.leftAnchor="362.0" AnchorPane.topAnchor="5.0" />
       <SplitPane dividerPositions="0.7213114754098361" orientation="VERTICAL" prefHeight="440.0" prefWidth="690.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="35.0">

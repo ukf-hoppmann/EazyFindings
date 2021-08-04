@@ -80,7 +80,7 @@ public class HgmdViewController implements Initializable {
 		cNomenCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getpNomen()));
 		pNomenCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getcNomen()));
 		variantClassVolCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("Variant_Class"));
-		reportedPhenotypeCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("Reported_phenotype"));
+		reportedPhenotypeCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getReported_phenotype()));
 		referenceCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("Reference"));
 	}    
 
