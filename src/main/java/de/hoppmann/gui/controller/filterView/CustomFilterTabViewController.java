@@ -6,14 +6,15 @@
 package de.hoppmann.gui.controller.filterView;
 
 import java.net.URL;
+import java.util.Collections;
 import java.util.List;
 import java.util.ResourceBundle;
 
 import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.gui.modelsAndData.FilterSettings;
-import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.FilterSettings.CustomFilterData;
+import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -113,14 +114,6 @@ public class CustomFilterTabViewController implements Initializable {
 		columnCol.setCellValueFactory(new PropertyValueFactory<CustomFilterPrepareColumns, String>("columnBox"));
 		filterTypeCol.setCellValueFactory(new PropertyValueFactory<CustomFilterPrepareColumns, String>("filterTypeBox"));
 		valueCol.setCellValueFactory(new PropertyValueFactory<CustomFilterPrepareColumns, String>("valueField"));
-		tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-		//    	tableView.setStyle("-fx-base: transparent;-fx-background-color: white;");
-		//    	tableView.setStyle("-fx-background-color: transparent;");
-
-		//    	.table-view {
-		//    	    -fx-base: transparent;
-		//    	    -fx-background-color: transparent;
-		//    	}
 
 	}
 
@@ -146,7 +139,10 @@ public class CustomFilterTabViewController implements Initializable {
 		private void prepareElements() {
 			filterTypeBox.getItems().addAll(FilterSettings.getInstance().getFilterTypeChoiceList());
 
-			columnBox.getItems().addAll(InputRepository.getInstance().getAllVarList());
+			List<String> columnList = InputRepository.getInstance().getAllVarList();
+			Collections.sort(columnList);
+			columnBox.getItems().addAll(columnList);
+			columnBox.setEditable(true);
 			TextFields.bindAutoCompletion(columnBox.getEditor(), InputRepository.getInstance().getAllVarList());
 		}
 

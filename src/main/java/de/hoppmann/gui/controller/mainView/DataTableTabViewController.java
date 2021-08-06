@@ -12,9 +12,12 @@ import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import com.google.common.collect.Lists;
+
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.gui.controller.browseView.BrowseMainViewController;
 import de.hoppmann.gui.controller.filterView.FilterMainViewController;
+import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 import javafx.event.ActionEvent;
@@ -41,6 +44,7 @@ public class DataTableTabViewController implements Initializable {
 	@FXML private AnchorPane inputTableView;
 	@FXML private Label varNumberLabel;
 	private FilterMainViewController filterMainViewController;
+	private MainViewController mainViewController;
 
 
 	@FXML private InputTableViewController inputTableViewController;
@@ -144,6 +148,22 @@ public class DataTableTabViewController implements Initializable {
 		int numberOfVariants = inputTableViewController.fillInputTable(columnSortOrder);
 
 		varNumberLabel.setText(numberOfVariants + " Variants");
+
+
+		if (FilterSettings.getInstance().getIndexIdCol() != null) {
+			List<String> patIdList = Lists.newArrayList(InputRepository.getInstance().getPatIds());
+			String index = FilterSettings.getInstance().getIndexIdCol();
+			patIdList.remove(index);
+			String lableString = "Index: " + index;
+			if (patIdList.size() > 0)
+				lableString += " - Others: " + String.join("; ", patIdList); 
+			mainViewController.getOpenedFileLable().setText(lableString);
+
+		} else if (FilterSettings.getInstance().getIndexIdCol() == null && InputRepository.getInstance().getPatIds() != null) {
+			mainViewController.getOpenedFileLable().setText(String.join("; ", InputRepository.getInstance().getPatIds()));
+		} else {
+			mainViewController.getOpenedFileLable().setText("");
+		}	
 	}
 
 
@@ -153,7 +173,9 @@ public class DataTableTabViewController implements Initializable {
 
 
 
-
+	public void init(MainViewController mainViewController) {
+		this.mainViewController = mainViewController;
+	}
 
 
 

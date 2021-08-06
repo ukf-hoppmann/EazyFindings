@@ -9,15 +9,14 @@ import java.util.logging.Logger;
 
 import de.hoppmann.dataReadIn.CheckForEvidences;
 import de.hoppmann.dataReadIn.OpenFile;
+import de.hoppmann.dataReadIn.CalculateOwnMaf;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants;
-import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
 import de.hoppmann.gui.controller.tableToDbConnection.AddToDbController;
 import de.hoppmann.gui.controller.tableToDbConnection.LoadFromDbViewController;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.handleOutput.FileOutWriter;
 import de.hoppmann.handleOutput.SaveSampleSheet;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -27,7 +26,6 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ChoiceDialog;
 import javafx.stage.FileChooser;
-import javafx.stage.FileChooser.ExtensionFilter;
 import javafx.stage.Stage;
 
 public class MenuItemActions {
@@ -43,7 +41,6 @@ public class MenuItemActions {
 
 
 
-	
 	
 	protected void createSampleSheetItem() {
 		
@@ -133,33 +130,43 @@ public class MenuItemActions {
 
 
 	protected void fileExportItem() {
-		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
-
-		FileChooser chooser = new FileChooser();
-		if (user.getLastSavedFilePath() != null && new File(user.getLastSavedFilePath()).exists()) {
-			chooser.setInitialDirectory(new File(user.getLastSavedFilePath()));
-		}
-		chooser.setTitle("Export to file");
-		chooser.getExtensionFilters().add(new ExtensionFilter("Eazy Findings output format", "*.ez"));
-
-
-
-		File fileOut = chooser.showSaveDialog(new Stage());
-		if (fileOut != null) {
-			if (!fileOut.getName().endsWith(".ez")) {
-				fileOut = new File(fileOut.getAbsoluteFile().toString() + ".ez");
-			}
-		}
-
-
-		try {
-			new FileOutWriter().exportToFile(fileOut, true);
-		} catch (Exception e) {
-			Alert errorAlert = new Alert(AlertType.ERROR);
-			errorAlert.setHeaderText(null);
-			errorAlert.setContentText("An error occured while saving the file!");
-			errorAlert.showAndWait();
-		}
+		
+		
+		
+		Alert alert = new Alert(AlertType.ERROR);
+		alert.setHeaderText(null);
+		alert.setContentText("This option is currently functionless. Might be reintegrated in a later version.");
+		alert.show();
+		
+//		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
+//
+//		String suffix = ".csv";
+//		
+//		FileChooser chooser = new FileChooser();
+//		if (user.getLastSavedFilePath() != null && new File(user.getLastSavedFilePath()).exists()) {
+//			chooser.setInitialDirectory(new File(user.getLastSavedFilePath()));
+//		}
+//		chooser.setTitle("Export to file");
+//		chooser.getExtensionFilters().add(new ExtensionFilter("Eazy Findings output format", "*" + suffix));
+//
+//
+//
+//		File fileOut = chooser.showSaveDialog(new Stage());
+//		if (fileOut != null) {
+//			if (!fileOut.getName().endsWith(suffix)) {
+//				fileOut = new File(fileOut.getAbsoluteFile().toString() + suffix);
+//			}
+//		}
+//
+//
+//		try {
+//			new FileOutWriter().exportToFile(fileOut, false);
+//		} catch (Exception e) {
+//			Alert errorAlert = new Alert(AlertType.ERROR);
+//			errorAlert.setHeaderText(null);
+//			errorAlert.setContentText("An error occured while saving the file!");
+//			errorAlert.showAndWait();
+//		}
 	}
 
 
@@ -183,6 +190,7 @@ public class MenuItemActions {
 
 				if (addToDbController.isOkButtonPressed()) {
 					InputRepository.getInstance().clear();
+					new CalculateOwnMaf();
 					mainViewController.dataTableTabViewController.refreshTable();
 				}
 

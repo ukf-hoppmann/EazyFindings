@@ -137,7 +137,7 @@ public class HGMD {
 	/**
 	 * @return the ported_phenotype
 	 */
-	public String getPorted_phenotype() {
+	public String getReported_phenotype() {
 		return Reported_phenotype;
 	}
 	/**

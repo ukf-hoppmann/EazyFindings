@@ -276,6 +276,7 @@ public class FilterSettings {
 
 		if ( publicMafThresholdString != null && !publicMafThresholdString.isEmpty()) {
 			try {
+				publicMafThresholdString = publicMafThresholdString.replace(",", ".");
 				this.publicMafThreshold = Double.valueOf(publicMafThresholdString);
 			} catch (NumberFormatException e) {
 				this.publicMafThreshold = null;
@@ -371,11 +372,12 @@ public class FilterSettings {
 		this.ownMafThreshold = ownMafThreshold;
 	}
 
-	public void setOwnMafThresholdAsString(String publicMafThresholdString) {
+	public void setOwnMafThresholdAsString(String ownMafThresholdString) {
 
-		if ( publicMafThresholdString != null && !publicMafThresholdString.isEmpty()) {
+		if ( ownMafThresholdString != null && !ownMafThresholdString.isEmpty()) {
 			try {
-				this.ownMafThreshold = Double.valueOf(publicMafThresholdString);
+				ownMafThresholdString = ownMafThresholdString.replace(",", ".");
+				this.ownMafThreshold = Double.valueOf(ownMafThresholdString);
 			} catch (NumberFormatException e) {
 				this.ownMafThreshold = null;
 				mafAlert();

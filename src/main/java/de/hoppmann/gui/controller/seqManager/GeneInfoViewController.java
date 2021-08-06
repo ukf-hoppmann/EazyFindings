@@ -11,6 +11,7 @@ import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.databases.dataDB.variants.Variant;
 import de.hoppmann.databases.dataDB.variants.VariantDB;
+import de.hoppmann.prepareReport.PrepareReport;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXML;
@@ -49,6 +50,23 @@ public class GeneInfoViewController implements Initializable{
 	
 	
 	
+	
+	
+	
+	
+	
+	@FXML
+	private void createReportButtonAction () {
+		
+		new PrepareReport(patInfo);
+		
+	}
+	
+	
+	
+	
+	
+	
 	@FXML
 	private void prepareSnipletsButtonAction() {
 		
@@ -81,18 +99,9 @@ public class GeneInfoViewController implements Initializable{
 	private void retrieveDate () {
 
 		VariantDB varDB = DbConnectionHolder.getInstance().getVariantsDB();
-		varList = varDB.retrieveVariantsByPatient(patInfo, runInfo);
-	}
-
-
-
-	private void fillTable() {	
+		varList = varDB.getStoredVariantByPatientAndRun(patInfo, runInfo);
 		geneTable.getItems().clear();
-		for (Variant curVar : varList) {
-			if (curVar.getSelected()) {
-				geneTable.getItems().add(curVar);
-			}
-		}
+		geneTable.getItems().addAll(varList);
 	}
 
 
@@ -105,7 +114,6 @@ public class GeneInfoViewController implements Initializable{
 		this.runInfo = runInfo;
 
 		retrieveDate();
-		fillTable();
 	}
 
 

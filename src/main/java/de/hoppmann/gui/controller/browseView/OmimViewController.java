@@ -12,6 +12,9 @@ import java.util.Set;
 
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
 import de.hoppmann.databases.geneInfoDB.OMIM;
+import javafx.beans.property.ReadOnlyIntegerProperty;
+import javafx.beans.property.ReadOnlyIntegerWrapper;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -62,9 +65,13 @@ public class OmimViewController implements Initializable {
 	
 	
 	
-	
-	
-	
+	private String newLineOnSemicolon (String string) {
+		if (string != null)
+			return string.replaceAll(";", "\n");
+		else
+			return "";
+		
+	}
 	
     /**
      * Initializes the controller class.
@@ -75,13 +82,13 @@ public class OmimViewController implements Initializable {
     	geneNameCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("geneName"));
     	geneAliasCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("geneAlias"));
     	longGeneNameCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("longGeneName"));
-    	phenotypesCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("phenotypes"));
+    	phenotypesCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(newLineOnSemicolon(param.getValue().getPhenotypes())));
     	phenoMimIdCol.setCellValueFactory(new PropertyValueFactory<OMIM, Integer>("phenoMimId"));
     	arCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("AR"));
     	adCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("AD"));
     	xlrCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("XLR"));
     	xldCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("XLD"));
-    	mimIdCol.setCellValueFactory(new PropertyValueFactory<OMIM, Integer>("mimId"));
+    	mimIdCol.setCellValueFactory(new PropertyValueFactory<OMIM, Integer>("omimGeneId"));
     
     
     }    

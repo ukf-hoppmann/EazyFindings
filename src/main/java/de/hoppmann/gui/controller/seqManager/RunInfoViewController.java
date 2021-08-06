@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
+import de.hoppmann.dataReadIn.CalculateOwnMaf;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
@@ -70,6 +71,8 @@ public class RunInfoViewController implements Initializable{
 		if (result.get() == ButtonType.OK) {
 			SeqManagerDB seqDb = DbConnectionHolder.getInstance().getSeqManagerDB();
 			seqDb.removeVariantsByRunInfo(runInfo);
+			new CalculateOwnMaf();
+			refreshTable();
 		}
 		
 	}
@@ -280,8 +283,7 @@ public class RunInfoViewController implements Initializable{
 		barcode2FieldCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getBarcode2Index()));
 		chemistryCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getRunChemistry()));
 		runDateCol.setCellValueFactory(cellData -> new ReadOnlyObjectWrapper<LocalDate>(cellData.getValue().getRunDate()));
-//		runDateCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getRunDate()));
-		runNotesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(CheckVlaues.addNewLine(cellData.getValue().getRunNotes())));
+		runNotesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(CheckValues.addNewLine(cellData.getValue().getRunNotes())));
 		
 		
 		

@@ -220,7 +220,7 @@ public class FilterInfoViewController implements Initializable {
 		reportDateCol.setCellValueFactory(new PropertyValueFactory<FilterInfo, String>("reportDate"));
 		referralCol.setCellValueFactory(new PropertyValueFactory<FilterInfo, String>("referral"));
 		referralDateCol.setCellValueFactory(new PropertyValueFactory<FilterInfo, String>("referralDate"));
-		filterNotesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(CheckVlaues.addNewLine(cellData.getValue().getFilterNotes())));
+		filterNotesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(CheckValues.addNewLine(cellData.getValue().getFilterNotes())));
 
 		wasValidatedCol.setCellFactory(col -> new CheckBoxTableCell<FilterInfo, Boolean>());
 		wasValidatedCol.setCellValueFactory(cellData -> new ReadOnlyBooleanWrapper(cellData.getValue().wasValidated()));

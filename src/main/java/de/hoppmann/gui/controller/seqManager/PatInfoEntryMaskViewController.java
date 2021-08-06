@@ -10,6 +10,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
@@ -34,9 +35,18 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	@FXML private CheckBox solvedBox;
 	@FXML private CheckBox urgentBox;
 	@FXML private CheckBox trioBox;
-	@FXML private ComboBox<String> diseaseBox;
 	@FXML private Button saveButton;
 	@FXML private Button cancelButton;
+	
+	// Report related stuff
+	@FXML private TextField refDocNameField;
+	@FXML private TextField refDocAddresField;
+	@FXML private TextField refDocCityField;
+	@FXML private TextField indicationField;
+	@FXML private ChoiceBox<String> correspondingPhsicianBox;
+	@FXML private ComboBox<String> probeBox;
+	@FXML private ComboBox<String> diseaseBox;
+
 
 
 	private PatientInfo patInfo;
@@ -125,7 +135,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		patIdField.setText(patInfo.getIid());
 		firstNameField.setText(patInfo.getFirstName());
 		lastNameField.setText(patInfo.getLastName());
-		notesTextArea.setText(CheckVlaues.addNewLine(patInfo.getNotes()));
+		notesTextArea.setText(CheckValues.addNewLine(patInfo.getNotes()));
 		seqBox.setSelected(patInfo.getSequencing());
 		filterBox.setSelected(patInfo.getFilter());
 		checksBox.setSelected(patInfo.getChecks());
@@ -135,17 +145,24 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		urgentBox.setSelected(patInfo.getUrgent());
 		diseaseBox.getSelectionModel().select(patInfo.getPhenotype());
 		trioBox.setSelected(patInfo.getTrio());
+		
+		refDocNameField.setText(patInfo.getRefDocName());
+		refDocAddresField.setText(patInfo.getRefDocAddress());
+		refDocCityField.setText(patInfo.getRefgDocCity());
+		indicationField.setText(patInfo.getIndication());
+		correspondingPhsicianBox.setValue(patInfo.getCorrespondingPhysician());
+		probeBox.setValue(patInfo.getProbe());
 	}
 	
 	
 
 	private void retrievFieldEntries() {
-		patInfo.setPiz(CheckVlaues.removeWhiteSpace(pizField.getText()));
-		patInfo.setFid(CheckVlaues.removeWhiteSpace(famIdField.getText()));
-		patInfo.setIid(CheckVlaues.removeWhiteSpace(patIdField.getText()));
-		patInfo.setFirstName(CheckVlaues.checkNull(firstNameField.getText()));
-		patInfo.setLastName(CheckVlaues.checkNull(lastNameField.getText()));
-		patInfo.setNotes(CheckVlaues.replaceNewLine(notesTextArea.getText()));
+		patInfo.setPiz(CheckValues.removeWhiteSpace(pizField.getText()));
+		patInfo.setFid(CheckValues.removeWhiteSpace(famIdField.getText()));
+		patInfo.setIid(CheckValues.removeWhiteSpace(patIdField.getText()));
+		patInfo.setFirstName(CheckValues.checkNull(firstNameField.getText()));
+		patInfo.setLastName(CheckValues.checkNull(lastNameField.getText()));
+		patInfo.setNotes(CheckValues.replaceNewLine(notesTextArea.getText()));
 		patInfo.setSequencing(seqBox.isSelected());
 		patInfo.setFilter(filterBox.isSelected());
 		patInfo.setChecks(checksBox.isSelected());
@@ -153,8 +170,16 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		patInfo.setValidated(validationBox.isSelected());
 		patInfo.setUrgent(urgentBox.isSelected());
 		patInfo.setSolved(solvedBox.isSelected());
-		patInfo.setPhenotype(CheckVlaues.replaceNewLine(diseaseBox.getValue()));
+		patInfo.setPhenotype(CheckValues.replaceNewLine(diseaseBox.getValue()));
 		patInfo.setTrio(trioBox.isSelected());
+		
+		// Report related
+		patInfo.setRefDocName(CheckValues.replaceNewLine(refDocNameField.getText()));
+		patInfo.setRefDocAddress(CheckValues.replaceNewLine(refDocAddresField.getText()));
+		patInfo.setRefgDocCity(CheckValues.replaceNewLine(refDocCityField.getText()));
+		patInfo.setIndication(CheckValues.replaceNewLine(indicationField.getText()));
+		patInfo.setCorrespondingPhysician(correspondingPhsicianBox.getValue());
+		patInfo.setProbe(CheckValues.replaceNewLine(probeBox.getValue()));
 	}
 
 

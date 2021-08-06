@@ -1,6 +1,6 @@
 package de.hoppmann.gui.controller.seqManager;
 
-public class CheckVlaues {
+public class CheckValues {
 	
 	
 	static protected String removeWhiteSpace (String string) {

@@ -12,6 +12,7 @@ import java.util.Set;
 
 import de.hoppmann.databases.geneInfoDB.GeneInfoDB;
 import de.hoppmann.databases.geneInfoDB.HGMD;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -76,10 +77,10 @@ public class HgmdViewController implements Initializable {
 		accessionCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("HGMD_accession"));
 		codonChangeCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("HGMD_codon_change"));
 		aaChangeCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("HGMD_amino_acid_change"));
-		cNomenCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("cNomen"));
-		pNomenCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("pNomen"));
+		cNomenCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getpNomen()));
+		pNomenCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getcNomen()));
 		variantClassVolCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("Variant_Class"));
-		reportedPhenotypeCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("Reported_phenotype"));
+		reportedPhenotypeCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(param.getValue().getReported_phenotype()));
 		referenceCol.setCellValueFactory(new PropertyValueFactory<HGMD, String>("Reference"));
 	}    
 

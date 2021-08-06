@@ -5,6 +5,7 @@ import java.util.List;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -38,6 +39,21 @@ public class PatientInfo {
 	@Lob private String notes = "";
 	@Lob private String phenotype = "";
 	
+	
+	
+	// Report stuff
+	private String refDocName = "";
+	private String refDocAddress = "";
+	private String refgDocCity = "";
+	private String correspondingPhysician = "";
+	private String disease = "";
+	private String indication = "";
+	private String probe = "";
+	
+	
+	
+	
+	
 	/*
 	 * associations
 	 * 
@@ -45,10 +61,10 @@ public class PatientInfo {
 	 * 
 	 */
 	
-	@OneToMany(mappedBy = "patientInfo", cascade = CascadeType.PERSIST)
+	@OneToMany(mappedBy = "patientInfo", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
 	private List<RunInfo> runInfos = new ArrayList<RunInfo>();
 	
-	@OneToMany (mappedBy = "variantId.patientInfo", cascade = CascadeType.PERSIST)
+	@OneToMany (mappedBy = "variantId.patientInfo", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
 	private List<Variant> variant;
 	
 	
@@ -222,10 +238,76 @@ public class PatientInfo {
 		this.phenotype = phenotype;
 	}
 
-	
-	
-	
-	
+
+	public String getCorrespondingPhysician() {
+		return correspondingPhysician;
+	}
+
+
+	public void setCorrespondingPhysician(String correspondingPhysician) {
+		this.correspondingPhysician = correspondingPhysician;
+	}
+
+
+	public String getDisease() {
+		return disease;
+	}
+
+
+	public void setDisease(String disease) {
+		this.disease = disease;
+	}
+
+
+	public String getIndication() {
+		return indication;
+	}
+
+
+	public void setIndication(String indication) {
+		this.indication = indication;
+	}
+
+
+	public String getRefDocName() {
+		return refDocName;
+	}
+
+
+	public void setRefDocName(String refDocName) {
+		this.refDocName = refDocName;
+	}
+
+
+	public String getRefDocAddress() {
+		return refDocAddress;
+	}
+
+
+	public void setRefDocAddress(String refDocAddress) {
+		this.refDocAddress = refDocAddress;
+	}
+
+
+	public String getRefgDocCity() {
+		return refgDocCity;
+	}
+
+
+	public void setRefgDocCity(String refgDocCity) {
+		this.refgDocCity = refgDocCity;
+	}
+
+
+	public String getProbe() {
+		return probe;
+	}
+
+
+	public void setProbe(String probe) {
+		this.probe = probe;
+	}
+
 	
 	
 	

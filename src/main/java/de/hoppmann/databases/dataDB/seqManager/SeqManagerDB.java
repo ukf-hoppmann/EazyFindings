@@ -44,21 +44,11 @@ public class SeqManagerDB extends MariaDbConfigurations {
 	
 	
 	public boolean patIdExists(String fid, String iid) {
-		
-//		if (patInfoId == null) {
 			if (getPatInfoByPatId(fid, iid) != null) {
 				return true;
 			} else {
 				return false;
 			}
-//		} else {
-//			PatientInfo patInfo = getPatInfoByPatId(fid, iid);
-//			if (patInfo.getFid().equals(fid) && patInfo.getIid().equals(iid) && patInfo.getPatientId().equals(patInfoId)) {
-//				return true;
-//			} else {
-//				return false;
-//			}
-//		}
 	}
 
 	

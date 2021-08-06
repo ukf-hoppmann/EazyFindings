@@ -17,8 +17,8 @@ public class AnnotationNotes {
 	@EmbeddedId
 	AnnotationId annotationId;
 
-	private Integer artifact = 0;
-	private Integer causal = 0;
+	private Boolean artifact = false;
+	private Boolean causal = false;
 	@Lob
 	private String notes = "";
 
@@ -57,42 +57,42 @@ public class AnnotationNotes {
 		return checkForNotes();
 	}
 
-
-	private Boolean intToBool (Integer i) {
-		if (i != null && i == 1) {
-			return true;
-		} else {
-			return false;
-		}
-	}
-
-
-	private Integer boolToInt (Boolean b) {
-
-		if (b != null && b) {
-			return 1;
-		} else {
-			return 0;
-		}
-	}
+//
+//	private Boolean intToBool (Integer i) {
+//		if (i != null && i == 1) {
+//			return true;
+//		} else {
+//			return false;
+//		}
+//	}
+//
+//
+//	private Integer boolToInt (Boolean b) {
+//
+//		if (b != null && b) {
+//			return 1;
+//		} else {
+//			return 0;
+//		}
+//	}
 
 
 
 
 	public Boolean getArtifact() {
-		return intToBool(artifact);
+		return (artifact);
 	}
 
 	public void setArtifact(Boolean artifact) {
-		this.artifact = boolToInt(artifact);
+		this.artifact = (artifact);
 	}
 
 	public Boolean getCausal() {
-		return intToBool(causal);
+		return (causal);
 	}
 
 	public void setCausal(Boolean causal) {
-		this.causal = boolToInt(causal);
+		this.causal = (causal);
 	}
 
 	public String getNotes() {

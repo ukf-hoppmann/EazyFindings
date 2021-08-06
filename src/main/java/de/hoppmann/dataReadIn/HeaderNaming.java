@@ -26,7 +26,7 @@ public final class HeaderNaming {
 	public static String END = "End";
 	public static String CHR = "Chr";
 	public static String REF = "Ref";
-	public static String ALT = "alt";
+	public static String ALT = "Alt";
 
 
 	// annotations

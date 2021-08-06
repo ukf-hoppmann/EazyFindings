@@ -48,7 +48,7 @@ public class EazyFindings extends Application {
 
 		DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss");
 		Date date = new Date();
-		String errorOut = logDir + File.separator + dateFormat.format(date) + "_ERROR";
+		String errorOut = logDir + File.separator + dateFormat.format(date) + "_ERROR.txt";
 
 		PrintStream errorStream = new PrintStream(errorOut);
 		System.setErr(errorStream);
@@ -60,14 +60,28 @@ public class EazyFindings extends Application {
 
 
 
+	
 
 
+	
 
 	@Override
 	public void start(Stage stage) throws Exception {
 
+		
 
+		
+		redirectToLog();
+		
 
+//		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
+//		config.getData(config.getNameList().get(0));
+//		System.out.println(config.getUser().getUserName());
+//
+//		new TestClass();
+		
+//		new PrepareReport(new PatientInfo());
+//		Platform.exit();
 
 
 		String databaseDir = "databases";
@@ -77,14 +91,13 @@ public class EazyFindings extends Application {
 		}
 
 
-
 		stage.setOnCloseRequest(event -> {
 
 			DbConnectionHolder.getInstance().closeSession();
 			Platform.exit();
 		});
 
-//		redirectToLog();
+		
 
 		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
 
@@ -116,11 +129,6 @@ public class EazyFindings extends Application {
 		stage.setScene(scene);
 
 		stage.show();
-
-
-
-
-
 
 	}
 

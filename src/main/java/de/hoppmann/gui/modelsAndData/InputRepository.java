@@ -72,15 +72,6 @@ public class InputRepository {
 	}
 
 
-	//	public List<String> getHeader() {
-	//		return header;
-	//	}
-
-	//	public void setHeader(List<String> header) {
-	//		this.header = header;
-	//	}
-
-
 	public List<InputRepositoryData> getRowDataList() {
 		return rowDataList;
 	}

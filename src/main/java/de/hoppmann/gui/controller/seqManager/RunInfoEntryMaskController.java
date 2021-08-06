@@ -83,7 +83,7 @@ public class RunInfoEntryMaskController implements Initializable{
     	barcode2IndexCBox.setValue(runInfo.getBarcode2Index());
     	barcode2Field.setText(runInfo.getBarcode2());
     	chemistryField.setText(runInfo.getRunChemistry());
-    	runNotesArea.setText(CheckVlaues.replaceNewLine(runInfo.getRunNotes()));
+    	runNotesArea.setText(CheckValues.replaceNewLine(runInfo.getRunNotes()));
     	runDatePicker.setValue(runInfo.getRunDate());
     }
     
@@ -92,12 +92,12 @@ public class RunInfoEntryMaskController implements Initializable{
     	
     	runInfo.setSequencer(sequencerBox.getValue());
     	runInfo.setRunNumber(runNumberField.getText());
-    	runInfo.setBarcode1Index(CheckVlaues.removeWhiteSpace(barcode1IndexCBox.getValue()));
-    	runInfo.setBarcode1(CheckVlaues.removeWhiteSpace(barcode1Field.getText()));
-    	runInfo.setBarcode2Index(CheckVlaues.removeWhiteSpace(barcode2IndexCBox.getValue()));
-    	runInfo.setBarcode2(CheckVlaues.removeWhiteSpace(barcode2Field.getText()));
+    	runInfo.setBarcode1Index(CheckValues.removeWhiteSpace(barcode1IndexCBox.getValue()));
+    	runInfo.setBarcode1(CheckValues.removeWhiteSpace(barcode1Field.getText()));
+    	runInfo.setBarcode2Index(CheckValues.removeWhiteSpace(barcode2IndexCBox.getValue()));
+    	runInfo.setBarcode2(CheckValues.removeWhiteSpace(barcode2Field.getText()));
     	runInfo.setRunChemistry(chemistryField.getText());
-    	runInfo.setRunNotes(CheckVlaues.replaceNewLine(runNotesArea.getText()));
+    	runInfo.setRunNotes(CheckValues.replaceNewLine(runNotesArea.getText()));
     	runInfo.setRunDate(runDatePicker.getValue());
     }
     

@@ -10,14 +10,12 @@ import java.util.ResourceBundle;
 
 import de.hoppmann.filterOperarions.Filter;
 import de.hoppmann.gui.controller.mainView.DataTableTabViewController;
-import de.hoppmann.gui.modelsAndData.FilterSettings;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
-import javafx.scene.control.TableColumn;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
@@ -51,7 +49,7 @@ public class FilterMainViewController implements Initializable {
 
 
 
-	@SuppressWarnings("rawtypes")
+//	@SuppressWarnings("rawtypes")
 	@FXML
 	private void applyButtonAction (ActionEvent event) {
 
@@ -63,35 +61,35 @@ public class FilterMainViewController implements Initializable {
 		dataTableTabViewController.refreshTable();
 
 
-		String indexId = null;
-		String patId = null;
-		String matId = null;
+//		String indexId = null;
+//		String patId = null;
+//		String matId = null;
+//
+//		FilterSettings fs = FilterSettings.getInstance();
+//		if (fs.getIndexIdCol() != null) {
+//			indexId = fs.getIndexIdCol();
+//		}
+//		if (fs.getPaternalIdCol() != null) {
+//			patId = fs.getPaternalIdCol();
+//		}
+//		if (fs.getMaternalIdCol() != null) {
+//			matId = fs.getMaternalIdCol();
+//		}
 
-		FilterSettings fs = FilterSettings.getInstance();
-		if (fs.getIndexIdCol() != null) {
-			indexId = fs.getIndexIdCol();
-		}
-		if (fs.getPaternalIdCol() != null) {
-			patId = fs.getPaternalIdCol();
-		}
-		if (fs.getMaternalIdCol() != null) {
-			matId = fs.getMaternalIdCol();
-		}
-
-		for (TableColumn curCol : dataTableTabViewController.getInputTableViewController().getGtColList()) {
-			if (curCol.getText().contains("Depth") || curCol.getText().contains("Type")) {
-				curCol.setVisible(false);
-			}
-			if (indexId != null &&  curCol.getText().contains(indexId)) {
-				curCol.setVisible(true);
-			}
-			if (patId != null && curCol.getText().contains(patId)) {
-				curCol.setVisible(true);
-			}
-			if (matId != null && curCol.getText().contains(matId)) {
-				curCol.setVisible(true);
-			}
-		}
+//		for (TableColumn curCol : dataTableTabViewController.getInputTableViewController().getGtColList()) {
+//			if (curCol.getText().contains("Depth") || curCol.getText().contains("Type")) {
+//				curCol.setVisible(false);
+//			}
+//			if (indexId != null &&  curCol.getText().contains(indexId)) {
+//				curCol.setVisible(true);
+//			}
+//			if (patId != null && curCol.getText().contains(patId)) {
+//				curCol.setVisible(true);
+//			}
+//			if (matId != null && curCol.getText().contains(matId)) {
+//				curCol.setVisible(true);
+//			}
+//		}
 	}
 
 

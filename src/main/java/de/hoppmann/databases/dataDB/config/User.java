@@ -45,11 +45,18 @@ public class User {
 	private String lastUsedFilePath;
 	@Lob
 	private String lastSavedFilePath;
+	@Lob
+	private String lastSavedReportPath;
 	private String inputFileDelimiter = "\t";
 	private String fileMakerExportListCol;
 	@Lob
 	private String visibleColumns;
 	private Boolean admin = false;
+	private Integer igvPort;
+	private String igvPath;
+	private String igvStarter;
+	private String bamFileDirectory;
+	private String igvRefFilePath;
 	
 	
 	
@@ -125,7 +132,56 @@ public class User {
 	public void setAdmin(Boolean admin) {
 		this.admin = admin;
 	}
-		
+
+	public String getLastSavedReportPath() {
+		return lastSavedReportPath;
+	}
+	public void setLastSavedReportPath(String lastSavedReportPath) {
+		this.lastSavedReportPath = lastSavedReportPath;
+	}
+
+
+	public Integer getIgvPort() {
+		return igvPort;
+	}
+
+	public void setIgvPort(Integer igvPort) {
+		this.igvPort = igvPort;
+	}
+
+	public String getIgvPath() {
+		return igvPath;
+	}
+
+	public void setIgvPath(String igvPath) {
+		this.igvPath = igvPath;
+	}
+
+	public String getIgvStarter() {
+		return igvStarter;
+	}
+
+	public void setIgvStarter(String igvStarter) {
+		this.igvStarter = igvStarter;
+	}
+
+	public String getBamFileDirectory() {
+		return bamFileDirectory;
+	}
+
+	public void setBamFileDirectory(String bamFileDirectory) {
+		this.bamFileDirectory = bamFileDirectory;
+	}
+
+	public String getIgvRefFilePath() {
+		return igvRefFilePath;
+	}
+
+	public void setIgvRefFilePath(String igvRefFilePath) {
+		this.igvRefFilePath = igvRefFilePath;
+	}
+	
+	
 	
 	
 	

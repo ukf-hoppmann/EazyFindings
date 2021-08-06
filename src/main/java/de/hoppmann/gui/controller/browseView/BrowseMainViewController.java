@@ -8,9 +8,11 @@ package de.hoppmann.gui.controller.browseView;
 import java.net.URL;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.Set;
 
+import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 import javafx.event.ActionEvent;
@@ -18,6 +20,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Accordion;
 import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.TitledPane;
 import javafx.stage.Stage;
 
@@ -39,7 +42,7 @@ public class BrowseMainViewController implements Initializable {
 	@FXML private Accordion accordion;
 	@FXML private TitledPane notesPane, ownPatientsPane, internetPane, omimPane, hgmdPane, dbnsfpPane;
 	
-	
+	private InputRepositoryData selectedRow; 
 	
 	
 	
@@ -66,11 +69,37 @@ public class BrowseMainViewController implements Initializable {
 	
 	
 	
+	private void chooseIndex () {
+		ChoiceDialog<String> dialog = new ChoiceDialog<>();
+		dialog.setHeaderText(null);
+		dialog.setContentText("Choose index:");
+		dialog.getItems().addAll(selectedRow.getPatIdVariantsMap().keySet());
+		Optional<String> result = dialog.showAndWait();
+		result.ifPresent(index -> {
+			FilterSettings.getInstance().setIndexIdCol(index);
+		});
+	}
+	
+	@FXML
+	private void openVarInIgvButtonAction () {
+		String chr = selectedRow.getAnnotation().getAnnotationId().getChr();
+		String pos = selectedRow.getAnnotation().getAnnotationId().getStart().toString();
+		String patId = FilterSettings.getInstance().getIndexIdCol();
+		if (patId == null) {
+			chooseIndex();
+			patId = FilterSettings.getInstance().getIndexIdCol();
+		}
+		new OpenInIGV(chr, pos, patId);
+	}
+	
+	
+	
 	
 	
 	
 	
 	public void init(InputRepository input, InputRepositoryData selectedRow) {
+		this.selectedRow = selectedRow;
 		
 		Set<String> geneNameSet = new HashSet<String>(Arrays.asList(selectedRow.getAnnotation().getGeneName().split(",")));
 		notesViewController.init(selectedRow);

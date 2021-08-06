@@ -28,7 +28,29 @@ public class VariantDB extends MariaDbConfigurations {
 	}
 
 
-
+	
+	
+	public List<Variant> getStoredVariantByPatientAndRun (PatientInfo patInfo, RunInfo runInfo) {
+		
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
+		Root<Variant> root = query.from(Variant.class);
+		
+		Predicate finalPred = builder.conjunction();
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("patientInfo"), patInfo));
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("runInfo"), runInfo));
+		finalPred = builder.and(finalPred, builder.isTrue(root.get("selected")));
+		
+		query.select(root).where(finalPred);
+		return session.createQuery(query).getResultList();
+	}
+	
+	
+	
+	
+	
+	
+	
 	public List<PatientInfo> getPatientByVariant(VariantId varId) {
 
 		CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -42,10 +64,24 @@ public class VariantDB extends MariaDbConfigurations {
 
 
 
+	
+	
+	
+	
+	public List <Annotation> getAllAnnotations () {
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<Annotation> query = builder.createQuery(Annotation.class);
+		Root<Annotation> root = query.from(Annotation.class);
+		query.select(root);
+		return session.createQuery(query).getResultList();
+	}
+	
+	
+	
 
 
 
-	private void loadNumberOfPatWithEntries () {
+	private void getNumberOfPatWithEntries () {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<PatientInfo> query = builder.createQuery(PatientInfo.class);
 		Root<Variant> root = query.from(Variant.class);
@@ -56,7 +92,7 @@ public class VariantDB extends MariaDbConfigurations {
 
 	public int getNumberOfPatientsWithEntries() {
 		if (numberOfPatientsWithEntries == null) {
-			loadNumberOfPatWithEntries();
+			getNumberOfPatWithEntries();
 		}
 		return numberOfPatientsWithEntries;
 	}
@@ -71,6 +107,44 @@ public class VariantDB extends MariaDbConfigurations {
 		return varList;
 	}
 
+	
+	
+	public Long getNumOfHetVariantsByAnnotation (Annotation annotation) {
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<Long> query = builder.createQuery(Long.class);
+		Root<Variant> root = query.from(Variant.class);
+		
+		Predicate finalPred = builder.conjunction();
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("annotation"), annotation));
+		finalPred = builder.and(finalPred, builder.equal(root.get("gtType"), "1"));
+		
+		query.select(builder.count(root));
+		query.where(finalPred);
+		
+		return session.createQuery(query).getSingleResult();
+	}
+	
+	
+	
+	
+	public Long getNumOfHomVariantsByAnnotation (Annotation annotation) {
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<Long> query = builder.createQuery(Long.class);
+		Root<Variant> root = query.from(Variant.class);
+		
+		Predicate finalPred = builder.conjunction();
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("annotation"), annotation));
+		finalPred = builder.and(finalPred, builder.equal(root.get("gtType"), "3"));
+		
+		query.select(builder.count(root));
+		query.where(finalPred);
+		
+		return session.createQuery(query).getSingleResult();
+	}
+	
+	
+	
+	
 	
 	
 	public List<Variant> getVariantListByPatientAndRun (PatientInfo patInfo, RunInfo runInfo) {
@@ -94,11 +168,108 @@ public class VariantDB extends MariaDbConfigurations {
 	
 	
 
-	public int getVariantCount (Annotation annotation) {
-		return getVariantByAnnotation(annotation).size();
+	public List<Variant> retrieveVariantsByPatient (PatientInfo patInfo, RunInfo runInfo){
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
+		Root<Variant> root = query.from(Variant.class);
+
+		Predicate finalPred = builder.conjunction();
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("patientInfo"), patInfo));
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("runInfo"), runInfo));
+
+		query.where(finalPred);
+		List<Variant> varList = session.createQuery(query).getResultList();
+		return varList;
 	}
 
 
+	public List<Variant> retrieveVariantsByPatientWithPrefilter (PatientInfo patInfo, RunInfo runInfo, Double mafFilter, String impact){
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
+		Root<Variant> root = query.from(Variant.class);
+
+		Predicate finalPred = builder.conjunction();
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("patientInfo"), patInfo));
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("runInfo"), runInfo));
+		if (mafFilter != null) {
+			List<Predicate> mafList = new ArrayList<>();
+			mafList.add(builder.lessThanOrEqualTo(root.get("variantId").get("annotation").get("gnomadAltFreqAll"), mafFilter));
+			mafList.add(builder.isNull(root.get("variantId").get("annotation").get("gnomadAltFreqAll")));
+			finalPred = builder.and(finalPred, builder.or(mafList.toArray(new Predicate[] {})));
+			
+			mafList.add(builder.lessThanOrEqualTo(root.get("variantId").get("annotation").get("gnomadAltFreqNfe"), mafFilter));
+			mafList.add(builder.isNull(root.get("variantId").get("annotation").get("gnomadAltFreqNfe")));
+			finalPred = builder.and(finalPred, builder.or(mafList.toArray(new Predicate[] {})));
+			
+			mafList.add(builder.lessThanOrEqualTo(root.get("variantId").get("annotation").get("gnomadAltFreqAfr"), mafFilter));
+			mafList.add(builder.isNull(root.get("variantId").get("annotation").get("gnomadAltFreqAfr")));
+			finalPred = builder.and(finalPred, builder.or(mafList.toArray(new Predicate[] {})));
+			
+			mafList.add(builder.lessThanOrEqualTo(root.get("variantId").get("annotation").get("gnomadAltFreqEas"), mafFilter));
+			mafList.add(builder.isNull(root.get("variantId").get("annotation").get("gnomadAltFreqEas")));
+			finalPred = builder.and(finalPred, builder.or(mafList.toArray(new Predicate[] {})));
+			
+			mafList.add(builder.lessThanOrEqualTo(root.get("variantId").get("annotation").get("gnomadAltFreqSas"), mafFilter));
+			mafList.add(builder.isNull(root.get("variantId").get("annotation").get("gnomadAltFreqSas")));
+			finalPred = builder.and(finalPred, builder.or(mafList.toArray(new Predicate[] {})));
+		}
+		
+		
+		List<Predicate> predArray = new ArrayList<Predicate>();
+		switch (impact) {
+		case "LOW":
+			predArray.add(builder.equal(root.get("variantId").get("annotation").get("impactSeverity"), "LOW"));
+			predArray.add(builder.equal(root.get("variantId").get("annotation").get("impactSeverity"), "MED"));
+			predArray.add(builder.equal(root.get("variantId").get("annotation").get("impactSeverity"), "HIGH"));
+			break;
+		
+		case "MED":
+			predArray.add(builder.equal(root.get("variantId").get("annotation").get("impactSeverity"), "MED"));
+			predArray.add(builder.equal(root.get("variantId").get("annotation").get("impactSeverity"), "HIGH"));
+			predArray.add(builder.like(root.get("variantId").get("annotation").get("clinVarSignificance"), "%Pathogenic%"));
+			break;
+			
+		case "HIGH":
+			predArray.add(builder.equal(root.get("variantId").get("annotation").get("impactSeverity"), "HIGH"));
+			predArray.add(builder.like(root.get("variantId").get("annotation").get("clinVarSignificance"), "%Pathogenic%"));
+			break;
+		}
+		Predicate impactPred = builder.or(predArray.toArray(new Predicate[] {}));
+		finalPred = builder.and(finalPred, impactPred);
+				
+		query.where(finalPred);
+		List<Variant> varList = session.createQuery(query).getResultList();
+		return varList;
+	}
+
+	
+	
+	
+	
+
+	public boolean patientHasVariants (PatientInfo patInfo, RunInfo runInfo) {
+
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<Long> query = builder.createQuery(Long.class);
+		Root<Variant> root = query.from(Variant.class);
+		
+		Predicate finalPred = builder.conjunction();
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("patientInfo"), patInfo));
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("runInfo"), runInfo));
+
+		query.select(builder.count(root));
+		query.where(finalPred);
+		
+		if (session.createQuery(query).getSingleResult() > 0)
+			return true;
+		else
+			return false;
+	}
+
+
+	
+	
+	
 
 
 
@@ -110,6 +281,21 @@ public class VariantDB extends MariaDbConfigurations {
 		return exists;
 	}
 
+	
+	
+	public void persistAnnotationsAsBatch (List<Annotation> annoList) {
+		session.beginTransaction();
+		int i = 0;
+		for (Annotation curAnno : annoList) {
+			session.saveOrUpdate(curAnno);
+			i++;
+			if (i % 1000 == 0)
+				session.flush();
+		}
+		session.flush();
+		session.getTransaction().commit();
+	}
+	
 	
 	
 	public void removeVariant(Variant var) {
@@ -179,32 +365,6 @@ public class VariantDB extends MariaDbConfigurations {
 
 	}
 
-
-
-
-	public List<Variant> retrieveVariantsByPatient (PatientInfo patInfo, RunInfo runInfo){
-		CriteriaBuilder builder = session.getCriteriaBuilder();
-		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
-		Root<Variant> root = query.from(Variant.class);
-
-		Predicate finalPred = builder.conjunction();
-		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("patientInfo"), patInfo));
-		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("runInfo"), runInfo));
-
-		query.where(finalPred);
-		List<Variant> varList = session.createQuery(query).getResultList();
-		return varList;
-	}
-
-
-
-	public boolean patientHasVariants (PatientInfo patInfo, RunInfo runInfo) {
-
-		if (retrieveVariantsByPatient(patInfo, runInfo).size() > 0)
-			return true;
-		else
-			return false;
-	}
 
 
 

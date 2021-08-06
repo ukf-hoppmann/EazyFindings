@@ -37,8 +37,6 @@ public class InputTableViewController  implements Initializable {
 	//New Columns
 	@FXML private TableView<InputRepositoryData> inputTable;
 
-
-
 	// Variants Table
 	@FXML private TableColumn<InputRepositoryData, Boolean> storeCol;
 	@FXML private TableColumn<InputRepositoryData, Boolean> notesCol;
@@ -151,7 +149,7 @@ public class InputTableViewController  implements Initializable {
 
 		List<TableColumn<InputRepositoryData, ?>> sortedColumns = new LinkedList<TableColumn<InputRepositoryData,?>>();
 		List<TableColumn<InputRepositoryData, ?>> origOrder = inputTable.getColumns();
-
+		
 
 		for (String curSortOrderCol : columnSortOrder) {
 			addCol(curSortOrderCol, sortedColumns);
@@ -162,9 +160,10 @@ public class InputTableViewController  implements Initializable {
 		List<TableColumn<InputRepositoryData, ?>> remainingCol = new LinkedList<TableColumn<InputRepositoryData,?>>(origOrder);
 		remainingCol.removeAll(sortedColumns);
 		sortedColumns.addAll(remainingCol);
-
+		
 		inputTable.getColumns().clear();
 		inputTable.getColumns().addAll(sortedColumns);
+		
 		for (TableColumn<InputRepositoryData, ?> col : sortedColumns) {
 			if (!columnSortOrder.contains(col.getText()) && !gtColList.contains(col)) {
 				col.setVisible(false);
@@ -281,30 +280,58 @@ public class InputTableViewController  implements Initializable {
 	private void copySelectionToClipboard () {
 
 		ObservableList<TablePosition> posList = inputTable.getSelectionModel().getSelectedCells();
+		int old_r = -1;
+		
 		StringBuilder clipboardString = new StringBuilder();
-		int oldRow = -1;
-
+		
 		for (TablePosition p : posList) {
-			int row = p.getRow();
-			int col = p.getColumn();
-
-			Object cell = inputTable.getColumns().get(col).getCellData(row);
-
-			if (cell == null) {
+			int r = p.getRow();
+			int c = p.getColumn();
+			Object cell = inputTable.getColumns().get(c).getCellData(r);
+			if (cell == null)
 				cell = "";
-			}
-
-			if (oldRow == row)
-				clipboardString.append('\t');
-			else if (oldRow != -1)
-				clipboardString.append('\n');
-
+			if (old_r == r)
+				clipboardString.append("\t");
+			else  if (old_r != -1)
+				clipboardString.append("\n");
 			clipboardString.append(cell);
-			oldRow = row;
+			old_r = r;
 		}
 		final ClipboardContent content = new ClipboardContent();
 		content.putString(clipboardString.toString());
 		Clipboard.getSystemClipboard().setContent(content);
+		
+		
+		
+		
+		
+		
+		
+//		ObservableList<TablePosition> posList = inputTable.getSelectionModel().getSelectedCells();
+//		StringBuilder clipboardString = new StringBuilder();
+//		int oldRow = -1;
+//
+//		for (TablePosition p : posList) {
+//			int row = p.getRow();
+//			int col = p.getColumn();
+//
+//			Object cell = inputTable.getColumns().get(col).getCellData(row);
+//
+//			if (cell == null) {
+//				cell = "";
+//			}
+//
+//			if (oldRow == row)
+//				clipboardString.append('\t');
+//			else if (oldRow != -1)
+//				clipboardString.append('\n');
+//
+//			clipboardString.append(cell);
+//			oldRow = row;
+//		}
+//		final ClipboardContent content = new ClipboardContent();
+//		content.putString(clipboardString.toString());
+//		Clipboard.getSystemClipboard().setContent(content);
 	}
 
 
@@ -373,6 +400,7 @@ public class InputTableViewController  implements Initializable {
 	public void initialize(URL location, ResourceBundle resources) {
 
 		inputTable.setEditable(true);
+		inputTable.getSelectionModel().setCellSelectionEnabled(true);
 		inputTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 
 		final KeyCodeCombination keyCodeCopy = new KeyCodeCombination(KeyCode.C, KeyCodeCombination.CONTROL_ANY);
@@ -493,7 +521,7 @@ public class InputTableViewController  implements Initializable {
 		cNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getcNomen()));
 		pNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getpNomen()));
 		rsIdCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getRsId()));
-		clinVarClinSignifsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getClinVarSIgnificance()));
+		clinVarClinSignifsCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getClinVarSignificance()));
 		clinVarPhenotypesCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getClinVarPhenotypes()));
 		impactSeverityCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getImpactSeverity()));
 		impactCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getImpact()));
@@ -526,6 +554,7 @@ public class InputTableViewController  implements Initializable {
 
 		// Calculated
 		multiplyerCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getGeneMultiplyer())));
+		ownMafCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getOwnMaf())));
 
 	}
 
