@@ -15,7 +15,6 @@ import java.util.Optional;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
-import de.hoppmann.testing.TestClass;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -72,7 +71,7 @@ public class EazyFindings extends Application {
 		
 
 		
-//		redirectToLog();
+		redirectToLog();
 		
 
 //		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
