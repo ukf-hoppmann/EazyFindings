@@ -1,5 +1,7 @@
 package de.hoppmann.databases.dataDB.laboratory;
 
+import java.util.List;
+
 import org.hibernate.Session;
 
 import de.hoppmann.databases.dataDB.MariaDbConfigurations;
@@ -18,6 +20,34 @@ public class PrimerDB extends MariaDbConfigurations {
 	public PrimerDB(Session session) {
 		super();
 		this.session = session;
+	}
+	
+	
+	
+	
+	
+	
+	public void persist (PrimerGene primerGene, PrimerAnnotation primerAnnotation) {
+		session.beginTransaction();
+		session.saveOrUpdate(primerGene);
+		session.saveOrUpdate(primerAnnotation);
+		session.getTransaction().commit();
+		
+	}
+
+	
+	public PrimerAnnotation getPrimerAnnotationByPrimerGene (PrimerGene gene) {
+		return null;
+	}
+	
+	
+	public PrimerAnnotation getPrimerAnnotationByGeneName (String geneName) {
+		return null;
+	}
+	
+	
+	public List<String> getGeneList () {
+		return null;
 	}
 	
 	

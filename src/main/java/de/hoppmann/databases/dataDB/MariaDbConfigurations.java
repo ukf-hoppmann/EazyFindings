@@ -6,6 +6,8 @@ import org.hibernate.cfg.Configuration;
 import org.hibernate.service.ServiceRegistry;
 
 import de.hoppmann.databases.dataDB.config.User;
+import de.hoppmann.databases.dataDB.laboratory.PrimerAnnotation;
+import de.hoppmann.databases.dataDB.laboratory.PrimerGene;
 import de.hoppmann.databases.dataDB.panels.Disease;
 import de.hoppmann.databases.dataDB.panels.Panel;
 import de.hoppmann.databases.dataDB.reportSniplets.GeneSniplet;
@@ -41,7 +43,9 @@ public class MariaDbConfigurations {
 				.addAnnotatedClass(User.class)
 				.addAnnotatedClass(FilterInfo.class)
 				.addAnnotatedClass(PatientInfo.class)
-				.addAnnotatedClass(RunInfo.class);
+				.addAnnotatedClass(RunInfo.class)
+				.addAnnotatedClass(PrimerGene.class)
+				.addAnnotatedClass(PrimerAnnotation.class);
 
 		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
 		sessionFactory = configuration.buildSessionFactory(registry);

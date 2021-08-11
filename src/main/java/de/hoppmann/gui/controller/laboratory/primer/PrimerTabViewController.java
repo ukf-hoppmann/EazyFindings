@@ -16,7 +16,18 @@ public class PrimerTabViewController implements Initializable {
 	
 	
 	
+	@FXML
+	private void addPrimerButton () {
+		
+	}
 	
+	
+	
+	@FXML
+	private void removePrimerButton() {
+	
+		
+	}
 	
 	
 	
