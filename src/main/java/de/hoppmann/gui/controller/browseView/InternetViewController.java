@@ -40,9 +40,11 @@ public class InternetViewController implements Initializable {
     @FXML private ComboBox<String> refSeqCBox;
     @FXML private ComboBox<String> hgmdCBox;
     @FXML private ComboBox<String> dbSnpCBox;
+    @FXML private ComboBox<String> clinVarCBox;
     
     
     private Map<String, Integer> omimMap = new HashMap<String, Integer>();
+    private Map<String, String> genePnomenMap;
     private Set<String> rsIdSet = new HashSet<String>();
     private Set<String> refSeqIdSet = new HashSet<String>();
     
@@ -52,7 +54,23 @@ public class InternetViewController implements Initializable {
     
     
     
-    
+    @FXML
+    private void clinVarButtonAction (ActionEvent event) {
+    	if (clinVarCBox.getValue() == null)
+    		return;
+    	String clinVarBaseURL = "https://www.ncbi.nlm.nih.gov/clinvar/?term=";
+    	String geneName = clinVarCBox.getValue();
+    	if (geneName == null)
+    		return;
+    	
+    	String pNomen = genePnomenMap.get(geneName).replace("*", "ter");
+//    	String chr = selectedRow.getAnnotation().getAnnotationId().getChr();
+//    	String pos = selectedRow.getAnnotation().getAnnotationId().getEnd().toString();
+//    	String variableURL = chr + "[chr]+AND+" + pos + "[chrpos37]";
+    	String variableURL = geneName + "+AND+" + pNomen;
+    	
+    	openBrowser(clinVarBaseURL + variableURL);
+    }
     
     
     
@@ -152,23 +170,14 @@ public class InternetViewController implements Initializable {
     
     
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    private void getGeneInfos (Set<String> geneNameSet, InputRepository input, InputRepositoryData selectedRow) {
+    private void getGeneInfos (Map<String, String> genePnomenMap, InputRepository input, InputRepositoryData selectedRow) {
     	
     	
     	List<OMIM> omimList = new ArrayList<OMIM>();
     	List<DbNSFP> dbnsfpList = new ArrayList<DbNSFP>();
     	
-    	for (String geneName : geneNameSet) {
+    	
+    	for (String geneName : genePnomenMap.keySet()) {
     		
     		// get geneInfo from DB
     		omimList.addAll(new GeneInfoDB().getOmimInfoByGene(geneName));
@@ -198,31 +207,35 @@ public class InternetViewController implements Initializable {
     			refSeqIdSet.addAll(splitLine);
     		}
     	}
-
-    	
-    	
-    	
-
-    	
-    	
     }
     
+
     
     
     
     
     
     
-    private void fillBoxes (Set<String> geneNameSet) {
+    
+    
+    private void fillBoxes (Map<String, String> genePnomenMap, InputRepositoryData selectedRow) {
     	
     	omimCBox.getItems().addAll(omimMap.keySet());
     	omimCBox.getSelectionModel().selectFirst();
     	
-        refSeqCBox.getItems().addAll(geneNameSet);
+        refSeqCBox.getItems().addAll(genePnomenMap.keySet());
         refSeqCBox.getSelectionModel().selectFirst();
         
-        hgmdCBox.getItems().addAll(geneNameSet);
+        hgmdCBox.getItems().addAll(genePnomenMap.keySet());
         hgmdCBox.getSelectionModel().selectFirst();
+        
+        clinVarCBox.getItems().addAll(genePnomenMap.keySet());
+        clinVarCBox.getSelectionModel().selectFirst();
+        
+//        String chr = selectedRow.getAnnotation().getAnnotationId().getChr();
+//        String pos = selectedRow.getAnnotation().getAnnotationId().getStart().toString();
+//        clinVarCBox.getItems().add("chr" + chr + ":" + pos);
+//        clinVarCBox.getSelectionModel().selectFirst();
         
         rsIdSet.remove("");
         dbSnpCBox.getItems().addAll(rsIdSet);
@@ -234,9 +247,10 @@ public class InternetViewController implements Initializable {
     
     
     
-    public void init (Set<String> geneNameSet, InputRepository input, InputRepositoryData selectedRow) {
-    	getGeneInfos(geneNameSet, input, selectedRow);
-    	fillBoxes(geneNameSet);
+    public void init (Map<String, String> genePnomenMap, InputRepository input, InputRepositoryData selectedRow) {
+    	this.genePnomenMap = genePnomenMap;
+    	getGeneInfos(genePnomenMap, input, selectedRow);
+    	fillBoxes(genePnomenMap, selectedRow);
     }
     
     

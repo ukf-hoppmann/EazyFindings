@@ -14,7 +14,7 @@ import javax.persistence.Table;
 @Table(name = "annotationNotes")
 public class AnnotationNotes {
 
-	@EmbeddedId
+	@EmbeddedId 
 	AnnotationId annotationId;
 
 	private Boolean artifact = false;
@@ -56,27 +56,6 @@ public class AnnotationNotes {
 	public Boolean hasNotes() {
 		return checkForNotes();
 	}
-
-//
-//	private Boolean intToBool (Integer i) {
-//		if (i != null && i == 1) {
-//			return true;
-//		} else {
-//			return false;
-//		}
-//	}
-//
-//
-//	private Integer boolToInt (Boolean b) {
-//
-//		if (b != null && b) {
-//			return 1;
-//		} else {
-//			return 0;
-//		}
-//	}
-
-
 
 
 	public Boolean getArtifact() {

@@ -33,11 +33,12 @@
          <center>
             <AnchorPane minWidth="70.0" BorderPane.alignment="CENTER">
                <children>
-                  <Button layoutX="5.0" layoutY="73.0" maxWidth="0.0" minWidth="60.0" mnemonicParsing="false" onAction="#addToPanelTermsListButtonAction" prefHeight="25.0" prefWidth="60.0" text="&gt;&gt;" AnchorPane.topAnchor="60.0" />
-                  <Button layoutX="5.0" layoutY="104.0" minWidth="60.0" mnemonicParsing="false" onAction="#removeFromPanelTermsListButtonAction" prefHeight="25.0" prefWidth="60.0" text="&lt;&lt;" AnchorPane.topAnchor="90.0" />
-                  <Slider fx:id="overlapSlider" layoutX="19.0" layoutY="184.0" majorTickUnit="1.0" max="5.0" min="1.0" minorTickCount="0" orientation="VERTICAL" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="1.0" AnchorPane.topAnchor="140.0" />
-                  <Label layoutX="10.0" layoutY="149.0" text="Overlap" AnchorPane.topAnchor="120.0" />
-                  <Button layoutX="5.0" layoutY="14.0" mnemonicParsing="false" onAction="#createPanelButtonAction" prefWidth="60.0" text="Create" AnchorPane.topAnchor="14.0" />
+                  <Button layoutX="5.0" layoutY="73.0" maxWidth="0.0" minWidth="60.0" mnemonicParsing="false" onAction="#addToPanelTermsListButtonAction" prefHeight="25.0" prefWidth="60.0" text="&gt;&gt;" AnchorPane.topAnchor="80.0" />
+                  <Button layoutX="5.0" layoutY="104.0" minWidth="60.0" mnemonicParsing="false" onAction="#removeFromPanelTermsListButtonAction" prefHeight="25.0" prefWidth="60.0" text="&lt;&lt;" AnchorPane.topAnchor="110.0" />
+                  <Slider fx:id="overlapSlider" layoutX="19.0" layoutY="184.0" majorTickUnit="1.0" max="5.0" min="1.0" minorTickCount="0" orientation="VERTICAL" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="1.0" AnchorPane.topAnchor="160.0" />
+                  <Label layoutX="10.0" layoutY="149.0" text="Overlap" AnchorPane.topAnchor="140.0" />
+                  <Button layoutX="5.0" layoutY="14.0" mnemonicParsing="false" onAction="#replacePanelButtonAction" prefWidth="60.0" text="Replace" AnchorPane.topAnchor="10.0" />
+                  <Button layoutX="4.0" layoutY="55.0" mnemonicParsing="false" onAction="#addToPanelButtonAction" prefWidth="60.0" text="Add" AnchorPane.topAnchor="40.0" />
                </children>
             </AnchorPane>
          </center>

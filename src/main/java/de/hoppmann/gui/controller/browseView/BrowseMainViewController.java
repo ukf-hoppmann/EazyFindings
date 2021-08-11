@@ -7,7 +7,9 @@ package de.hoppmann.gui.controller.browseView;
 
 import java.net.URL;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.Set;
@@ -95,15 +97,26 @@ public class BrowseMainViewController implements Initializable {
 	
 	
 	
-	
+	private Map<String, String> prepareGenePnomenMap(InputRepositoryData selectedRow) {
+    	Map<String, String> genePnomenMap = new HashMap<String, String>();
+		String[] geneNameList = selectedRow.getAnnotation().getGeneName().split(",");
+    	String[] pNomenList = selectedRow.getAnnotation().getpNomen().split(",");
+    	
+    	for (int i = 0; i < geneNameList.length; i++) {
+			genePnomenMap.put(geneNameList[i], pNomenList[i]);
+		}
+    	
+    	return genePnomenMap;
+    }
 	
 	
 	public void init(InputRepository input, InputRepositoryData selectedRow) {
 		this.selectedRow = selectedRow;
 		
 		Set<String> geneNameSet = new HashSet<String>(Arrays.asList(selectedRow.getAnnotation().getGeneName().split(",")));
+		Map<String, String> genePnomenMap = prepareGenePnomenMap(selectedRow);
 		notesViewController.init(selectedRow);
-		internetViewController.init(geneNameSet, input, selectedRow);
+		internetViewController.init(genePnomenMap, input, selectedRow);
 		dbnsfpViewController.fillTable(geneNameSet);
 		hgmdViewController.fillTable(geneNameSet);
 		omimViewController.fillTable(geneNameSet);

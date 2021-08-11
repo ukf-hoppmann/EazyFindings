@@ -55,10 +55,10 @@ public class HpoPanelViewController implements Initializable {
 	}
 
 
-
-
+	
+	
 	@FXML
-	private void createPanelButtonAction () {
+	private void addToPanelButtonAction () {
 		Map<String, Integer> geneMap = new HashMap<>();
 		GeneInfoDB geneInfoDb = DbConnectionHolder.getInstance().getGeneInfoDB();
 		for (String curTerm : panelTermsListView.getItems()) {
@@ -82,6 +82,38 @@ public class HpoPanelViewController implements Initializable {
 		}
 		
 		geneOutList.addAll(Arrays.asList(genePanelArea.getText().split("\n")));
+		geneOutList = geneOutList.stream().distinct().collect(Collectors.toList());
+		Collections.sort(geneOutList);
+		genePanelArea.setText(String.join("\n", geneOutList));
+	}
+
+	
+
+
+	@FXML
+	private void replacePanelButtonAction () {
+		Map<String, Integer> geneMap = new HashMap<>();
+		GeneInfoDB geneInfoDb = DbConnectionHolder.getInstance().getGeneInfoDB();
+		for (String curTerm : panelTermsListView.getItems()) {
+			List<HPO> hpoInfoList = geneInfoDb.getHpoInfoByHpoTerm(curTerm);
+			for (HPO curHpoInfo : hpoInfoList) {
+				String curGene = curHpoInfo.getGeneName();
+				if (!geneMap.containsKey(curGene)) {
+					geneMap.put(curGene, 1);
+				} else {
+					Integer i = geneMap.get(curGene);
+					geneMap.put(curGene, ++i);
+				}
+			}
+		}
+		int overlap = (int) overlapSlider.getValue();
+		
+		List<String> geneOutList = new LinkedList<>();
+		for (String curGene : geneMap.keySet()) {
+			if (geneMap.get(curGene) >= overlap)
+				geneOutList.add(curGene);
+		}
+		
 		geneOutList = geneOutList.stream().distinct().collect(Collectors.toList());
 		Collections.sort(geneOutList);
 		genePanelArea.setText(String.join("\n", geneOutList));
