@@ -4,7 +4,7 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane id="AnchorPane" prefHeight="86.0" prefWidth="572.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.browseView.InternetViewController">
+<AnchorPane id="AnchorPane" prefHeight="131.0" prefWidth="572.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.browseView.InternetViewController">
    <children>
       <ComboBox fx:id="omimCBox" layoutX="78.0" layoutY="10.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="130.0" AnchorPane.topAnchor="10.0" />
       <ComboBox fx:id="refSeqCBox" layoutX="78.0" layoutY="54.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="130.0" AnchorPane.topAnchor="50.0" />
@@ -14,5 +14,7 @@
       <Button layoutY="50.0" mnemonicParsing="false" onAction="#refSeqButtonAction" prefHeight="25.0" prefWidth="110.0" text="RefSeq" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="50.0" />
       <Button layoutX="295.0" layoutY="10.0" mnemonicParsing="false" onAction="#hgmdButtonAction" prefHeight="25.0" prefWidth="110.0" text="HGMD" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="10.0" />
       <Button layoutX="295.0" layoutY="50.0" mnemonicParsing="false" onAction="#dbsnpButtonAction" prefHeight="25.0" prefWidth="110.0" text="dbSNP" AnchorPane.leftAnchor="290.0" AnchorPane.topAnchor="50.0" />
+      <Button layoutX="10.0" layoutY="85.0" mnemonicParsing="false" onAction="#clinVarButtonAction" prefHeight="25.0" prefWidth="110.0" text="ClinVar" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="90.0" />
+      <ComboBox fx:id="clinVarCBox" layoutX="130.0" layoutY="85.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="130.0" AnchorPane.topAnchor="90.0" />
    </children>
 </AnchorPane>

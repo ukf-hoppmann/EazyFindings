@@ -6,6 +6,7 @@ import javax.persistence.CascadeType;
 import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
+import javax.persistence.Index;
 import javax.persistence.Lob;
 import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
@@ -15,7 +16,9 @@ import javax.persistence.Transient;
 import de.hoppmann.dataReadIn.CalculateOwnMaf;
 
 @Entity
-@Table(name = "annotation")
+@Table(name = "annotation", indexes = {
+		@Index(name = "impact_idx", columnList = "impactSeverity")
+})
 public class Annotation {
 
 
@@ -53,7 +56,6 @@ public class Annotation {
 	private String clinVarSignificance = "";
 	@Lob
 	private String clinVarPhenotypes = "";
-	@Lob
 	private String impactSeverity = "";
 	@Lob
 	private String impact = "";
