@@ -25,7 +25,7 @@ public class PanelDB extends MariaDbConfigurations {
 
 
 
-	Session session;
+	private Session session;
 
 
 

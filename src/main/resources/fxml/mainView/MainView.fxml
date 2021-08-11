@@ -8,60 +8,96 @@
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane id="AnchorPane" prefHeight="516.0" prefWidth="1034.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.MainViewController">
-   <children>
-      <MenuBar layoutX="-1.0" layoutY="2.0" maxHeight="25.0" prefHeight="25.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-        <menus>
-          <Menu mnemonicParsing="false" text="File">
-            <items>
-                  <MenuItem mnemonicParsing="false" onAction="#openFileItemAction" text="Open File" />
-                  <MenuItem mnemonicParsing="false" onAction="#sampleSheetItemAction" text="Create SampleSheet" />
-                  <MenuItem mnemonicParsing="false" onAction="#clearInputItemAction" text="Clear Input" />
-              <MenuItem mnemonicParsing="false" onAction="#closeItemAction" text="Close" />
-            </items>
-          </Menu>
-            <Menu mnemonicParsing="false" text="Data">
-              <items>
-                  <MenuItem mnemonicParsing="false" onAction="#addToDbItemAction" text="Add to DB" />
-                  <MenuItem mnemonicParsing="false" onAction="#loadFromDbItemAction" text="Load from DB" />
-                  <MenuItem mnemonicParsing="false" onAction="#saveItemAction" text="Save" />
-                  <MenuItem mnemonicParsing="false" onAction="#exportItemAction" text="Export" />
-              </items>
-            </Menu>
-          <Menu mnemonicParsing="false" text="Settings">
-            <items>
-                  <MenuItem mnemonicParsing="false" onAction="#settingsItemAction" text="Settings" />
-              <MenuItem mnemonicParsing="false" onAction="#remarksItemAction" text="Remarks" />
-            </items>
-          </Menu>
-        </menus>
-      </MenuBar>
-      <Label layoutX="395.0" layoutY="10.0" prefHeight="25.0" text="Processing:" AnchorPane.leftAnchor="390.0" AnchorPane.topAnchor="0.0" />
-      <Label fx:id="openedFileLable" layoutX="461.0" layoutY="337.0" prefHeight="25.0" prefWidth="230.0" AnchorPane.leftAnchor="455.0" AnchorPane.topAnchor="0.0" />
-      <TabPane fx:id="tabPane" layoutY="35.0" prefHeight="337.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="25.0">
-        <tabs>
-          <Tab fx:id="dataTab" text="Data">
-               <content>
-                  <fx:include fx:id="dataTableTabView" source="DataTableTabView.fxml" />
-               </content></Tab>
-            <Tab fx:id="panelTab" text="Panels">
-               <content>
-                  <fx:include fx:id="panelTabView" source="../panel/PanelTabView.fxml" />
-               </content>
-            </Tab>
-            <Tab fx:id="snipletTab" text="Sniplets">
-               <content>
-                  <fx:include fx:id="reportSnipletsMainView" source="ReportSnipletsMainView.fxml" />
-               </content>
-            </Tab>
-            <Tab fx:id="seqManagerTab" text="SeqManager">
-               <content>
-                  <fx:include fx:id="seqManagerMainView" source="../seqManager/SeqManagerMainView.fxml" />
-               </content>
-            </Tab>
-        </tabs>
-      </TabPane>
-      <Label layoutX="373.0" layoutY="369.0" prefHeight="25.0" text="User:" AnchorPane.leftAnchor="150.0" AnchorPane.topAnchor="0.0" />
-      <Label fx:id="userLable" layoutX="502.0" layoutY="365.0" prefHeight="25.0" prefWidth="120.0" text="UserName" AnchorPane.leftAnchor="185.0" AnchorPane.topAnchor="0.0" />
-   </children>
+<AnchorPane id="AnchorPane" prefHeight="516.0"
+	prefWidth="1034.0" xmlns="http://javafx.com/javafx/15.0.1"
+	xmlns:fx="http://javafx.com/fxml/1"
+	fx:controller="de.hoppmann.gui.controller.mainView.MainViewController">
+	<children>
+		<MenuBar layoutX="-1.0" layoutY="2.0" maxHeight="25.0"
+			prefHeight="25.0" AnchorPane.leftAnchor="0.0"
+			AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+			<menus>
+				<Menu mnemonicParsing="false" text="File">
+					<items>
+						<MenuItem mnemonicParsing="false"
+							onAction="#openFileItemAction" text="Open File" />
+						<MenuItem mnemonicParsing="false"
+							onAction="#sampleSheetItemAction" text="Create SampleSheet" />
+						<MenuItem mnemonicParsing="false"
+							onAction="#clearInputItemAction" text="Clear Input" />
+						<MenuItem mnemonicParsing="false"
+							onAction="#closeItemAction" text="Close" />
+					</items>
+				</Menu>
+				<Menu mnemonicParsing="false" text="Data">
+					<items>
+						<MenuItem mnemonicParsing="false"
+							onAction="#addToDbItemAction" text="Add to DB" />
+						<MenuItem mnemonicParsing="false"
+							onAction="#loadFromDbItemAction" text="Load from DB" />
+						<MenuItem mnemonicParsing="false"
+							onAction="#saveItemAction" text="Save" />
+						<MenuItem mnemonicParsing="false"
+							onAction="#exportItemAction" text="Export" />
+					</items>
+				</Menu>
+				<Menu mnemonicParsing="false" text="Settings">
+					<items>
+						<MenuItem mnemonicParsing="false"
+							onAction="#settingsItemAction" text="Settings" />
+						<MenuItem mnemonicParsing="false"
+							onAction="#remarksItemAction" text="Remarks" />
+					</items>
+				</Menu>
+			</menus>
+		</MenuBar>
+		<Label layoutX="395.0" layoutY="10.0" prefHeight="25.0"
+			text="Processing:" AnchorPane.leftAnchor="390.0"
+			AnchorPane.topAnchor="0.0" />
+		<Label fx:id="openedFileLable" layoutX="461.0" layoutY="337.0"
+			prefHeight="25.0" prefWidth="230.0" AnchorPane.leftAnchor="455.0"
+			AnchorPane.topAnchor="0.0" />
+		<TabPane fx:id="tabPane" layoutY="35.0" prefHeight="337.0"
+			prefWidth="600.0" tabClosingPolicy="UNAVAILABLE"
+			AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+			AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="25.0">
+			<tabs>
+				<Tab fx:id="dataTab" text="Data">
+					<content>
+						<fx:include fx:id="dataTableTabView"
+							source="DataTableTabView.fxml" />
+					</content>
+				</Tab>
+				<Tab fx:id="panelTab" text="Panels">
+					<content>
+						<fx:include fx:id="panelTabView"
+							source="../panel/PanelTabView.fxml" />
+					</content>
+				</Tab>
+				<Tab fx:id="snipletTab" text="Sniplets">
+					<content>
+						<fx:include fx:id="reportSnipletsMainView"
+							source="ReportSnipletsMainView.fxml" />
+					</content>
+				</Tab>
+				<Tab fx:id="seqManagerTab" text="SeqManager">
+					<content>
+						<fx:include fx:id="seqManagerMainView"
+							source="../seqManager/SeqManagerMainView.fxml" />
+					</content>
+				</Tab>
+				<Tab text="Laboratory">
+					<content>
+						<fx:include
+							source="../Laboratory/LaborartoryTabView.fxml" />
+					</content>
+				</Tab>
+			</tabs>
+		</TabPane>
+		<Label layoutX="373.0" layoutY="369.0" prefHeight="25.0"
+			text="User:" AnchorPane.leftAnchor="150.0" AnchorPane.topAnchor="0.0" />
+		<Label fx:id="userLable" layoutX="502.0" layoutY="365.0"
+			prefHeight="25.0" prefWidth="120.0" text="UserName"
+			AnchorPane.leftAnchor="185.0" AnchorPane.topAnchor="0.0" />
+	</children>
 </AnchorPane>

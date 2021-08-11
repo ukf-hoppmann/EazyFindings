@@ -2,7 +2,6 @@ package de.hoppmann.gui.controller.tableToDbConnection;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -13,7 +12,6 @@ import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
-import de.hoppmann.databases.dataDB.seqManager.SeqManagerDB;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
