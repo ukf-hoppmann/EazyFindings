@@ -105,7 +105,6 @@ public class PrimerTabViewController implements Initializable {
 		geneCBox.getItems().clear();
 		geneCBox.getItems().addAll(geneNames);
 		geneCBox.setEditable(true);
-		geneCBox.getSelectionModel().select(oldChoice);
 		TextFields.bindAutoCompletion(geneCBox.getEditor(), geneNames);
 		
 		
