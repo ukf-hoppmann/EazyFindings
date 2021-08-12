@@ -1,12 +1,18 @@
 package de.hoppmann.gui.controller.laboratory.primer;
 
 import java.net.URL;
+import java.util.Collections;
+import java.util.List;
 import java.util.ResourceBundle;
+
+import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.laboratory.PrimerAnnotation;
 import de.hoppmann.databases.dataDB.laboratory.PrimerDB;
 import de.hoppmann.databases.dataDB.laboratory.PrimerGene;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -58,7 +64,7 @@ public class PrimerEntryMaskController implements Initializable {
 	
 	
 	private void getValuesFromFields() {
-		
+		gene.setGeneName(geneNameBox.getValue());
 		annotation.setPrimerName(primerNameField.getText());
 		annotation.setSequence(sequenceField.getText());
 		annotation.setLotNumber(lotNumberField.getText());
@@ -69,24 +75,42 @@ public class PrimerEntryMaskController implements Initializable {
 	
 	
 	
-	public void init(PrimerGene gene, PrimerAnnotation annotation) {
-		this.gene = gene;
+	public void init(String geneName, PrimerAnnotation annotation) {
+		gene = DbConnectionHolder.getInstance().getPrimerDB().getPrimerGeneByGeneName(geneName); 
 		this.annotation = annotation;
 		fillFields();
+		geneNameBox.getItems().add(gene.getGeneName());
+		geneNameBox.getSelectionModel().selectFirst();
 		geneNameBox.setEditable(false);
 	}
 	
 	
 	public void init() {
-		
+		List<String> geneNames = DbConnectionHolder.getInstance().getPrimerDB().getGeneNameList();
+		Collections.sort(geneNames);
+		geneNameBox.getItems().addAll(geneNames);
+		geneNameBox.setEditable(true);
+		TextFields.bindAutoCompletion(geneNameBox.getEditor(), geneNames);
 	}
 	
 	
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-
 		
+		geneNameBox.focusedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				if (oldValue) {
+					PrimerGene curGene = DbConnectionHolder.getInstance().getPrimerDB().getPrimerGeneByGeneName(geneNameBox.getValue());
+					if (curGene != null) {
+						gene = curGene;
+					} else {
+						gene = new PrimerGene();
+					}
+				}
+			}
+		});
 		
 	}
 }

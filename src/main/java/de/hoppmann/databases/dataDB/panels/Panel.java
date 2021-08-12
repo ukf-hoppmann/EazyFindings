@@ -13,6 +13,7 @@ import java.util.Set;
 import javax.persistence.Basic;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
+import javax.persistence.ForeignKey;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -50,7 +51,7 @@ public class Panel {
 	private String hpoTerms;
 
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "diseaseId")
+	@JoinColumn(name = "diseaseId", foreignKey = @ForeignKey(name = "Fk_panel_disease"))
 	private Disease disease;
 
 
