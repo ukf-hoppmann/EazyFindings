@@ -13,7 +13,7 @@
       <Label layoutX="22.0" layoutY="29.0" prefHeight="25.0" text="Select gene" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
       <Button layoutX="242.0" layoutY="10.0" mnemonicParsing="false" onAction="#newPrimerButton" prefHeight="25.0" prefWidth="25.0" text="+" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="10.0" />
       <Button layoutX="275.0" layoutY="10.0" mnemonicParsing="false" onAction="#editPrimerButton" prefHeight="25.0" prefWidth="40.0" text="Edit" AnchorPane.leftAnchor="275.0" AnchorPane.topAnchor="10.0" />
-      <TreeTableView fx:id="treeTableView" prefHeight="200.0" prefWidth="300.0" tableMenuButtonVisible="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="50.0">
+      <TreeTableView fx:id="treeTableView" tableMenuButtonVisible="true" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="50.0">
         <columns>
           <TreeTableColumn fx:id="primerNameCol" prefWidth="75.0" text="Primer Name" />
           <TreeTableColumn fx:id="sequenceCol" prefWidth="75.0" text="Sequence" />
@@ -24,5 +24,7 @@
             <TreeTableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TreeTableView>
+      <Button fx:id="expandAllButtonAction" layoutX="323.0" layoutY="10.0" mnemonicParsing="false" text="Expand all" AnchorPane.leftAnchor="320.0" AnchorPane.topAnchor="10.0" />
+      <Button fx:id="collapsAllButtonAction" layoutX="401.0" layoutY="10.0" mnemonicParsing="false" text="Collaps all" AnchorPane.leftAnchor="400.0" AnchorPane.topAnchor="10.0" />
    </children>
 </AnchorPane>

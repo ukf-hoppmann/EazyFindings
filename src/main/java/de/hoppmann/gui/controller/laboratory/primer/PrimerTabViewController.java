@@ -89,11 +89,8 @@ public class PrimerTabViewController implements Initializable {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
-		
-	
-		
 	}
-	
+
 	
 	
 
@@ -125,7 +122,6 @@ public class PrimerTabViewController implements Initializable {
  		}
 		treeTableView.setRoot(hiddenRoot);
 		treeTableView.setShowRoot(false);
-		
 	}
 	
 	
@@ -154,7 +150,6 @@ public class PrimerTabViewController implements Initializable {
 				if (oldValue) {
 					List<String> geneNameList = DbConnectionHolder.getInstance().getPrimerDB().getGeneNameList();
 					if (geneNameList.contains(geneCBox.getValue()))
-						System.out.println(DbConnectionHolder.getInstance().getPrimerDB().getPrimerAnnotationByGeneName(geneCBox.getValue()).size());
 						prepareData(geneCBox.getValue());
 				}
 			}
