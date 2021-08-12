@@ -1,6 +1,11 @@
 package de.hoppmann.databases.dataDB.laboratory;
 
+import java.util.LinkedList;
 import java.util.List;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
 
@@ -36,8 +41,12 @@ public class PrimerDB extends MariaDbConfigurations {
 	}
 
 	
-	public PrimerAnnotation getPrimerAnnotationByPrimerGene (PrimerGene gene) {
-		return null;
+	public List<PrimerAnnotation> getPrimerAnnotationByPrimerGene (PrimerGene gene) {
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<PrimerAnnotation> query = builder.createQuery(PrimerAnnotation.class);
+		Root<PrimerAnnotation> root = query.from(PrimerAnnotation.class);
+		query.select(root).where(builder.equal(root.get("primerGene"), gene));
+		return session.createQuery(query).getResultList();
 	}
 	
 	
@@ -46,8 +55,12 @@ public class PrimerDB extends MariaDbConfigurations {
 	}
 	
 	
-	public List<String> getGeneList () {
-		return null;
+	public List<PrimerGene> getPrimerGeneList () {
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<PrimerGene> query = builder.createQuery(PrimerGene.class);
+		Root<PrimerGene> root = query.from(PrimerGene.class);
+		query.select(root);
+		return session.createQuery(query).getResultList();
 	}
 	
 	

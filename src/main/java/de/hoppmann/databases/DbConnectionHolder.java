@@ -4,6 +4,7 @@ import org.hibernate.Session;
 
 import de.hoppmann.databases.dataDB.MariaDbConfigurations;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
+import de.hoppmann.databases.dataDB.laboratory.PrimerDB;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
 import de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB;
 import de.hoppmann.databases.dataDB.seqManager.SeqManagerDB;
@@ -19,6 +20,7 @@ public class DbConnectionHolder extends MariaDbConfigurations {
 	private static SeqManagerDB seqManagerDB;
 	private static ConfigDB configDB;
 	private static VariantDB variantsDB;
+	private static PrimerDB primerDB;
 	private Session session = sessionFactory.openSession();
 	
 	
@@ -48,18 +50,16 @@ public class DbConnectionHolder extends MariaDbConfigurations {
 	}
 	
 	public ConfigDB getConfigDB () {
-		if (configDB == null) {
+		if (configDB == null)
 			configDB = new ConfigDB();
-		}
 		return configDB;
 	}
 	
 
 	public PanelDB getPanelDB() {
 
-		if (panelDB == null) {
+		if (panelDB == null)
 			panelDB = new PanelDB(session);
-		}
 		return panelDB;
 	}
 
@@ -68,18 +68,16 @@ public class DbConnectionHolder extends MariaDbConfigurations {
 
 	public SnipletsDB getSnipletsDB() {
 		
-		if (snipletsDB == null) {
+		if (snipletsDB == null)
 			snipletsDB = new SnipletsDB();
-		}
 		return snipletsDB;
 	}
 
 	
 	public GeneInfoDB getGeneInfoDB() {
 		
-		if (geneInfoDB == null) {
+		if (geneInfoDB == null)
 			geneInfoDB = new GeneInfoDB();
-		}
 		return geneInfoDB;
 	}
 	
@@ -87,21 +85,24 @@ public class DbConnectionHolder extends MariaDbConfigurations {
 	
 	public SeqManagerDB getSeqManagerDB() {
 		
-		if (seqManagerDB == null) {
+		if (seqManagerDB == null)
 			seqManagerDB = new SeqManagerDB(session);
-		}
 		return seqManagerDB;
 	}
 	
 	
 	public VariantDB getVariantsDB() {
 		
-		if (variantsDB == null) {
+		if (variantsDB == null)
 			variantsDB = new VariantDB(session);
-		}
 		return variantsDB;
 	}
 	
+	public PrimerDB getPrimerDB() {
+		if (primerDB == null)
+			primerDB = new PrimerDB(session);
+		return primerDB;
+	}
 	
 	
 	

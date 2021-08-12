@@ -1,7 +1,9 @@
 package de.hoppmann.databases.dataDB.laboratory;
 
+import java.time.LocalDate;
 import java.util.Date;
 
+import javax.persistence.Basic;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.Id;
@@ -23,8 +25,8 @@ public class PrimerAnnotation {
 	private String sequence;
 	private String lotNumber;
 	
-	@Temporal(TemporalType.DATE)
-	private Date entryDate;
+	@Basic
+	private LocalDate entryDate;
 
 	
 	@ManyToOne(fetch = FetchType.LAZY)
@@ -87,11 +89,11 @@ public class PrimerAnnotation {
 		this.lotNumber = lotNumber;
 	}
 
-	public Date getEntryDate() {
+	public LocalDate getEntryDate() {
 		return entryDate;
 	}
 
-	public void setEntryDate(Date entryDate) {
+	public void setEntryDate(LocalDate entryDate) {
 		this.entryDate = entryDate;
 	}
 	

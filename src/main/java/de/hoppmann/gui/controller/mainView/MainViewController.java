@@ -44,6 +44,7 @@ public class MainViewController implements Initializable {
 	@FXML private Tab panelTab;
 	@FXML private Tab snipletTab;
 	@FXML private Tab seqManagerTab;
+	@FXML private Tab laboratoryTab;
 	@FXML protected Label openedFileLable;
 
 	private MenuItemActions menuItemActions;
