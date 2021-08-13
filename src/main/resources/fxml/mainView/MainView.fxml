@@ -25,6 +25,7 @@
 						<MenuItem mnemonicParsing="false" onAction="#addToDbItemAction" text="Add to DB" />
 						<MenuItem mnemonicParsing="false" onAction="#loadFromDbItemAction" text="Load from DB" />
 						<MenuItem mnemonicParsing="false" onAction="#saveItemAction" text="Save" />
+                  <MenuItem mnemonicParsing="false" onAction="#checkExpiredPrimerAction" text="Check expired primer" />
 						<MenuItem mnemonicParsing="false" onAction="#exportItemAction" text="Export" />
 					</items>
 				</Menu>

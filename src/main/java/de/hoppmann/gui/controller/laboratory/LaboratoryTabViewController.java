@@ -15,7 +15,7 @@ public class LaboratoryTabViewController implements Initializable {
 	
 	
 	public void init () {
-		primerTabViewController.init();
+		primerTabViewController.init(true);
 	}
 	
 	

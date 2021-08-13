@@ -12,6 +12,7 @@ import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.dataReadIn.CalculateOwnMaf;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants;
+import de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
 import de.hoppmann.gui.controller.tableToDbConnection.AddToDbController;
 import de.hoppmann.gui.controller.tableToDbConnection.LoadFromDbViewController;
@@ -42,7 +43,7 @@ public class MenuItemActions {
 
 
 	
-	protected void createSampleSheetItem() {
+	protected void fileCreateSampleSheetItem() {
 		
 		List<String> runNumberList = DbConnectionHolder.getInstance().getSeqManagerDB().getRunNumberList();
 		
@@ -299,6 +300,13 @@ public class MenuItemActions {
 
 
 
+	
+	protected void fileCheckExpiredPrimerItem() {
+		PrimerTabViewController primerTabViewController = new PrimerTabViewController();
+		primerTabViewController.init(false);
+	}
+	
+	
 
 
 

@@ -16,6 +16,7 @@ import com.google.common.collect.Multimap;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation;
 import de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB;
+import de.hoppmann.databases.propertyFile.ConfigFile;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
@@ -133,7 +134,9 @@ public class PrimerTabViewController implements Initializable {
 	
 	
 	
-	private void checkExpiredPrimers () {
+	private void checkExpiredPrimers (Boolean autoCheck) {
+		if (!ConfigFile.getLastPrimerCheck().isBefore(LocalDate.now().minusDays(1)) && autoCheck)
+			return;
 		PrimerDB primDB = DbConnectionHolder.getInstance().getPrimerDB();
 		List<PrimerAnnotation> primAnnoList = primDB.getExpiredPrimer();
 		if (primAnnoList.size() > 0) {
@@ -146,11 +149,12 @@ public class PrimerTabViewController implements Initializable {
 			alert.setContentText(alertText);
 			alert.showAndWait();
 		}
+		ConfigFile.setLastPrimerCheck(LocalDate.now());
 	}
 	
 	
-	public void init () {
-		checkExpiredPrimers();
+	public void init (boolean autoCheck) {
+		checkExpiredPrimers(autoCheck);
 	}
 	
 	@Override

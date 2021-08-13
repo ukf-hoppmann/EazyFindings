@@ -103,7 +103,12 @@ public class MainViewController implements Initializable {
 	
 	@FXML
 	private void sampleSheetItemAction() {
-		menuItemActions.createSampleSheetItem();
+		menuItemActions.fileCreateSampleSheetItem();
+	}
+	
+	@FXML
+	private void checkExpiredPrimerAction() {
+		menuItemActions.fileCheckExpiredPrimerItem();
 	}
 	
 	

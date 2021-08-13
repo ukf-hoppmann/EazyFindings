@@ -22,6 +22,15 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
+/**
+ * @author Anselm
+ * Class to add new primer informations or to edit existing informations
+ * 
+ * fillFields -> fill fields from database
+ * getValuesFromField -> store values in fields in DB class for persisting in DB
+ */
+
+
 public class PrimerEntryMaskController implements Initializable {
 
 	@FXML private ComboBox<String> geneNameBox;

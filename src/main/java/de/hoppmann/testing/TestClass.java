@@ -1,16 +1,24 @@
 package de.hoppmann.testing;
 
-import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB;
+import java.time.LocalDate;
+
+import de.hoppmann.databases.propertyFile.ConfigFile;
 
 public class TestClass {
 
 	
+	
 	public TestClass() {
-		PrimerDB primDB = DbConnectionHolder.getInstance().getPrimerDB();
-		primDB.getExpiredPrimer().stream().forEach(data -> System.out.println(data.getEntryDate()));
-//		System.out.println(primDB.getExpiredPrimer());
+		ConfigFile file = new ConfigFile();
+//		file.setLastPrimerCheck(LocalDate.now());
+//		System.out.println(file.getLastPrimerCheck());
+//		file.setLastPrimerCheck(LocalDate.now().minusDays(222));
+//		System.out.println(file.getLastPrimerCheck());
+	
+	
 	}
+	
+	
 	
 	
 	

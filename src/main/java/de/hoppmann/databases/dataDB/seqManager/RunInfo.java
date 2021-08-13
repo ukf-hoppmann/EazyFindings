@@ -40,7 +40,7 @@ public class RunInfo {
 	private LocalDate runDate;
 	@Lob private String runNotes = "";
 	
-	/*
+	/**
 	 * associations
 	 * 
 	 * many runInfos one patient info
