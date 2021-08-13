@@ -14,7 +14,7 @@ import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.dataDB.laboratory.PrimerAnnotation;
+import de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
@@ -37,6 +37,7 @@ public class PrimerTabViewController implements Initializable {
 	@FXML TreeTableColumn<PrimerAnnotation, String> sequenceCol;
 	@FXML TreeTableColumn<PrimerAnnotation, String> lotNumberCol;
 	@FXML TreeTableColumn<PrimerAnnotation, LocalDate> entryDateCol;
+	@FXML TreeTableColumn<PrimerAnnotation, String> notesColumn;
 	
 	@FXML ComboBox<String> geneCBox;
 	
@@ -57,6 +58,7 @@ public class PrimerTabViewController implements Initializable {
 		primerEntryMaskController.init();
 		
 		stage.showAndWait();
+		prepareGeneBox();
 		
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
@@ -84,6 +86,7 @@ public class PrimerTabViewController implements Initializable {
 			primerEntryMaskController.init(geneCBox.getValue(), treeTableView.getSelectionModel().getSelectedItem().getValue());
 			
 			stage.showAndWait();
+			prepareGeneBox();
 			
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
@@ -93,17 +96,18 @@ public class PrimerTabViewController implements Initializable {
 
 	
 	
-
-
-	private void prepareData(String geneName) {
-		
+	private void prepareGeneBox () {
 		List<String> geneNames = DbConnectionHolder.getInstance().getPrimerDB().getGeneNameList();
 		Collections.sort(geneNames);
 		geneCBox.getItems().clear();
 		geneCBox.getItems().addAll(geneNames);
 		geneCBox.setEditable(true);
 		TextFields.bindAutoCompletion(geneCBox.getEditor(), geneNames);
-		
+	}
+	
+
+
+	private void prepareData(String geneName) {
 		
 		List<PrimerAnnotation> primerAnnotationList = DbConnectionHolder.getInstance().getPrimerDB().getPrimerAnnotationByGeneName(geneName);
 		Multimap<String, PrimerAnnotation> primerNameAnnoMap = HashMultimap.create();
@@ -133,16 +137,13 @@ public class PrimerTabViewController implements Initializable {
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		
-		List<String> geneNames = DbConnectionHolder.getInstance().getPrimerDB().getGeneNameList();
-		Collections.sort(geneNames);
-		geneCBox.getItems().addAll(geneNames);
-		geneCBox.setEditable(true);
-		TextFields.bindAutoCompletion(geneCBox.getEditor(), geneNames);
+		prepareGeneBox();
 		
 		primerNameCol.setCellValueFactory(new TreeItemPropertyValueFactory<PrimerAnnotation, String>("primerName"));
 		sequenceCol.setCellValueFactory(new TreeItemPropertyValueFactory<PrimerAnnotation, String>("sequence"));
 		lotNumberCol.setCellValueFactory(new TreeItemPropertyValueFactory<PrimerAnnotation, String>("lotNumber"));
 		entryDateCol.setCellValueFactory(new TreeItemPropertyValueFactory<PrimerAnnotation, LocalDate>("entryDate"));
+		notesColumn.setCellValueFactory(new TreeItemPropertyValueFactory<PrimerAnnotation, String>("notes"));
 		
 		geneCBox.focusedProperty().addListener(new ChangeListener<Boolean>() {
 			@Override

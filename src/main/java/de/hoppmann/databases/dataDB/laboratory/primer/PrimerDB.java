@@ -1,4 +1,4 @@
-package de.hoppmann.databases.dataDB.laboratory;
+package de.hoppmann.databases.dataDB.laboratory.primer;
 
 import java.util.LinkedList;
 import java.util.List;

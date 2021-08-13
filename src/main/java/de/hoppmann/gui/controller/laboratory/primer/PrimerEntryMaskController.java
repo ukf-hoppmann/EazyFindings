@@ -8,9 +8,9 @@ import java.util.ResourceBundle;
 import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.dataDB.laboratory.PrimerAnnotation;
-import de.hoppmann.databases.dataDB.laboratory.PrimerDB;
-import de.hoppmann.databases.dataDB.laboratory.PrimerGene;
+import de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation;
+import de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB;
+import de.hoppmann.databases.dataDB.laboratory.primer.PrimerGene;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
@@ -18,6 +18,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
@@ -28,6 +29,7 @@ public class PrimerEntryMaskController implements Initializable {
 	@FXML private TextField sequenceField;
 	@FXML private TextField lotNumberField;
 	@FXML private DatePicker entryDatePicker;
+	@FXML private TextArea notesArea;
 	
 	private PrimerGene gene = new PrimerGene();
 	private PrimerAnnotation annotation = new PrimerAnnotation();
@@ -58,17 +60,17 @@ public class PrimerEntryMaskController implements Initializable {
 		sequenceField.setText(annotation.getSequence());
 		lotNumberField.setText(annotation.getLotNumber());
 		entryDatePicker.setValue(annotation.getEntryDate());
-		
-		
+		notesArea.setText(annotation.getNotes());
 	}
 	
 	
 	private void getValuesFromFields() {
-		gene.setGeneName(geneNameBox.getValue());
+		gene.setGeneName(geneNameBox.getValue().toUpperCase());
 		annotation.setPrimerName(primerNameField.getText());
-		annotation.setSequence(sequenceField.getText());
+		annotation.setSequence(sequenceField.getText().toUpperCase());
 		annotation.setLotNumber(lotNumberField.getText());
 		annotation.setEntryDate(entryDatePicker.getValue());
+		annotation.setNotes(notesArea.getText());
 		
 	}
 	
@@ -79,7 +81,7 @@ public class PrimerEntryMaskController implements Initializable {
 		gene = DbConnectionHolder.getInstance().getPrimerDB().getPrimerGeneByGeneName(geneName); 
 		this.annotation = annotation;
 		fillFields();
-		geneNameBox.getItems().add(gene.getGeneName());
+		geneNameBox.getItems().add(geneName);
 		geneNameBox.getSelectionModel().selectFirst();
 		geneNameBox.setEditable(false);
 	}

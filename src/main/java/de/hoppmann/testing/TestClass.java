@@ -1,7 +1,7 @@
 package de.hoppmann.testing;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.dataDB.laboratory.PrimerDB;
+import de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB;
 
 public class TestClass {
 

@@ -4,7 +4,7 @@ import org.hibernate.Session;
 
 import de.hoppmann.databases.dataDB.MariaDbConfigurations;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
-import de.hoppmann.databases.dataDB.laboratory.PrimerDB;
+import de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
 import de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB;
 import de.hoppmann.databases.dataDB.seqManager.SeqManagerDB;

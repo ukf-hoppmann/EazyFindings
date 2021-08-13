@@ -106,7 +106,9 @@ public class EazyFindings extends Application {
 		ObservableList<String> choices = FXCollections.observableArrayList(config.getNameList());
 		ChoiceDialog<String> dialog = new ChoiceDialog<String>();
 		dialog.getItems().addAll(choices);
-		if (config.getNameList().iterator().hasNext())
+		if (config.getNameList().contains("Anselm"))
+			dialog.setSelectedItem("Anselm");
+		else if (config.getNameList().iterator().hasNext())
 			dialog.setSelectedItem(config.getNameList().iterator().next());
 		dialog.setTitle("Choose User");
 		dialog.setHeaderText(null);

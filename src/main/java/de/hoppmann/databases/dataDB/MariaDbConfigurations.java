@@ -6,8 +6,8 @@ import org.hibernate.cfg.Configuration;
 import org.hibernate.service.ServiceRegistry;
 
 import de.hoppmann.databases.dataDB.config.User;
-import de.hoppmann.databases.dataDB.laboratory.PrimerAnnotation;
-import de.hoppmann.databases.dataDB.laboratory.PrimerGene;
+import de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation;
+import de.hoppmann.databases.dataDB.laboratory.primer.PrimerGene;
 import de.hoppmann.databases.dataDB.panels.Disease;
 import de.hoppmann.databases.dataDB.panels.Panel;
 import de.hoppmann.databases.dataDB.reportSniplets.GeneSniplet;

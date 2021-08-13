@@ -1,4 +1,4 @@
-package de.hoppmann.databases.dataDB.laboratory;
+package de.hoppmann.databases.dataDB.laboratory.primer;
 
 import java.time.LocalDate;
 
@@ -10,6 +10,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 
 import com.sun.istack.NotNull;
@@ -25,13 +26,15 @@ public class PrimerAnnotation {
 	private String primerName = "";
 	private String sequence = "";
 	private String lotNumber = "";
+	@Lob
+	private String notes = "";
 	
 	@Basic
 	private LocalDate entryDate;
 
 	
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "primerGeneId", foreignKey = @ForeignKey(name = "FK_primerAnnotation_PrimerGene"))
+	@JoinColumn(name = "primerGeneId", foreignKey = @ForeignKey(name = "FK_primerAnnotation_primerGene"))
 	private PrimerGene primerGene;
 	
 	
@@ -98,6 +101,14 @@ public class PrimerAnnotation {
 
 	public void setEntryDate(LocalDate entryDate) {
 		this.entryDate = entryDate;
+	}
+
+	public String getNotes() {
+		return notes;
+	}
+
+	public void setNotes(String notes) {
+		this.notes = notes;
 	}
 	
 	
