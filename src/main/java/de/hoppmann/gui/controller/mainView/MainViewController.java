@@ -9,6 +9,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.gui.controller.laboratory.LaboratoryTabViewController;
 import de.hoppmann.gui.controller.panel.PanelTabViewController;
 import de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController;
 import javafx.beans.value.ChangeListener;
@@ -38,6 +39,7 @@ public class MainViewController implements Initializable {
 	@FXML private PanelTabViewController panelTabViewController;
 	@FXML private ReportSnipletsMainViewController reportSnipletsMainViewController;
 	@FXML private SeqManagerMainViewController seqManagerMainViewController;
+	@FXML private LaboratoryTabViewController laboratoryTabViewController;
 	@FXML private TabPane tabPane;
 	@FXML private Tab findingsTab;
 	@FXML private Tab dataTab;
@@ -152,6 +154,8 @@ public class MainViewController implements Initializable {
 						reportSnipletsMainViewController.init();
 					} else if (newValue == seqManagerTab) {
 						seqManagerMainViewController.init();
+					} else if (newValue == laboratoryTab) {
+						laboratoryTabViewController.init();
 					}
 				}
 			}

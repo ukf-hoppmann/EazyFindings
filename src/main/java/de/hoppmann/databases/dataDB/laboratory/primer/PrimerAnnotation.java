@@ -9,13 +9,16 @@ import javax.persistence.ForeignKey;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Index;
 import javax.persistence.JoinColumn;
 import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
+import javax.persistence.Table;
 
 import com.sun.istack.NotNull;
 
 @Entity
+@Table(indexes = {@Index(columnList = "entryDate", name = "entryDateIndex")}, name = "primerAnnotation")
 public class PrimerAnnotation {
 
 	@Id

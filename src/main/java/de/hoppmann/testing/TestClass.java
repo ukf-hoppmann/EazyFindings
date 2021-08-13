@@ -8,8 +8,8 @@ public class TestClass {
 	
 	public TestClass() {
 		PrimerDB primDB = DbConnectionHolder.getInstance().getPrimerDB();
-		
-		System.out.println(primDB.getPrimerAnnotationByGeneName("a"));
+		primDB.getExpiredPrimer().stream().forEach(data -> System.out.println(data.getEntryDate()));
+//		System.out.println(primDB.getExpiredPrimer());
 	}
 	
 	

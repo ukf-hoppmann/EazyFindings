@@ -1,5 +1,6 @@
 package de.hoppmann.databases.dataDB.laboratory.primer;
 
+import java.time.LocalDate;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -31,7 +32,6 @@ public class PrimerDB extends MariaDbConfigurations {
 	
 	
 	
-	
 	public void persist (PrimerGene primerGene, PrimerAnnotation primerAnnotation) {
 		primerAnnotation.setPrimerGene(primerGene);
 		session.beginTransaction();
@@ -41,6 +41,21 @@ public class PrimerDB extends MariaDbConfigurations {
 	}
 	
 
+	
+	public List<PrimerAnnotation> getExpiredPrimer() {
+		LocalDate expiredDate = LocalDate.now().minusYears(9).minusMonths(11);
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<PrimerAnnotation> query = builder.createQuery(PrimerAnnotation.class);
+		Root<PrimerAnnotation> root = query.from(PrimerAnnotation.class);
+		query.select(root).where(builder.lessThan(root.get("entryDate"), expiredDate));
+		try {
+			return session.createQuery(query).getResultList();
+		} catch (Exception e) {
+			return new LinkedList<>();
+		}
+		
+		
+	}
 	
 	
 	public PrimerGene getPrimerGeneByGeneName(String geneName) {

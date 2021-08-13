@@ -15,6 +15,7 @@ import com.google.common.collect.Multimap;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation;
+import de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
@@ -23,10 +24,12 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TreeItem;
 import javafx.scene.control.TreeTableColumn;
 import javafx.scene.control.TreeTableView;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.TreeItemPropertyValueFactory;
 import javafx.stage.Stage;
 
@@ -130,9 +133,25 @@ public class PrimerTabViewController implements Initializable {
 	
 	
 	
+	private void checkExpiredPrimers () {
+		PrimerDB primDB = DbConnectionHolder.getInstance().getPrimerDB();
+		List<PrimerAnnotation> primAnnoList = primDB.getExpiredPrimer();
+		if (primAnnoList.size() > 0) {
+			String alertText = "The following primers reache expire date.";
+			for (PrimerAnnotation curAnno : primAnnoList) {
+				alertText += "\nGene Name:" + curAnno.getPrimerGene().getGeneName() + "\tPrimer name:" + curAnno.getPrimerName() + "\tExpire date:" + curAnno.getEntryDate().plusYears(10); 
+			}
+			Alert alert = new Alert(AlertType.WARNING);
+			alert.setHeaderText(null);
+			alert.setContentText(alertText);
+			alert.showAndWait();
+		}
+	}
 	
 	
-	
+	public void init () {
+		checkExpiredPrimers();
+	}
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {

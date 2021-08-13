@@ -80,6 +80,7 @@ public class EazyFindings extends Application {
 //		System.out.println(config.getUser().getUserName());
 //
 //		new TestClass();
+//		Platform.exit();
 		
 //		new PrepareReport(new PatientInfo());
 //		Platform.exit();
