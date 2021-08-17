@@ -139,16 +139,6 @@ public class PrimerTabViewController implements Initializable {
 			return;
 		PrimerDB primDB = DbConnectionHolder.getInstance().getPrimerDB();
 		List<PrimerAnnotation> primAnnoList = primDB.getExpiredPrimer();
-		if (primAnnoList.size() > 0) {
-			String alertText = "The following primers reache expire date.";
-			for (PrimerAnnotation curAnno : primAnnoList) {
-				alertText += "\nGene Name:" + curAnno.getPrimerGene().getGeneName() + "\tPrimer name:" + curAnno.getPrimerName() + "\tExpire date:" + curAnno.getEntryDate().plusYears(10); 
-			}
-			Alert alert = new Alert(AlertType.WARNING);
-			alert.setHeaderText(null);
-			alert.setContentText(alertText);
-			alert.showAndWait();
-		}
 		ConfigFile.setLastPrimerCheck(LocalDate.now());
 		
 		
@@ -160,7 +150,7 @@ public class PrimerTabViewController implements Initializable {
 				stage.setTitle("Expired primers");
 				stage.setScene(new Scene(root));
 				
-				ExpiredPrimersViewController expiredPrimersViewController = fxmlLoader.getController();
+				ExpiredPrimersWarningViewController expiredPrimersViewController = fxmlLoader.getController();
 				expiredPrimersViewController.init(primAnnoList);
 				stage.showAndWait();
 				

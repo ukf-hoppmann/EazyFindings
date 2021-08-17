@@ -18,7 +18,10 @@ import javax.persistence.Table;
 import com.sun.istack.NotNull;
 
 @Entity
-@Table(indexes = {@Index(columnList = "entryDate", name = "entryDateIndex")}, name = "primerAnnotation")
+@Table(indexes = {
+		@Index(columnList = "entryDate", name = "entryDate_Idx"),
+		@Index(name = "entryDate_dissmissed_Idx", columnList = "entryDate,dismissed")
+		}, name = "primerAnnotation")
 public class PrimerAnnotation {
 
 	@Id

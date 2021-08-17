@@ -6,6 +6,7 @@ import java.util.List;
 
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
@@ -31,6 +32,11 @@ public class PrimerDB extends MariaDbConfigurations {
 	
 	
 	
+	public void persist (PrimerAnnotation primAnno) {
+		session.beginTransaction();
+		session.saveOrUpdate(primAnno);
+		session.getTransaction().commit();
+	}
 	
 	public void persist (PrimerGene primerGene, PrimerAnnotation primerAnnotation) {
 		primerAnnotation.setPrimerGene(primerGene);
@@ -47,7 +53,9 @@ public class PrimerDB extends MariaDbConfigurations {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<PrimerAnnotation> query = builder.createQuery(PrimerAnnotation.class);
 		Root<PrimerAnnotation> root = query.from(PrimerAnnotation.class);
-		query.select(root).where(builder.lessThan(root.get("entryDate"), expiredDate));
+		Predicate entryDate = builder.lessThan(root.get("entryDate"), expiredDate);
+		Predicate dissmissed = builder.not(root.get("dismissed"));
+		query.select(root).where(builder.and(entryDate, dissmissed));
 		try {
 			return session.createQuery(query).getResultList();
 		} catch (Exception e) {

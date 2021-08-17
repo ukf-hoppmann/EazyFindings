@@ -22,7 +22,7 @@ import javax.persistence.Table;
 import de.hoppmann.databases.dataDB.variants.Variant;
 
 @Entity
-@Table(indexes = {@Index(columnList = "runNumber", name = "runNumberIndex")}, name = "runInfo")
+@Table(name = "runInfo", indexes = {@Index(columnList = "runNumber", name = "runNumberIndex")})
 public class RunInfo {
 
 	@Id
