@@ -34,6 +34,7 @@ public class PrimerAnnotation {
 	
 	@Basic
 	private LocalDate entryDate;
+	private Boolean dismissed = false;
 
 	
 	@ManyToOne(fetch = FetchType.LAZY)
@@ -113,10 +114,14 @@ public class PrimerAnnotation {
 	public void setNotes(String notes) {
 		this.notes = notes;
 	}
-	
-	
-	
-	
+
+	public Boolean getDismissed() {
+		return dismissed;
+	}
+
+	public void setDismissed(Boolean dismissed) {
+		this.dismissed = dismissed;
+	}
 	
 	
 }

@@ -150,6 +150,28 @@ public class PrimerTabViewController implements Initializable {
 			alert.showAndWait();
 		}
 		ConfigFile.setLastPrimerCheck(LocalDate.now());
+		
+		
+		if (primAnnoList.size() > 0) {
+			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/laboratory/primer/ExpiredPrimerWarningView.fxml"));
+			try {
+				Parent root = fxmlLoader.load();
+				Stage stage = new Stage();
+				stage.setTitle("Expired primers");
+				stage.setScene(new Scene(root));
+				
+				ExpiredPrimersViewController expiredPrimersViewController = fxmlLoader.getController();
+				expiredPrimersViewController.init(primAnnoList);
+				stage.showAndWait();
+				
+				
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			
+			
+		}
 	}
 	
 	
