@@ -4,7 +4,7 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.InputTableViewController">
+<AnchorPane xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.InputTableViewController">
    <children>
       <TableView fx:id="inputTable" layoutX="14.0" layoutY="46.0" prefWidth="800.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columns>
@@ -19,6 +19,7 @@
             <TableColumn fx:id="altCol" prefWidth="75.0" text="Alt" />
             <TableColumn fx:id="omimGeneIdCol" prefWidth="100.0" text="OMIM ID" />
             <TableColumn fx:id="acmgCol" prefWidth="100.0" text="ACMG" />
+            <TableColumn fx:id="acmgEvidenceCol" prefWidth="75.0" text="ACMG Evidence" />
             <TableColumn fx:id="gNomenCol" prefWidth="100.0" text="gNomen" />
             <TableColumn fx:id="cNomenCol" prefWidth="100.0" text="cNomen" />
             <TableColumn fx:id="pNomenCol" prefWidth="100.0" text="pNomen" />

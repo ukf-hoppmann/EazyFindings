@@ -38,6 +38,14 @@ import javafx.stage.Stage;
  * FXML Controller class
  *
  * @author hoppmann
+ * 
+ * Table view of the variant data
+ * 
+ * filter button -> open view of for filtering variants
+ * 
+ * browse button -> open view for browsing actions
+ * 					Own MAF, Internet, Internal databases
+ * 
  */
 public class DataTableTabViewController implements Initializable {
 

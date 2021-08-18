@@ -32,6 +32,7 @@ public final class HeaderNaming {
 	// annotations
 	public static String GENE = "Gene";
 	public static String ACMG = "ACMG";
+	public static String ACMG_EVIDENCE = "ACMG Evidence";
 	public static String GNOMEN = "gNomen";
 	public static String CNOMEN = "cNomen";
 	public static String PNOMEN = "pNomen";
@@ -118,6 +119,7 @@ public final class HeaderNaming {
 	// annotations
 	public static String INPUT_ALAMUT_GENE = "alamut_gene";
 	public static String INPUT_ACMG = "ACMG";
+	public static String INPUT_ACMG_EVIDENCE = "Evidence";
 	public static String INPUT_ALAMUT_GNOMEN = "alamut_gNomen";
 	public static String INPUT_ALAMUT_CNOMEN = "alamut_cNomen";
 	public static String INPUT_ALAMUT_PNOMEN = "alamut_pNomen";
@@ -194,6 +196,7 @@ public final class HeaderNaming {
 		// annotations
 		ALL_VAR_LIST.add(GENE);
 		ALL_VAR_LIST.add(ACMG);
+		ALL_VAR_LIST.add(ACMG_EVIDENCE);
 		ALL_VAR_LIST.add(GNOMEN);
 		ALL_VAR_LIST.add(CNOMEN);
 		ALL_VAR_LIST.add(PNOMEN);
@@ -286,6 +289,7 @@ public final class HeaderNaming {
 		// annotations
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALAMUT_GENE, GENE);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ACMG, ACMG);
+		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ACMG_EVIDENCE, ACMG_EVIDENCE);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALAMUT_GNOMEN, GNOMEN);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALAMUT_CNOMEN, CNOMEN);
 		INPUT_TO_TABLE_HEADER_MAP.put(INPUT_ALAMUT_PNOMEN, PNOMEN);
@@ -362,6 +366,7 @@ public final class HeaderNaming {
 		// annotations
 		TABLE_TO_INPUT_HEADER_MAP.put(GENE, INPUT_ALAMUT_GENE);
 		TABLE_TO_INPUT_HEADER_MAP.put(ACMG, INPUT_ACMG);
+		TABLE_TO_INPUT_HEADER_MAP.put(ACMG_EVIDENCE, INPUT_ACMG_EVIDENCE);
 		TABLE_TO_INPUT_HEADER_MAP.put(GNOMEN, INPUT_ALAMUT_GNOMEN);
 		TABLE_TO_INPUT_HEADER_MAP.put(CNOMEN, INPUT_ALAMUT_CNOMEN);
 		TABLE_TO_INPUT_HEADER_MAP.put(PNOMEN, INPUT_ALAMUT_PNOMEN);

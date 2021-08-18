@@ -40,6 +40,7 @@ public class InputRepositoryData {
 
 	private Integer transLen = 0;
 	private String refSeqId = "";
+	private Integer evidenceScore = 0;
 
 
 

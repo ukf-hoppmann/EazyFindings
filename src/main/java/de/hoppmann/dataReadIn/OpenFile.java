@@ -226,6 +226,8 @@ public class OpenFile {
 				annotations.setGeneName(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ACMG))				
 				annotations.setAcmg(inputLine.get(index));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ACMG_EVIDENCE))
+				annotations.setAcmgEvidence(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMEN))				
 				annotations.setgNomen(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_CNOMEN))				

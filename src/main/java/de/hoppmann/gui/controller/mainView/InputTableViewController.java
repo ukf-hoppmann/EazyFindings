@@ -10,6 +10,7 @@ import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.ObservableList;
@@ -93,6 +94,7 @@ public class InputTableViewController  implements Initializable {
 
 	@FXML private TableColumn<InputRepositoryData, String> geneCol;
 	@FXML private TableColumn<InputRepositoryData, String> acmgCol;
+	@FXML private TableColumn<InputRepositoryData, String> acmgEvidenceCol;
 	@FXML private TableColumn<InputRepositoryData, String> gNomenCol;
 	@FXML private TableColumn<InputRepositoryData, String> cNomenCol;
 	@FXML private TableColumn<InputRepositoryData, String> pNomenCol;
@@ -517,6 +519,7 @@ public class InputTableViewController  implements Initializable {
 		evidenceCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getEvidences()));
 		geneCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getGeneName()));
 		acmgCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getAcmg()));
+		acmgEvidenceCol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getAnnotation().getAcmgEvidence()));
 		gNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getgNomen()));
 		cNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getcNomen()));
 		pNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getpNomen()));

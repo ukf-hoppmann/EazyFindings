@@ -23,7 +23,7 @@ public class CheckForEvidences {
 	
 	private InputRepository inputRepo = InputRepository.getInstance();
 	
-	
+	private int evidenceScore = 0;
 	
 	
 	
