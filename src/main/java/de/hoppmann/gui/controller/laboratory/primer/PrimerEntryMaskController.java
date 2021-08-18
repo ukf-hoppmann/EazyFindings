@@ -16,10 +16,12 @@ import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert.AlertType;
 import javafx.stage.Stage;
 
 /**
@@ -39,6 +41,7 @@ public class PrimerEntryMaskController implements Initializable {
 	@FXML private TextField lotNumberField;
 	@FXML private DatePicker entryDatePicker;
 	@FXML private TextArea notesArea;
+	@FXML private TextField aliquotesField;
 	
 	private PrimerGene gene = new PrimerGene();
 	private PrimerAnnotation annotation = new PrimerAnnotation();
@@ -47,7 +50,8 @@ public class PrimerEntryMaskController implements Initializable {
 	
 	@FXML
 	private void saveButtonAction(ActionEvent event) {
-		getValuesFromFields();
+		if (!getValuesFromFields())
+			return;
 		PrimerDB primerDB = DbConnectionHolder.getInstance().getPrimerDB();
 		primerDB.persist(gene, annotation);
 		cancelButtonAction(new ActionEvent());
@@ -70,20 +74,48 @@ public class PrimerEntryMaskController implements Initializable {
 		lotNumberField.setText(annotation.getLotNumber());
 		entryDatePicker.setValue(annotation.getEntryDate());
 		notesArea.setText(annotation.getNotes());
+		aliquotesField.setText(annotation.getNumberOfAliquotes().toString());
 	}
 	
 	
-	private void getValuesFromFields() {
-		gene.setGeneName(geneNameBox.getValue().toUpperCase());
+	private boolean getValuesFromFields() {
+		boolean allFine = true;
+		if (geneNameBox.getValue() == null || geneNameBox.getValue().toUpperCase().equals("")) {
+			Alert alert = new Alert(AlertType.WARNING);
+			alert.setHeaderText(null);
+			alert.setTitle("WARNING");
+			alert.setContentText("The entered gene name is invalid. Check your selection");
+			alert.showAndWait();
+		} else {
+			gene.setGeneName(geneNameBox.getValue().toUpperCase());
+		}
+		
 		annotation.setPrimerName(primerNameField.getText());
 		annotation.setSequence(sequenceField.getText().toUpperCase());
 		annotation.setLotNumber(lotNumberField.getText());
 		annotation.setEntryDate(entryDatePicker.getValue());
 		annotation.setNotes(notesArea.getText());
-		
+		if (checkForInt(aliquotesField.getText()))
+			annotation.setNumberOfAliquotes(Integer.valueOf(aliquotesField.getText()));
+		else 
+			allFine = false;
+		return allFine;
 	}
 	
 	
+	
+	private boolean checkForInt (String string) {
+		try {
+			Integer.valueOf(string);
+			return true;
+		} catch (Exception e) {
+			Alert alert = new Alert(AlertType.ERROR);
+			alert.setHeaderText(null);
+			alert.setContentText("The value entered is not an integer. Please check.");
+			alert.showAndWait();
+			return false;
+		}
+	}
 	
 	
 	public void init(String geneName, PrimerAnnotation annotation) {

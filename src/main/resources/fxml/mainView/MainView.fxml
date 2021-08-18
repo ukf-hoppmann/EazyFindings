@@ -63,7 +63,7 @@
 				</Tab>
 				<Tab fx:id="laboratoryTab" text="Laboratory">
 					<content>
-						<fx:include fx:id="laboratoryTabView" source="../Laboratory/LaborartoryTabView.fxml" />
+						<fx:include fx:id="laboratoryTabView" source="../laboratory/LaborartoryTabView.fxml" />
 					</content>
 				</Tab>
 			</tabs>

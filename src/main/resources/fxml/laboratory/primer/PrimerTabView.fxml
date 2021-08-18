@@ -20,6 +20,7 @@
             <TreeTableColumn fx:id="entryDateCol" prefWidth="75.0" text="Entry Date" />
             <TreeTableColumn fx:id="lotNumberCol" prefWidth="75.0" text="LOT#" />
             <TreeTableColumn fx:id="notesColumn" prefWidth="75.0" text="Notes" />
+            <TreeTableColumn fx:id="aliquoteCol" prefWidth="75.0" text="Aliquotes" />
         </columns>
          <columnResizePolicy>
             <TreeTableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

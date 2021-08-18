@@ -1,11 +1,13 @@
 package de.hoppmann.databases.dataDB.config;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
+import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -57,6 +59,8 @@ public class User {
 	private String igvStarter;
 	private String bamFileDirectory;
 	private String igvRefFilePath;
+	@Basic
+	private LocalDate lastCheckedPrimer; 
 	
 	
 	
@@ -179,6 +183,17 @@ public class User {
 
 	public void setIgvRefFilePath(String igvRefFilePath) {
 		this.igvRefFilePath = igvRefFilePath;
+	}
+
+	public LocalDate getLastCheckedPrimer() {
+		if (lastCheckedPrimer == null) 
+			return LocalDate.now().minusYears(100);
+		else
+			return lastCheckedPrimer;
+	}
+
+	public void setLastCheckedPrimer(LocalDate lastCheckedPrimer) {
+		this.lastCheckedPrimer = lastCheckedPrimer;
 	}
 	
 	

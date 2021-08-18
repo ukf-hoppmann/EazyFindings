@@ -14,24 +14,29 @@ import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 
 import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation;
 import de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB;
-import de.hoppmann.databases.propertyFile.ConfigFile;
+import javafx.beans.binding.Bindings;
+import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.TextField;
 import javafx.scene.control.TreeItem;
+import javafx.scene.control.TreeTableCell;
 import javafx.scene.control.TreeTableColumn;
 import javafx.scene.control.TreeTableView;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.TreeItemPropertyValueFactory;
+import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 
 public class PrimerTabViewController implements Initializable {
@@ -42,6 +47,7 @@ public class PrimerTabViewController implements Initializable {
 	@FXML TreeTableColumn<PrimerAnnotation, String> lotNumberCol;
 	@FXML TreeTableColumn<PrimerAnnotation, LocalDate> entryDateCol;
 	@FXML TreeTableColumn<PrimerAnnotation, String> notesColumn;
+	@FXML TreeTableColumn<PrimerAnnotation, Integer> aliquoteCol;
 	
 	@FXML ComboBox<String> geneCBox;
 	
@@ -63,6 +69,7 @@ public class PrimerTabViewController implements Initializable {
 		
 		stage.showAndWait();
 		prepareGeneBox();
+		treeTableView.refresh();
 		
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
@@ -91,6 +98,7 @@ public class PrimerTabViewController implements Initializable {
 			
 			stage.showAndWait();
 			prepareGeneBox();
+			treeTableView.refresh();
 			
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
@@ -135,11 +143,13 @@ public class PrimerTabViewController implements Initializable {
 	
 	
 	private void checkExpiredPrimers (Boolean autoCheck) {
-		if (!ConfigFile.getLastPrimerCheck().isBefore(LocalDate.now().minusDays(1)) && autoCheck)
+		ConfigDB configDB = DbConnectionHolder.getInstance().getConfigDB();
+		if (!configDB.getUser().getLastCheckedPrimer().isBefore(LocalDate.now().minusDays(1)) && autoCheck)
 			return;
 		PrimerDB primDB = DbConnectionHolder.getInstance().getPrimerDB();
 		List<PrimerAnnotation> primAnnoList = primDB.getExpiredPrimer();
-		ConfigFile.setLastPrimerCheck(LocalDate.now());
+		configDB.getUser().setLastCheckedPrimer(LocalDate.now());
+		configDB.persist();
 		
 		
 		if (primAnnoList.size() > 0) {
@@ -163,6 +173,45 @@ public class PrimerTabViewController implements Initializable {
 			
 		}
 	}
+	
+	
+	private Node createAlequoteField(PrimerAnnotation primAnno) {
+		
+		if (primAnno != null && primAnno.getNumberOfAliquotes() != null && primAnno.getNumberOfAliquotes() != -1) {
+			TextField aliquoteFiled = new TextField();
+			aliquoteFiled.setText(primAnno.getNumberOfAliquotes().toString());
+			aliquoteFiled.setPrefSize(50, 25);
+			aliquoteFiled.setEditable(false);
+
+			Button removeButton = new Button("-");
+			removeButton.setPrefHeight(25);
+			removeButton.setPrefWidth(25);
+			removeButton.setOnAction(action -> {
+				primAnno.setNumberOfAliquotes(primAnno.getNumberOfAliquotes() - 1);
+				DbConnectionHolder.getInstance().getPrimerDB().persist(primAnno);
+				treeTableView.refresh();
+			});
+			
+			Button addButton = new Button("+");
+			addButton.setPrefHeight(25);
+			addButton.setPrefWidth(25);
+			addButton.setOnAction(action -> {
+				primAnno.setNumberOfAliquotes(primAnno.getNumberOfAliquotes() + 1);
+				DbConnectionHolder.getInstance().getPrimerDB().persist(primAnno);
+				treeTableView.refresh();
+			});
+			
+			
+			GridPane pane = new GridPane();
+			pane.setHgap(5);
+			pane.add(aliquoteFiled, 0, 0);
+			pane.add(removeButton, 1, 0);
+			pane.add(addButton, 2, 0);
+			return pane;
+		} else
+			return null;
+	}
+	
 	
 	
 	public void init (boolean autoCheck) {
@@ -190,6 +239,17 @@ public class PrimerTabViewController implements Initializable {
 				}
 			}
 		});
+		
+		aliquoteCol.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().getValue().getNumberOfAliquotes()).asObject());
+		aliquoteCol.setCellFactory(col -> {
+			TreeTableCell<PrimerAnnotation, Integer> cell = new TreeTableCell<>();
+			cell.itemProperty().addListener((observableValue, oldValue, newValue) -> {
+				Node grid = createAlequoteField(cell.getTreeTableRow().getItem());
+				cell.graphicProperty().bind(Bindings.when(cell.emptyProperty()).then((Node) null).otherwise(grid));
+			});
+			return cell;
+		});
+		
 		
 	}
 }

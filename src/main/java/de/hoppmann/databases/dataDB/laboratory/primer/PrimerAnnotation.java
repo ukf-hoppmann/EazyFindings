@@ -32,6 +32,7 @@ public class PrimerAnnotation {
 	private String primerName = "";
 	private String sequence = "";
 	private String lotNumber = "";
+	private Integer numberOfAliquotes = -1;
 	@Lob
 	private String notes = "";
 	
@@ -39,6 +40,8 @@ public class PrimerAnnotation {
 	private LocalDate entryDate;
 	private Boolean dismissed = false;
 
+	
+	
 	
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "primerGeneId", foreignKey = @ForeignKey(name = "FK_primerAnnotation_primerGene"))
@@ -124,6 +127,14 @@ public class PrimerAnnotation {
 
 	public void setDismissed(Boolean dismissed) {
 		this.dismissed = dismissed;
+	}
+
+	public Integer getNumberOfAliquotes() {
+		return numberOfAliquotes;
+	}
+
+	public void setNumberOfAliquotes(Integer numberOfAliquotes) {
+		this.numberOfAliquotes = numberOfAliquotes;
 	}
 	
 	
