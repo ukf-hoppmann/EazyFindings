@@ -19,6 +19,7 @@ public final class HeaderNaming {
 	public static String ARTIFACT = "Artifact";
 	public static String OWN_MAF = "Own MAF";
 	public static String CAUSAL = "Causal";
+	public static String EVIDENCE_SCORE = "Evidence Score";
 
 
 	// variant defining annotations
@@ -184,6 +185,7 @@ public final class HeaderNaming {
 		ALL_VAR_LIST.add(EVIDENCE);
 		ALL_VAR_LIST.add(ARTIFACT);
 		ALL_VAR_LIST.add(CAUSAL);
+		ALL_VAR_LIST.add(EVIDENCE_SCORE);
 
 		// variant defining columns
 		ALL_VAR_LIST.add(START);

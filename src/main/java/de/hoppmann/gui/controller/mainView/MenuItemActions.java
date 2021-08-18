@@ -78,11 +78,10 @@ public class MenuItemActions {
 
 	protected void settingsRemarksItem () {
 		String text = "Automatic classification by:\n"
-				+ "-> percentDamagin by min 3 totalPredictions\n"
 				+ "-> ClinVar \"Patho\""
 				+ "-> Pred45Dec by min 2 total Predictions\n"
 				+ "-> Pred15Dec by min 2 total Predictions\n"
-				+ "-> ACMG (When annotated externally)\n"
+				+ "-> ACMG \"Patho\"\n"
 				+ "\n\n"
 				+ "0 = HOM_REF\n"
 				+ "2 = missing (mostly HOM_REF)\n"

@@ -49,9 +49,12 @@ public class ColumnSelectionViewController implements Initializable {
 			visibleColumnsListView.getItems().addAll(InputRepository.getInstance().getAllVarList());
 		} else {
 			visibleColumnsListView.getItems().addAll(visibleColumns);
-			Set<String> excludedColumnsSet = new HashSet<String>(InputRepository.getInstance().getAllVarList());
-			excludedColumnsSet.removeAll(visibleColumns);
-			excludedColumnsView.getItems().addAll(excludedColumnsSet);
+			List<String> excludedColumnsList = new LinkedList<>(InputRepository.getInstance().getAllVarList());
+//					new HashSet<String>(InputRepository.getInstance().getAllVarList());
+			Collections.sort(excludedColumnsList);
+			excludedColumnsList.removeAll(visibleColumns);
+			
+			excludedColumnsView.getItems().addAll(excludedColumnsList);
 			excludedColumnsView.getItems().removeIf(s -> s.startsWith("gtType"));
 			excludedColumnsView.getItems().removeIf(s -> s.startsWith("gtDepth"));
 		}

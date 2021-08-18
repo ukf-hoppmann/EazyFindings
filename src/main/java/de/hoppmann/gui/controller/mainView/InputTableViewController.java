@@ -130,6 +130,8 @@ public class InputTableViewController  implements Initializable {
 
 
 	@FXML private TableColumn<InputRepositoryData, String> multiplyerCol;
+	
+	@FXML private TableColumn<InputRepositoryData, String> evidenceScoreCol; 
 
 
 
@@ -558,6 +560,7 @@ public class InputTableViewController  implements Initializable {
 		// Calculated
 		multiplyerCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getGeneMultiplyer())));
 		ownMafCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getOwnMaf())));
+		evidenceScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getEvidenceScore().toString()));
 
 	}
 

@@ -8,6 +8,7 @@
    <children>
       <TableView fx:id="inputTable" layoutX="14.0" layoutY="46.0" prefWidth="800.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columns>
+            <TableColumn fx:id="evidenceScoreCol" prefWidth="75.0" text="Evidence Score" />
           <TableColumn fx:id="storeCol" prefWidth="100.0" text="Store" />
           <TableColumn fx:id="notesCol" prefWidth="100.0" text="Notes" />
             <TableColumn fx:id="evidenceCol" prefWidth="100.0" text="Evidence" />

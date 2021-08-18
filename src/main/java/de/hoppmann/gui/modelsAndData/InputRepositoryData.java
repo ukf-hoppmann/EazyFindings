@@ -464,6 +464,15 @@ public class InputRepositoryData {
 		this.patIdVariantsMap = patIdVariantsMap;
 	}
 
+	public Integer getEvidenceScore() {
+		return evidenceScore;
+	}
+
+	public void addEvidenceScore(Integer addInt) {
+		evidenceScore = evidenceScore + addInt;
+	}
+
+	
 
 
 
