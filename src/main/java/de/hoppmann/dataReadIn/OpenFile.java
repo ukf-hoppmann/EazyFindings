@@ -276,15 +276,15 @@ public class OpenFile {
 				annotations.setVarSsfScore(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_WT_VAR_SSF_SCORE))
 				annotations.setWtSsfScore(inputLine.get(index));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_ALL))					
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMAD_ALT_FREQ_ALL))					
 				annotations.setGnomadAltFreqAll(checkDoubelConversion(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_NFE))					
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMAD_ALT_FREQ_NFE))					
 				annotations.setGnomadAltFreqNfe(checkDoubelConversion(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_AFR))					
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMAD_ALT_FREQ_AFR))					
 				annotations.setGnomadAltFreqAfr(checkDoubelConversion(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_EAS))					
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMAD_ALT_FREQ_EAS))					
 				annotations.setGnomadAltFreqEas(checkDoubelConversion(inputLine.get(index)));
-			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMADALTFREQ_SAS))					
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMAD_ALT_FREQ_SAS))					
 				annotations.setGnomadAltFreqSas(checkDoubelConversion(inputLine.get(index)));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_IMPACT_SEVERITY))					
 				annotations.setImpactSeverity(inputLine.get(index));
