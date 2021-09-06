@@ -7,11 +7,9 @@ package de.hoppmann.gui.controller.settingsView;
 
 import java.net.URL;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.ResourceBundle;
-import java.util.Set;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.User;
@@ -50,9 +48,8 @@ public class ColumnSelectionViewController implements Initializable {
 		} else {
 			visibleColumnsListView.getItems().addAll(visibleColumns);
 			List<String> excludedColumnsList = new LinkedList<>(InputRepository.getInstance().getAllVarList());
-//					new HashSet<String>(InputRepository.getInstance().getAllVarList());
-			Collections.sort(excludedColumnsList);
 			excludedColumnsList.removeAll(visibleColumns);
+			Collections.sort(excludedColumnsList);
 			
 			excludedColumnsView.getItems().addAll(excludedColumnsList);
 			excludedColumnsView.getItems().removeIf(s -> s.startsWith("gtType"));

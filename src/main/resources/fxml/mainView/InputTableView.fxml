@@ -55,6 +55,8 @@
             <TableColumn fx:id="gnomadAFRCol" prefWidth="100.0" text="GnomAD AFR" />
             <TableColumn fx:id="gnomadEASCol" prefWidth="100.0" text="GnomAD EAS" />
             <TableColumn fx:id="gnomadSASCol" prefWidth="100.0" text="GnomAD SAS" />
+            <TableColumn fx:id="gnomadHetCountCol" prefWidth="75.0" text="GnomAD HET Count" />
+            <TableColumn fx:id="gnomadHomCountCol" prefWidth="75.0" text="GnomAD HOM Count" />
             <TableColumn fx:id="startCol" prefWidth="100.0" text="Start" />
             <TableColumn fx:id="endCol" prefWidth="100.0" text="End" />
             <TableColumn fx:id="chrCol" prefWidth="100.0" text="Chr" />

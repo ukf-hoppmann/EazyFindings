@@ -476,7 +476,11 @@ public class BasicFilter {
 
 
 
-	// filter for duo settings
+	/*
+	 * Takes parental ID as input
+	 * extracts gt_type of parental column and compares it with index GT_type
+	 * 
+	 */
 	private void filterDuoMOI (String parentelIdCol) {
 
 		InputRepository input = InputRepository.getInstance();
@@ -522,7 +526,7 @@ public class BasicFilter {
 //			System.out.println(parentalZygocity);
 //			System.out.println(isDenovo);
 //			System.out.println(isParental);
-
+//			System.out.println("############");
 
 
 			// check inheritance pattern
@@ -538,16 +542,10 @@ public class BasicFilter {
 
 
 			if (filterSettings.isDominant()) {
-				
-				if (filterSettings.isDeNovo()){
-					
-					if (!isDenovo && !isParental) {
-						curRow.setKeep(false);
-					}
-					
-				} else if (!isParental) {
+				if (filterSettings.isDeNovo() && !isDenovo)
 					curRow.setKeep(false);
-				}
+				else if (!filterSettings.isDeNovo() && isDenovo)
+					curRow.setKeep(false);
 			}
 
 
@@ -706,10 +704,6 @@ public class BasicFilter {
 		// prefilter index
 		filterSingleMOI();
 
-
-		//		int paternalZygocityColIndex = input.getHeaderMap().get(filterSettings.getPaternalIdCol());
-		//		int maternalZygocityColIndex = input.getHeaderMap().get(filterSettings.getMaternalIdCol());
-		//		int geneColIndex = input.getHeaderMap().get(user.getGeneCol());
 
 		Map<String, List<Integer>> compHetFilterMap = new HashMap<String, List<Integer>>();
 

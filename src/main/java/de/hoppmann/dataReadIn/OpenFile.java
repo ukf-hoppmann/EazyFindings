@@ -143,6 +143,15 @@ public class OpenFile {
 	}
 
 
+	private Integer checkIntegerConversion (String input) {
+		try {
+			Double d = Double.valueOf(input);
+			return d.intValue();
+		} catch (Exception e) {
+			return null;
+		}
+	}
+	
 
 
 	private void sortGtEntries (Map<String, Variant> patIdVariantMap, List<String> inputLine, Map<Integer, String> headerMap, int index) {
@@ -286,6 +295,10 @@ public class OpenFile {
 				annotations.setGnomadAltFreqEas(checkDoubelConversion(inputLine.get(index)));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMAD_ALT_FREQ_SAS))					
 				annotations.setGnomadAltFreqSas(checkDoubelConversion(inputLine.get(index)));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMAD_HET_COUNT))
+				annotations.setGnomadHetCount(checkIntegerConversion(inputLine.get(index)));
+			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALAMUT_GNOMAD_HOM_COUNT))
+				annotations.setGnomadHomCount(checkIntegerConversion(inputLine.get(index)));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_IMPACT_SEVERITY))					
 				annotations.setImpactSeverity(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_IMPACT))					

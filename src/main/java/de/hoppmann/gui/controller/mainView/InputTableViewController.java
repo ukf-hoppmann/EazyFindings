@@ -90,6 +90,8 @@ public class InputTableViewController  implements Initializable {
 	@FXML private TableColumn<InputRepositoryData, String> gnomadAFRCol;
 	@FXML private TableColumn<InputRepositoryData, String> gnomadEASCol;
 	@FXML private TableColumn<InputRepositoryData, String> gnomadSASCol;
+	@FXML private TableColumn<InputRepositoryData, String> gnomadHetCountCol;
+	@FXML private TableColumn<InputRepositoryData, String> gnomadHomCountCol;
 
 
 	@FXML private TableColumn<InputRepositoryData, String> geneCol;
@@ -304,38 +306,6 @@ public class InputTableViewController  implements Initializable {
 		final ClipboardContent content = new ClipboardContent();
 		content.putString(clipboardString.toString());
 		Clipboard.getSystemClipboard().setContent(content);
-		
-		
-		
-		
-		
-		
-		
-//		ObservableList<TablePosition> posList = inputTable.getSelectionModel().getSelectedCells();
-//		StringBuilder clipboardString = new StringBuilder();
-//		int oldRow = -1;
-//
-//		for (TablePosition p : posList) {
-//			int row = p.getRow();
-//			int col = p.getColumn();
-//
-//			Object cell = inputTable.getColumns().get(col).getCellData(row);
-//
-//			if (cell == null) {
-//				cell = "";
-//			}
-//
-//			if (oldRow == row)
-//				clipboardString.append('\t');
-//			else if (oldRow != -1)
-//				clipboardString.append('\n');
-//
-//			clipboardString.append(cell);
-//			oldRow = row;
-//		}
-//		final ClipboardContent content = new ClipboardContent();
-//		content.putString(clipboardString.toString());
-//		Clipboard.getSystemClipboard().setContent(content);
 	}
 
 
@@ -389,6 +359,7 @@ public class InputTableViewController  implements Initializable {
 
 
 	private String intToString (Integer i) {
+		System.out.println(i);
 		if (i == null)
 			return "";
 		else
@@ -515,7 +486,8 @@ public class InputTableViewController  implements Initializable {
 		gnomadAFRCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getGnomadAltFreqAfr())));
 		gnomadEASCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getGnomadAltFreqEas())));
 		gnomadSASCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getGnomadAltFreqSas())));
-
+		gnomadHetCountCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotation().getGnomadHetCount())));
+		gnomadHomCountCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotation().getGnomadHomCount())));
 
 
 		evidenceCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getEvidences()));
