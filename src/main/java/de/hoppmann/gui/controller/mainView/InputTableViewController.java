@@ -359,7 +359,6 @@ public class InputTableViewController  implements Initializable {
 
 
 	private String intToString (Integer i) {
-		System.out.println(i);
 		if (i == null)
 			return "";
 		else
