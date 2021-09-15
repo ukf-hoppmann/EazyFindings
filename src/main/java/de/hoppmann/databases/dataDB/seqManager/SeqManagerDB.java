@@ -14,6 +14,23 @@ import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.MariaDbConfigurations;
 import de.hoppmann.databases.dataDB.variants.VariantDB;
 
+
+/**
+ * 
+ * @author hoppmann
+ *
+ * This class handles all database operations related to the seqmanager. This included addin, updating and deleting new patients, runs and filter informations
+ * 
+ *  getRunsByRunNumber
+ *  patIdExists
+ *  getPatInfoByPatId
+ *  
+ *  
+ *  
+ *  
+ */
+
+
 public class SeqManagerDB extends MariaDbConfigurations {
 
 
