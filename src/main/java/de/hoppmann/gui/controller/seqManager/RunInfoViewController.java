@@ -10,6 +10,7 @@ import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.databases.dataDB.seqManager.SeqManagerDB;
+import de.hoppmann.databases.dataDB.variants.VariantDB;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.value.ChangeListener;
@@ -65,13 +66,19 @@ public class RunInfoViewController implements Initializable{
 		Alert alert = new Alert(AlertType.CONFIRMATION);
 		alert.setTitle("Remove Variants?");
 		alert.setHeaderText(null);
-		alert.setContentText("Remove all variants for Run " + runInfo.getRunNumber() + "?");
+		alert.setContentText("Remove all variants from " + runInfo.getPatientInfo().getFid() + "_" + runInfo.getPatientInfo().getIid() + " for Run " + runInfo.getRunNumber() + "?");
 		Optional<ButtonType> result = alert.showAndWait();
 		
 		if (result.get() == ButtonType.OK) {
-			SeqManagerDB seqDb = DbConnectionHolder.getInstance().getSeqManagerDB();
-			seqDb.removeVariantsByRunInfo(runInfo);
-			new CalculateOwnMaf();
+			VariantDB varDb = DbConnectionHolder.getInstance().getVariantsDB();
+			int delCount = varDb.removeVarByPatientAndRun(runInfo.getPatientInfo(), runInfo);
+			
+			Alert info = new Alert(AlertType.INFORMATION);
+			info.setTitle("Variants removed");
+			info.setHeaderText(null);
+			info.setContentText(delCount + " variants removed");
+			info.showAndWait();
+
 			refreshTable();
 		}
 		
@@ -236,15 +243,6 @@ public class RunInfoViewController implements Initializable{
 		});
 		
 		
-		
-//		runInfoTable.focusedProperty().addListener(new ChangeListener<Boolean>() {
-//			@Override
-//			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-//				if (newValue) {
-//					seqManagerMainViewController.chosenView = RunInfoViewController.this;
-//				}
-//			}
-//		});
 		
 		runInfoTable.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<RunInfo>() {
 			@Override

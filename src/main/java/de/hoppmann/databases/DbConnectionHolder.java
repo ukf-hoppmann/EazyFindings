@@ -2,7 +2,6 @@ package de.hoppmann.databases;
 
 import org.hibernate.Session;
 
-import de.hoppmann.databases.dataDB.MariaDbConfigurations;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
@@ -103,6 +102,9 @@ public class DbConnectionHolder extends MariaDbConfigurations {
 			primerDB = new PrimerDB(session);
 		return primerDB;
 	}
+
+	
+	
 	
 	
 	

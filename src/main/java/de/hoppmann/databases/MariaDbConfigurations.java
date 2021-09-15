@@ -1,4 +1,4 @@
-package de.hoppmann.databases.dataDB;
+package de.hoppmann.databases;
 
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
@@ -22,17 +22,15 @@ import de.hoppmann.databases.dataDB.variants.Variant;
 public class MariaDbConfigurations {
 
 	
-	protected Configuration configuration;
-	protected ServiceRegistry registry;
-	protected SessionFactory sessionFactory;
+	static protected Configuration configuration;
+	static protected ServiceRegistry registry;
+	static protected SessionFactory sessionFactory;
+	
+	public MariaDbConfigurations() {}
 	
 	
-	public MariaDbConfigurations() {
-		
-		
-		
-
-		configuration = new Configuration().configure("hibernate/hibernateConfigDBMariaDB.cfg.xml")
+	public static void prepareConfigurations (String configurationXmlPath) {
+		configuration = new Configuration().configure(configurationXmlPath)
 				.addAnnotatedClass(Disease.class)
 				.addAnnotatedClass(Panel.class)
 				.addAnnotatedClass(GeneSniplet.class)
@@ -49,9 +47,10 @@ public class MariaDbConfigurations {
 
 		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
 		sessionFactory = configuration.buildSessionFactory(registry);
-		
 	}
 	
+	
+//	"hibernate/hibernateConfigDBMariaDB.cfg.xml"
 	
 	
 	

@@ -11,7 +11,7 @@ import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
 
-import de.hoppmann.databases.dataDB.MariaDbConfigurations;
+import de.hoppmann.databases.MariaDbConfigurations;
 
 /**
  * @author hoppmann

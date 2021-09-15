@@ -5,35 +5,38 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Properties;
 
 /**
  * @author Anselm
- * Create a confing file for general settings only needed once and not per user
+ * Create a confing file for general settings only needed once and not per user and applicable before hibernate connection
  */
 public class ConfigFile {
 	
-	static private String propFileName = "databases/config.properties";
+	static private String propFileName = "";
 	static private Properties props = new Properties();
 	
-	static private String lastPrimerCheckString = "lastCheckedPrimer";
+	static private String lastUsedDatabase = "lastUsedDatabase";
+	static private List<String> databaseNameList = Arrays.asList("eazyData", "eazyScience"); 
 	
 	
 	
 	static {
-		checkForFile();
+		propFileName = (new File(".")).getAbsolutePath();
+		propFileName += File.separator + "config" + File.separator + "config.properties";
+		checkForFile(propFileName);
 		loadConfig();
 	}
 	
 	
-	static private void checkForFile()  {
+	static private void checkForFile(String propFileName)  {
 		try {
 			File file = new File(propFileName);
 			if (!file.exists()) {
 				file.createNewFile();
 				loadConfig();
-				setLastPrimerCheck(LocalDate.now().minusYears(1000));
 			}
 		} catch (IOException e) {
 			e.printStackTrace();
@@ -64,13 +67,16 @@ public class ConfigFile {
 		}
 	}
 
-
-	static public LocalDate getLastPrimerCheck() {
-		return LocalDate.parse(props.getProperty(lastPrimerCheckString));
+	static public List<String> getDatabaseNameList () {
+		return databaseNameList;
 	}
 
-	static public void setLastPrimerCheck(LocalDate lastPrimerCheck) {
-		storeConfig(lastPrimerCheck, lastPrimerCheckString);
+	static public String getLastUsedDatabase () {
+		return lastUsedDatabase;
+	}
+	
+	static public void setLastUsedDatabase (String dbPath) {
+		storeConfig(dbPath, lastUsedDatabase);
 	}
 	
 	

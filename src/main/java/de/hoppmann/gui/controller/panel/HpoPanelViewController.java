@@ -128,7 +128,7 @@ public class HpoPanelViewController implements Initializable {
 		
 		List<String> reducedList = new LinkedList<>();
 		for (String curEntry : hpoTermList) {
-			if (curEntry.contains(searchString))
+			if (curEntry.toLowerCase().contains(searchString.toLowerCase()))
 				reducedList.add(curEntry);
 		}
 		hpoTermsListView.getItems().clear();

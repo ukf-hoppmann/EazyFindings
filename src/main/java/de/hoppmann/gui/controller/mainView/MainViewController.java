@@ -8,6 +8,7 @@ package de.hoppmann.gui.controller.mainView;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import antlr.DocBookCodeGenerator;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.gui.controller.laboratory.LaboratoryTabViewController;
 import de.hoppmann.gui.controller.panel.PanelTabViewController;
@@ -53,6 +54,19 @@ public class MainViewController implements Initializable {
 
 
 
+	
+//	@FXML void chooseEazyData() {
+//		if (DbConnectionHolder.getInstance().getCurrentDb() != "EazyData") {
+//			DbConnectionHolder.getInstance().setCurrentDb("EazyData");
+//		}
+//	}
+//	
+//	@FXML void chooseEazyScience () {
+//		if (DbConnectionHolder.getInstance().getCurrentDb() != "EazyScience") {
+//			DbConnectionHolder.getInstance().setCurrentDb("EazyScience");
+//		}
+//	}
+	
 	@FXML
 	private void exportItemAction () {
 		menuItemActions.fileExportItem();
@@ -165,6 +179,9 @@ public class MainViewController implements Initializable {
 				}
 			}
 		});
+		
+		
+		
 
 	}
 

@@ -13,6 +13,6 @@
       <Label fx:id="panelSizeLable" layoutX="141.0" layoutY="369.0" prefHeight="25.0" text="Panelsize (kb):" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="250.0" />
       <TextField fx:id="panelSizeTextField" layoutX="212.0" layoutY="365.0" prefHeight="25.0" prefWidth="110.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="330.0" />
       <Label fx:id="sumMultiplyerLabel" layoutX="333.0" layoutY="369.0" prefHeight="25.0" text="Sum Of Multiplyer:" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="450.0" />
-      <Button layoutX="133.0" layoutY="415.0" mnemonicParsing="false" onAction="#exportButtonAction" prefHeight="25.0" prefWidth="110.0" text="Export" AnchorPane.leftAnchor="130.0" />
+      <Button layoutX="133.0" layoutY="415.0" mnemonicParsing="false" onAction="#exportButtonAction" prefHeight="25.0" prefWidth="110.0" text="Export" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="130.0" />
    </children>
 </AnchorPane>

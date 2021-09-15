@@ -212,7 +212,7 @@ public class ConfigViewController implements Initializable {
 	
 	
 	private void loadConfig(String userName) {
-		DbConnectionHolder.getInstance().getConfigDB().getData(userName);
+		DbConnectionHolder.getInstance().getConfigDB().loadUserByName(userName);
 		updateBoxes();
 	}
 	
@@ -270,9 +270,6 @@ public class ConfigViewController implements Initializable {
                     	}
                     }
                 });
-		
-		
-		
 		
 		delimiterCBox.setEditable(true);
 	}

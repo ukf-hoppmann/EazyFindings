@@ -11,8 +11,7 @@ import javax.persistence.criteria.Root;
 import org.hibernate.Session;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.dataDB.MariaDbConfigurations;
-import de.hoppmann.databases.dataDB.variants.Variant;
+import de.hoppmann.databases.MariaDbConfigurations;
 import de.hoppmann.databases.dataDB.variants.VariantDB;
 
 public class SeqManagerDB extends MariaDbConfigurations {
@@ -140,20 +139,14 @@ public class SeqManagerDB extends MariaDbConfigurations {
 	}
 
 	
-	public void removeVariantsByRunInfo (RunInfo runInfo) {
-		VariantDB varDb = DbConnectionHolder.getInstance().getVariantsDB();
-		for (Variant curVar : varDb.getVariantListByPatientAndRun(runInfo.getPatientInfo(), runInfo)) {
-			varDb.removeVariant(curVar);
-		}
-	}
-	
 	public void remove (PatientInfo patInfo, RunInfo runInfo) {
 		List<FilterInfo> filterInfoList = getFilterInfoList(runInfo);
 		for (FilterInfo curFilterInfo : filterInfoList) {
 			remove(curFilterInfo);
 		}
 		
-		removeVariantsByRunInfo(runInfo);
+		VariantDB varDb = DbConnectionHolder.getInstance().getVariantsDB();
+		varDb.removeVarByPatientAndRun(patInfo, runInfo);
 		
 		session.beginTransaction();
 		session.remove(runInfo);
