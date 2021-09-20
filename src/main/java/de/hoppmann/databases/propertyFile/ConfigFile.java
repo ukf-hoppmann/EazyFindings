@@ -19,8 +19,8 @@ public class ConfigFile {
 	static private Properties props = new Properties();
 	
 	static private String lastUsedDatabase = "lastUsedDatabase";
-	static private List<String> databaseNameList = Arrays.asList("eazyData", "eazyScience"); 
-	
+	static private List<String> databaseNameList = Arrays.asList("eazyData", "eazyScience");
+	static private String mariaDbServerIp = "mariaDbServerIp";
 	
 	
 	static {
@@ -78,7 +78,13 @@ public class ConfigFile {
 	static public void setLastUsedDatabase (String dbPath) {
 		storeConfig(dbPath, lastUsedDatabase);
 	}
-	
+
+	public static String getMariaDbServerIp() {
+		return mariaDbServerIp;
+	}
+
+
+
 	
 	
 	

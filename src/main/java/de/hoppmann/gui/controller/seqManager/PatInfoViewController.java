@@ -1,5 +1,6 @@
 package de.hoppmann.gui.controller.seqManager;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.LinkedList;
 import java.util.List;
@@ -11,7 +12,9 @@ import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.databases.dataDB.seqManager.SeqManagerDB;
+import de.hoppmann.gui.controller.clinicalInformation.ClinicalInformationMainViewController;
 import de.hoppmann.prepareReport.PrepareReport;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.value.ChangeListener;
@@ -28,6 +31,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
@@ -55,6 +60,9 @@ public class PatInfoViewController implements Initializable{
 	@FXML private TableColumn<PatientInfo, Boolean> trioCol;
 	@FXML private TableColumn<PatientInfo, String> pizCol;
 	@FXML private TableColumn<PatientInfo, String> diseaseCol;
+	
+	@FXML private ContextMenu rowMenu;
+	@FXML private MenuItem clinicalInfoMenuItem;
 
 	private SeqManagerMainViewController seqManagerMainViewController;
 	private PatInfoEntryMaskViewController patInfoEntryMaskViewController;
@@ -101,6 +109,28 @@ public class PatInfoViewController implements Initializable{
 			e.printStackTrace();
 		}
 	}
+	
+	
+	
+	@FXML
+	private void showClinicalInformationActionItem() {
+		try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/clinicalInformation/ClinicalInformationMainView.fxml"));
+			Parent root = loader.load();
+			Stage stage = new Stage();
+			stage.setScene(new Scene(root));
+			stage.setTitle("Clinical Information");
+			ClinicalInformationMainViewController clinicalInformationMainViewController = loader.getController();
+			clinicalInformationMainViewController.init(patInfo);
+			stage.show();
+			
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
+		
+	}
+	
 
 	
 	@FXML
@@ -276,8 +306,11 @@ public class PatInfoViewController implements Initializable{
 	@SuppressWarnings("incomplete-switch")
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
+		
+		
+		/////////////////////
+		////// Table settings
 		patTable.setEditable(false);
-
 
 		patTable.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<PatientInfo>() {
 			@Override
@@ -293,7 +326,7 @@ public class PatInfoViewController implements Initializable{
 		});
 
 
-		patTable.setRowFactory(tv -> new TableRow<PatientInfo>() {
+		patTable.setRowFactory(row -> new TableRow<PatientInfo>() {
 			@Override
 			public void updateItem(PatientInfo patData, boolean empty) {
 				super.updateItem(patData, empty);
@@ -304,10 +337,12 @@ public class PatInfoViewController implements Initializable{
 				} else {
 					setStyle("");
 				}
+				final TableRow<PatientInfo> row = new TableRow<>();
+				row.contextMenuProperty().bind(Bindings.when(row.emptyProperty()).then((ContextMenu) null).otherwise(rowMenu));
 			}
 		});
 
-
+		
 		patTable.setOnMouseClicked(new EventHandler<MouseEvent>() {
 			@Override
 			public void handle(MouseEvent event) {
@@ -330,6 +365,9 @@ public class PatInfoViewController implements Initializable{
 				break;
 			}
 		});
+		
+		
+		
 
 
 

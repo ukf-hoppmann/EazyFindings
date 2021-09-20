@@ -2,6 +2,7 @@ package de.hoppmann.databases;
 
 import org.hibernate.Session;
 
+import de.hoppmann.databases.dataDB.clinicalInformation.ClinicInfoDB;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
@@ -20,6 +21,7 @@ public class DbConnectionHolder extends MariaDbConfigurations {
 	private static ConfigDB configDB;
 	private static VariantDB variantsDB;
 	private static PrimerDB primerDB;
+	private static ClinicInfoDB clinicInfoDB;
 	private Session session = sessionFactory.openSession();
 	
 	
@@ -103,6 +105,11 @@ public class DbConnectionHolder extends MariaDbConfigurations {
 		return primerDB;
 	}
 
+	public ClinicInfoDB getClinicInfoDB() {
+		if (clinicInfoDB == null)
+			clinicInfoDB = new ClinicInfoDB(session);
+		return clinicInfoDB;
+	}
 	
 	
 	

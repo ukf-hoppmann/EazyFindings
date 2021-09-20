@@ -8,7 +8,6 @@ package de.hoppmann.gui.controller.mainView;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import antlr.DocBookCodeGenerator;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.gui.controller.laboratory.LaboratoryTabViewController;
 import de.hoppmann.gui.controller.panel.PanelTabViewController;

@@ -11,8 +11,10 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Lob;
 import javax.persistence.OneToMany;
+import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
+import de.hoppmann.databases.dataDB.clinicalInformation.NephroClinicInfo;
 import de.hoppmann.databases.dataDB.variants.Variant;
 
 
@@ -66,6 +68,9 @@ public class PatientInfo {
 	
 	@OneToMany (mappedBy = "variantId.patientInfo", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
 	private List<Variant> variant;
+	
+	@OneToOne(mappedBy = "nephroClinicInfo", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+	private NephroClinicInfo nephroClinicInfo;
 	
 	
 	
