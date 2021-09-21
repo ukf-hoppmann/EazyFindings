@@ -9,7 +9,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane id="AnchorPane" prefHeight="282.0" prefWidth="619.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController">
+<AnchorPane id="AnchorPane" fx:id="rootPane" prefHeight="282.0" prefWidth="619.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController">
    <children>
       <Label layoutX="14.0" layoutY="1.0" prefHeight="25.0" text="Editor" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
       <TextField fx:id="editorField" layoutX="114.0" layoutY="1.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="120.0" AnchorPane.topAnchor="10.0" />

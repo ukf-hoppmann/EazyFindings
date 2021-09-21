@@ -5,6 +5,7 @@ import java.util.ResourceBundle;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
+import de.hoppmann.generalOprations.CheckValues;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -15,12 +16,14 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
 public class PatInfoEntryMaskViewController implements Initializable {
 
+	@FXML private AnchorPane rootPane;
 	@FXML private TextField famIdField;
 	@FXML private TextField patIdField;
 	@FXML private TextField firstNameField;
@@ -213,22 +216,7 @@ public class PatInfoEntryMaskViewController implements Initializable {
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-
-		famIdField.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
-		patIdField.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
-		firstNameField.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
-		lastNameField.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
-		pizField.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
-		seqBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
-		filterBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
-		checksBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
-		reportBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
-		validationBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
-		solvedBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
-		urgentBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
-		trioBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
-		diseaseBox.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
-		
+		rootPane.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) {saveButtonAction(new ActionEvent());}});
 	}
 
 

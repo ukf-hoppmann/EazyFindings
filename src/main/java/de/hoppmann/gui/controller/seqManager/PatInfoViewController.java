@@ -12,6 +12,7 @@ import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.databases.dataDB.seqManager.SeqManagerDB;
+import de.hoppmann.generalOprations.CheckValues;
 import de.hoppmann.gui.controller.clinicalInformation.ClinicalInformationMainViewController;
 import de.hoppmann.prepareReport.PrepareReport;
 import javafx.beans.binding.Bindings;

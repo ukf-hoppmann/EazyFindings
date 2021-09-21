@@ -4,10 +4,12 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 
 public class ClinicalInformationMainViewController implements Initializable {
-
+	
+	@FXML private NephroClinicInfosViewController nephroClinicInfosViewController;
 	
 	private PatientInfo patInfo;
 	
@@ -15,9 +17,9 @@ public class ClinicalInformationMainViewController implements Initializable {
 	
 	
 	
-	
 	public void init(PatientInfo patInfo) {
 		this.patInfo = patInfo;
+		nephroClinicInfosViewController.init(patInfo);
 	}
 	
 	

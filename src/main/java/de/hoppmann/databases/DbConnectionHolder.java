@@ -22,7 +22,7 @@ public class DbConnectionHolder extends MariaDbConfigurations {
 	private static VariantDB variantsDB;
 	private static PrimerDB primerDB;
 	private static ClinicInfoDB clinicInfoDB;
-	private Session session = sessionFactory.openSession();
+	private static Session session = sessionFactory.openSession();
 	
 	
 	

@@ -69,7 +69,7 @@ public class PatientInfo {
 	@OneToMany (mappedBy = "variantId.patientInfo", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
 	private List<Variant> variant;
 	
-	@OneToOne(mappedBy = "nephroClinicInfo", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+	@OneToOne(mappedBy = "patientInfo", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
 	private NephroClinicInfo nephroClinicInfo;
 	
 	
@@ -311,6 +311,16 @@ public class PatientInfo {
 
 	public void setProbe(String probe) {
 		this.probe = probe;
+	}
+
+
+	public NephroClinicInfo getNephroClinicInfo() {
+		return nephroClinicInfo;
+	}
+
+
+	public void setNephroClinicInfo(NephroClinicInfo nephroClinicInfo) {
+		this.nephroClinicInfo = nephroClinicInfo;
 	}
 
 	

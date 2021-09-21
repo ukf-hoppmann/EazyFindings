@@ -12,75 +12,66 @@ import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
+import de.hoppmann.generalOprations.CheckValues;
 
 @Entity
-@Table(
-		name = "nephroClinicInfo"
-)
+@Table(name = "nephroClinicInfo")
 
 public class NephroClinicInfo {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "clinicInfoId")
-	private long clinicInfoId;
-	
-	private double serumCreatinine;
-	private int age;
+	@Column(name = "nephroClinicInfoId")
+	private long nephroClinicInfoId;
+
+	private Double serumCreatinine = null;
+	private Integer age = null;
 	private String sex = "";
 	private String ancestry = "";
-	private double egfr;
-	private double proteinUria;
+	private Double egfr = null;
+	private Double proteinUria = null;
 	private String proteinUriaCatagory = "";
 	private String extraclinical = "";
-	
-	private Boolean africanAcnicity;
-	private Boolean hematoria;
-	private Boolean hyperstension;
-	@Lob
-	private String notes = "";
-	
-	private Boolean responseSterioid;
-	private Boolean responseOther;
+
+	private Boolean africanAcnicity = null;
+	private Boolean hematoria = null;
+	private Boolean hyperstension = null;
+	@Lob private String notes = "";
+
+	private Boolean responseSterioid = null;
+	private Boolean responseOther = null;
 	private String responseOtherText = "";
 	private String renalBiopsy = "";
-	
-	
-	@OneToOne 
-	@JoinColumn(name = "patientInfoId", foreignKey = @ForeignKey(name = "Fk_nephroClinInfoId_patId"))
+	private String renalUltrasound = "";
+
+	@OneToOne
+	@JoinColumn(name = "patientInfoId", foreignKey = @ForeignKey(name = "Fk_nephroClinInfo_patInfo"))
 	private PatientInfo patientInfo;
 
-
 	
 	
-	private Boolean checkNull (Boolean bool) {
-		bool = bool == null ? false : bool;
-		return bool;
+	
+	
+	public long getNephroClinicInfoId() {
+		return nephroClinicInfoId;
 	}
 
-
-
-
-	public long getClinicInfoId() {
-		return clinicInfoId;
+	public void setNephroClinicInfoId(long nephroClinicInfoId) {
+		this.nephroClinicInfoId = nephroClinicInfoId;
 	}
 
-	public void setClinicInfoId(long clinicInfoId) {
-		this.clinicInfoId = clinicInfoId;
-	}
-
-	public double getSerumCreatinine() {
+	public Double getSerumCreatinine() {
 		return serumCreatinine;
 	}
 
-	public void setSerumCreatinine(double serumCreatinine) {
+	public void setSerumCreatinine(Double serumCreatinine) {
 		this.serumCreatinine = serumCreatinine;
 	}
 
-	public int getAge() {
+	public Integer getAge() {
 		return age;
 	}
 
-	public void setAge(int age) {
+	public void setAge(Integer age) {
 		this.age = age;
 	}
 
@@ -100,19 +91,19 @@ public class NephroClinicInfo {
 		this.ancestry = ancestry;
 	}
 
-	public double getEgfr() {
+	public Double getEgfr() {
 		return egfr;
 	}
 
-	public void setEgfr(double egfr) {
+	public void setEgfr(Double egfr) {
 		this.egfr = egfr;
 	}
 
-	public double getProteinUria() {
+	public Double getProteinUria() {
 		return proteinUria;
 	}
 
-	public void setProteinUria(double proteinUria) {
+	public void setProteinUria(Double proteinUria) {
 		this.proteinUria = proteinUria;
 	}
 
@@ -133,7 +124,7 @@ public class NephroClinicInfo {
 	}
 
 	public Boolean getAfricanAcnicity() {
-		return checkNull(africanAcnicity);
+		return CheckValues.checkNull(africanAcnicity);
 	}
 
 	public void setAfricanAcnicity(Boolean africanAcnicity) {
@@ -141,7 +132,7 @@ public class NephroClinicInfo {
 	}
 
 	public Boolean getHematoria() {
-		return checkNull(hematoria);
+		return CheckValues.checkNull(hematoria);
 	}
 
 	public void setHematoria(Boolean hematoria) {
@@ -149,7 +140,7 @@ public class NephroClinicInfo {
 	}
 
 	public Boolean getHyperstension() {
-		return checkNull(hyperstension);
+		return CheckValues.checkNull(hyperstension);
 	}
 
 	public void setHyperstension(Boolean hyperstension) {
@@ -165,7 +156,7 @@ public class NephroClinicInfo {
 	}
 
 	public Boolean getResponseSterioid() {
-		return checkNull(responseSterioid);
+		return CheckValues.checkNull(responseSterioid);
 	}
 
 	public void setResponseSterioid(Boolean responseSterioid) {
@@ -173,7 +164,7 @@ public class NephroClinicInfo {
 	}
 
 	public Boolean getResponseOther() {
-		return checkNull(responseOther);
+		return CheckValues.checkNull(responseOther);
 	}
 
 	public void setResponseOther(Boolean responseOther) {
@@ -196,12 +187,20 @@ public class NephroClinicInfo {
 		this.renalBiopsy = renalBiopsy;
 	}
 
-//	public PatientInfo getPatientInfo() {
-//		return patientInfo;
-//	}
-//
-//	public void setPatientInfo(PatientInfo patientInfo) {
-//		this.patientInfo = patientInfo;
-//	}
+	public String getRenalUltrasound() {
+		return renalUltrasound;
+	}
+
+	public void setRenalUltrasound(String renalUltrasound) {
+		this.renalUltrasound = renalUltrasound;
+	}
+
+	public PatientInfo getPatientInfo() {
+		return patientInfo;
+	}
+
+	public void setPatientInfo(PatientInfo patientInfo) {
+		this.patientInfo = patientInfo;
+	}
 
 }
