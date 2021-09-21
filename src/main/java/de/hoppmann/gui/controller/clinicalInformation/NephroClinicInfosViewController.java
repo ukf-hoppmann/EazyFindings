@@ -4,8 +4,12 @@ import java.net.URL;
 import java.util.Arrays;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.SortedSet;
+import java.util.TreeSet;
 import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
+
+import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.clinicalInformation.NephroClinicInfo;
@@ -58,7 +62,9 @@ public class NephroClinicInfosViewController implements Initializable{
 	@FXML private ComboBox<String> renalUltrasoundBox;
 	
 	private List<String> possibleGenders = Arrays.asList(new String[] {"M", "F"});
-	
+	private SortedSet<String> renalBiopsyChoices = new TreeSet<>();
+	private SortedSet<String> renalUltrasoundChoices = new TreeSet<String>();
+			
 	
 	
 	
@@ -71,7 +77,7 @@ public class NephroClinicInfosViewController implements Initializable{
 		proteinUriaField.setText(CheckValues.doubleToString(nephroClinicInfo.getProteinUria()));
 		proteinUriaCatagoryBox.setValue(CheckValues.checkNull(nephroClinicInfo.getProteinUriaCatagory()));
 		extraClinicalField.setText(CheckValues.checkNull(nephroClinicInfo.getExtraclinical()));
-		africanAcnicityBox.setText(CheckValues.checkNull(nephroClinicInfo.getAncestry()));
+		africanAcnicityBox.setSelected(CheckValues.checkNull(nephroClinicInfo.getAfricanAcnicity()));
 		hematoriaBox.setSelected(CheckValues.checkNull(nephroClinicInfo.getHematoria()));
 		hypertensionBox.setSelected(CheckValues.checkNull(nephroClinicInfo.getHyperstension()));
 		notesArea.setText(CheckValues.addNewLine(nephroClinicInfo.getNotes()));
@@ -106,7 +112,6 @@ public class NephroClinicInfosViewController implements Initializable{
 	}
 	
 	
-	
 	@FXML
 	private void estimateEgfrButtonAction() {
 		
@@ -114,13 +119,20 @@ public class NephroClinicInfosViewController implements Initializable{
 	
 	
 	
+	private boolean validityChecks() {
+		return true;
+	}
+	
 	
 	@FXML
 	private void okButtonAction () {
 		retrieveEntries();
+		if (validityChecks())
+			DbConnectionHolder.getInstance().getClinicInfoDB().persist(nephroClinicInfo);
 		cancelButtonAction();
-		DbConnectionHolder.getInstance().getClinicInfoDB().persist(nephroClinicInfo);
 	}
+	
+		
 	
 	
 	
@@ -167,6 +179,17 @@ public class NephroClinicInfosViewController implements Initializable{
 			if (event.getCode() == KeyCode.ENTER)
 				okButtonAction();
 		});
+		
+		renalUltrasoundChoices.addAll(DbConnectionHolder.getInstance().getClinicInfoDB().getRenalUltrasoundChoices());
+		renalUltrasoundBox.getItems().addAll(renalUltrasoundChoices);
+		renalUltrasoundBox.setEditable(true);
+		TextFields.bindAutoCompletion(renalUltrasoundBox.getEditor(), renalUltrasoundChoices);
+		
+		renalBiopsyChoices.addAll(DbConnectionHolder.getInstance().getClinicInfoDB().getRenalBiobsyChoices());
+		renalBiopsyBox.getItems().addAll(renalBiopsyChoices);
+		renalBiopsyBox.setEditable(true);
+		TextFields.bindAutoCompletion(renalBiopsyBox.getEditor(), renalBiopsyChoices);
+		
 	}
 
 

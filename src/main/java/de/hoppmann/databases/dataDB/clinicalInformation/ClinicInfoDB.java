@@ -1,5 +1,7 @@
 package de.hoppmann.databases.dataDB.clinicalInformation;
 
+import java.util.List;
+
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
@@ -27,6 +29,29 @@ public class ClinicInfoDB extends MariaDbConfigurations {
 		query.select(root).where(builder.equal(root.get("patientInfo"), patInfo));
 		return session.createQuery(query).getSingleResult();
 	}
+	
+	
+	
+	public List<String> getRenalUltrasoundChoices () {
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<String> query = builder.createQuery(String.class);
+		Root<NephroClinicInfo> root = query.from(NephroClinicInfo.class);
+		query.select(root.get("renalUltrasound"));
+		return session.createQuery(query).getResultList();
+	}
+	
+	
+	
+	public List<String> getRenalBiobsyChoices () {
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<String> query = builder.createQuery(String.class);
+		Root<NephroClinicInfo> root = query.from(NephroClinicInfo.class);
+		query.select(root.get("renalBiopsy"));
+		return session.createQuery(query).getResultList();
+	}
+	
+	
+	
 	
 	
 	public void persist (NephroClinicInfo nephroClinicInfo) {
