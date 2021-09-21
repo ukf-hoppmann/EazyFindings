@@ -7,6 +7,7 @@ import java.util.ResourceBundle;
 import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
 
+import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.clinicalInformation.NephroClinicInfo;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.generalOprations.CheckValues;
@@ -118,6 +119,7 @@ public class NephroClinicInfosViewController implements Initializable{
 	private void okButtonAction () {
 		retrieveEntries();
 		cancelButtonAction();
+		DbConnectionHolder.getInstance().getClinicInfoDB().persist(nephroClinicInfo);
 	}
 	
 	
@@ -149,6 +151,7 @@ public class NephroClinicInfosViewController implements Initializable{
 	
 	public void init(PatientInfo patInfo) {
 		nephroClinicInfo = patInfo.getNephroClinicInfo() == null ? new NephroClinicInfo() : patInfo.getNephroClinicInfo();
+		nephroClinicInfo.setPatientInfo(patInfo);
 		fillFields();
 	}
 	

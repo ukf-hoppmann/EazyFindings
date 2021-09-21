@@ -1,8 +1,13 @@
 package de.hoppmann.databases.dataDB.clinicalInformation;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
+
 import org.hibernate.Session;
 
 import de.hoppmann.databases.MariaDbConfigurations;
+import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 
 public class ClinicInfoDB extends MariaDbConfigurations {
 
@@ -12,6 +17,23 @@ public class ClinicInfoDB extends MariaDbConfigurations {
 		this.session = session;
 	}
 	
+	
+	
+	
+	public NephroClinicInfo getNephorClinicInfo (PatientInfo patInfo) {
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<NephroClinicInfo>  query = builder.createQuery(NephroClinicInfo.class);
+		Root<NephroClinicInfo> root = query.from(NephroClinicInfo.class);
+		query.select(root).where(builder.equal(root.get("patientInfo"), patInfo));
+		return session.createQuery(query).getSingleResult();
+	}
+	
+	
+	public void persist (NephroClinicInfo nephroClinicInfo) {
+		session.beginTransaction();
+		session.saveOrUpdate(nephroClinicInfo);
+		session.getTransaction().commit();
+	}
 	
 	
 	

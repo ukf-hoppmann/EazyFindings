@@ -62,8 +62,12 @@ public class User {
 	@Basic
 	private LocalDate lastCheckedPrimer; 
 	
-	
-	
+	public User() {
+	}
+
+	public User(String userName) {
+		this.userName = userName;
+	}
 	
 	
 	private Boolean checkNull (Boolean bool) {

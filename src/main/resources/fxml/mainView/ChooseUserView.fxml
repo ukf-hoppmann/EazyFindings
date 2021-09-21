@@ -21,5 +21,6 @@
          </font>
       </Label>
       <ComboBox fx:id="dbCBox" layoutX="14.0" layoutY="50.0" prefHeight="25.0" prefWidth="150.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="40.0" />
+      <Button layoutX="228.0" layoutY="80.0" mnemonicParsing="false" onAction="#newUserButton" prefWidth="110.0" text="New User" AnchorPane.leftAnchor="228.0" AnchorPane.topAnchor="80.0" />
    </children>
 </AnchorPane>

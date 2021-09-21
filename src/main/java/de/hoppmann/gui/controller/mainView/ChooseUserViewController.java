@@ -3,13 +3,16 @@ package de.hoppmann.gui.controller.mainView;
 import java.net.URL;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.ResourceBundle;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.MariaDbConfigurations;
+import de.hoppmann.databases.dataDB.config.User;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.TextInputDialog;
 import javafx.stage.Stage;
 
 /**
@@ -29,14 +32,29 @@ public class ChooseUserViewController implements Initializable{
 	private List<String> dbNameList = Arrays.asList("Diagnostic", "Scientific");
 	
 	
-	@FXML void okButtonAction () {
+	@FXML 
+	private void okButtonAction () {
 		Stage stage = (Stage) dbCBox.getScene().getWindow();
 		stage.close();
 	}
 	
 	
 	
-	
+	@FXML 
+	private void newUserButton () {
+		TextInputDialog dialog = new TextInputDialog();
+//		dialog.setTitle("New User");
+		dialog.setHeaderText("New user name");
+		dialog.setContentText("Name:");
+		Optional<String> result = dialog.showAndWait();
+		
+		result.ifPresent(name -> {
+			DbConnectionHolder.getInstance().getConfigDB().setUser(new User(name));
+			DbConnectionHolder.getInstance().getConfigDB().persist();
+			userCBox.setValue(name);
+		});
+		
+	}
 	
 	
 	private void fillDatabaseBox () {
