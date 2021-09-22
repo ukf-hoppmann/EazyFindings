@@ -119,17 +119,11 @@ public class NephroClinicInfosViewController implements Initializable{
 	
 	
 	
-	private boolean validityChecks() {
-		boolean valid = responseOtherBox.isSelected() && (responseOtherField.getText() != null && !responseOtherField.getText().equals("")) ? true : false;
-		return valid;
-	}
-	
 	
 	@FXML
 	private void okButtonAction () {
 		retrieveEntries();
-		if (validityChecks())
-			DbConnectionHolder.getInstance().getClinicInfoDB().persist(nephroClinicInfo);
+		DbConnectionHolder.getInstance().getClinicInfoDB().persist(nephroClinicInfo);
 		cancelButtonAction();
 	}
 	
