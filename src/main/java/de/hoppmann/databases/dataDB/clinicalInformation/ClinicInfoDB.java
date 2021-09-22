@@ -27,7 +27,11 @@ public class ClinicInfoDB extends MariaDbConfigurations {
 		CriteriaQuery<NephroClinicInfo>  query = builder.createQuery(NephroClinicInfo.class);
 		Root<NephroClinicInfo> root = query.from(NephroClinicInfo.class);
 		query.select(root).where(builder.equal(root.get("patientInfo"), patInfo));
-		return session.createQuery(query).getSingleResult();
+		try {
+			return session.createQuery(query).getSingleResult();
+		} catch (Exception e) {
+			return null;
+		}
 	}
 	
 	

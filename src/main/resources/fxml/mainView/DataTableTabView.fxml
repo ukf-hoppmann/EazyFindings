@@ -6,9 +6,6 @@
 <?import javafx.scene.layout.AnchorPane?>
 
 <AnchorPane id="AnchorPane" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.DataTableTabViewController">
-    <stylesheets>
-	<URL value="@datatabletabview.css" />
-    </stylesheets>
    <children>
       <fx:include fx:id="inputTableView" source="InputTableView.fxml" AnchorPane.bottomAnchor="35.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
       <Button layoutX="14.0" layoutY="365.0" mnemonicParsing="false" onAction="#browseButtonAction" prefHeight="25.0" prefWidth="110.0" text="Browse" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="10.0" />

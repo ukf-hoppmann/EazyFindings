@@ -1,6 +1,7 @@
 package de.hoppmann.gui.controller.clinicalInformation;
 
 import java.net.URL;
+import java.text.DecimalFormat;
 import java.util.Arrays;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -8,13 +9,20 @@ import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
+import javax.annotation.CheckForNull;
+
+import org.apache.commons.lang3.ObjectUtils;
 import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.dataDB.clinicalInformation.ClinicInfoDB;
 import de.hoppmann.databases.dataDB.clinicalInformation.NephroClinicInfo;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.generalOprations.CheckValues;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.CheckBox;
@@ -50,6 +58,8 @@ public class NephroClinicInfosViewController implements Initializable{
 	@FXML private TextField egfrField;
 	@FXML private TextField proteinUriaField;
 	@FXML private ComboBox<String> proteinUriaCatagoryBox;
+	@FXML private TextField serumAlbuminField;
+	@FXML private ComboBox<String> serumAlbuminCatagoryBox;
 	@FXML private TextField extraClinicalField;
 	@FXML private CheckBox africanAcnicityBox;
 	@FXML private CheckBox hematoriaBox;
@@ -60,6 +70,7 @@ public class NephroClinicInfosViewController implements Initializable{
 	@FXML private TextField responseOtherField;
 	@FXML private ComboBox<String> renalBiopsyBox;
 	@FXML private ComboBox<String> renalUltrasoundBox;
+	
 	
 	private List<String> possibleGenders = Arrays.asList(new String[] {"M", "F"});
 	private SortedSet<String> renalBiopsyChoices = new TreeSet<>();
@@ -76,6 +87,8 @@ public class NephroClinicInfosViewController implements Initializable{
 		egfrField.setText(CheckValues.doubleToString(nephroClinicInfo.getEgfr()));
 		proteinUriaField.setText(CheckValues.doubleToString(nephroClinicInfo.getProteinUria()));
 		proteinUriaCatagoryBox.setValue(CheckValues.checkNull(nephroClinicInfo.getProteinUriaCatagory()));
+		serumAlbuminField.setText(CheckValues.doubleToString(nephroClinicInfo.getSerumAlbumin()));
+		serumAlbuminCatagoryBox.setValue(CheckValues.checkNull(nephroClinicInfo.getSerumAlbuminCatagory()));
 		extraClinicalField.setText(CheckValues.checkNull(nephroClinicInfo.getExtraclinical()));
 		africanAcnicityBox.setSelected(CheckValues.checkNull(nephroClinicInfo.getAfricanAcnicity()));
 		hematoriaBox.setSelected(CheckValues.checkNull(nephroClinicInfo.getHematoria()));
@@ -99,6 +112,8 @@ public class NephroClinicInfosViewController implements Initializable{
 		nephroClinicInfo.setEgfr(CheckValues.stringToDouble(egfrField.getText()));
 		nephroClinicInfo.setProteinUria(CheckValues.stringToDouble(proteinUriaField.getText()));
 		nephroClinicInfo.setProteinUriaCatagory(proteinUriaCatagoryBox.getValue());
+		nephroClinicInfo.setSerumAlbumin(CheckValues.stringToDouble(serumAlbuminField.getText()));
+		nephroClinicInfo.setSerumAlbuminCatagory(serumAlbuminCatagoryBox.getValue());
 		nephroClinicInfo.setExtraclinical(extraClinicalField.getText());
 		nephroClinicInfo.setAfricanAcnicity(africanAcnicityBox.isSelected());
 		nephroClinicInfo.setHematoria(hematoriaBox.isSelected());
@@ -114,7 +129,35 @@ public class NephroClinicInfosViewController implements Initializable{
 	
 	@FXML
 	private void estimateEgfrButtonAction() {
+		Double serumCrea = CheckValues.stringToDouble(serumCreaField.getText());
+		Integer age = CheckValues.stringToInt(ageField.getText());
+		String sex = sexBox.getValue();
+		Boolean isBlack = africanAcnicityBox.isSelected();
 		
+		Double k = null;
+		Double alpha = null;
+		
+		if (Stream.of(serumCrea, age, sex, isBlack).anyMatch(x -> x == null))
+			return;
+		
+		if (sex.equals("F")) {
+			k = 0.7;
+			alpha = -0.329;
+		} else if (sex.equals("M")) {
+			k = 0.9;
+			alpha = -0.411;
+		}
+		
+		double egfr = 141 
+				* Math.pow(Math.min(serumCrea/k, 1), alpha) 
+				* Math.pow(Math.max(serumCrea/k, 1), -1.209)
+				* Math.pow(0.993, age);
+		if (sex == "F")
+			egfr = egfr * 1.018;
+		if (isBlack)
+			egfr = egfr * 1.159;
+		
+		egfrField.setText(CheckValues.doubleToString(egfr));
 	}
 	
 	
@@ -139,7 +182,7 @@ public class NephroClinicInfosViewController implements Initializable{
 	
 	
 	private TextFormatter<String> createDoubleFormatter() {
-		Pattern doublePattern = Pattern.compile("\\d*|\\d+\\,\\d*");
+		Pattern doublePattern = Pattern.compile("\\d*|\\d+\\.\\d*");
 		return new TextFormatter<String>((UnaryOperator<TextFormatter.Change>) change -> {
 		    return doublePattern.matcher(change.getControlNewText()).matches() ? change : null;
 		});
@@ -157,7 +200,9 @@ public class NephroClinicInfosViewController implements Initializable{
 	
 	
 	public void init(PatientInfo patInfo) {
-		nephroClinicInfo = patInfo.getNephroClinicInfo() == null ? new NephroClinicInfo() : patInfo.getNephroClinicInfo();
+		ClinicInfoDB clinDB = DbConnectionHolder.getInstance().getClinicInfoDB();
+		
+		nephroClinicInfo = clinDB.getNephorClinicInfo(patInfo) == null ? new NephroClinicInfo() : clinDB.getNephorClinicInfo(patInfo);
 		nephroClinicInfo.setPatientInfo(patInfo);
 		fillFields();
 	}
@@ -169,6 +214,7 @@ public class NephroClinicInfosViewController implements Initializable{
 		ageField.setTextFormatter(createIntFormatter());
 		egfrField.setTextFormatter(createDoubleFormatter());
 		proteinUriaField.setTextFormatter(createDoubleFormatter());
+		serumAlbuminField.setTextFormatter(createDoubleFormatter());
 		sexBox.getItems().addAll(possibleGenders);
 		rootPane.setOnKeyPressed(event -> {
 			if (event.getCode() == KeyCode.ENTER)
@@ -184,6 +230,46 @@ public class NephroClinicInfosViewController implements Initializable{
 		renalBiopsyBox.getItems().addAll(renalBiopsyChoices);
 		renalBiopsyBox.setEditable(true);
 		TextFields.bindAutoCompletion(renalBiopsyBox.getEditor(), renalBiopsyChoices);
+		
+		serumAlbuminCatagoryBox.getItems().addAll("Normal","Hypoalbuminimia");
+		
+		serumAlbuminField.textProperty().addListener(new ChangeListener<String>() {
+			@Override
+			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+				Double d = CheckValues.stringToDouble(newValue);
+				if (d == null)
+					serumAlbuminCatagoryBox.getSelectionModel().clearSelection();
+				else if (d >= 3.5)
+					serumAlbuminCatagoryBox.getSelectionModel().select("Normal");
+				else if (d < 3.5)
+					serumAlbuminCatagoryBox.getSelectionModel().select("Hypoalbuminimia");
+				else
+					serumAlbuminCatagoryBox.getSelectionModel().clearSelection();
+			}
+		});
+		
+		
+		
+		
+		proteinUriaCatagoryBox.getItems().addAll("Normal", "Subnephrotic", "Nephrotic");
+		proteinUriaField.textProperty().addListener(new ChangeListener<String>() {
+			@Override
+			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+				Double d = CheckValues.stringToDouble(newValue);
+				if (d == null)
+					proteinUriaCatagoryBox.getSelectionModel().clearSelection();
+				else if (d < 0.5)
+					proteinUriaCatagoryBox.setValue("Normal");
+				else if (d >= 0.5 && d <= 3.5)
+					proteinUriaCatagoryBox.setValue("Subnephrotic");
+				else if (d > 3.5)
+					proteinUriaCatagoryBox.setValue("Nephrotic");
+				else
+					proteinUriaCatagoryBox.getSelectionModel().clearSelection();
+			}
+		});
+		
+		
 		
 	}
 

@@ -3,11 +3,10 @@ package de.hoppmann.databases.dataDB.clinicalInformation;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.ForeignKey;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.Lob;
+import javax.persistence.MapsId;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
@@ -19,7 +18,6 @@ import de.hoppmann.generalOprations.CheckValues;
 
 public class NephroClinicInfo {
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "nephroClinicInfoId")
 	private long nephroClinicInfoId;
 
@@ -30,6 +28,8 @@ public class NephroClinicInfo {
 	private Double egfr = null;
 	private Double proteinUria = null;
 	private String proteinUriaCatagory = "";
+	private Double serumAlbumin = null;
+	private String serumAlbuminCatagory = "";
 	private String extraclinical = "";
 
 	private Boolean africanAcnicity = null;
@@ -45,9 +45,15 @@ public class NephroClinicInfo {
 
 	@OneToOne
 	@JoinColumn(name = "patientInfoId", foreignKey = @ForeignKey(name = "Fk_nephroClinInfo_patInfo"))
+	@MapsId
 	private PatientInfo patientInfo;
 
 	
+	public NephroClinicInfo() {}
+	
+	public NephroClinicInfo(PatientInfo patientInfo) {
+		this.patientInfo = patientInfo;
+	}
 	
 	
 	
@@ -201,6 +207,22 @@ public class NephroClinicInfo {
 
 	public void setPatientInfo(PatientInfo patientInfo) {
 		this.patientInfo = patientInfo;
+	}
+
+	public Double getSerumAlbumin() {
+		return serumAlbumin;
+	}
+
+	public void setSerumAlbumin(Double serumAlbumin) {
+		this.serumAlbumin = serumAlbumin;
+	}
+
+	public String getSerumAlbuminCatagory() {
+		return serumAlbuminCatagory;
+	}
+
+	public void setSerumAlbuminCatagory(String serumAlbuminCatagory) {
+		this.serumAlbuminCatagory = serumAlbuminCatagory;
 	}
 
 }
