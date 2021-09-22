@@ -120,7 +120,8 @@ public class NephroClinicInfosViewController implements Initializable{
 	
 	
 	private boolean validityChecks() {
-		return true;
+		boolean valid = responseOtherBox.isSelected() && (responseOtherField.getText() != null && !responseOtherField.getText().equals("")) ? true : false;
+		return valid;
 	}
 	
 	
