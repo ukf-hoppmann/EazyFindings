@@ -17,6 +17,8 @@ import org.controlsfx.control.textfield.TextFields;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.panels.Disease;
 import de.hoppmann.databases.dataDB.panels.PanelDB;
+import de.hoppmann.generalOprations.CheckValues;
+import de.hoppmann.generalOprations.PrepareFieldChecks;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import javafx.beans.value.ChangeListener;
@@ -63,8 +65,9 @@ public class BasicFilterTabViewController implements Initializable {
 	@FXML private TextField publicMafField;
 	@FXML private TextField geneTextField;
 	@FXML private TextField ownMafField;
+	@FXML private TextField readDetphField;
+	@FXML private CheckBox excludeMissingDepthBox;
 
-	@FXML private CheckBox variantInOtherPatientsCheckBox;
 	@FXML private CheckBox removeArtifactsCheckBox;
 
 	@FXML private CheckBox hemiDenovoBox;
@@ -101,7 +104,6 @@ public class BasicFilterTabViewController implements Initializable {
 		settings.setPaternalIdCol(null);
 		settings.setMaternalIdCol(null);
 
-		settings.setVariantInOtherPatients(false);
 		settings.setRemoveArtifacts(false);
 
 		settings.setDiseaseName(null);
@@ -112,6 +114,8 @@ public class BasicFilterTabViewController implements Initializable {
 
 		settings.setPublicMafThreshold(null);
 		settings.setOwnMafThreshold(null);
+		settings.setReadDepth(null);
+		settings.setExcludeMissingDepth(false);
 
 		settings.setLookUpGenes(null);
 		settings.setHemiDenovo(false);
@@ -147,7 +151,6 @@ public class BasicFilterTabViewController implements Initializable {
 		paternalCBox.getSelectionModel().select(settings.getPaternalIdCol());
 		maternalCBox.getSelectionModel().select(settings.getMaternalIdCol());
 
-		variantInOtherPatientsCheckBox.setSelected(settings.isVariantInOtherPatients());
 		removeArtifactsCheckBox.setSelected(settings.isRemoveArtifacts());
 
 		diseaseCBox.getSelectionModel().select(settings.getDiseaseName());
@@ -158,6 +161,8 @@ public class BasicFilterTabViewController implements Initializable {
 
 		publicMafField.setText(settings.getPublicMafThresholdAsString());
 		ownMafField.setText(settings.getOwnMafThresholdAsString());
+		readDetphField.setText(CheckValues.doubleToString(settings.getReadDepth()));
+		excludeMissingDepthBox.setSelected(CheckValues.checkNull(settings.isExcludeMissingDepth()));
 
 		geneTextField.setText(settings.getLookUpGenesAsString());
 		
@@ -267,6 +272,9 @@ public class BasicFilterTabViewController implements Initializable {
 	 */
 	@Override
 	public void initialize(URL url, ResourceBundle rb) {
+		
+		
+		hemiDenovoBox.setVisible(false);
 
 		///////////////////////////////////////////////////////////////
 		//////// prepare event listener for all control panels ////////
@@ -437,17 +445,6 @@ public class BasicFilterTabViewController implements Initializable {
 
 
 
-		// variant in other patients Checkbox
-		variantInOtherPatientsCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
-			@Override
-			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-				settings.setVariantInOtherPatients(newValue);
-			}
-
-		});
-		variantInOtherPatientsCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.IN_OTHER_PATIENTS_CHECKBOX_TIP));
-
-
 		// remove artifacts CheckBox
 		removeArtifactsCheckBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
 			@Override
@@ -528,11 +525,13 @@ public class BasicFilterTabViewController implements Initializable {
 				}
 			}
 		});
+		publicMafField.setTextFormatter(PrepareFieldChecks.createDoubleFormatter());
 		publicMafField.setTooltip(new Tooltip(BasicFilterToolTipText.PUBLIC_MAF_FIELD_TIP));
 
 
 
 		// Own MAF
+		ownMafField.setTextFormatter(PrepareFieldChecks.createDoubleFormatter());
 		ownMafField.focusedProperty().addListener(new ChangeListener<Boolean>() {
 			@Override
 			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
@@ -556,6 +555,21 @@ public class BasicFilterTabViewController implements Initializable {
 		geneTextField.setTooltip(new Tooltip(BasicFilterToolTipText.LUP_GENE_FIELD_TIP));
 
 
+		// read detph
+		readDetphField.focusedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				if (oldValue)
+					settings.setReadDepth(CheckValues.stringToDouble(readDetphField.getText()));
+			}
+		});
+		
+		excludeMissingDepthBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				settings.setExcludeMissingDepth(newValue);
+			}
+		});
 
 
 	}    

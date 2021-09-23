@@ -6,8 +6,6 @@ import java.util.List;
 import java.util.ResourceBundle;
 import java.util.SortedSet;
 import java.util.TreeSet;
-import java.util.function.UnaryOperator;
-import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import org.controlsfx.control.textfield.TextFields;
@@ -17,6 +15,7 @@ import de.hoppmann.databases.dataDB.clinicalInformation.ClinicInfoDB;
 import de.hoppmann.databases.dataDB.clinicalInformation.NephroClinicInfo;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.generalOprations.CheckValues;
+import de.hoppmann.generalOprations.PrepareFieldChecks;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
@@ -25,7 +24,6 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.control.TextFormatter;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
@@ -154,7 +152,7 @@ public class NephroClinicInfosViewController implements Initializable{
 		if (isBlack)
 			egfr = egfr * 1.159;
 		
-		egfrField.setText(CheckValues.doubleToString(egfr));
+		egfrField.setText(CheckValues.doubleToString(egfr, 3));
 	}
 	
 	
@@ -178,23 +176,6 @@ public class NephroClinicInfosViewController implements Initializable{
 	}
 	
 	
-	private TextFormatter<String> createDoubleFormatter() {
-		Pattern doublePattern = Pattern.compile("\\d*|\\d+\\.\\d*");
-		return new TextFormatter<String>((UnaryOperator<TextFormatter.Change>) change -> {
-		    return doublePattern.matcher(change.getControlNewText()).matches() ? change : null;
-		});
-	}
-	
-	
-	private TextFormatter<String> createIntFormatter () {
-		Pattern intPattern = Pattern.compile("\\d*");
-		return new TextFormatter<String>((UnaryOperator<TextFormatter.Change>) change -> {
-		    return intPattern.matcher(change.getControlNewText()).matches() ? change : null;
-		});
-		
-	}
-	
-	
 	
 	public void init(PatientInfo patInfo) {
 		ClinicInfoDB clinDB = DbConnectionHolder.getInstance().getClinicInfoDB();
@@ -207,11 +188,11 @@ public class NephroClinicInfosViewController implements Initializable{
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		serumCreaField.setTextFormatter(createDoubleFormatter());
-		ageField.setTextFormatter(createIntFormatter());
-		egfrField.setTextFormatter(createDoubleFormatter());
-		proteinUriaField.setTextFormatter(createDoubleFormatter());
-		serumAlbuminField.setTextFormatter(createDoubleFormatter());
+		serumCreaField.setTextFormatter(PrepareFieldChecks.createDoubleFormatter());
+		ageField.setTextFormatter(PrepareFieldChecks.createIntFormatter());
+		egfrField.setTextFormatter(PrepareFieldChecks.createDoubleFormatter());
+		proteinUriaField.setTextFormatter(PrepareFieldChecks.createDoubleFormatter());
+		serumAlbuminField.setTextFormatter(PrepareFieldChecks.createDoubleFormatter());
 		sexBox.getItems().addAll(possibleGenders);
 		rootPane.setOnKeyPressed(event -> {
 			if (event.getCode() == KeyCode.ENTER)

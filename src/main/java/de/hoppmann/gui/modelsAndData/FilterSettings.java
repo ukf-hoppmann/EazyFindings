@@ -35,8 +35,6 @@ public class FilterSettings {
 	private boolean paternalInheritance = false;
 	private boolean maternalInheritance = false;
 
-	private boolean variantInOtherPatients = false;
-
 	private String indexIdCol;
 	private String paternalIdCol;
 	private String maternalIdCol;
@@ -51,6 +49,8 @@ public class FilterSettings {
 	private Double ownMafThreshold;
 	private boolean removeArtifacts;
 	private List<String> lookUpGenes;
+	private Double readDepth;
+	private boolean excludeMissingDepth;
 	
 	private boolean hemiDenovo;
 
@@ -346,14 +346,6 @@ public class FilterSettings {
 		this.stringentMoi = stringentMoi;
 	}
 
-	public boolean isVariantInOtherPatients() {
-		return variantInOtherPatients;
-	}
-
-	public void setVariantInOtherPatients(boolean variantInOtherPatients) {
-		this.variantInOtherPatients = variantInOtherPatients;
-	}
-
 	public Double getOwnMafThreshold() {
 		return ownMafThreshold;
 	}
@@ -402,35 +394,47 @@ public class FilterSettings {
 		this.hemiDenovo = hemiDenovo;
 	}
 
+	public Double getReadDepth() {
+		return readDepth;
+	}
 
 
+	public void setReadDepth(Double readDepth) {
+		this.readDepth = readDepth;
+	}
+
+
+	public boolean isExcludeMissingDepth() {
+		return excludeMissingDepth;
+	}
+
+
+	public void setExcludeMissingDepth(boolean excludeMissingDepth) {
+		this.excludeMissingDepth = excludeMissingDepth;
+	}
 
 	//////// custom filter settings
+
+	
 
 
 	public ObservableList<String> getFilterTypeChoiceList() {
 		return filterTypeChoiceList;
 	}
 
-
-
 	public List<CustomFilterData> getCustomFilterList() {
 		return customFilterList;
 	}
-
 
 	public void setCustomFilterList(List<CustomFilterData> customFilterList) {
 		this.customFilterList = customFilterList;
 	}
 
-	public void addCustomFilterData (String columnName, String filterType, String filterValue) {
+	public void addCustomFilterData(String columnName, String filterType, String filterValue) {
 		if (customFilterList == null) {
 			customFilterList = new LinkedList<FilterSettings.CustomFilterData>();
 		}
 		customFilterList.add(new CustomFilterData(columnName, filterType, filterValue));
 	}
-
-
-
 
 }

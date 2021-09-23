@@ -3,7 +3,6 @@
  */
 package de.hoppmann.filterOperarions;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -38,46 +37,36 @@ public class BasicFilter {
 
 		InputRepository inputRepo = InputRepository.getInstance();
 
-		if (inputRepo.getRowDataList() == null) {
+		if (inputRepo.getRowDataList() == null)
 			return;
-		}
-
-
-
 
 		// filter for lookup gene
-		if (filterSettings.getLookUpGenes() != null) {
+		if (filterSettings.getLookUpGenes() != null)
 			lookupGene();
-		}
 
 
 		// filter for impact severity
 		filterImpact();
 
 		// remove artifacts
-		if (filterSettings.isRemoveArtifacts()) {
+		if (filterSettings.isRemoveArtifacts())
 			removeArtifacts();
-		}
 
 		// filter for public MAF
-		if (filterSettings.getPublicMafThreshold() != null) {
+		if (filterSettings.getPublicMafThreshold() != null)
 			filterPublicMaf();
-		}
 
 		// own MAF
-		if (filterSettings.getOwnMafThreshold() != null) {
+		if (filterSettings.getOwnMafThreshold() != null)
 			filterOwnMaf();
-		}
 
 		// Panel filter
-		if (filterSettings.isFilterPanel()) {
+		if (filterSettings.isFilterPanel())
 			panelFilter();
-		}
 
-
-		if (filterSettings.isVariantInOtherPatients()) {
-			checkVarInOtherPatients();
-		}
+		// filter read depth
+		if (filterSettings.getReadDepth() != null)
+			filterReadDepth();
 
 		// filter mode of inheritance
 		if (!filterSettings.isTrio()) {
@@ -105,6 +94,20 @@ public class BasicFilter {
 	}
 
 
+	
+	private void filterReadDepth () {
+		for (InputRepositoryData curRow : InputRepository.getInstance().getRowDataList()) {
+			if (!curRow.getKeep())
+				continue;
+			Double readDepthThresh = filterSettings.getReadDepth();
+			Integer curDepth = curRow.getPatIdVariantsMap().get(filterSettings.getIndexIdCol()).getGtDepth();
+			
+			if (curDepth < readDepthThresh && curDepth != -1)
+				curRow.setKeep(false);
+			if (filterSettings.isExcludeMissingDepth() && curDepth == -1)
+				curRow.setKeep(false);
+		}
+	}
 
 
 
@@ -132,44 +135,6 @@ public class BasicFilter {
 			}
 		}
 	}	
-
-
-
-
-
-	//////// check variant in other patients
-	private void checkVarInOtherPatients() {
-
-
-		Alert alert = new Alert(AlertType.WARNING);
-		alert.setContentText("NEEDS TO BE REDONE");
-		alert.showAndWait();
-
-
-
-		InputRepository input = InputRepository.getInstance();
-
-		List<String> excludingIds = new ArrayList<String>(input.getPatIds());
-		excludingIds.remove(filterSettings.getIndexIdCol());
-		if (filterSettings.isTrio()) {
-			excludingIds.remove(filterSettings.getMaternalIdCol());
-			excludingIds.remove(filterSettings.getPaternalIdCol());
-		}
-
-		for (InputRepositoryData curRow : input.getRowDataList()) {
-
-			if (!curRow.getKeep())
-				continue;
-
-			for (String curPat : excludingIds) {
-				Integer compareZygocity = curRow.getPatIdVariantsMap().get(curPat).getGtType();
-
-				if (compareZygocity == 1 || compareZygocity == 3) {
-					curRow.setKeep(false);
-				}
-			}
-		}
-	}
 
 
 
@@ -769,12 +734,13 @@ public class BasicFilter {
 
 			/*
 			 *  REC
-			 *  index = 3; pat = 1; mat = 1
+			 *  index = 3; pat = 1; mat = 1 or
+			 *  
 			 */
 			if (filterSettings.isRecessive()) {
 				if (!filterSettings.isDeNovo() && (paternalZygocity != 1 || maternalZygocity != 1)) {
 					curRow.setKeep(false);
-				} else if (filterSettings.isDeNovo() && !(patInheritance || matInheritance)) {
+				} else if (filterSettings.isDeNovo() && !(patInheritance || matInheritance || isDenovo) ) {
 					curRow.setKeep(false);
 				} 
 			}

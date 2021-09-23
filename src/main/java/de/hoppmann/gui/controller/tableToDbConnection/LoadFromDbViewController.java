@@ -78,7 +78,6 @@ public class LoadFromDbViewController implements Initializable {
 
 
 	private void refreshTable () {
-
 		tableView.getItems().clear();
 		tableView.getItems().addAll(tableColumnList);
 	}

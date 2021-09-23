@@ -1,5 +1,28 @@
 package de.hoppmann.generalOprations;
 
+import java.util.Locale;
+
+/**
+ * 
+ * @author hoppmann
+ *
+ *	This class contains the most often used checks for different types of values
+ *
+ *	String 	-> replace new lines with <br>
+ *			-> remove white spaces
+ *			-> replace <br> with new lines
+ *			-> if string == null return "" else return string
+ *	
+ *	Boolean	-> if bool == null return false else return bool
+ *	
+ *	Double 	-> convert string to double, if not possible return null
+ *			-> convert double to string, if double null return ""
+ *
+ *	Integer	-> convert string to int, if not possible return null
+ *			-> convert int to string, if int == null return ""
+ *
+ *	
+ */
 public class CheckValues {
 	
 	
@@ -52,6 +75,13 @@ public class CheckValues {
 	
 	static public String doubleToString (Double d) {
 		return d == null ? "" : Double.toString(d);
+	}
+	
+	
+	static public String doubleToString (Double d, int digits) {
+		String s = d == null ? "" : String.format(Locale.US, "%."+digits+"f", d);
+		
+		return s;
 	}
 	
 
