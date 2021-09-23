@@ -7,6 +7,7 @@ import java.util.ResourceBundle;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.FilterInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
+import de.hoppmann.generalOprations.CheckValues;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.value.ChangeListener;

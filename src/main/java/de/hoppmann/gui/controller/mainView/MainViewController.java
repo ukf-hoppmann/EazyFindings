@@ -9,6 +9,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.gui.controller.laboratory.LaboratoryTabViewController;
 import de.hoppmann.gui.controller.panel.PanelTabViewController;
 import de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController;
 import javafx.beans.value.ChangeListener;
@@ -38,18 +39,33 @@ public class MainViewController implements Initializable {
 	@FXML private PanelTabViewController panelTabViewController;
 	@FXML private ReportSnipletsMainViewController reportSnipletsMainViewController;
 	@FXML private SeqManagerMainViewController seqManagerMainViewController;
+	@FXML private LaboratoryTabViewController laboratoryTabViewController;
 	@FXML private TabPane tabPane;
 	@FXML private Tab findingsTab;
 	@FXML private Tab dataTab;
 	@FXML private Tab panelTab;
 	@FXML private Tab snipletTab;
 	@FXML private Tab seqManagerTab;
+	@FXML private Tab laboratoryTab;
 	@FXML protected Label openedFileLable;
 
 	private MenuItemActions menuItemActions;
 
 
 
+	
+//	@FXML void chooseEazyData() {
+//		if (DbConnectionHolder.getInstance().getCurrentDb() != "EazyData") {
+//			DbConnectionHolder.getInstance().setCurrentDb("EazyData");
+//		}
+//	}
+//	
+//	@FXML void chooseEazyScience () {
+//		if (DbConnectionHolder.getInstance().getCurrentDb() != "EazyScience") {
+//			DbConnectionHolder.getInstance().setCurrentDb("EazyScience");
+//		}
+//	}
+	
 	@FXML
 	private void exportItemAction () {
 		menuItemActions.fileExportItem();
@@ -100,7 +116,12 @@ public class MainViewController implements Initializable {
 	
 	@FXML
 	private void sampleSheetItemAction() {
-		menuItemActions.createSampleSheetItem();
+		menuItemActions.fileCreateSampleSheetItem();
+	}
+	
+	@FXML
+	private void checkExpiredPrimerAction() {
+		menuItemActions.fileCheckExpiredPrimerItem();
 	}
 	
 	
@@ -151,10 +172,15 @@ public class MainViewController implements Initializable {
 						reportSnipletsMainViewController.init();
 					} else if (newValue == seqManagerTab) {
 						seqManagerMainViewController.init();
+					} else if (newValue == laboratoryTab) {
+						laboratoryTabViewController.init();
 					}
 				}
 			}
 		});
+		
+		
+		
 
 	}
 

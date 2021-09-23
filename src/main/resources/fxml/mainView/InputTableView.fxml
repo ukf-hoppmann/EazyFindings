@@ -4,10 +4,11 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.InputTableViewController">
+<AnchorPane xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.mainView.InputTableViewController">
    <children>
       <TableView fx:id="inputTable" layoutX="14.0" layoutY="46.0" prefWidth="800.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columns>
+            <TableColumn fx:id="evidenceScoreCol" prefWidth="75.0" text="Evidence Score" />
           <TableColumn fx:id="storeCol" prefWidth="100.0" text="Store" />
           <TableColumn fx:id="notesCol" prefWidth="100.0" text="Notes" />
             <TableColumn fx:id="evidenceCol" prefWidth="100.0" text="Evidence" />
@@ -19,6 +20,7 @@
             <TableColumn fx:id="altCol" prefWidth="75.0" text="Alt" />
             <TableColumn fx:id="omimGeneIdCol" prefWidth="100.0" text="OMIM ID" />
             <TableColumn fx:id="acmgCol" prefWidth="100.0" text="ACMG" />
+            <TableColumn fx:id="acmgEvidenceCol" prefWidth="75.0" text="ACMG Evidence" />
             <TableColumn fx:id="gNomenCol" prefWidth="100.0" text="gNomen" />
             <TableColumn fx:id="cNomenCol" prefWidth="100.0" text="cNomen" />
             <TableColumn fx:id="pNomenCol" prefWidth="100.0" text="pNomen" />
@@ -53,6 +55,8 @@
             <TableColumn fx:id="gnomadAFRCol" prefWidth="100.0" text="GnomAD AFR" />
             <TableColumn fx:id="gnomadEASCol" prefWidth="100.0" text="GnomAD EAS" />
             <TableColumn fx:id="gnomadSASCol" prefWidth="100.0" text="GnomAD SAS" />
+            <TableColumn fx:id="gnomadHetCountCol" prefWidth="75.0" text="GnomAD HET Count" />
+            <TableColumn fx:id="gnomadHomCountCol" prefWidth="75.0" text="GnomAD HOM Count" />
             <TableColumn fx:id="startCol" prefWidth="100.0" text="Start" />
             <TableColumn fx:id="endCol" prefWidth="100.0" text="End" />
             <TableColumn fx:id="chrCol" prefWidth="100.0" text="Chr" />

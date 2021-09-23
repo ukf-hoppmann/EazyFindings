@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TreeTableColumn?>
+<?import javafx.scene.control.TreeTableView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController">
+   <children>
+      <ComboBox fx:id="geneCBox" editable="true" layoutX="95.0" layoutY="10.0" prefHeight="25.0" prefWidth="150.0" promptText="Choose Gene" AnchorPane.leftAnchor="80.0" AnchorPane.topAnchor="10.0" />
+      <Label layoutX="22.0" layoutY="29.0" prefHeight="25.0" text="Select gene" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
+      <Button layoutX="242.0" layoutY="10.0" mnemonicParsing="false" onAction="#newPrimerButton" prefHeight="25.0" prefWidth="25.0" text="+" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="10.0" />
+      <Button layoutX="275.0" layoutY="10.0" mnemonicParsing="false" onAction="#editPrimerButton" prefHeight="25.0" prefWidth="40.0" text="Edit" AnchorPane.leftAnchor="275.0" AnchorPane.topAnchor="10.0" />
+      <TreeTableView fx:id="treeTableView" tableMenuButtonVisible="true" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="50.0">
+        <columns>
+          <TreeTableColumn fx:id="primerNameCol" prefWidth="75.0" text="Primer Name" />
+          <TreeTableColumn fx:id="sequenceCol" prefWidth="75.0" text="Sequence" />
+            <TreeTableColumn fx:id="entryDateCol" prefWidth="75.0" text="Entry Date" />
+            <TreeTableColumn fx:id="lotNumberCol" prefWidth="75.0" text="LOT#" />
+            <TreeTableColumn fx:id="notesColumn" prefWidth="75.0" text="Notes" />
+            <TreeTableColumn fx:id="aliquoteCol" prefWidth="75.0" text="Aliquotes" />
+        </columns>
+         <columnResizePolicy>
+            <TreeTableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TreeTableView>
+   </children>
+</AnchorPane>

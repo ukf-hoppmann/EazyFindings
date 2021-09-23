@@ -21,10 +21,37 @@ import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 import javafx.scene.control.ChoiceDialog;
 
+
+/**
+ * 
+ * @author hoppmann
+ *
+ *	Connection between database Bean and InputRepository (Patient Level Data) and InputRepositoryData (Variant Level Data)
+ *	
+ *	Retrieve Data	
+ *	Patient variants need to be collected and sorted to partients patients with missing Data need to be filled with proxys
+ *	
+ *
+ * 	Add Data
+ * 	Data added to the Database has to be devided so only data available to that patient will be stored. Else tons of uninformativ data will flood the database
+ *
+ */
+
+
 public class AddOrRetrivePatientVariants {
 
 
-
+	
+	/**
+	 * 
+	 * @param tableColumnList
+	 * @throws Exception
+	 * 
+	 * This method adds new variants to a patient
+	 * Check through all variants if there is informative variants to store discard the rest
+	 * Associations have to be set before saving
+	 * 
+	 */
 	public void addNewVariants (List<AddToDbTableData> tableColumnList) throws Exception {
 		for (AddToDbTableData col : tableColumnList) {
 			List<Variant> varList = new LinkedList<Variant>();
@@ -44,6 +71,9 @@ public class AddOrRetrivePatientVariants {
 
 
 
+	/**
+	 * Check through the individual patient if there is informative variant information available. If so store the data, else discard it. 
+	 */
 	public void addVariants () {
 
 		if (FilterSettings.getInstance().getIndexIdCol() == null) {
@@ -84,6 +114,16 @@ public class AddOrRetrivePatientVariants {
 
 
 
+	
+	/**
+	 * 
+	 * @param rowList
+	 * 
+	 * Gather all variants for all patients previously set. Fill missing variants with proxys
+	 * Build main data format
+	 * 
+	 */
+	
 	public void retriveVariants(List<LoadFromDbPrepareColumns> rowList) {
 		InputRepository.getInstance().clear();
 		InputRepository input = InputRepository.getInstance();
@@ -96,7 +136,6 @@ public class AddOrRetrivePatientVariants {
 
 		// retrieve all variants
 		for (LoadFromDbPrepareColumns curRow : rowList) {
-//			fullVarList.addAll(DbConnectionHolder.getInstance().getVariantsDB().retrieveVariantsByPatient(curRow.getPatInfo(), curRow.getRunInfo()));
 			fullVarList.addAll(DbConnectionHolder.getInstance().getVariantsDB().retrieveVariantsByPatientWithPrefilter(curRow.getPatInfo(), curRow.getRunInfo(), curRow.getMafFilter(), curRow.getImpact()));
 			allPatIds.add(curRow.getPatId());
 		}

@@ -14,6 +14,7 @@ import org.controlsfx.control.textfield.TextFields;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
+import de.hoppmann.generalOprations.CheckValues;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
@@ -27,10 +28,12 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 public class RunInfoEntryMaskController implements Initializable{
 
+	@FXML private AnchorPane rootPane;
     @FXML private ComboBox<String> sequencerBox;
     @FXML private TextField runNumberField;
     @FXML private TextField barcode1Field;
@@ -144,53 +147,7 @@ public class RunInfoEntryMaskController implements Initializable{
 		});
 		
 		
-		
-		sequencerBox.setOnKeyPressed(event -> {
-			if (event.getCode() == KeyCode.ENTER) {
-				saveButtonAction(new ActionEvent());
-			}
-		});
-		runNumberField.setOnKeyPressed(event -> {
-			if (event.getCode() == KeyCode.ENTER) {
-				saveButtonAction(new ActionEvent());
-			}
-		});
-		barcode1Field.setOnKeyPressed(event -> {
-			if (event.getCode() == KeyCode.ENTER) {
-				saveButtonAction(new ActionEvent());
-			}
-		});
-		barcode1IndexCBox.setOnKeyPressed(event -> {
-			if (event.getCode() == KeyCode.ENTER) {
-				saveButtonAction(new ActionEvent());
-			}
-		});
-		barcode2Field.setOnKeyPressed(event -> {
-			if (event.getCode() == KeyCode.ENTER) {
-				saveButtonAction(new ActionEvent());
-			}
-		});
-		barcode2IndexCBox.setOnKeyPressed(event -> {
-			if (event.getCode() == KeyCode.ENTER) {
-				saveButtonAction(new ActionEvent());
-			}
-		});
-		chemistryField.setOnKeyPressed(event -> {
-			if (event.getCode() == KeyCode.ENTER) {
-				saveButtonAction(new ActionEvent());
-			}
-		});
-		runDatePicker.setOnKeyPressed(event -> {
-			if (event.getCode() == KeyCode.ENTER) {
-				saveButtonAction(new ActionEvent());
-			}
-		});
-
-		
-		
-		
-		
-		
+		rootPane.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) saveButtonAction(new ActionEvent());});
 		
 	}
 

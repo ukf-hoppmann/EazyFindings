@@ -10,6 +10,7 @@ import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.ObservableList;
@@ -89,10 +90,13 @@ public class InputTableViewController  implements Initializable {
 	@FXML private TableColumn<InputRepositoryData, String> gnomadAFRCol;
 	@FXML private TableColumn<InputRepositoryData, String> gnomadEASCol;
 	@FXML private TableColumn<InputRepositoryData, String> gnomadSASCol;
+	@FXML private TableColumn<InputRepositoryData, String> gnomadHetCountCol;
+	@FXML private TableColumn<InputRepositoryData, String> gnomadHomCountCol;
 
 
 	@FXML private TableColumn<InputRepositoryData, String> geneCol;
 	@FXML private TableColumn<InputRepositoryData, String> acmgCol;
+	@FXML private TableColumn<InputRepositoryData, String> acmgEvidenceCol;
 	@FXML private TableColumn<InputRepositoryData, String> gNomenCol;
 	@FXML private TableColumn<InputRepositoryData, String> cNomenCol;
 	@FXML private TableColumn<InputRepositoryData, String> pNomenCol;
@@ -128,6 +132,8 @@ public class InputTableViewController  implements Initializable {
 
 
 	@FXML private TableColumn<InputRepositoryData, String> multiplyerCol;
+	
+	@FXML private TableColumn<InputRepositoryData, String> evidenceScoreCol; 
 
 
 
@@ -300,38 +306,6 @@ public class InputTableViewController  implements Initializable {
 		final ClipboardContent content = new ClipboardContent();
 		content.putString(clipboardString.toString());
 		Clipboard.getSystemClipboard().setContent(content);
-		
-		
-		
-		
-		
-		
-		
-//		ObservableList<TablePosition> posList = inputTable.getSelectionModel().getSelectedCells();
-//		StringBuilder clipboardString = new StringBuilder();
-//		int oldRow = -1;
-//
-//		for (TablePosition p : posList) {
-//			int row = p.getRow();
-//			int col = p.getColumn();
-//
-//			Object cell = inputTable.getColumns().get(col).getCellData(row);
-//
-//			if (cell == null) {
-//				cell = "";
-//			}
-//
-//			if (oldRow == row)
-//				clipboardString.append('\t');
-//			else if (oldRow != -1)
-//				clipboardString.append('\n');
-//
-//			clipboardString.append(cell);
-//			oldRow = row;
-//		}
-//		final ClipboardContent content = new ClipboardContent();
-//		content.putString(clipboardString.toString());
-//		Clipboard.getSystemClipboard().setContent(content);
 	}
 
 
@@ -511,12 +485,14 @@ public class InputTableViewController  implements Initializable {
 		gnomadAFRCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getGnomadAltFreqAfr())));
 		gnomadEASCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getGnomadAltFreqEas())));
 		gnomadSASCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getGnomadAltFreqSas())));
-
+		gnomadHetCountCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotation().getGnomadHetCount())));
+		gnomadHomCountCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotation().getGnomadHomCount())));
 
 
 		evidenceCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getEvidences()));
 		geneCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getGeneName()));
 		acmgCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getAcmg()));
+		acmgEvidenceCol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getAnnotation().getAcmgEvidence()));
 		gNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getgNomen()));
 		cNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getcNomen()));
 		pNomenCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getpNomen()));
@@ -555,6 +531,7 @@ public class InputTableViewController  implements Initializable {
 		// Calculated
 		multiplyerCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getGeneMultiplyer())));
 		ownMafCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getOwnMaf())));
+		evidenceScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getEvidenceScore().toString()));
 
 	}
 

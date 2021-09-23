@@ -136,6 +136,9 @@ public class Annotation {
 	private Double gnomadAltFreqAfr = null;
 	private Double gnomadAltFreqEas = null;
 	private Double gnomadAltFreqSas = null;
+	private Integer gnomadHetCount = null;
+	private Integer gnomadHomCount = null;
+	
 
 	private Double exacAll = null;
 	private Double exacAfr = null;
@@ -477,6 +480,18 @@ public class Annotation {
 	}
 	public Double getGnomadAltFreqEas() {
 		return gnomadAltFreqEas;
+	}
+	public Integer getGnomadHetCount() {
+		return gnomadHetCount;
+	}
+	public void setGnomadHetCount(Integer gnomadHetCount) {
+		this.gnomadHetCount = gnomadHetCount;
+	}
+	public Integer getGnomadHomCount() {
+		return gnomadHomCount;
+	}
+	public void setGnomadHomCount(Integer gnomadHomCount) {
+		this.gnomadHomCount = gnomadHomCount;
 	}
 	public String getWtMaxEntScore() {
 		return wtMaxEntScore;

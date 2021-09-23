@@ -67,6 +67,7 @@ public class BasicFilterTabViewController implements Initializable {
 	@FXML private CheckBox variantInOtherPatientsCheckBox;
 	@FXML private CheckBox removeArtifactsCheckBox;
 
+	@FXML private CheckBox hemiDenovoBox;
 
 	private FilterSettings settings = FilterSettings.getInstance();
 	private PanelDB panelDB = DbConnectionHolder.getInstance().getPanelDB();
@@ -113,6 +114,7 @@ public class BasicFilterTabViewController implements Initializable {
 		settings.setOwnMafThreshold(null);
 
 		settings.setLookUpGenes(null);
+		settings.setHemiDenovo(false);
 
 
 		loadStoredSettings();
@@ -158,6 +160,8 @@ public class BasicFilterTabViewController implements Initializable {
 		ownMafField.setText(settings.getOwnMafThresholdAsString());
 
 		geneTextField.setText(settings.getLookUpGenesAsString());
+		
+		hemiDenovoBox.setSelected(settings.isHemiDenovo());
 
 	}
 

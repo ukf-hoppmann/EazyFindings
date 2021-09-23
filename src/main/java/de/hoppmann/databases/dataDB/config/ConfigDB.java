@@ -15,7 +15,7 @@ import javax.persistence.criteria.Root;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 
-import de.hoppmann.databases.dataDB.MariaDbConfigurations;
+import de.hoppmann.databases.MariaDbConfigurations;
 
 /**
  *
@@ -133,7 +133,7 @@ public class ConfigDB extends MariaDbConfigurations {
 
 
 
-	public void getData(String userName) {
+	public void loadUserByName(String userName) {
 		
         Session session = sessionFactory.openSession();
         session.beginTransaction();

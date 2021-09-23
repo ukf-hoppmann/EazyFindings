@@ -11,9 +11,12 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Lob;
 import javax.persistence.OneToMany;
+import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
+import de.hoppmann.databases.dataDB.clinicalInformation.NephroClinicInfo;
 import de.hoppmann.databases.dataDB.variants.Variant;
+import de.hoppmann.generalOprations.CheckValues;
 
 
 @Entity
@@ -67,17 +70,20 @@ public class PatientInfo {
 	@OneToMany (mappedBy = "variantId.patientInfo", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
 	private List<Variant> variant;
 	
+	@OneToOne(mappedBy = "patientInfo", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+	private NephroClinicInfo nephroClinicInfo;
+	
 	
 	
 	public PatientInfo() {}
 	
 	
-	private Boolean checkNull(Boolean bool) {
-		if (bool == null)
-			return false;
-		else
-			return bool;
-	}
+//	private Boolean checkNull(Boolean bool) {
+//		if (bool == null)
+//			return false;
+//		else
+//			return bool;
+//	}
 	
 	
 	
@@ -155,7 +161,7 @@ public class PatientInfo {
 	}
 
 	public Boolean getTrio() {
-		return checkNull(trio);
+		return CheckValues.checkNull(trio);
 	}
 
 	public void setTrio(Boolean trio) {
@@ -306,6 +312,16 @@ public class PatientInfo {
 
 	public void setProbe(String probe) {
 		this.probe = probe;
+	}
+
+
+	public NephroClinicInfo getNephroClinicInfo() {
+		return nephroClinicInfo;
+	}
+
+
+	public void setNephroClinicInfo(NephroClinicInfo nephroClinicInfo) {
+		this.nephroClinicInfo = nephroClinicInfo;
 	}
 
 	

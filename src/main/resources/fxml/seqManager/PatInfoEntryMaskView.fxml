@@ -11,7 +11,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="431.0" prefWidth="716.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController">
+<AnchorPane id="AnchorPane" fx:id="rootPane" prefHeight="431.0" prefWidth="716.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController">
    <children>
       <Label layoutX="23.0" layoutY="22.0" prefHeight="25.0" prefWidth="90.0" text="Family ID" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="40.0" />
       <TextField fx:id="famIdField" layoutX="109.0" layoutY="22.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="80.0" AnchorPane.topAnchor="40.0" />

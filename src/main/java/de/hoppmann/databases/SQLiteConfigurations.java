@@ -1,4 +1,4 @@
-package de.hoppmann.databases.dataDB;
+package de.hoppmann.databases;
 
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;

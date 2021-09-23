@@ -293,7 +293,7 @@ public class PrepareBillingTableViewController implements Initializable {
 		});
 
 
-		bothRestrictions.setSelected(true);
+		bothRestrictions.setSelected(false);
 
 
 

@@ -15,6 +15,8 @@ import java.util.Optional;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
+import de.hoppmann.gui.controller.mainView.ChooseUserViewController;
+import de.hoppmann.testing.TestClass;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -79,6 +81,7 @@ public class EazyFindings extends Application {
 //		System.out.println(config.getUser().getUserName());
 //
 //		new TestClass();
+//		Platform.exit();
 		
 //		new PrepareReport(new PatientInfo());
 //		Platform.exit();
@@ -96,36 +99,26 @@ public class EazyFindings extends Application {
 			DbConnectionHolder.getInstance().closeSession();
 			Platform.exit();
 		});
-
+		
+		
+		
+		FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/mainView/ChooseUserView.fxml"));
+		Parent root = loader.load();
+		Stage choiceStage = new Stage ();
+		choiceStage.setTitle("Choose database and user");
+		choiceStage.setScene(new Scene(root));
+		
+		ChooseUserViewController chooseUserViewController = loader.getController();
+		chooseUserViewController.init();
+		choiceStage.showAndWait();
+		
 		
 
-		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
-
-
-		ObservableList<String> choices = FXCollections.observableArrayList(config.getNameList());
-		ChoiceDialog<String> dialog = new ChoiceDialog<String>();
-		dialog.getItems().addAll(choices);
-		if (config.getNameList().iterator().hasNext())
-			dialog.setSelectedItem(config.getNameList().iterator().next());
-		dialog.setTitle("Choose User");
-		dialog.setHeaderText(null);
-		dialog.setContentText("Choose User:");
-
-		Optional<String> result = dialog.showAndWait();
-
-		if (result.isPresent()) {
-			config.getData(dialog.getSelectedItem());
-		}
-
-
-
-
-
 		FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/MainView.fxml")); 
-		Parent root = fxmlLoader.load();
+		root = fxmlLoader.load();
 
 		Scene scene = new Scene(root);
-		stage.setTitle("EazyFindings");
+		stage.setTitle("EazyFindings - " + chooseUserViewController.getChosenDB());
 		stage.setScene(scene);
 
 		stage.show();

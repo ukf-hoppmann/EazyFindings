@@ -51,6 +51,9 @@ public class FilterSettings {
 	private Double ownMafThreshold;
 	private boolean removeArtifacts;
 	private List<String> lookUpGenes;
+	
+	private boolean hemiDenovo;
+
 
 
 
@@ -274,7 +277,7 @@ public class FilterSettings {
 
 	public void setPublicMafThresholdAsString(String publicMafThresholdString) {
 
-		if ( publicMafThresholdString != null && !publicMafThresholdString.isEmpty()) {
+		if (publicMafThresholdString != null && !publicMafThresholdString.isEmpty()) {
 			try {
 				publicMafThresholdString = publicMafThresholdString.replace(",", ".");
 				this.publicMafThreshold = Double.valueOf(publicMafThresholdString);
@@ -311,7 +314,6 @@ public class FilterSettings {
 		this.lookUpGenes = lookUpGenes;
 	}
 
-
 	public boolean isLowImpact() {
 		return lowImpact;
 	}
@@ -344,16 +346,13 @@ public class FilterSettings {
 		this.stringentMoi = stringentMoi;
 	}
 
-
 	public boolean isVariantInOtherPatients() {
 		return variantInOtherPatients;
 	}
 
-
 	public void setVariantInOtherPatients(boolean variantInOtherPatients) {
 		this.variantInOtherPatients = variantInOtherPatients;
 	}
-
 
 	public Double getOwnMafThreshold() {
 		return ownMafThreshold;
@@ -374,7 +373,7 @@ public class FilterSettings {
 
 	public void setOwnMafThresholdAsString(String ownMafThresholdString) {
 
-		if ( ownMafThresholdString != null && !ownMafThresholdString.isEmpty()) {
+		if (ownMafThresholdString != null && !ownMafThresholdString.isEmpty()) {
 			try {
 				ownMafThresholdString = ownMafThresholdString.replace(",", ".");
 				this.ownMafThreshold = Double.valueOf(ownMafThresholdString);
@@ -391,12 +390,17 @@ public class FilterSettings {
 		return removeArtifacts;
 	}
 
-
 	public void setRemoveArtifacts(boolean removeArtifacts) {
 		this.removeArtifacts = removeArtifacts;
 	}
 
+	public boolean isHemiDenovo() {
+		return hemiDenovo;
+	}
 
+	public void setHemiDenovo(boolean hemiDenovo) {
+		this.hemiDenovo = hemiDenovo;
+	}
 
 
 

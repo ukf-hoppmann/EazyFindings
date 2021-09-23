@@ -11,6 +11,7 @@ import org.controlsfx.control.textfield.TextFields;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.FilterInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
+import de.hoppmann.generalOprations.CheckValues;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -20,10 +21,13 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 public class FilterInfoEntryMaskViewController implements Initializable{
 
+	@FXML private AnchorPane rootPane;
 	@FXML private ComboBox<String> referralCBox;
     @FXML private DatePicker referralDatePicker;
     @FXML private DatePicker reportDatePicker;
@@ -106,7 +110,7 @@ public class FilterInfoEntryMaskViewController implements Initializable{
 		referralCBox.setEditable(true);
 		referralCBox.getItems().addAll(referralCBoxOptions);
 		
-		
+		rootPane.setOnKeyPressed(event -> {if (event.getCode() == KeyCode.ENTER) saveButtonAction();});
 		
 	}
 

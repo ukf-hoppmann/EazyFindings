@@ -8,7 +8,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane id="AnchorPane" prefHeight="413.0" prefWidth="300.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController">
+<AnchorPane id="AnchorPane" fx:id="rootPane" prefHeight="413.0" prefWidth="300.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController">
    <children>
       <Label layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="90.0" text="Sequencer" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
       <ComboBox fx:id="sequencerBox" layoutX="110.0" layoutY="10.0" prefHeight="25.0" prefWidth="170.0" AnchorPane.leftAnchor="110.0" AnchorPane.topAnchor="10.0" />

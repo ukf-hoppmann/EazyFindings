@@ -4,13 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaDelete;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
 import org.hibernate.Session;
 
-import de.hoppmann.databases.dataDB.MariaDbConfigurations;
+import de.hoppmann.databases.MariaDbConfigurations;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.databases.dataDB.variants.Variant.VariantId;
@@ -297,14 +298,24 @@ public class VariantDB extends MariaDbConfigurations {
 	}
 	
 	
-	
-	public void removeVariant(Variant var) {
-		
+	public Integer removeVarByPatientAndRun (PatientInfo patInfo, RunInfo runInfo) {
 		session.beginTransaction();
-		session.remove(var);
-		session.getTransaction().commit();
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaDelete<Variant> delete = builder.createCriteriaDelete(Variant.class);
+		Root<Variant> root = delete.from(Variant.class);
 		
+		Predicate finalPred = builder.conjunction();
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("patientInfo"), patInfo));
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("runInfo"), runInfo));
+		
+		delete.where(finalPred);
+		int delCount = session.createQuery(delete).executeUpdate();
+		session.getTransaction().commit();
+		return delCount;
 	}
+	
+	
+	
 
 
 

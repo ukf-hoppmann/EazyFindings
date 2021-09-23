@@ -40,6 +40,7 @@ public class InputRepositoryData {
 
 	private Integer transLen = 0;
 	private String refSeqId = "";
+	private Integer evidenceScore = 0;
 
 
 
@@ -463,6 +464,15 @@ public class InputRepositoryData {
 		this.patIdVariantsMap = patIdVariantsMap;
 	}
 
+	public Integer getEvidenceScore() {
+		return evidenceScore;
+	}
+
+	public void addEvidenceScore(Integer addInt) {
+		evidenceScore = evidenceScore + addInt;
+	}
+
+	
 
 
 

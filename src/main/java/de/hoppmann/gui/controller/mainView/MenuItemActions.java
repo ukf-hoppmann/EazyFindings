@@ -12,6 +12,7 @@ import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.dataReadIn.CalculateOwnMaf;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants;
+import de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
 import de.hoppmann.gui.controller.tableToDbConnection.AddToDbController;
 import de.hoppmann.gui.controller.tableToDbConnection.LoadFromDbViewController;
@@ -42,7 +43,7 @@ public class MenuItemActions {
 
 
 	
-	protected void createSampleSheetItem() {
+	protected void fileCreateSampleSheetItem() {
 		
 		List<String> runNumberList = DbConnectionHolder.getInstance().getSeqManagerDB().getRunNumberList();
 		
@@ -77,11 +78,10 @@ public class MenuItemActions {
 
 	protected void settingsRemarksItem () {
 		String text = "Automatic classification by:\n"
-				+ "-> percentDamagin by min 3 totalPredictions\n"
 				+ "-> ClinVar \"Patho\""
 				+ "-> Pred45Dec by min 2 total Predictions\n"
 				+ "-> Pred15Dec by min 2 total Predictions\n"
-				+ "-> ACMG (When annotated externally)\n"
+				+ "-> ACMG \"Patho\"\n"
 				+ "\n\n"
 				+ "0 = HOM_REF\n"
 				+ "2 = missing (mostly HOM_REF)\n"
@@ -299,6 +299,13 @@ public class MenuItemActions {
 
 
 
+	
+	protected void fileCheckExpiredPrimerItem() {
+		PrimerTabViewController primerTabViewController = new PrimerTabViewController();
+		primerTabViewController.init(false);
+	}
+	
+	
 
 
 
