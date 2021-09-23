@@ -11,14 +11,12 @@ public class ClinicalInformationMainViewController implements Initializable {
 	
 	@FXML private NephroClinicInfosViewController nephroClinicInfosViewController;
 	
-	private PatientInfo patInfo;
 	
 	
 	
 	
 	
 	public void init(PatientInfo patInfo) {
-		this.patInfo = patInfo;
 		nephroClinicInfosViewController.init(patInfo);
 	}
 	

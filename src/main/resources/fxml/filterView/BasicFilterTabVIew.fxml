@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="355.0" prefWidth="525.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.filterView.BasicFilterTabViewController">
+<AnchorPane id="AnchorPane" prefHeight="355.0" prefWidth="525.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.filterView.BasicFilterTabViewController">
    <children>
       <Label alignment="CENTER" prefHeight="25.0" prefWidth="177.0" text="Basic Filter" textAlignment="CENTER">
          <font>
@@ -37,11 +37,6 @@
       <CheckBox fx:id="highCheckBox" layoutX="104.0" layoutY="105.0" mnemonicParsing="false" prefHeight="25.0" text="High" AnchorPane.leftAnchor="104.0" AnchorPane.topAnchor="80.0" />
       <CheckBox fx:id="medCheckBox" layoutX="104.0" layoutY="125.0" mnemonicParsing="false" prefHeight="25.0" text="Medium" AnchorPane.leftAnchor="104.0" AnchorPane.topAnchor="100.0" />
       <CheckBox fx:id="lowCheckBox" layoutX="104.0" layoutY="145.0" mnemonicParsing="false" prefHeight="25.0" text="Low" AnchorPane.leftAnchor="104.0" AnchorPane.topAnchor="120.0" />
-      <CheckBox fx:id="variantInOtherPatientsCheckBox" layoutX="3.0" layoutY="158.0" mnemonicParsing="false" prefHeight="25.0" text="In other patients" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="155.0">
-         <font>
-            <Font name="System Bold" size="12.0" />
-         </font>
-      </CheckBox>
       <CheckBox fx:id="removeArtifactsCheckBox" layoutX="14.0" layoutY="195.0" mnemonicParsing="false" text="Remove Artifacts" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="180.0">
          <font>
             <Font name="System Bold" size="12.0" />
@@ -119,5 +114,10 @@
       <ComboBox fx:id="panelCBox" layoutX="334.0" layoutY="322.0" prefHeight="25.0" prefWidth="177.0" AnchorPane.leftAnchor="280.0" AnchorPane.topAnchor="310.0" />
       <Separator layoutX="231.0" layoutY="15.0" orientation="VERTICAL" prefHeight="340.0" prefWidth="15.0" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="230.0" AnchorPane.topAnchor="15.0" />
       <Separator layoutX="247.0" layoutY="170.0" prefHeight="15.0" prefWidth="230.0" AnchorPane.leftAnchor="245.0" AnchorPane.rightAnchor="15.0" />
+      <CheckBox fx:id="hemiDenovoBox" layoutX="9.0" layoutY="157.0" mnemonicParsing="false" text="Filter hemi denovo only" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="160.0">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </CheckBox>
    </children>
 </AnchorPane>

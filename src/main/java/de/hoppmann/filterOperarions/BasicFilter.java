@@ -454,22 +454,18 @@ public class BasicFilter {
 
 
 
+	
 	// sort if duo or trio should be fitered
 	private void checkDuoOrTrio() {
 		InputRepository input = InputRepository.getInstance();
 		if ((filterSettings.getPaternalIdCol() != null && input.getPatIds().contains(filterSettings.getPaternalIdCol())) 
-				&& (filterSettings.getMaternalIdCol() != null && input.getPatIds().contains(filterSettings.getMaternalIdCol()))) {
+				&& (filterSettings.getMaternalIdCol() != null && input.getPatIds().contains(filterSettings.getMaternalIdCol())))
 			filterTrioMOI();
-		} else if ((filterSettings.getPaternalIdCol() != null && input.getPatIds().contains(filterSettings.getPaternalIdCol())) && filterSettings.getMaternalIdCol() == null) {
-
+		else if ((filterSettings.getPaternalIdCol() != null && input.getPatIds().contains(filterSettings.getPaternalIdCol())) && filterSettings.getMaternalIdCol() == null)
 			filterDuoMOI(filterSettings.getPaternalIdCol());
 
-		} else if (filterSettings.getPaternalIdCol() == null && (filterSettings.getMaternalIdCol() != null && input.getPatIds().contains(filterSettings.getMaternalIdCol()))) {
-
+		else if (filterSettings.getPaternalIdCol() == null && (filterSettings.getMaternalIdCol() != null && input.getPatIds().contains(filterSettings.getMaternalIdCol())))
 			filterDuoMOI(filterSettings.getMaternalIdCol());
-
-		}
-
 	}
 
 

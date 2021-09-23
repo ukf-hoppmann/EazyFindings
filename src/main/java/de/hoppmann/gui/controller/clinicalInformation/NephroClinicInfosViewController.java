@@ -1,7 +1,6 @@
 package de.hoppmann.gui.controller.clinicalInformation;
 
 import java.net.URL;
-import java.text.DecimalFormat;
 import java.util.Arrays;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -11,9 +10,6 @@ import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-import javax.annotation.CheckForNull;
-
-import org.apache.commons.lang3.ObjectUtils;
 import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.databases.DbConnectionHolder;
@@ -152,6 +148,7 @@ public class NephroClinicInfosViewController implements Initializable{
 				* Math.pow(Math.min(serumCrea/k, 1), alpha) 
 				* Math.pow(Math.max(serumCrea/k, 1), -1.209)
 				* Math.pow(0.993, age);
+		
 		if (sex == "F")
 			egfr = egfr * 1.018;
 		if (isBlack)
