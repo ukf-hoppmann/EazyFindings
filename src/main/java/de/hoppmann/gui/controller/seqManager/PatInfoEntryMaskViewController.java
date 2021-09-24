@@ -42,13 +42,13 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	@FXML private Button cancelButton;
 	
 	// Report related stuff
-	@FXML private TextField refDocNameField;
-	@FXML private TextField refDocAddresField;
-	@FXML private TextField refDocCityField;
-	@FXML private TextField indicationField;
-	@FXML private ChoiceBox<String> correspondingPhsicianBox;
-	@FXML private ComboBox<String> probeBox;
-	@FXML private ComboBox<String> diseaseBox;
+//	@FXML private TextField refDocNameField;
+//	@FXML private TextField refDocAddresField;
+//	@FXML private TextField refDocCityField;
+//	@FXML private TextField indicationField;
+//	@FXML private ChoiceBox<String> correspondingPhsicianBox;
+//	@FXML private ComboBox<String> probeBox;
+//	@FXML private ComboBox<String> diseaseBox;
 
 
 
@@ -146,15 +146,15 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		validationBox.setSelected(patInfo.getValidated());
 		solvedBox.setSelected(patInfo.getSolved());
 		urgentBox.setSelected(patInfo.getUrgent());
-		diseaseBox.getSelectionModel().select(patInfo.getPhenotype());
 		trioBox.setSelected(patInfo.getTrio());
 		
-		refDocNameField.setText(patInfo.getRefDocName());
-		refDocAddresField.setText(patInfo.getRefDocAddress());
-		refDocCityField.setText(patInfo.getRefgDocCity());
-		indicationField.setText(patInfo.getIndication());
-		correspondingPhsicianBox.setValue(patInfo.getCorrespondingPhysician());
-		probeBox.setValue(patInfo.getProbe());
+//		diseaseBox.getSelectionModel().select(patInfo.getPhenotype());
+//		refDocNameField.setText(patInfo.getRefDocName());
+//		refDocAddresField.setText(patInfo.getRefDocAddress());
+//		refDocCityField.setText(patInfo.getRefgDocCity());
+//		indicationField.setText(patInfo.getIndication());
+//		correspondingPhsicianBox.setValue(patInfo.getCorrespondingPhysician());
+//		probeBox.setValue(patInfo.getProbe());
 	}
 	
 	
@@ -173,16 +173,16 @@ public class PatInfoEntryMaskViewController implements Initializable {
 		patInfo.setValidated(validationBox.isSelected());
 		patInfo.setUrgent(urgentBox.isSelected());
 		patInfo.setSolved(solvedBox.isSelected());
-		patInfo.setPhenotype(CheckValues.replaceNewLine(diseaseBox.getValue()));
 		patInfo.setTrio(trioBox.isSelected());
 		
 		// Report related
-		patInfo.setRefDocName(CheckValues.replaceNewLine(refDocNameField.getText()));
-		patInfo.setRefDocAddress(CheckValues.replaceNewLine(refDocAddresField.getText()));
-		patInfo.setRefgDocCity(CheckValues.replaceNewLine(refDocCityField.getText()));
-		patInfo.setIndication(CheckValues.replaceNewLine(indicationField.getText()));
-		patInfo.setCorrespondingPhysician(correspondingPhsicianBox.getValue());
-		patInfo.setProbe(CheckValues.replaceNewLine(probeBox.getValue()));
+//		patInfo.setPhenotype(CheckValues.replaceNewLine(diseaseBox.getValue()));
+//		patInfo.setRefDocName(CheckValues.replaceNewLine(refDocNameField.getText()));
+//		patInfo.setRefDocAddress(CheckValues.replaceNewLine(refDocAddresField.getText()));
+//		patInfo.setRefgDocCity(CheckValues.replaceNewLine(refDocCityField.getText()));
+//		patInfo.setIndication(CheckValues.replaceNewLine(indicationField.getText()));
+//		patInfo.setCorrespondingPhysician(correspondingPhsicianBox.getValue());
+//		patInfo.setProbe(CheckValues.replaceNewLine(probeBox.getValue()));
 	}
 
 
@@ -201,11 +201,11 @@ public class PatInfoEntryMaskViewController implements Initializable {
 	
 	public void init(PatInfoViewController patInfoViewController,PatientInfo patInfo, Boolean newPat) {
 		this.patInfoViewController = patInfoViewController;
-		diseaseBox.setEditable(true);
+//		diseaseBox.setEditable(true);
 		this.patInfo = patInfo;
 		fillFields();
 		this.patInfoViewController = patInfoViewController;
-		diseaseBox.setEditable(true);
+//		diseaseBox.setEditable(true);
 		this.newPatient = newPat;
 
 		if (newPat) {

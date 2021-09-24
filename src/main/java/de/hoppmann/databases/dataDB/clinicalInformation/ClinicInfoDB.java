@@ -22,10 +22,10 @@ public class ClinicInfoDB extends MariaDbConfigurations {
 	
 	
 	
-	public NephroClinicInfo getNephorClinicInfo (PatientInfo patInfo) {
+	public ClinicalInfo getclinicInfo (PatientInfo patInfo) {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
-		CriteriaQuery<NephroClinicInfo>  query = builder.createQuery(NephroClinicInfo.class);
-		Root<NephroClinicInfo> root = query.from(NephroClinicInfo.class);
+		CriteriaQuery<ClinicalInfo>  query = builder.createQuery(ClinicalInfo.class);
+		Root<ClinicalInfo> root = query.from(ClinicalInfo.class);
 		query.select(root).where(builder.equal(root.get("patientInfo"), patInfo));
 		try {
 			return session.createQuery(query).getSingleResult();
@@ -36,10 +36,11 @@ public class ClinicInfoDB extends MariaDbConfigurations {
 	
 	
 	
+	
 	public List<String> getRenalUltrasoundChoices () {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<String> query = builder.createQuery(String.class);
-		Root<NephroClinicInfo> root = query.from(NephroClinicInfo.class);
+		Root<ClinicalInfo> root = query.from(ClinicalInfo.class);
 		query.select(root.get("renalUltrasound"));
 		return session.createQuery(query).getResultList();
 	}
@@ -49,7 +50,7 @@ public class ClinicInfoDB extends MariaDbConfigurations {
 	public List<String> getRenalBiobsyChoices () {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<String> query = builder.createQuery(String.class);
-		Root<NephroClinicInfo> root = query.from(NephroClinicInfo.class);
+		Root<ClinicalInfo> root = query.from(ClinicalInfo.class);
 		query.select(root.get("renalBiopsy"));
 		return session.createQuery(query).getResultList();
 	}
@@ -58,9 +59,9 @@ public class ClinicInfoDB extends MariaDbConfigurations {
 	
 	
 	
-	public void persist (NephroClinicInfo nephroClinicInfo) {
+	public void persist (ClinicalInfo clinicInfo) {
 		session.beginTransaction();
-		session.saveOrUpdate(nephroClinicInfo);
+		session.saveOrUpdate(clinicInfo);
 		session.getTransaction().commit();
 	}
 	

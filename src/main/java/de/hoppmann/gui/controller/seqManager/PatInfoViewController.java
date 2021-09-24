@@ -120,7 +120,7 @@ public class PatInfoViewController implements Initializable{
 			Parent root = loader.load();
 			Stage stage = new Stage();
 			stage.setScene(new Scene(root));
-			stage.setTitle(patInfo.getFirstName() + " " + patInfo.getLastName() + "   " + patInfo.getPatientId());
+			stage.setTitle(patInfo.getFirstName() + " " + patInfo.getLastName() + "  -  " + patInfo.getFid() +"_" + patInfo.getPatientId());
 			ClinicalInformationMainViewController clinicalInformationMainViewController = loader.getController();
 			clinicalInformationMainViewController.init(patInfo);
 			stage.show();

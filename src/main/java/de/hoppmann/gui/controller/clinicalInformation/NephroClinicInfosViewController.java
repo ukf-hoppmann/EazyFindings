@@ -1,8 +1,6 @@
 package de.hoppmann.gui.controller.clinicalInformation;
 
 import java.net.URL;
-import java.util.Arrays;
-import java.util.List;
 import java.util.ResourceBundle;
 import java.util.SortedSet;
 import java.util.TreeSet;
@@ -11,9 +9,7 @@ import java.util.stream.Stream;
 import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.dataDB.clinicalInformation.ClinicInfoDB;
-import de.hoppmann.databases.dataDB.clinicalInformation.NephroClinicInfo;
-import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
+import de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo;
 import de.hoppmann.generalOprations.CheckValues;
 import de.hoppmann.generalOprations.PrepareFieldChecks;
 import javafx.beans.value.ChangeListener;
@@ -24,9 +20,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
-import javafx.stage.Stage;
 
 
 /**
@@ -42,13 +36,10 @@ import javafx.stage.Stage;
 
 public class NephroClinicInfosViewController implements Initializable{
 
-	private NephroClinicInfo nephroClinicInfo;
+	private ClinicalInfo clinInfo;
 	
 	@FXML private AnchorPane rootPane;
 	@FXML private TextField serumCreaField;
-	@FXML private TextField ageField;
-	@FXML private ComboBox<String> sexBox;
-	@FXML private TextField ancestryField;
 	@FXML private TextField egfrField;
 	@FXML private TextField proteinUriaField;
 	@FXML private ComboBox<String> proteinUriaCatagoryBox;
@@ -66,7 +57,6 @@ public class NephroClinicInfosViewController implements Initializable{
 	@FXML private ComboBox<String> renalUltrasoundBox;
 	
 	
-	private List<String> possibleGenders = Arrays.asList(new String[] {"M", "F"});
 	private SortedSet<String> renalBiopsyChoices = new TreeSet<>();
 	private SortedSet<String> renalUltrasoundChoices = new TreeSet<String>();
 			
@@ -74,58 +64,32 @@ public class NephroClinicInfosViewController implements Initializable{
 	
 	
 	private void fillFields() {
-		serumCreaField.setText(CheckValues.doubleToString(nephroClinicInfo.getSerumCreatinine()));
-		ageField.setText(CheckValues.intToString(nephroClinicInfo.getAge()));
-		sexBox.getSelectionModel().select(CheckValues.checkNull(nephroClinicInfo.getSex()));
-		ancestryField.setText(CheckValues.checkNull(nephroClinicInfo.getAncestry()));
-		egfrField.setText(CheckValues.doubleToString(nephroClinicInfo.getEgfr()));
-		proteinUriaField.setText(CheckValues.doubleToString(nephroClinicInfo.getProteinUria()));
-		proteinUriaCatagoryBox.setValue(CheckValues.checkNull(nephroClinicInfo.getProteinUriaCatagory()));
-		serumAlbuminField.setText(CheckValues.doubleToString(nephroClinicInfo.getSerumAlbumin()));
-		serumAlbuminCatagoryBox.setValue(CheckValues.checkNull(nephroClinicInfo.getSerumAlbuminCatagory()));
-		extraClinicalField.setText(CheckValues.checkNull(nephroClinicInfo.getExtraclinical()));
-		africanAcnicityBox.setSelected(CheckValues.checkNull(nephroClinicInfo.getAfricanAcnicity()));
-		hematoriaBox.setSelected(CheckValues.checkNull(nephroClinicInfo.getHematoria()));
-		hypertensionBox.setSelected(CheckValues.checkNull(nephroClinicInfo.getHyperstension()));
-		notesArea.setText(CheckValues.addNewLine(nephroClinicInfo.getNotes()));
-		responseSteroidBox.setSelected(CheckValues.checkNull(nephroClinicInfo.getResponseSterioid()));
-		responseOtherBox.setSelected(CheckValues.checkNull(nephroClinicInfo.getResponseOther()));
-		responseOtherField.setText(CheckValues.checkNull(nephroClinicInfo.getResponseOtherText()));
-		renalBiopsyBox.setValue(CheckValues.checkNull(nephroClinicInfo.getRenalBiopsy()));
-		renalUltrasoundBox.setValue(CheckValues.checkNull(nephroClinicInfo.getRenalUltrasound()));
+		serumCreaField.setText(CheckValues.doubleToString(clinInfo.getSerumCreatinine()));
+		egfrField.setText(CheckValues.doubleToString(clinInfo.getEgfr()));
+		proteinUriaField.setText(CheckValues.doubleToString(clinInfo.getProteinUria()));
+		proteinUriaCatagoryBox.setValue(CheckValues.checkNull(clinInfo.getProteinUriaCatagory()));
+		serumAlbuminField.setText(CheckValues.doubleToString(clinInfo.getSerumAlbumin()));
+		serumAlbuminCatagoryBox.setValue(CheckValues.checkNull(clinInfo.getSerumAlbuminCatagory()));
+		extraClinicalField.setText(CheckValues.checkNull(clinInfo.getExtraclinical()));
+		africanAcnicityBox.setSelected(CheckValues.checkNull(clinInfo.getAfricanAcnicity()));
+		hematoriaBox.setSelected(CheckValues.checkNull(clinInfo.getHematoria()));
+		hypertensionBox.setSelected(CheckValues.checkNull(clinInfo.getHyperstension()));
+		notesArea.setText(CheckValues.addNewLine(clinInfo.getNotes()));
+		responseSteroidBox.setSelected(CheckValues.checkNull(clinInfo.getResponseSterioid()));
+		responseOtherBox.setSelected(CheckValues.checkNull(clinInfo.getResponseOther()));
+		responseOtherField.setText(CheckValues.checkNull(clinInfo.getResponseOtherText()));
+		renalBiopsyBox.setValue(CheckValues.checkNull(clinInfo.getRenalBiopsy()));
+		renalUltrasoundBox.setValue(CheckValues.checkNull(clinInfo.getRenalUltrasound()));
 	}
 	
 	
-	
-	
-	private void retrieveEntries () {
-		nephroClinicInfo.setSerumCreatinine(CheckValues.stringToDouble(serumCreaField.getText()));
-		nephroClinicInfo.setAge(CheckValues.stringToInt(ageField.getText()));
-		nephroClinicInfo.setSex(sexBox.getValue());
-		nephroClinicInfo.setAncestry(ancestryField.getText());
-		nephroClinicInfo.setEgfr(CheckValues.stringToDouble(egfrField.getText()));
-		nephroClinicInfo.setProteinUria(CheckValues.stringToDouble(proteinUriaField.getText()));
-		nephroClinicInfo.setProteinUriaCatagory(proteinUriaCatagoryBox.getValue());
-		nephroClinicInfo.setSerumAlbumin(CheckValues.stringToDouble(serumAlbuminField.getText()));
-		nephroClinicInfo.setSerumAlbuminCatagory(serumAlbuminCatagoryBox.getValue());
-		nephroClinicInfo.setExtraclinical(extraClinicalField.getText());
-		nephroClinicInfo.setAfricanAcnicity(africanAcnicityBox.isSelected());
-		nephroClinicInfo.setHematoria(hematoriaBox.isSelected());
-		nephroClinicInfo.setHyperstension(hypertensionBox.isSelected());
-		nephroClinicInfo.setNotes(CheckValues.replaceNewLine(notesArea.getText()));
-		nephroClinicInfo.setResponseSterioid(responseSteroidBox.isSelected());
-		nephroClinicInfo.setResponseOther(responseOtherBox.isSelected());
-		nephroClinicInfo.setResponseOtherText(responseOtherField.getText());
-		nephroClinicInfo.setRenalBiopsy(renalBiopsyBox.getValue());
-		nephroClinicInfo.setRenalUltrasound(renalUltrasoundBox.getValue());
-	}
 	
 	
 	@FXML
 	private void estimateEgfrButtonAction() {
 		Double serumCrea = CheckValues.stringToDouble(serumCreaField.getText());
-		Integer age = CheckValues.stringToInt(ageField.getText());
-		String sex = sexBox.getValue();
+		Integer age = clinInfo.getAge();
+		String sex = clinInfo.getSex();
 		Boolean isBlack = africanAcnicityBox.isSelected();
 		
 		Double k = null;
@@ -158,30 +122,8 @@ public class NephroClinicInfosViewController implements Initializable{
 	
 	
 	
-	@FXML
-	private void okButtonAction () {
-		retrieveEntries();
-		DbConnectionHolder.getInstance().getClinicInfoDB().persist(nephroClinicInfo);
-		cancelButtonAction();
-	}
-	
-		
-	
-	
-	
-	@FXML
-	private void cancelButtonAction () {
-		Stage stage = (Stage) serumCreaField.getScene().getWindow();
-		stage.close();
-	}
-	
-	
-	
-	public void init(PatientInfo patInfo) {
-		ClinicInfoDB clinDB = DbConnectionHolder.getInstance().getClinicInfoDB();
-		
-		nephroClinicInfo = clinDB.getNephorClinicInfo(patInfo) == null ? new NephroClinicInfo() : clinDB.getNephorClinicInfo(patInfo);
-		nephroClinicInfo.setPatientInfo(patInfo);
+	public void init(ClinicalInfo clinicInfo) {
+		this.clinInfo = clinicInfo;
 		fillFields();
 	}
 	
@@ -189,15 +131,9 @@ public class NephroClinicInfosViewController implements Initializable{
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		serumCreaField.setTextFormatter(PrepareFieldChecks.createDoubleFormatter());
-		ageField.setTextFormatter(PrepareFieldChecks.createIntFormatter());
 		egfrField.setTextFormatter(PrepareFieldChecks.createDoubleFormatter());
 		proteinUriaField.setTextFormatter(PrepareFieldChecks.createDoubleFormatter());
 		serumAlbuminField.setTextFormatter(PrepareFieldChecks.createDoubleFormatter());
-		sexBox.getItems().addAll(possibleGenders);
-		rootPane.setOnKeyPressed(event -> {
-			if (event.getCode() == KeyCode.ENTER)
-				okButtonAction();
-		});
 		
 		renalUltrasoundChoices.addAll(DbConnectionHolder.getInstance().getClinicInfoDB().getRenalUltrasoundChoices());
 		renalUltrasoundBox.getItems().addAll(renalUltrasoundChoices);
@@ -249,6 +185,23 @@ public class NephroClinicInfosViewController implements Initializable{
 		
 		
 		
+		// save entries in clinicalInfo class variables
+		serumCreaField.textProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setSerumAlbumin(CheckValues.stringToDouble(newValue));});
+		egfrField.textProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setEgfr(CheckValues.stringToDouble(newValue));});
+		proteinUriaField.textProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setProteinUria(CheckValues.stringToDouble(newValue));});
+		proteinUriaCatagoryBox.valueProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setProteinUriaCatagory(CheckValues.checkNull(newValue));});
+		serumAlbuminField.textProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setSerumAlbumin(CheckValues.stringToDouble(newValue));});
+		serumAlbuminCatagoryBox.valueProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setSerumAlbuminCatagory(CheckValues.checkNull(newValue));});
+		extraClinicalField.textProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setExtraclinical(CheckValues.checkNull(newValue));});
+		africanAcnicityBox.selectedProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setAfricanAcnicity(newValue);});
+		hematoriaBox.selectedProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setHematoria(newValue);});
+		hypertensionBox.selectedProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setHyperstension(newValue);});
+		notesArea.textProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setNotes(CheckValues.replaceNewLine(newValue));});
+		responseSteroidBox.selectedProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setResponseSterioid(newValue);});
+		responseOtherBox.selectedProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setResponseOther(newValue);});
+		responseOtherField.textProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setResponseOtherText(CheckValues.checkNull(newValue));});
+		renalBiopsyBox.valueProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setRenalBiopsy(CheckValues.checkNull(newValue));});
+		renalUltrasoundBox.valueProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setRenalUltrasound(CheckValues.checkNull(newValue));});
 	}
 
 

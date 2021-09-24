@@ -14,7 +14,7 @@ import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
-import de.hoppmann.databases.dataDB.clinicalInformation.NephroClinicInfo;
+import de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo;
 import de.hoppmann.databases.dataDB.variants.Variant;
 import de.hoppmann.generalOprations.CheckValues;
 
@@ -71,8 +71,7 @@ public class PatientInfo {
 	private List<Variant> variant;
 	
 	@OneToOne(mappedBy = "patientInfo", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
-	private NephroClinicInfo nephroClinicInfo;
-	
+	private ClinicalInfo nephroClinicInfo;
 	
 	
 	public PatientInfo() {}
@@ -315,15 +314,18 @@ public class PatientInfo {
 	}
 
 
-	public NephroClinicInfo getNephroClinicInfo() {
+	public ClinicalInfo getNephroClinicInfo() {
 		return nephroClinicInfo;
 	}
 
 
-	public void setNephroClinicInfo(NephroClinicInfo nephroClinicInfo) {
+	public void setNephroClinicInfo(ClinicalInfo nephroClinicInfo) {
 		this.nephroClinicInfo = nephroClinicInfo;
 	}
 
+
+
+	
 	
 	
 	

@@ -5,7 +5,7 @@ import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.service.ServiceRegistry;
 
-import de.hoppmann.databases.dataDB.clinicalInformation.NephroClinicInfo;
+import de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation;
 import de.hoppmann.databases.dataDB.laboratory.primer.PrimerGene;
@@ -45,7 +45,7 @@ public class MariaDbConfigurations {
 				.addAnnotatedClass(RunInfo.class)
 				.addAnnotatedClass(PrimerGene.class)
 				.addAnnotatedClass(PrimerAnnotation.class)
-				.addAnnotatedClass(NephroClinicInfo.class);
+				.addAnnotatedClass(ClinicalInfo.class);
 
 		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
 		sessionFactory = configuration.buildSessionFactory(registry);

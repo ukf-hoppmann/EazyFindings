@@ -1,22 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.AnchorPane?>
 
 <AnchorPane xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.clinicalInformation.ClinicalInformationMainViewController">
    <children>
-      <TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <tabs>
-          <Tab text="Nephro">
-                  <fx:include fx:id="nephroClinicInfosView" source="NephroClinicInfosView.fxml" />
+            <Tab text="General">
+               <content>
+                  <fx:include fx:id="generalInfoView" source="GeneralInfoView.fxml" />
+               </content>
+            </Tab>
+          <Tab text="Misc">
+               <content>
+                  <fx:include fx:id="miscClinicsInfoView" source="MiscClinicsInfoView.fxml" />
+               </content>
           </Tab>
-          <Tab text="Untitled Tab 2">
-            <content>
-              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
-            </content>
+          <Tab text="Nephrology">
+               <content>
+                     <fx:include fx:id="nephroClinicInfosView" source="NephroClinicInfosView.fxml" />
+               </content>
           </Tab>
         </tabs>
       </TabPane>
+      <Button layoutX="14.0" layoutY="424.0" mnemonicParsing="false" onAction="#saveButtonAction" prefWidth="110.0" text="Save" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" />
+      <Button fx:id="closeButton" layoutX="144.0" layoutY="428.0" mnemonicParsing="false" onAction="#closeButtonAction" prefWidth="110.0" text="Close" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="130.0" />
    </children>
 </AnchorPane>

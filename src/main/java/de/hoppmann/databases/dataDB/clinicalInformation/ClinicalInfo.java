@@ -14,12 +14,12 @@ import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.generalOprations.CheckValues;
 
 @Entity
-@Table(name = "nephroClinicInfo")
+@Table(name = "ClinicInfo")
 
-public class NephroClinicInfo {
+public class ClinicalInfo {
 	@Id
-	@Column(name = "nephroClinicInfoId")
-	private long nephroClinicInfoId;
+	@Column(name = "clinicInfoId")
+	private long clinicalInfoId;
 
 	private Double serumCreatinine = null;
 	private Integer age = null;
@@ -44,25 +44,26 @@ public class NephroClinicInfo {
 	private String renalUltrasound = "";
 
 	@OneToOne
-	@JoinColumn(name = "patientInfoId", foreignKey = @ForeignKey(name = "Fk_nephroClinInfo_patInfo"))
+	@JoinColumn(name = "patientInfoId", foreignKey = @ForeignKey(name = "FK_nephroClinInfo_patInfo"))
 	@MapsId
 	private PatientInfo patientInfo;
 
 	
-	public NephroClinicInfo() {}
+	public ClinicalInfo() {}
 	
-	public NephroClinicInfo(PatientInfo patientInfo) {
+	public ClinicalInfo(PatientInfo patientInfo) {
 		this.patientInfo = patientInfo;
 	}
 	
 	
 	
-	public long getNephroClinicInfoId() {
-		return nephroClinicInfoId;
+
+	public long getClinicalInfoId() {
+		return clinicalInfoId;
 	}
 
-	public void setNephroClinicInfoId(long nephroClinicInfoId) {
-		this.nephroClinicInfoId = nephroClinicInfoId;
+	public void setClinicalInfoId(long clinicInfoId) {
+		this.clinicalInfoId = clinicInfoId;
 	}
 
 	public Double getSerumCreatinine() {
@@ -224,5 +225,7 @@ public class NephroClinicInfo {
 	public void setSerumAlbuminCatagory(String serumAlbuminCatagory) {
 		this.serumAlbuminCatagory = serumAlbuminCatagory;
 	}
+
+	
 
 }
