@@ -9,14 +9,14 @@
    <children>
       <TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <tabs>
-            <Tab text="General">
+            <Tab text="Contact">
                <content>
-                  <fx:include fx:id="generalInfoView" source="GeneralInfoView.fxml" />
+                  <fx:include fx:id="contactInfoView" source="ContactInfoView.fxml" />
                </content>
             </Tab>
-          <Tab text="Misc">
+          <Tab text="General">
                <content>
-                  <fx:include fx:id="miscClinicsInfoView" source="MiscClinicsInfoView.fxml" />
+                  <fx:include fx:id="generalClinicsInfoView" source="GeneralClinicsInfoView.fxml" />
                </content>
           </Tab>
           <Tab text="Nephrology">

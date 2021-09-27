@@ -1,8 +1,10 @@
 package de.hoppmann.databases.dataDB.seqManager;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -31,6 +33,8 @@ public class PatientInfo {
 	@Lob private String iid = "";
 	@Lob private String firstName = "";
 	@Lob private String lastName = "";
+	@Basic private LocalDate dob;
+	private String sex;
 	private Boolean sequencing = false;
 	private Boolean filter = false;
 	private Boolean checks = false;
@@ -49,9 +53,6 @@ public class PatientInfo {
 	private String refDocAddress = "";
 	private String refgDocCity = "";
 	private String correspondingPhysician = "";
-	private String disease = "";
-	private String indication = "";
-	private String probe = "";
 	
 	
 	
@@ -101,7 +102,6 @@ public class PatientInfo {
 	public void setLastName(String lastName) {
 		this.lastName = lastName.toUpperCase();
 	}
-	
 
 	public Boolean getSequencing() {
 		return sequencing;
@@ -175,10 +175,6 @@ public class PatientInfo {
 		this.variant = variant;
 	}
 
-
-
-
-
 	public String getNotes() {
 		return notes;
 	}
@@ -186,7 +182,7 @@ public class PatientInfo {
 	public void setNotes(String notes) {
 		this.notes = notes;
 	}
-	
+
 	public List<RunInfo> getRunInfos() {
 		return runInfos;
 	}
@@ -195,41 +191,33 @@ public class PatientInfo {
 		this.runInfos = runInfos;
 	}
 
-
 	public Long getPatientId() {
 		return patientId;
 	}
-
 
 	public void setPatientId(Long patienId) {
 		this.patientId = patienId;
 	}
 
-
 	public String getFid() {
 		return fid;
 	}
-
 
 	public void setFid(String fid) {
 		this.fid = fid;
 	}
 
-
 	public String getIid() {
 		return iid;
 	}
-
 
 	public void setIid(String iid) {
 		this.iid = iid;
 	}
 
-
 	public String getPiz() {
 		return piz;
 	}
-
 
 	public void setPiz(String piz) {
 		this.piz = piz;
@@ -243,87 +231,61 @@ public class PatientInfo {
 		this.phenotype = phenotype;
 	}
 
-
 	public String getCorrespondingPhysician() {
 		return correspondingPhysician;
 	}
-
 
 	public void setCorrespondingPhysician(String correspondingPhysician) {
 		this.correspondingPhysician = correspondingPhysician;
 	}
 
-
-	public String getDisease() {
-		return disease;
-	}
-
-
-	public void setDisease(String disease) {
-		this.disease = disease;
-	}
-
-
-	public String getIndication() {
-		return indication;
-	}
-
-
-	public void setIndication(String indication) {
-		this.indication = indication;
-	}
-
-
 	public String getRefDocName() {
 		return refDocName;
 	}
-
 
 	public void setRefDocName(String refDocName) {
 		this.refDocName = refDocName;
 	}
 
-
 	public String getRefDocAddress() {
 		return refDocAddress;
 	}
-
 
 	public void setRefDocAddress(String refDocAddress) {
 		this.refDocAddress = refDocAddress;
 	}
 
-
 	public String getRefgDocCity() {
 		return refgDocCity;
 	}
-
 
 	public void setRefgDocCity(String refgDocCity) {
 		this.refgDocCity = refgDocCity;
 	}
 
-
-	public String getProbe() {
-		return probe;
-	}
-
-
-	public void setProbe(String probe) {
-		this.probe = probe;
-	}
-
-
 	public ClinicalInfo getNephroClinicInfo() {
 		return nephroClinicInfo;
 	}
-
 
 	public void setNephroClinicInfo(ClinicalInfo nephroClinicInfo) {
 		this.nephroClinicInfo = nephroClinicInfo;
 	}
 
+	public LocalDate getDob() {
+		return dob;
+	}
 
+	public void setDob(LocalDate dob) {
+		this.dob = dob;
+	}
+
+	public String getSex() {
+		return sex;
+	}
+
+	public void setSex(String sex) {
+		this.sex = sex;
+	}
 
 	
 	

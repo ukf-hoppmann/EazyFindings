@@ -23,7 +23,7 @@ import javafx.stage.Stage;
 public class ClinicalInformationMainViewController implements Initializable {
 	
 	@FXML private NephroClinicInfosViewController nephroClinicInfosViewController;
-	@FXML private MiscClinicsInfoViewController miscClinicsInfoViewController;
+	@FXML private GeneralClinicsInfoViewController generalClinicsInfoViewController;
 	
 	@FXML private Button closeButton;
 	private ClinicalInfo clinInfo;
@@ -44,7 +44,7 @@ public class ClinicalInformationMainViewController implements Initializable {
 		clinInfo = clinDB.getclinicInfo(patInfo) == null ? new ClinicalInfo() : clinDB.getclinicInfo(patInfo);
 		clinInfo.setPatientInfo(patInfo);
 		nephroClinicInfosViewController.init(clinInfo);
-		miscClinicsInfoViewController.init(clinInfo);
+		generalClinicsInfoViewController.init(clinInfo);
 	}
 	
 	

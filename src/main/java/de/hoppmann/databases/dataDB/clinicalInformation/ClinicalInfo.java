@@ -23,7 +23,6 @@ public class ClinicalInfo {
 
 	private Double serumCreatinine = null;
 	private Integer age = null;
-	private String sex = "";
 	private String ancestry = "";
 	private Double egfr = null;
 	private Double proteinUria = null;
@@ -31,6 +30,9 @@ public class ClinicalInfo {
 	private Double serumAlbumin = null;
 	private String serumAlbuminCatagory = "";
 	private String extraclinical = "";
+	private String disease;
+	private String probe;
+	private String indication;
 
 	private Boolean africanAcnicity = null;
 	private Boolean hematoria = null;
@@ -80,14 +82,6 @@ public class ClinicalInfo {
 
 	public void setAge(Integer age) {
 		this.age = age;
-	}
-
-	public String getSex() {
-		return sex;
-	}
-
-	public void setSex(String sex) {
-		this.sex = sex;
 	}
 
 	public String getAncestry() {
@@ -224,6 +218,30 @@ public class ClinicalInfo {
 
 	public void setSerumAlbuminCatagory(String serumAlbuminCatagory) {
 		this.serumAlbuminCatagory = serumAlbuminCatagory;
+	}
+
+	public String getDisease() {
+		return disease;
+	}
+
+	public void setDisease(String disease) {
+		this.disease = disease;
+	}
+
+	public String getProbe() {
+		return probe;
+	}
+
+	public void setProbe(String probe) {
+		this.probe = probe;
+	}
+
+	public String getIndication() {
+		return indication;
+	}
+
+	public void setIndication(String indication) {
+		this.indication = indication;
 	}
 
 	

@@ -42,6 +42,7 @@ public class NephroClinicInfosViewController implements Initializable{
 	@FXML private TextField serumCreaField;
 	@FXML private TextField egfrField;
 	@FXML private TextField proteinUriaField;
+	@FXML private TextField ageField;
 	@FXML private ComboBox<String> proteinUriaCatagoryBox;
 	@FXML private TextField serumAlbuminField;
 	@FXML private ComboBox<String> serumAlbuminCatagoryBox;
@@ -64,6 +65,7 @@ public class NephroClinicInfosViewController implements Initializable{
 	
 	
 	private void fillFields() {
+		ageField.setText(CheckValues.intToString(clinInfo.getAge()));
 		serumCreaField.setText(CheckValues.doubleToString(clinInfo.getSerumCreatinine()));
 		egfrField.setText(CheckValues.doubleToString(clinInfo.getEgfr()));
 		proteinUriaField.setText(CheckValues.doubleToString(clinInfo.getProteinUria()));
@@ -89,7 +91,7 @@ public class NephroClinicInfosViewController implements Initializable{
 	private void estimateEgfrButtonAction() {
 		Double serumCrea = CheckValues.stringToDouble(serumCreaField.getText());
 		Integer age = clinInfo.getAge();
-		String sex = clinInfo.getSex();
+		String sex = clinInfo.getPatientInfo().getSex();
 		Boolean isBlack = africanAcnicityBox.isSelected();
 		
 		Double k = null;
@@ -134,6 +136,8 @@ public class NephroClinicInfosViewController implements Initializable{
 		egfrField.setTextFormatter(PrepareFieldChecks.createDoubleFormatter());
 		proteinUriaField.setTextFormatter(PrepareFieldChecks.createDoubleFormatter());
 		serumAlbuminField.setTextFormatter(PrepareFieldChecks.createDoubleFormatter());
+		ageField.setTextFormatter(PrepareFieldChecks.createIntFormatter());
+		
 		
 		renalUltrasoundChoices.addAll(DbConnectionHolder.getInstance().getClinicInfoDB().getRenalUltrasoundChoices());
 		renalUltrasoundBox.getItems().addAll(renalUltrasoundChoices);
@@ -186,7 +190,7 @@ public class NephroClinicInfosViewController implements Initializable{
 		
 		
 		// save entries in clinicalInfo class variables
-		serumCreaField.textProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setSerumAlbumin(CheckValues.stringToDouble(newValue));});
+		serumCreaField.textProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setSerumCreatinine(CheckValues.stringToDouble(newValue));});
 		egfrField.textProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setEgfr(CheckValues.stringToDouble(newValue));});
 		proteinUriaField.textProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setProteinUria(CheckValues.stringToDouble(newValue));});
 		proteinUriaCatagoryBox.valueProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setProteinUriaCatagory(CheckValues.checkNull(newValue));});
@@ -202,6 +206,8 @@ public class NephroClinicInfosViewController implements Initializable{
 		responseOtherField.textProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setResponseOtherText(CheckValues.checkNull(newValue));});
 		renalBiopsyBox.valueProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setRenalBiopsy(CheckValues.checkNull(newValue));});
 		renalUltrasoundBox.valueProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setRenalUltrasound(CheckValues.checkNull(newValue));});
+		ageField.textProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setAge(CheckValues.stringToInt(newValue));});
+
 	}
 
 

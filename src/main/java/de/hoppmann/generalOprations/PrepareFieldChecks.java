@@ -21,9 +21,6 @@ public class PrepareFieldChecks {
 		return new TextFormatter<String>((UnaryOperator<TextFormatter.Change>) change -> {
 		    return intPattern.matcher(change.getControlNewText()).matches() ? change : null;
 		});
-		
 	}
-
-	
 	
 }

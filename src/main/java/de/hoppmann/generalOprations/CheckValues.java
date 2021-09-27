@@ -1,5 +1,7 @@
 package de.hoppmann.generalOprations;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 /**
@@ -21,10 +23,17 @@ import java.util.Locale;
  *	Integer	-> convert string to int, if not possible return null
  *			-> convert int to string, if int == null return ""
  *
+ *	Date	-> convert string to date 
  *	
  */
 public class CheckValues {
 	
+	
+	static public LocalDate stringToDate (String string) {
+		string = checkNull(string);
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+		return LocalDate.parse(string, formatter);
+	}
 	
 	static public String removeWhiteSpace (String string) {
 		string = checkNull(string);

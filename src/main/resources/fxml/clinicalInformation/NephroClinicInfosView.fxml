@@ -12,12 +12,18 @@
 
 <AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController">
    <children>
-      <Label layoutX="23.0" layoutY="29.0" prefHeight="25.0" text="Serum Crea [mg/dl]" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0">
+      <Label layoutX="10.0" layoutY="11.0" prefHeight="25.0" text="Serum Crea [mg/dl]" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="11.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
       <TextField fx:id="serumCreaField" layoutX="151.0" layoutY="25.0" prefHeight="25.0" prefWidth="60.0" AnchorPane.leftAnchor="125.0" AnchorPane.topAnchor="10.0" />
+      <Label layoutX="190.0" layoutY="12.0" prefHeight="25.0" prefWidth="40.0" text="Age" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="10.0">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <TextField fx:id="ageField" layoutX="215.0" layoutY="12.0" prefWidth="80.0" AnchorPane.leftAnchor="215.0" AnchorPane.topAnchor="10.0" />
       <Label layoutY="140.0" prefHeight="25.0" text="eGFR" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="40.0">
          <font>
             <Font name="System Bold" size="12.0" />
@@ -35,18 +41,14 @@
       </Label>
       <TextField fx:id="proteinUriaField" layoutX="125.0" layoutY="160.0" prefWidth="60.0" AnchorPane.leftAnchor="125.0" AnchorPane.topAnchor="70.0" />
       <ComboBox fx:id="proteinUriaCatagoryBox" layoutX="189.0" layoutY="160.0" prefHeight="25.0" prefWidth="118.0" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="70.0" />
-      <Label layoutX="10.0" layoutY="204.0" prefHeight="25.0" text="Extra clinical" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="190.0">
+      <Label layoutX="13.0" layoutY="185.0" prefHeight="25.0" text="Serum Alb [g/L]" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="100.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <TextField fx:id="extraClinicalField" layoutX="91.0" layoutY="200.0" prefHeight="25.0" prefWidth="483.0" AnchorPane.leftAnchor="91.0" AnchorPane.topAnchor="190.0" />
+      <TextField fx:id="serumAlbuminField" layoutX="128.0" layoutY="190.0" prefWidth="60.0" AnchorPane.leftAnchor="125.0" AnchorPane.topAnchor="100.0" />
+      <ComboBox fx:id="serumAlbuminCatagoryBox" layoutX="192.0" layoutY="190.0" prefHeight="25.0" prefWidth="118.0" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="100.0" />
       <CheckBox fx:id="africanAcnicityBox" layoutX="193.0" layoutY="10.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="118.0" text="African Acnicity" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="130.0">
-         <font>
-            <Font name="System Bold" size="12.0" />
-         </font>
-      </CheckBox>
-      <CheckBox fx:id="hematoriaBox" layoutX="11.0" layoutY="155.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="91.0" text="Hematoria" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="150.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
@@ -56,6 +58,17 @@
             <Font name="System Bold" size="12.0" />
          </font>
       </CheckBox>
+      <CheckBox fx:id="hematoriaBox" layoutX="11.0" layoutY="155.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="91.0" text="Hematoria" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="150.0">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </CheckBox>
+      <Label layoutX="10.0" layoutY="204.0" prefHeight="25.0" text="Extra clinical" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="190.0">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <TextField fx:id="extraClinicalField" layoutX="91.0" layoutY="200.0" prefHeight="25.0" prefWidth="483.0" AnchorPane.leftAnchor="91.0" AnchorPane.topAnchor="190.0" />
       <Label layoutX="312.0" layoutY="10.0" prefHeight="25.0" text="Notes" AnchorPane.topAnchor="10.0">
          <font>
             <Font name="System Bold" size="12.0" />
@@ -91,12 +104,5 @@
          </font>
       </Label>
       <ComboBox fx:id="renalUltrasoundBox" layoutX="415.0" layoutY="283.0" prefWidth="150.0" AnchorPane.leftAnchor="415.0" AnchorPane.topAnchor="280.0" />
-      <Label layoutX="13.0" layoutY="185.0" prefHeight="25.0" text="Serum Alb [g/L]" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="100.0">
-         <font>
-            <Font name="System Bold" size="12.0" />
-         </font>
-      </Label>
-      <TextField fx:id="serumAlbuminField" layoutX="128.0" layoutY="190.0" prefWidth="60.0" AnchorPane.leftAnchor="125.0" AnchorPane.topAnchor="100.0" />
-      <ComboBox fx:id="serumAlbuminCatagoryBox" layoutX="192.0" layoutY="190.0" prefHeight="25.0" prefWidth="118.0" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="100.0" />
    </children>
 </AnchorPane>
