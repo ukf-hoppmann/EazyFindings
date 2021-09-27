@@ -35,9 +35,11 @@ public class OpenInIGV {
 	private PrintWriter igvOut = null;
 	private BufferedReader igvIn = null;
 	private Socket socket = null;
+	@SuppressWarnings("unused")
 	private String response = "";
 	private ProcessBuilder pb = null;
-	private Process p = null;
+	@SuppressWarnings("unused")
+	private Process process = null;
 	
 	
 	private User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
@@ -47,10 +49,6 @@ public class OpenInIGV {
 		this.chr = chr;
 		this.pos = pos;
 		this.patId = patId;
-		
-//		startIgv();
-//		connectToIgv();
-//		jumpToPostion();
 		
 		if (!checkIfBamFileExists()) {
 			noBamError();
@@ -72,29 +70,22 @@ public class OpenInIGV {
 	
 	
 	private boolean checkIfBamFileExists () {
-//		System.out.println("HERE");
 		boolean bamExists = false;
 		File bamPath = new File(user.getBamFileDirectory());
-//		System.out.println(bamPath.getAbsolutePath());
 		if (user.getBamFileDirectory() != null && bamPath.isDirectory()) {
-//			System.out.println("in if");
 			DirectoryScanner scanner = new DirectoryScanner();
 			scanner.setIncludes(new String[] {patId + ".bam"});
 			scanner.setBasedir(bamPath);
 			scanner.setCaseSensitive(true);
 			scanner.scan();
 			List<String> files = Arrays.asList(scanner.getIncludedFiles());
-//			System.out.println("########### " );
 			files.forEach(data -> System.out.println(data));
 			if (files.size() == 1)
 				bamFile = new File(bamPath + File.separator + files.get(0));
 			if (bamFile != null)
 				bamExists = true;
-//			System.out.println("+++++++++++");
-//			System.out.println(bamFile.getAbsolutePath());
 		} else {
 			noBamError();
-//			System.out.println("HERE");
 			
 		}
 		return bamExists;
@@ -105,23 +96,18 @@ public class OpenInIGV {
 	
 	private void loadVariant() {
 		
-//		System.out.println("Preload TEST: " + testIgvConnection());
-		if (!testIgvConnection()) {
+		if (!testIgvConnection())
 				connectToIgv(false);
-		}
-//		System.out.println("Post load TEST: " + testIgvConnection());
+
 		if (!testIgvConnection()) {
 			startIgv();
 			connectToIgv(true);
 			if (!testIgvConnection())
 				generalAlert();
 		}
-//		System.out.println("Post start TEST: " + testIgvConnection());
 		
 		
 		if (testIgvConnection()) {
-//			System.out.println(chr);
-//			System.out.println(pos);
 			jumpToPostion();
 		} else {
 			Alert alert = new Alert(AlertType.WARNING);
@@ -141,10 +127,8 @@ public class OpenInIGV {
 		pb = new ProcessBuilder("cmd", "/c", igvStarter);
 		pb.directory(igvPath);
 		try {
-			p = pb.start();
-//			System.out.println(p.isAlive());
+			process = pb.start();
 			Thread.sleep(8000);
-//			System.out.println(p.isAlive());
 		} catch (IOException | InterruptedException e) {
 			e.printStackTrace();
 			Alert alert = new Alert(AlertType.ERROR);
@@ -173,7 +157,6 @@ public class OpenInIGV {
 				isConnected = true;
 			} catch (IOException e) {
 				System.out.println("Trying to connect: " + numberOfTrys);
-//				e.printStackTrace();
 			}
 			numberOfTrys++;
 			try {
@@ -212,7 +195,6 @@ public class OpenInIGV {
 		
 		
 		try {
-//			System.out.println("setting genome");
 			File refFile = null;
 			if(user.getIgvRefFilePath() != null)
 				refFile = new File(user.getIgvRefFilePath());
@@ -220,9 +202,7 @@ public class OpenInIGV {
 				igvOut.println("genome " + new File(user.getIgvRefFilePath()));
 			else
 				igvOut.println("genome hg19");
-//			igvOut.println("genome hg19_custom");
 			response = igvIn.readLine();
-//			System.out.println(response);
 		} catch (Exception e) {
 			e.printStackTrace();
 			generalAlert();
@@ -231,11 +211,8 @@ public class OpenInIGV {
 		
 		
 		try {
-//			System.out.println(bamFile);
-//			System.out.println("Loading bam: " + bamFile.getAbsolutePath());
 			igvOut.println("load " + bamFile);
 			response = igvIn.readLine();
-//			System.out.println(response);
 		} catch (IOException e) {
 			e.printStackTrace();
 			generalAlert();
@@ -245,30 +222,14 @@ public class OpenInIGV {
 		
 		
 		try {
-//			System.out.println("Goto Position");
 			igvOut.println("goto chr" + chr + ":" + pos);
 			response = igvIn.readLine();
-//			System.out.println(response);
 		} catch (Exception e) {
 			e.printStackTrace();
 			generalAlert();
 			
 		}
-	
-		
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
 	
 	
 }
