@@ -24,6 +24,7 @@ public class ClinicalInformationMainViewController implements Initializable {
 	
 	@FXML private NephroClinicInfosViewController nephroClinicInfosViewController;
 	@FXML private GeneralClinicsInfoViewController generalClinicsInfoViewController;
+	@FXML private ContactInfoViewController contactInfoViewController;
 	
 	@FXML private Button closeButton;
 	private ClinicalInfo clinInfo;
@@ -45,6 +46,7 @@ public class ClinicalInformationMainViewController implements Initializable {
 		clinInfo.setPatientInfo(patInfo);
 		nephroClinicInfosViewController.init(clinInfo);
 		generalClinicsInfoViewController.init(clinInfo);
+		contactInfoViewController.init(patInfo);
 	}
 	
 	

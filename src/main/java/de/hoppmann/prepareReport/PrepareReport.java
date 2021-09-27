@@ -56,6 +56,9 @@ public class PrepareReport {
 	
 	private void collectData () {
 		
+		String receiver = prepareReceiver();
+		
+		
 //		String sender = patInfo.getCorrespondingPhysician();
 		
 //		sender = "<span style=\"color: red;\">This is red colored text</span> <br>";
@@ -78,14 +81,14 @@ public class PrepareReport {
 		String receiverHeader = "<b>MVZ des Universitätsklinikums Freiburg</b><br></br>"
 				+ "Robert-Koch-Str. 3, 79106 Freiburg<br></br><br></br>";
 		
-		String receiver = "<style size='11'>Herr<br></br>"
-				+ "Anselm Hoppmann<br></br>"
-				+ "Fachbioinformatiker<br></br>"
-				+ "Uferst. 67<br></br>"
-				+ "<b>D-79115 Freiburg</b></style>";
-		
+//		String receiver = "<style size='11'>Herr<br></br>"
+//				+ "Anselm Hoppmann<br></br>"
+//				+ "Fachbioinformatiker<br></br>"
+//				+ "Uferst. 67<br></br>"
+//				+ "<b>D-79115 Freiburg</b></style>";
 		
 		String patFullName = "MUSTERMANN, Max";
+//		String patFullName = 
 		String dob = "12.06.2025";
 		String ourRef = "1221-1";
 		String indication = "Corona / Covid-19";
@@ -101,13 +104,6 @@ public class PrepareReport {
 
 		String examination = "<b>Multi-Gen-Panel-Analyse</b> mittels Next Generation Sequencing (NGS)";
 		String result = "Nachweis zweier Varianten im NPR2-Gen, die mit dem Vorliegen einer akromesomelen Dysplasie Typ Maroteaux vereinbar sind.";
-		
-		
-		
-		String subReport = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyReport\\Gene_SubReport_A4.jrxml";
-
-		
-		
 		
 		
 		
@@ -151,6 +147,20 @@ public class PrepareReport {
 	
 	
 	
+	
+	private String prepareReceiver() {
+		
+		return  "<style size='11'>" + patInfo.getRefDocTitle() + "<br></br>"
+				+ patInfo.getRefDocName() + "<br></br>"
+				+ patInfo.getRefDocAddress() + "<br></br>"
+				+ "<b>" + patInfo.getRefgDocCity() + "</b></style>";
+	}
+	
+	
+	
+	
+	
+	
 	private File chooseOutFile ( ) {
 		FileChooser chooser = new FileChooser();
 		chooser.setTitle("Select output file");
@@ -174,17 +184,12 @@ public class PrepareReport {
 	
 	private void createReport () throws Exception {
 		
-//		String template = "C:\\Users\\Anselm\\Documents\\GitHub\\EazyReport\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
 		String template = "C:\\Users\\hoppmann\\Documents\\GitHub\\EazyReport\\EazyReport\\EazyFindings_Positiv_Report_A4.jrxml";
 		File templateFile = new File(template);
 		
 		InputStream input = new FileInputStream(templateFile);
 		
 		File outFile = chooseOutFile();
-//		File outFile = new File("C:\\data\\JasperReport\\test.docx");
-//		outFile = new File("C:\\data\\JasperReport\\test.pdf");
-//		outFile = null;
-		
 		
 		
 		JasperDesign jDesign = JRXmlLoader.load(input);

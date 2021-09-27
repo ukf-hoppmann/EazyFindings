@@ -49,6 +49,7 @@ public class PatientInfo {
 	
 	
 	// Report stuff
+	private String refDocTitle = "";
 	private String refDocName = "";
 	private String refDocAddress = "";
 	private String refgDocCity = "";
@@ -287,10 +288,12 @@ public class PatientInfo {
 		this.sex = sex;
 	}
 
-	
-	
-	
-	
+	public String getRefDocTitle() {
+		return refDocTitle;
+	}
 
+	public void setRefDocTitle(String refDocTitle) {
+		this.refDocTitle = refDocTitle;
+	}
 	
 }
