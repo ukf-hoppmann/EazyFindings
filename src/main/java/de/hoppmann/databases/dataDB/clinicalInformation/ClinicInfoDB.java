@@ -22,6 +22,9 @@ public class ClinicInfoDB extends MariaDbConfigurations {
 	
 	
 	
+	
+	
+	
 	public ClinicalInfo getclinicInfo (PatientInfo patInfo) {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<ClinicalInfo>  query = builder.createQuery(ClinicalInfo.class);
@@ -55,6 +58,23 @@ public class ClinicInfoDB extends MariaDbConfigurations {
 		return session.createQuery(query).getResultList();
 	}
 	
+	
+	public List<String> getProbeList () {
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<String> query = builder.createQuery(String.class);
+		Root<ClinicalInfo> root = query.from(ClinicalInfo.class);
+		query.select(root.get("probe")).distinct(true);
+		return session.createQuery(query).getResultList();
+	}
+	
+	
+	public List<String> getDiseaseList() {
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<String> query = builder.createQuery(String.class);
+		Root<ClinicalInfo> root = query.from(ClinicalInfo.class);
+		query.select(root.get("disease")).distinct(true);
+		return session.createQuery(query).getResultList();
+	}
 	
 	
 	

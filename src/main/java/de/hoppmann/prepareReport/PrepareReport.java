@@ -5,6 +5,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -13,6 +14,7 @@ import java.util.Map;
 import com.google.common.io.Files;
 
 import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
@@ -32,20 +34,25 @@ import net.sf.jasperreports.view.JasperViewer;
 public class PrepareReport {
 	
 	private PatientInfo patInfo;
+	private ClinicalInfo clinInfo;
 	private Map<String, Object> parameters = new HashMap<String, Object>();
-	private Map<String, Object> subParams = new HashMap<>();
+//	private Map<String, Object> subParams = new HashMap<>();
 	private List<ReportDataItemBean> geneItems = new LinkedList<>();
 	private JRBeanCollectionDataSource dataSource;
 	
 	
 	public PrepareReport (PatientInfo patInfo) {
 		this.patInfo = patInfo;
+		if (patInfo == null)
+			return;
+		this.clinInfo = DbConnectionHolder.getInstance().getClinicInfoDB().getclinicInfo(patInfo);
+		if (clinInfo == null)
+			return;
 		
 		try {
 			collectData();
 			createReport();
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		
@@ -87,17 +94,28 @@ public class PrepareReport {
 //				+ "Uferst. 67<br></br>"
 //				+ "<b>D-79115 Freiburg</b></style>";
 		
-		String patFullName = "MUSTERMANN, Max";
-//		String patFullName = 
-		String dob = "12.06.2025";
-		String ourRef = "1221-1";
-		String indication = "Corona / Covid-19";
-		String sex = "Männlich";
-		String probe = "EDTA-Blut";
-		String probeDate = "29.06.2034";
 		
+
+		String patFullName = patInfo.getLastName() + ", " + patInfo.getFirstName();
+		String dob = patInfo.getDob().format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
+		String ourRef = patInfo.getFid() + "_" + patInfo.getIid();
+		String indication = clinInfo.getIndication();
+		String sex = patInfo.getSex().equals("M") ? "Männlich" : "Weiblich";
+		String probe = clinInfo.getProbe();
+		String probeDate = clinInfo.getProbeEntryDate().format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
+		String disease = clinInfo.getDisease();
 		
-		String disease = "Kleinwuchs";
+//		String patFullName = "MUSTERMANN, Max";
+////		String patFullName = 
+//		String dob = "12.06.2025";
+//		String ourRef = "1221-1";
+//		String indication = "Corona / Covid-19";
+//		String sex = "Männlich";
+//		String probe = "EDTA-Blut";
+//		String probeDate = "29.06.2034";
+//		
+		
+//		String disease = "Kleinwuchs";
 		String introductionText = "Sehr geehrte Kollegin, sehr geehrter Kollege,\r\n"
 				+ "wir bedanken uns für die Zusendung einer Probe des o.g. Patienten / der o.g. Patientin "
 				+ "zur molekulargenetischen diagnostischen Untersuchung bei klinischem erheblichem <b>"+ disease + "</b>.<br></br>";
@@ -119,10 +137,8 @@ public class PrepareReport {
 		parameters.put("Introduction", introductionText);
 		parameters.put("Examination", examination);
 		parameters.put("Result", result);
-//		parameters.put("GeneText", gene1 + "\n\n" + gene2);
-//		parameters.put("Subreport", subReport);
-//		parameters.put("{REPORT_CONNECTION}", subReport);
-
+		
+		
 		
 		
 		String gene1 = "<b>NPR2</b>\n"
@@ -210,7 +226,7 @@ public class PrepareReport {
 				exporter.exportReport();
 			}
 		} else {
-			JasperViewer.viewReport(jPrint);
+			JasperViewer.viewReport(jPrint, false);
 		}
 		
 	}

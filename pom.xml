@@ -132,7 +132,12 @@
 <!-- 	</repositories> -->
 
 
-
+	<repositories>
+		<repository>
+			<id>jaspersoft-third-party</id>
+			<url>http://jaspersoft.jfrog.io/jaspersoft/third-party-ce-artifacts/</url>
+		</repository>
+	</repositories>
 
 
 	<!-- Hibernate -->
@@ -258,10 +263,17 @@
 		    <version>6.17.0</version>
 		</dependency>
 
+<!-- 		<dependency> -->
+<!-- 		    <groupId>com.lowagie</groupId> -->
+<!-- 		    <artifactId>itext</artifactId> -->
+<!-- 		    <version>2.1.7</version> -->
+<!-- 		</dependency> -->
+		
+		<!-- https://mvnrepository.com/artifact/com.lowagie/itext -->
 		<dependency>
 		    <groupId>com.lowagie</groupId>
 		    <artifactId>itext</artifactId>
-		    <version>2.1.7</version>
+		    <version>2.1.7.js8</version>
 		</dependency>
 
 

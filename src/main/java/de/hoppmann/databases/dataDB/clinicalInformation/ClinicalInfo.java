@@ -1,5 +1,8 @@
 package de.hoppmann.databases.dataDB.clinicalInformation;
 
+import java.time.LocalDate;
+
+import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.ForeignKey;
@@ -30,9 +33,10 @@ public class ClinicalInfo {
 	private Double serumAlbumin = null;
 	private String serumAlbuminCatagory = "";
 	private String extraclinical = "";
-	private String disease;
-	private String probe;
-	private String indication;
+	private String disease = "";
+	private String probe = "";
+	@Basic private LocalDate probeEntryDate;
+	private String indication = "";
 
 	private Boolean africanAcnicity = null;
 	private Boolean hematoria = null;
@@ -244,6 +248,15 @@ public class ClinicalInfo {
 		this.indication = indication;
 	}
 
+	public LocalDate getProbeEntryDate() {
+		return probeEntryDate;
+	}
+
+	public void setProbeEntryDate(LocalDate probeEntryDate) {
+		this.probeEntryDate = probeEntryDate;
+	}
+
+	
 	
 
 }
