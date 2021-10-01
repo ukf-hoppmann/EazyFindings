@@ -4,6 +4,7 @@
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -48,7 +49,7 @@
       </Label>
       <TextField fx:id="serumAlbuminField" layoutX="128.0" layoutY="190.0" prefWidth="60.0" AnchorPane.leftAnchor="125.0" AnchorPane.topAnchor="100.0" />
       <ComboBox fx:id="serumAlbuminCatagoryBox" layoutX="192.0" layoutY="190.0" prefHeight="25.0" prefWidth="118.0" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="100.0" />
-      <CheckBox fx:id="africanAcnicityBox" layoutX="193.0" layoutY="10.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="118.0" text="African Acnicity" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="130.0">
+      <CheckBox fx:id="africanAcnicityBox" layoutX="193.0" layoutY="10.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="118.0" text="African Ethnicity" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="130.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
@@ -58,7 +59,7 @@
             <Font name="System Bold" size="12.0" />
          </font>
       </CheckBox>
-      <CheckBox fx:id="hematoriaBox" layoutX="11.0" layoutY="155.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="91.0" text="Hematoria" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="150.0">
+      <CheckBox fx:id="hematoriaBox" layoutX="11.0" layoutY="155.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="91.0" text="Hematuria" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="150.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
@@ -81,28 +82,31 @@
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <CheckBox fx:id="responseSteroidBox" layoutX="8.0" layoutY="251.0" mnemonicParsing="false" prefHeight="25.0" text="Response steroid" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="250.0">
+      <CheckBox fx:id="responseOtherBox" layoutX="6.0" layoutY="276.0" mnemonicParsing="false" prefHeight="25.0" text="Response other" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="300.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </CheckBox>
-      <CheckBox fx:id="responseOtherBox" layoutX="6.0" layoutY="276.0" mnemonicParsing="false" prefHeight="25.0" text="Response other" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="280.0">
-         <font>
-            <Font name="System Bold" size="12.0" />
-         </font>
-      </CheckBox>
-      <TextField fx:id="responseOtherField" layoutX="125.0" layoutY="276.0" AnchorPane.leftAnchor="125.0" AnchorPane.topAnchor="280.0" />
-      <Label layoutX="300.0" layoutY="253.0" prefHeight="25.0" text="Renal Biopsy" AnchorPane.leftAnchor="300.0" AnchorPane.topAnchor="250.0">
+      <TextField fx:id="responseOtherField" layoutX="125.0" layoutY="276.0" AnchorPane.leftAnchor="125.0" AnchorPane.topAnchor="300.0" />
+      <Label layoutX="300.0" layoutY="253.0" prefHeight="25.0" text="Renal Biopsy" AnchorPane.leftAnchor="300.0" AnchorPane.topAnchor="270.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox fx:id="renalBiopsyBox" layoutX="415.0" layoutY="253.0" prefWidth="150.0" AnchorPane.leftAnchor="415.0" AnchorPane.topAnchor="250.0" />
-      <Label layoutX="300.0" layoutY="283.0" prefHeight="25.0" text="Renal Ultrasound" AnchorPane.leftAnchor="300.0" AnchorPane.topAnchor="280.0">
+      <ComboBox fx:id="renalBiopsyBox" layoutX="415.0" layoutY="253.0" prefWidth="150.0" AnchorPane.leftAnchor="415.0" AnchorPane.topAnchor="270.0" />
+      <Label layoutX="300.0" layoutY="283.0" prefHeight="25.0" text="Renal Ultrasound" AnchorPane.leftAnchor="300.0" AnchorPane.topAnchor="300.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <ComboBox fx:id="renalUltrasoundBox" layoutX="415.0" layoutY="283.0" prefWidth="150.0" AnchorPane.leftAnchor="415.0" AnchorPane.topAnchor="280.0" />
+      <ComboBox fx:id="renalUltrasoundBox" layoutX="415.0" layoutY="283.0" prefWidth="150.0" AnchorPane.leftAnchor="415.0" AnchorPane.topAnchor="300.0" />
+      <Label layoutX="11.0" layoutY="254.0" text="Response steroid">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <RadioButton layoutX="12.0" layoutY="272.0" mnemonicParsing="false" text="positiv" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="270.0" />
+      <RadioButton layoutX="75.0" layoutY="270.0" mnemonicParsing="false" text="negative" AnchorPane.leftAnchor="70.0" AnchorPane.topAnchor="270.0" />
+      <RadioButton layoutX="150.0" layoutY="270.0" mnemonicParsing="false" text="Unknown" AnchorPane.leftAnchor="140.0" AnchorPane.topAnchor="270.0" />
    </children>
 </AnchorPane>

@@ -16,6 +16,8 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
@@ -97,8 +99,18 @@ public class NephroClinicInfosViewController implements Initializable{
 		Double k = null;
 		Double alpha = null;
 		
-		if (Stream.of(serumCrea, age, sex, isBlack).anyMatch(x -> x == null))
+		if (Stream.of(serumCrea, age, sex, isBlack).anyMatch(x -> x == null)) {
+			Alert alert = new Alert(AlertType.WARNING);
+			alert.setHeaderText(null);
+			alert.setContentText("Not all needed information is given. Obligatory informations are:\n"
+					+ "- Sex \n"
+					+ "- Age \n"
+					+ "- Serum creatinine level \n"
+					+ "Resvise your settings.");
+			alert.showAndWait();
 			return;
+		}
+			
 		
 		if (sex.equals("F")) {
 			k = 0.7;
