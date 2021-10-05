@@ -50,6 +50,8 @@ public class PrepareBillingTableViewController implements Initializable {
 	@FXML private RadioButton requiredGeneListRadioB;
 	@FXML private ListView<String> findingsGenesListView;
 	@FXML private RadioButton findingsGeneListRadioB;
+	@FXML private ListView<String> excludeGenesListView;
+	@FXML private RadioButton excludeGeneListRadioB;
 	@FXML private CheckBox bothRestrictions;
 
 	private PanelDB panelDB = DbConnectionHolder.getInstance().getPanelDB();
@@ -68,10 +70,18 @@ public class PrepareBillingTableViewController implements Initializable {
 		if (curSelection != null) {
 			if (requiredGeneListRadioB.isSelected()) {
 				fillRequiredGenes(curSelection);
+				panelListView.getItems().remove(curSelection);
 			} else if (findingsGeneListRadioB.isSelected()) {
 				if (panelListView.getSelectionModel().getSelectedItem() != null &&
 						!findingsGenesListView.getItems().contains(curSelection)) {
 					findingsGenesListView.getItems().add(curSelection);
+					panelListView.getItems().remove(curSelection);
+				}
+			} else if (excludeGeneListRadioB.isSelected()) {
+				if (panelListView.getSelectionModel().getSelectedItem() != null &&
+						!excludeGenesListView.getItems().contains(curSelection)) {
+					excludeGenesListView.getItems().add(curSelection);
+					panelListView.getItems().remove(curSelection);
 				}
 			}
 		}
@@ -86,13 +96,21 @@ public class PrepareBillingTableViewController implements Initializable {
 
 		if (requiredGeneListRadioB.isSelected()) {
 			if (requiredGenesListView.getSelectionModel().getSelectedItem() != null) {
+				panelListView.getItems().add(requiredGenesListView.getSelectionModel().getSelectedItem());
 				requiredGenesListView.getItems().remove(requiredGenesListView.getSelectionModel().getSelectedIndex());
 			}
 		} else if (findingsGeneListRadioB.isSelected()) {
 			if (findingsGenesListView.getSelectionModel().getSelectedItem() != null) {
-				findingsGenesListView.getItems().remove(findingsGenesListView.getSelectionModel().getSelectedIndex());
+				panelListView.getItems().add(findingsGenesListView.getSelectionModel().getSelectedItem());
+				findingsGenesListView.getItems().remove(findingsGenesListView.getSelectionModel().getSelectedItem());
+			}
+		} else if (excludeGeneListRadioB.isSelected()) {
+			if (excludeGenesListView.getSelectionModel().getSelectedItem() != null) {
+				panelListView.getItems().add(excludeGenesListView.getSelectionModel().getSelectedItem());
+				excludeGenesListView.getItems().remove(excludeGenesListView.getSelectionModel().getSelectedItem());
 			}
 		}
+		Collections.sort(panelListView.getItems());
 	}
 
 
@@ -157,7 +175,7 @@ public class PrepareBillingTableViewController implements Initializable {
 		}
 
 		CreateBestPanel bestPanel = new CreateBestPanel();
-		Set<String> bestGeneSet = bestPanel.create(panel, findingsGenesListView.getItems(), maxPanelSize, maxMultiplyer ,optimizationRuleChooser.getValue(), bothRestrictions.isSelected());
+		Set<String> bestGeneSet = bestPanel.create(panel, findingsGenesListView.getItems(), excludeGenesListView.getItems(), maxPanelSize, maxMultiplyer ,optimizationRuleChooser.getValue(), bothRestrictions.isSelected());
 
 		return bestGeneSet;
 
@@ -311,24 +329,30 @@ public class PrepareBillingTableViewController implements Initializable {
 			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
 				if (newValue) {
 					requiredGeneListRadioB.setSelected(true);
-					findingsGeneListRadioB.setSelected(false);
 				}
 			}
 		});
 
 
 
-		findingsGeneListRadioB.setSelected(true);
 		findingsGenesListView.focusedProperty().addListener(new ChangeListener<Boolean>() {
 			@Override
 			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
 				if (newValue) {
-					requiredGeneListRadioB.setSelected(false);
 					findingsGeneListRadioB.setSelected(true);
 				}
 			}
 		});
 
+		
+		excludeGenesListView.focusedProperty().addListener(new ChangeListener<Boolean>() {
+			@Override
+			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+				if (newValue) {
+					excludeGeneListRadioB.setSelected(true);
+				}
+			}
+		});
 
 		requiredGenesListView.getItems().addListener(new ListChangeListener<String>(){
 			@Override

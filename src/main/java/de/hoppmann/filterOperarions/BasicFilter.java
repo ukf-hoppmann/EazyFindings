@@ -734,13 +734,20 @@ public class BasicFilter {
 
 			/*
 			 *  REC
-			 *  index = 3; pat = 1; mat = 1 or
+			 *  	index = 3; pat = 1; mat = 1 or
+			 *  if isDeNovo && !isHomRecDeNovo
+			 *  	index = 3; (pat = 1 || mat = 1)
+			 *  if isDeNovo && isHomRecDeNovo
+			 *  	index = 3 && (pat = 1 || mat = 1) || (pat = 0/2 && mat = 0/2) 
+			 *  
 			 *  
 			 */
 			if (filterSettings.isRecessive()) {
 				if (!filterSettings.isDeNovo() && (paternalZygocity != 1 || maternalZygocity != 1)) {
 					curRow.setKeep(false);
-				} else if (filterSettings.isDeNovo() && !(patInheritance || matInheritance || isDenovo) ) {
+				} else if (filterSettings.isDeNovo() && !filterSettings.isHomRecDeNovo() && !(patInheritance || matInheritance)) {
+					curRow.setKeep(false);
+				} else if (filterSettings.isDeNovo() && filterSettings.isHomRecDeNovo() && !(patInheritance || matInheritance || isDenovo) ) {
 					curRow.setKeep(false);
 				} 
 			}

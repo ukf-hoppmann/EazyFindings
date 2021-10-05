@@ -47,6 +47,7 @@ public class BasicFilterTabViewController implements Initializable {
 
 	@FXML private CheckBox trioCheckBox;
 	@FXML private CheckBox deNovoCheckBox;
+	@FXML private CheckBox homRecDeNovoBox;
 	@FXML private CheckBox paternalInheritancePatternCheckBox;
 	@FXML private CheckBox maternalInheritancePatternCheckBox;
 
@@ -95,6 +96,7 @@ public class BasicFilterTabViewController implements Initializable {
 		settings.setLowImpact(true);
 
 		settings.setDeNovo(false);
+		settings.setHomRecDeNovo(false);
 		settings.setTrio(false);
 
 		settings.setPaternalInheritance(false);
@@ -143,6 +145,7 @@ public class BasicFilterTabViewController implements Initializable {
 
 		trioCheckBox.setSelected(settings.isTrio());
 		deNovoCheckBox.setSelected(settings.isDeNovo());
+		homRecDeNovoBox.setSelected(settings.isHomRecDeNovo());
 
 		paternalInheritancePatternCheckBox.setSelected(settings.isPaternalInheritance());
 		maternalInheritancePatternCheckBox.setSelected(settings.isMaternalInheritance());
@@ -343,11 +346,17 @@ public class BasicFilterTabViewController implements Initializable {
 			@Override
 			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
 				settings.setDeNovo(newValue);
+				if (newValue == false)
+					homRecDeNovoBox.setSelected(false);
 			}
 		});
 		deNovoCheckBox.setTooltip(new Tooltip(BasicFilterToolTipText.DE_NOVO_CHECKBOX_TIP));
 
-
+		homRecDeNovoBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
+			if (!deNovoCheckBox.isSelected())
+				deNovoCheckBox.setSelected(true);
+			settings.setHomRecDeNovo(newValue);
+		});
 
 
 		// paternal inheritance
@@ -531,7 +540,6 @@ public class BasicFilterTabViewController implements Initializable {
 
 
 		// Own MAF
-		ownMafField.setTextFormatter(PrepareFieldChecks.createDoubleFormatter());
 		ownMafField.focusedProperty().addListener(new ChangeListener<Boolean>() {
 			@Override
 			public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
@@ -540,6 +548,9 @@ public class BasicFilterTabViewController implements Initializable {
 				}
 			}
 		});
+		ownMafField.setTextFormatter(PrepareFieldChecks.createDoubleFormatter());
+		ownMafField.setTooltip(new Tooltip(BasicFilterToolTipText.OWN_MAF_FIELD_TIP));
+		
 
 
 
@@ -563,6 +574,8 @@ public class BasicFilterTabViewController implements Initializable {
 					settings.setReadDepth(CheckValues.stringToDouble(readDetphField.getText()));
 			}
 		});
+		readDetphField.setTextFormatter(PrepareFieldChecks.createDoubleFormatter());
+		readDetphField.setTooltip(new Tooltip(BasicFilterToolTipText.READ_DEPTH_FIELD_TIP));
 		
 		excludeMissingDepthBox.selectedProperty().addListener(new ChangeListener<Boolean>() {
 			@Override

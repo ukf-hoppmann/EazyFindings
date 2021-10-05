@@ -29,7 +29,9 @@ public class BasicFilterToolTipText {
 	protected static final String PUBLIC_MAF_FIELD_TIP = "Threshold for minor allele frequency in public data";
 	protected static final String OWN_MAF_FIELD_TIP = "Threshold for minor allele frequency in own data";
 	protected static final String LUP_GENE_FIELD_TIP = "Includes only genes listed.";
-	
+	protected static final String READ_DEPTH_FIELD_TIP = "Filter for total read depth. Includes missing read depth, occouring due to non annotated read depth in certain variant caller.";
+	protected static final String EXCLUDE_MISSING_DEPTH_TIP = "Excludes readdepth with missing values (-1)";
+	protected static final String HOM_REC_DENOVO_TIP = "Includes homocygous variants, where both alleles are deNovo.";
 	
 	
 	

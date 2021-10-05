@@ -126,5 +126,6 @@
       </Label>
       <TextField fx:id="readDetphField" layoutX="82.0" layoutY="300.0" prefHeight="25.0" prefWidth="110.0" AnchorPane.leftAnchor="80.0" AnchorPane.topAnchor="300.0" />
       <CheckBox fx:id="excludeMissingDepthBox" layoutX="80.0" layoutY="327.0" mnemonicParsing="false" text="Exclude missing depth" />
+      <CheckBox fx:id="homRecDeNovoBox" layoutX="347.0" layoutY="140.0" mnemonicParsing="false" prefHeight="25.0" text="Hom Rec DeNovo" AnchorPane.leftAnchor="347.0" AnchorPane.topAnchor="140.0" />
    </children>
 </AnchorPane>

@@ -27,7 +27,7 @@ public class CreateBestPanel {
 	private Boolean bothRestrictions;
 
 
-	public Set<String> create(Panel panel, List<String> findingsGenes, Integer maxPanelSize, Integer maxMultiplyer, String optimizationRule, Boolean bothRestrictions) {
+	public Set<String> create(Panel panel, List<String> findingsGenes, List<String> excludedGenes, Integer maxPanelSize, Integer maxMultiplyer, String optimizationRule, Boolean bothRestrictions) {
 		this.panel = panel;
 		this.initialMaxSize = maxPanelSize;
 		this.initialMaxMultiplyer = maxMultiplyer;
@@ -40,12 +40,12 @@ public class CreateBestPanel {
 		Set<String> bestGeneSet = null;
 		switch (optimizationRule) {
 		case "Panel Size":
-			prepareInitialMaps(findingsGenes);
+			prepareInitialMaps(findingsGenes, excludedGenes);
 			bestGeneSet = maximizePanelSize();
 			break;
 
 		case "Multiplyer":
-			prepareInitialMaps(findingsGenes);
+			prepareInitialMaps(findingsGenes, excludedGenes);
 			bestGeneSet = maximizeMultiplyer();
 			break;
 		}
@@ -180,7 +180,7 @@ public class CreateBestPanel {
 
 
 
-	private void prepareInitialMaps (List<String> findingsGeneList) {
+	private void prepareInitialMaps (List<String> findingsGeneList, List<String> excludedGenes) {
 
 
 
@@ -221,9 +221,10 @@ public class CreateBestPanel {
 		// remove genelength 0 if not in required genes
 		fullMap.values().removeIf(value -> value == 0);
 
-		// reduce map by genes that are to long to be added
+		// reduce map by genes that are to long to be added and genes that are marked to be excluded
 		Integer difference = initialMaxSize - initialLength;
 		List<String> toRemove = new LinkedList<String>();
+		toRemove.addAll(excludedGenes);
 		for (String key : fullMap.keySet()) {
 			if (fullMap.get(key) > difference) {
 				toRemove.add(key);

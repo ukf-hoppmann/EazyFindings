@@ -32,6 +32,7 @@ public class FilterSettings {
 
 	private boolean trio = false;
 	private boolean deNovo = false;
+	private boolean homRecDeNovo = false;
 	private boolean paternalInheritance = false;
 	private boolean maternalInheritance = false;
 
@@ -204,6 +205,14 @@ public class FilterSettings {
 
 	public void setDeNovo(boolean deNovo) {
 		this.deNovo = deNovo;
+	}
+
+	public boolean isHomRecDeNovo() {
+		return homRecDeNovo;
+	}
+
+	public void setHomRecDeNovo(boolean homRecDeNovo) {
+		this.homRecDeNovo = homRecDeNovo;
 	}
 
 	public boolean isPaternalInheritance() {
