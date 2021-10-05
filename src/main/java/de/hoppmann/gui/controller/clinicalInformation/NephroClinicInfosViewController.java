@@ -20,6 +20,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
@@ -53,7 +54,9 @@ public class NephroClinicInfosViewController implements Initializable{
 	@FXML private CheckBox hematoriaBox;
 	@FXML private CheckBox hypertensionBox;
 	@FXML private TextArea notesArea;
-	@FXML private CheckBox responseSteroidBox;
+	@FXML private RadioButton responseSteroidPositive;
+	@FXML private RadioButton responseSteroidNegative;
+	@FXML private RadioButton responseSteroidUnknown;
 	@FXML private CheckBox responseOtherBox;
 	@FXML private TextField responseOtherField;
 	@FXML private ComboBox<String> renalBiopsyBox;
@@ -79,11 +82,20 @@ public class NephroClinicInfosViewController implements Initializable{
 		hematoriaBox.setSelected(CheckValues.checkNull(clinInfo.getHematoria()));
 		hypertensionBox.setSelected(CheckValues.checkNull(clinInfo.getHyperstension()));
 		notesArea.setText(CheckValues.addNewLine(clinInfo.getNotes()));
-		responseSteroidBox.setSelected(CheckValues.checkNull(clinInfo.getResponseSterioid()));
 		responseOtherBox.setSelected(CheckValues.checkNull(clinInfo.getResponseOther()));
 		responseOtherField.setText(CheckValues.checkNull(clinInfo.getResponseOtherText()));
 		renalBiopsyBox.setValue(CheckValues.checkNull(clinInfo.getRenalBiopsy()));
 		renalUltrasoundBox.setValue(CheckValues.checkNull(clinInfo.getRenalUltrasound()));
+		
+		
+		if (clinInfo.getResponseSterioid() == null)
+			responseSteroidUnknown.setSelected(true);
+		else if (clinInfo.getResponseSterioid())
+			responseSteroidPositive.setSelected(true);
+		else if (!clinInfo.getResponseSterioid())
+			responseSteroidNegative.setSelected(true);
+		
+		
 	}
 	
 	
@@ -213,12 +225,15 @@ public class NephroClinicInfosViewController implements Initializable{
 		hematoriaBox.selectedProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setHematoria(newValue);});
 		hypertensionBox.selectedProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setHyperstension(newValue);});
 		notesArea.textProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setNotes(CheckValues.replaceNewLine(newValue));});
-		responseSteroidBox.selectedProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setResponseSterioid(newValue);});
+		responseSteroidPositive.selectedProperty().addListener((observble, oldValue, newValue) -> {if (newValue) clinInfo.setResponseSterioid(true);});
+		responseSteroidNegative.selectedProperty().addListener((observble, oldValue, newValue) -> {if (newValue) clinInfo.setResponseSterioid(false);});
+		responseSteroidUnknown.selectedProperty().addListener((observble, oldValue, newValue) -> {if (newValue) clinInfo.setResponseSterioid(null);});
 		responseOtherBox.selectedProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setResponseOther(newValue);});
 		responseOtherField.textProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setResponseOtherText(CheckValues.checkNull(newValue));});
 		renalBiopsyBox.valueProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setRenalBiopsy(CheckValues.checkNull(newValue));});
 		renalUltrasoundBox.valueProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setRenalUltrasound(CheckValues.checkNull(newValue));});
 		ageField.textProperty().addListener((observble, oldValue, newValue) -> {clinInfo.setAge(CheckValues.stringToInt(newValue));});
+		
 
 	}
 

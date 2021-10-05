@@ -161,7 +161,7 @@ public class ClinicalInfo {
 	}
 
 	public Boolean getResponseSterioid() {
-		return CheckValues.checkNull(responseSterioid);
+		return responseSterioid;
 	}
 
 	public void setResponseSterioid(Boolean responseSterioid) {
