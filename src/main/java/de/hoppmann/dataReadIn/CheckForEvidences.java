@@ -9,6 +9,7 @@ package de.hoppmann.dataReadIn;
 import java.util.Arrays;
 import java.util.List;
 import java.util.StringJoiner;
+import java.util.stream.Stream;
 
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
@@ -117,7 +118,8 @@ public class CheckForEvidences {
 	
 	
 	private void checkForProteinPredictions(InputRepositoryData curRow) {
-		if (curRow.getAnnotation().getTotalVariantPredictions() > 2 && curRow.getAnnotation().getPercentDamagingPredictions() >= 0.5)
+		if (curRow.getAnnotation().getTotalVariantPredictions() != null && curRow.getAnnotation().getTotalVariantPredictions() > 2 
+				&& curRow.getAnnotation().getPercentDamagingPredictions() !=null && curRow.getAnnotation().getPercentDamagingPredictions() >= 0.5)
 			curRow.addEvidenceScore(2);
 	}
 	
