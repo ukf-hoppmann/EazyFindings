@@ -12,7 +12,6 @@
 
 
 	<session-factory>
-		<!-- Database connection settings -->
 		<property name="hibernate.connection.url">jdbc:mariadb://localhost:3306/eazydata?createDatabaseIfNotExist=true</property>
 <!-- 		<property name="hibernate.connection.url">jdbc:mariadb://10.192.0.91:3306/eazydata?createDatabaseIfNotExist=true</property> -->
 		<property name="hibernate.connection.username">root</property>
