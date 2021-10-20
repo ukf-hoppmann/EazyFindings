@@ -12,7 +12,6 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 
-import org.hibernate.Session;
 import org.hibernate.query.Query;
 
 import de.hoppmann.databases.MariaDbConfigurations;
@@ -47,17 +46,13 @@ public class ConfigDB extends MariaDbConfigurations {
 	
 	@SuppressWarnings("rawtypes")
 	public void persistFileInPath() {
-		
-		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		
 		Query q = session.createQuery("update User set lastUsedFilePath = :newPath where id = :id");
 		q.setParameter("newPath", user.getLastUsedFilePath());
 		q.setParameter("id", user.getUserId());
 		q.executeUpdate();
-		
-		session.close();
-		
+		session.getTransaction().commit();
 	}
 	
 	
@@ -66,43 +61,32 @@ public class ConfigDB extends MariaDbConfigurations {
 
 	@SuppressWarnings("rawtypes")
 	public void persistFileOutPath () {
-		Session session = sessionFactory.openSession();
 		session.beginTransaction();
-		
 		Query q = session.createQuery("update User set lastSavedFilePath = :newPath where id = :id");
 		q.setParameter("newPath", user.getLastSavedFilePath());
 		q.setParameter("id", user.getUserId());
 		q.executeUpdate();
-		
-		session.close();
-		
+		session.getTransaction().commit();
 	}
 	
 	
 	
 	@SuppressWarnings("rawtypes")
 	public void persistReportOutPath () {
-		Session session = sessionFactory.openSession();
 		session.beginTransaction();
-		
 		Query q = session.createQuery("update User set lastSavedReportPath = :newPath where id = :id");
 		q.setParameter("newPath", user.getLastSavedReportPath());
 		q.setParameter("id", user.getUserId());
 		q.executeUpdate();
-		
-		session.close();
+		session.getTransaction().commit();
 	}
 	
 	
 	
 	public void removeUser(User user) {
-		
-		Session session = sessionFactory.openSession();
 		session.beginTransaction();
 		session.remove(user);
 		session.getTransaction().commit();
-		session.close();
-		
 	}
 	
 	
@@ -111,15 +95,9 @@ public class ConfigDB extends MariaDbConfigurations {
 	
 	
 	public void persist() {
-
-		Session session = sessionFactory.openSession();
 		session.beginTransaction();
-		
 		session.saveOrUpdate(user);
-
 		session.getTransaction().commit();
-		session.close();
-
 	}
 	
 	
@@ -135,19 +113,13 @@ public class ConfigDB extends MariaDbConfigurations {
 
 	public void loadUserByName(String userName) {
 		
-        Session session = sessionFactory.openSession();
         session.beginTransaction();
-
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<User> query = builder.createQuery(User.class);
-        
         Root<User> root = query.from(User.class);
         query.select(root).where(builder.equal(root.get("userName"), userName));
-        
         user = session.createQuery(query).getSingleResult();
-        
         session.getTransaction().commit();
-        session.close();
         
 	}
 	
@@ -157,16 +129,12 @@ public class ConfigDB extends MariaDbConfigurations {
 	
 	private List<User> getUserList() {
 		
-		Session session = sessionFactory.openSession();
 		session.beginTransaction();
-		
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<User> query = builder.createQuery(User.class);
 		query.from(User.class);
-
 		List<User> userList = session.createQuery(query).list();
 		session.getTransaction().commit();
-		session.close();
 
 		return userList;
 		

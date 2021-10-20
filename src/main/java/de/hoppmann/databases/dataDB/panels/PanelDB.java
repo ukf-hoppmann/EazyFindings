@@ -25,16 +25,16 @@ public class PanelDB extends MariaDbConfigurations {
 
 
 
-	private Session session;
+//	private Session session;
 
 
 
 
 
-	public PanelDB(Session session) {
-		super();
-		this.session = session;
-	}
+//	public PanelDB(Session session) {
+//		super();
+//		this.session = session;
+//	}
 
 
 

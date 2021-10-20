@@ -58,7 +58,7 @@ public class DbConnectionHolder extends MariaDbConfigurations {
 	public PanelDB getPanelDB() {
 
 		if (panelDB == null)
-			panelDB = new PanelDB(session);
+			panelDB = new PanelDB();
 		return panelDB;
 	}
 
@@ -85,7 +85,7 @@ public class DbConnectionHolder extends MariaDbConfigurations {
 	public SeqManagerDB getSeqManagerDB() {
 		
 		if (seqManagerDB == null)
-			seqManagerDB = new SeqManagerDB(session);
+			seqManagerDB = new SeqManagerDB();
 		return seqManagerDB;
 	}
 	
@@ -93,19 +93,19 @@ public class DbConnectionHolder extends MariaDbConfigurations {
 	public VariantDB getVariantsDB() {
 		
 		if (variantsDB == null)
-			variantsDB = new VariantDB(session);
+			variantsDB = new VariantDB();
 		return variantsDB;
 	}
 	
 	public PrimerDB getPrimerDB() {
 		if (primerDB == null)
-			primerDB = new PrimerDB(session);
+			primerDB = new PrimerDB();
 		return primerDB;
 	}
 
 	public ClinicInfoDB getClinicInfoDB() {
 		if (clinicInfoDB == null)
-			clinicInfoDB = new ClinicInfoDB(session);
+			clinicInfoDB = new ClinicInfoDB();
 		return clinicInfoDB;
 	}
 	

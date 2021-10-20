@@ -8,8 +8,6 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
-import org.hibernate.Session;
-
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.MariaDbConfigurations;
 import de.hoppmann.databases.dataDB.variants.VariantDB;
@@ -34,17 +32,6 @@ import de.hoppmann.databases.dataDB.variants.VariantDB;
 public class SeqManagerDB extends MariaDbConfigurations {
 
 
-	Session session;
-	public SeqManagerDB (Session session) {
-		this.session = session;
-	}
-
-
-	public void closeSession() {
-		if (session != null) {
-			session.close();
-		}
-	}
 
 	public List<RunInfo> getRunsByRunNumber(String runNumber) {
 		CriteriaBuilder builder = session.getCriteriaBuilder();

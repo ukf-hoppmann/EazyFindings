@@ -6,21 +6,11 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
 
-import org.hibernate.Session;
-
 import de.hoppmann.databases.MariaDbConfigurations;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 
 public class ClinicInfoDB extends MariaDbConfigurations {
 
-	private Session session;
-	
-	public ClinicInfoDB (Session session) {
-		this.session = session;
-	}
-	
-	
-	
 	
 	
 	

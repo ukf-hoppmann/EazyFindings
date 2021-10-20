@@ -9,8 +9,6 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
-import org.hibernate.Session;
-
 import de.hoppmann.databases.MariaDbConfigurations;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
@@ -20,15 +18,6 @@ public class VariantDB extends MariaDbConfigurations {
 
 
 	private Integer numberOfPatientsWithEntries;
-	private Session session;
-
-
-
-	public VariantDB (Session session) {
-		this.session = session; 
-	}
-
-
 	
 	
 	public List<Variant> getStoredVariantByPatientAndRun (PatientInfo patInfo, RunInfo runInfo) {
