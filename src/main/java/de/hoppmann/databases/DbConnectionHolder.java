@@ -1,7 +1,5 @@
 package de.hoppmann.databases;
 
-import org.hibernate.Session;
-
 import de.hoppmann.databases.dataDB.clinicalInformation.ClinicInfoDB;
 import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB;
@@ -22,7 +20,7 @@ public class DbConnectionHolder extends MariaDbConfigurations {
 	private static VariantDB variantsDB;
 	private static PrimerDB primerDB;
 	private static ClinicInfoDB clinicInfoDB;
-	private static Session session = sessionFactory.openSession();
+//	private static Session session = sessionFactory.openSession();
 	
 	
 	

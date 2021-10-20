@@ -1,5 +1,6 @@
 package de.hoppmann.databases;
 
+import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
@@ -26,6 +27,7 @@ public class MariaDbConfigurations {
 	static protected Configuration configuration;
 	static protected ServiceRegistry registry;
 	static protected SessionFactory sessionFactory;
+	static protected Session session;
 	
 	public MariaDbConfigurations() {}
 	
@@ -49,10 +51,8 @@ public class MariaDbConfigurations {
 
 		registry = new StandardServiceRegistryBuilder().applySettings(configuration.getProperties()).build();
 		sessionFactory = configuration.buildSessionFactory(registry);
+		session = sessionFactory.openSession();
 	}
-	
-	
-//	"hibernate/hibernateConfigDBMariaDB.cfg.xml"
 	
 	
 	
