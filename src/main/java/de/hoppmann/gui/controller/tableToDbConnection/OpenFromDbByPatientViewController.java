@@ -12,17 +12,19 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 
-public class LoadFromDbViewController implements Initializable {
+public class OpenFromDbByPatientViewController implements Initializable {
 
 
 	@FXML private TableView<LoadFromDbPrepareColumns> tableView;
 	@FXML private TableColumn<LoadFromDbPrepareColumns, String> patIdCol, runNumberCol, mafCol, impactCol;
-
+	@FXML private Button addNextPatientButton;
+	
+	private OpenFromDbMainViewController openFromDbMainViewController;
 	private ObservableList<LoadFromDbPrepareColumns> tableColumnList = FXCollections.observableArrayList();
-	private boolean okButton = false;
 
 	@FXML
 	private void addNextPatientButtonAction () {
@@ -52,7 +54,7 @@ public class LoadFromDbViewController implements Initializable {
 	private void okButtonAction () {
 		if (checkIfPatientsAreCorrect()) {
 			new AddOrRetrivePatientVariants().retriveVariants(tableColumnList);
-			okButton = true;
+			openFromDbMainViewController.setOkButtonPressed(true);
 			cancelButtonAction();	
 		} else {
 			Alert alert = new Alert(AlertType.WARNING);
@@ -83,7 +85,8 @@ public class LoadFromDbViewController implements Initializable {
 	}
 
 
-	public void init () {
+	public void init (OpenFromDbMainViewController openFromDbMainViewController) {
+		this.openFromDbMainViewController = openFromDbMainViewController;
 		addNextPatientButtonAction();
 	}
 
@@ -93,6 +96,7 @@ public class LoadFromDbViewController implements Initializable {
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
+		addNextPatientButton.setStyle("-fx-background-color: #00ff00");
 		patIdCol.setCellValueFactory(new PropertyValueFactory<LoadFromDbPrepareColumns, String>("patIdBox"));
 		runNumberCol.setCellValueFactory(new PropertyValueFactory<LoadFromDbPrepareColumns, String>("runNumberBox"));
 		mafCol.setCellValueFactory(new PropertyValueFactory<LoadFromDbPrepareColumns, String>("mafField"));
@@ -100,11 +104,6 @@ public class LoadFromDbViewController implements Initializable {
 		tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 	}
 
-
-
-	public boolean isOkButton() {
-		return okButton;
-	}
 
 	
 }

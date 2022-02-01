@@ -7,15 +7,15 @@ import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import de.hoppmann.dataReadIn.CalculateOwnMaf;
 import de.hoppmann.dataReadIn.CheckForEvidences;
 import de.hoppmann.dataReadIn.OpenFile;
-import de.hoppmann.dataReadIn.CalculateOwnMaf;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants;
 import de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController;
 import de.hoppmann.gui.controller.settingsView.SettingMainViewController;
 import de.hoppmann.gui.controller.tableToDbConnection.AddToDbController;
-import de.hoppmann.gui.controller.tableToDbConnection.LoadFromDbViewController;
+import de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbMainViewController;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.handleOutput.SaveSampleSheet;
@@ -101,7 +101,7 @@ public class MenuItemActions {
 
 	protected void fileOpenFromDbItem() {
 
-		FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/tableToDbConnection/OpenFromDbView.fxml"));
+		FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/tableToDbConnection/OpenFromDbMainView.fxml"));
 
 		try {
 			Parent root = fxmlLoader.load();
@@ -109,11 +109,11 @@ public class MenuItemActions {
 			stage.setTitle("Load patients");
 			stage.setScene(new Scene(root));
 
-			LoadFromDbViewController openFromDbViewController = fxmlLoader.getController();
-			openFromDbViewController.init();
 
+			OpenFromDbMainViewController openFromDbMainViewController = fxmlLoader.getController();
+			openFromDbMainViewController.init();
 			stage.showAndWait();
-			if (openFromDbViewController.isOkButton()) {
+			if (openFromDbMainViewController.isOkButtonPressed()) {
 				FilterSettings.getInstance().clear();
 				mainViewController.dataTableTabViewController.refreshTable();
 			}

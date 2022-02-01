@@ -200,126 +200,75 @@ public class InputRepositoryData {
 
 	public String get(String varName) {
 
+		
+		
+		
+		switch (varName) {
+		
+		case HeaderNaming.GENE: return annotations.getGeneName();
+		case HeaderNaming.ACMG: return annotations.getAcmg();
+		case HeaderNaming.GNOMEN: return annotations.getgNomen();
+		case HeaderNaming.CNOMEN: return annotations.getcNomen();
+		case HeaderNaming.PNOMEN: return annotations.getpNomen();
+		case HeaderNaming.RSID: return annotations.getRsId();
+		case HeaderNaming.CLINVAR_CLINSIGNIFS: return annotations.getClinVarSignificance();
+		case HeaderNaming.CLINVAR_PHENOTYPES: return annotations.getClinVarPhenotypes();
+		case HeaderNaming.PERCENT_DAMAGING_PREDICTIONS: return String.valueOf(annotations.getPercentDamagingPredictions());
+		case HeaderNaming.TOTAL_PREDICTIONS: return String.valueOf(annotations.getTotalVariantPredictions());
+		case HeaderNaming.DAMAGING_PREDICTIONS: return String.valueOf(annotations.getDamagingVariantsPredictions());
+		case HeaderNaming.SIFT_SCORE: return String.valueOf(annotations.getSiftScore());
+		case HeaderNaming.SIFT_PRED: return annotations.getSiftPred();
+		case HeaderNaming.POLYPHEN_SCORE: return String.valueOf(annotations.getPolyPhenScore());
+		case HeaderNaming.POLYPHEN_PRED: return annotations.getPolyPhenPred();
+		case HeaderNaming.FATHMM_SCORE: return String.valueOf(annotations.getFathmmScore());
+		case HeaderNaming.FATHMM_PRED: return annotations.getFathmmPred();
+		case HeaderNaming.METALR_SCORE: return String.valueOf(annotations.getMetaLrScore());
+		case HeaderNaming.METALR_PRED: return annotations.getMetaLrPred();
+		case HeaderNaming.METASVM_SCORE: return String.valueOf(annotations.getMetaSvmScore());
+		case HeaderNaming.METASVM_PRED: return annotations.getMetaSvmPred();
+		case HeaderNaming.REVEL_SCORE: return String.valueOf(annotations.getRevelScore());
+		case HeaderNaming.REVEL_PRED: return annotations.getRevelPred();
+		case HeaderNaming.CADD_SCORE: return String.valueOf(annotations.getCaddScaledScore());
+		case HeaderNaming.CADD_PRED: return annotations.getCaddPred();
+		case HeaderNaming.SS_PRED_15: return String.valueOf(annotations.getSsPred15());
+		case HeaderNaming.SS_PRED_45: return String.valueOf(annotations.getSsPred45());
+		case HeaderNaming.ALL_SS_PRED: return String.valueOf(annotations.getAllSSPredictions());
+		case HeaderNaming.SS_PRED_15_DEC: return String.valueOf(annotations.getSsPred15Dec());
+		case HeaderNaming.SS_PRED_45_DEC: return String.valueOf(annotations.getSsPred45Dec());
+		case HeaderNaming.GNOMAD_ALL: return String.valueOf(annotations.getGnomadAltFreqAll());
+		case HeaderNaming.GNOMAD_NFE: return String.valueOf(annotations.getGnomadAltFreqNfe());
+		case HeaderNaming.GNOMAD_AFR: return String.valueOf(annotations.getGnomadAltFreqAfr());
+		case HeaderNaming.GNOMAD_EAS: return String.valueOf(annotations.getGnomadAltFreqEas());
+		case HeaderNaming.GNOMAD_SAS: return String.valueOf(annotations.getGnomadAltFreqSas());
+		case HeaderNaming.GNOMAD_HET_COUNT: return String.valueOf(annotations.getGnomadHetCount());
+		case HeaderNaming.GNOMAD_HOM_COUNT: return String.valueOf(annotations.getGnomadHomCount());
+		case HeaderNaming.START: return String.valueOf(annotations.getAnnotationId().getStart());
+		case HeaderNaming.END: return String.valueOf(annotations.getAnnotationId().getEnd());
+		case HeaderNaming.CHR: return annotations.getAnnotationId().getChr();
+		case HeaderNaming.REF: return annotations.getAnnotationId().getRef();
+		case HeaderNaming.ALT: return annotations.getAnnotationId().getAlt();
+		case HeaderNaming.IMPACT_SEVERITY: return annotations.getImpactSeverity();
+		case HeaderNaming.IMPACT: return annotations.getImpact();
+		case HeaderNaming.CODING_EFFECT: return annotations.getCodingEffect();
+		case HeaderNaming.EXON: return annotations.getExon();
+		case HeaderNaming.INTRON: return annotations.getIntron();
+		case HeaderNaming.TRANSCRIPT_LENGTH: return String.valueOf(transLen);
+		case HeaderNaming.LOCAL_SPLICE_EFFECT: return annotations.getLocalSpliceEffect();
+		case HeaderNaming.RMSK: return annotations.getRmsk();
+		case HeaderNaming.IS_CONSERVED: return annotations.getIsConserved();
+		case HeaderNaming.PUBMED: return annotations.getPubmedId();
+		case HeaderNaming.AR: return String.valueOf(AR);
+		case HeaderNaming.AD: return String.valueOf(AD);
+		case HeaderNaming.XLR: return String.valueOf(XLR);
+		case HeaderNaming.XLD: return String.valueOf(XLD);
+		case HeaderNaming.OMIM_GENE_ID: return omimGeneId;
+		case HeaderNaming.OMIM_PHENOTYPES: return omimPhenotypes;
+		case HeaderNaming.OMIM_PHENO_ID: return omimPhenoId;
+		case HeaderNaming.REFSEQ_ID: return String.valueOf(refSeqId);
+		default: return "";
 
-		if (varName.matches(HeaderNaming.GENE))
-			return annotations.getGeneName();
-		else if (varName.matches(HeaderNaming.ACMG))		
-			return annotations.getAcmg();
-		else if (varName.matches(HeaderNaming.GNOMEN))		
-			return annotations.getgNomen();
-		else if (varName.matches(HeaderNaming.CNOMEN))		
-			return annotations.getcNomen();
-		else if (varName.matches(HeaderNaming.PNOMEN))		
-			return annotations.getpNomen();
-		else if (varName.matches(HeaderNaming.RSID))		
-			return annotations.getRsId();
-		else if (varName.matches(HeaderNaming.CLINVAR_CLINSIGNIFS))		
-			return annotations.getClinVarSignificance();
-		else if (varName.matches(HeaderNaming.CLINVAR_PHENOTYPES))		
-			return annotations.getClinVarPhenotypes();
-		else if (varName.matches(HeaderNaming.PERCENT_DAMAGING_PREDICTIONS))		
-			return String.valueOf(annotations.getPercentDamagingPredictions());
-		else if (varName.matches(HeaderNaming.TOTAL_PREDICTIONS))		
-			return String.valueOf(annotations.getTotalVariantPredictions());
-		else if (varName.matches(HeaderNaming.DAMAGING_PREDICTIONS))		
-			return String.valueOf(annotations.getDamagingVariantsPredictions());
-		else if (varName.matches(HeaderNaming.SIFT_SCORE))		
-			return String.valueOf(annotations.getSiftScore());
-		else if (varName.matches(HeaderNaming.SIFT_PRED))		
-			return annotations.getSiftPred();
-		else if (varName.matches(HeaderNaming.POLYPHEN_SCORE))		
-			return String.valueOf(annotations.getPolyPhenScore());
-		else if (varName.matches(HeaderNaming.POLYPHEN_PRED))		
-			return annotations.getPolyPhenPred();
-		else if (varName.matches(HeaderNaming.FATHMM_SCORE))		
-			return String.valueOf(annotations.getFathmmScore());
-		else if (varName.matches(HeaderNaming.FATHMM_PRED))		
-			return annotations.getFathmmPred();
-		else if (varName.matches(HeaderNaming.METALR_SCORE))		
-			return String.valueOf(annotations.getMetaLrScore());
-		else if (varName.matches(HeaderNaming.METALR_PRED))		
-			return annotations.getMetaLrPred();
-		else if (varName.matches(HeaderNaming.METASVM_SCORE))		
-			return String.valueOf(annotations.getMetaSvmScore());
-		else if (varName.matches(HeaderNaming.METASVM_PRED))		
-			return annotations.getMetaSvmPred();
-		else if (varName.matches(HeaderNaming.REVEL_SCORE))		
-			return String.valueOf(annotations.getRevelScore());
-		else if (varName.matches(HeaderNaming.REVEL_PRED))		
-			return annotations.getRevelPred();
-		else if (varName.matches(HeaderNaming.CADD_SCORE))		
-			return String.valueOf(annotations.getCaddScaledScore());
-		else if (varName.matches(HeaderNaming.CADD_PRED))		
-			return annotations.getCaddPred();
-		else if (varName.matches(HeaderNaming.SS_PRED_15))		
-			return String.valueOf(annotations.getSsPred15());
-		else if (varName.matches(HeaderNaming.SS_PRED_45))		
-			return String.valueOf(annotations.getSsPred45());
-		else if (varName.matches(HeaderNaming.ALL_SS_PRED))		
-			return String.valueOf(annotations.getAllSSPredictions());
-		else if (varName.matches(HeaderNaming.SS_PRED_15_DEC))		
-			return String.valueOf(annotations.getSsPred15Dec());
-		else if (varName.matches(HeaderNaming.SS_PRED_45_DEC))
-			return String.valueOf(annotations.getSsPred45Dec());
-		else if (varName.matches(HeaderNaming.GNOMAD_ALL))
-			return String.valueOf(annotations.getGnomadAltFreqAll());
-		else if (varName.matches(HeaderNaming.GNOMAD_NFE))	
-			return String.valueOf(annotations.getGnomadAltFreqNfe());
-		else if (varName.matches(HeaderNaming.GNOMAD_AFR))
-			return String.valueOf(annotations.getGnomadAltFreqAfr());
-		else if (varName.matches(HeaderNaming.GNOMAD_EAS))	
-			return String.valueOf(annotations.getGnomadAltFreqEas());
-		else if (varName.matches(HeaderNaming.GNOMAD_SAS))
-			return String.valueOf(annotations.getGnomadAltFreqSas());
-		else if (varName.matches(HeaderNaming.START))	
-			return String.valueOf(annotations.getAnnotationId().getStart());
-		else if (varName.matches(HeaderNaming.END))
-			return String.valueOf(annotations.getAnnotationId().getEnd());
-		else if (varName.matches(HeaderNaming.CHR))	
-			return annotations.getAnnotationId().getChr();
-		else if (varName.matches(HeaderNaming.REF))
-			return annotations.getAnnotationId().getRef();
-		else if (varName.matches(HeaderNaming.ALT))
-			return annotations.getAnnotationId().getAlt();
-		else if (varName.matches(HeaderNaming.IMPACT_SEVERITY))
-			return annotations.getImpactSeverity();
-		else if (varName.matches(HeaderNaming.IMPACT))	
-			return annotations.getImpact();
-		else if (varName.matches(HeaderNaming.CODING_EFFECT))		
-			return annotations.getCodingEffect();
-		else if (varName.matches(HeaderNaming.EXON))
-			return annotations.getExon();
-		else if (varName.matches(HeaderNaming.INTRON))	
-			return annotations.getIntron();
-		else if (varName.matches(HeaderNaming.TRANSCRIPT_LENGTH))
-			return String.valueOf(transLen);
-		else if (varName.matches(HeaderNaming.LOCAL_SPLICE_EFFECT))	
-			return annotations.getLocalSpliceEffect();
-		else if (varName.matches(HeaderNaming.RMSK))
-			return annotations.getRmsk();
-		else if (varName.matches(HeaderNaming.IS_CONSERVED))	
-			return annotations.getIsConserved();
-		else if (varName.matches(HeaderNaming.PUBMED))
-			return annotations.getPubmedId();
-		else if (varName.matches(HeaderNaming.AR))	
-			return String.valueOf(AR);
-		else if (varName.matches(HeaderNaming.AD))
-			return String.valueOf(AD);
-		else if (varName.matches(HeaderNaming.XLR))
-			return String.valueOf(XLR);
-		else if (varName.matches(HeaderNaming.XLD))
-			return String.valueOf(XLD);
-		else if (varName.matches(HeaderNaming.OMIM_GENE_ID))
-			return omimGeneId;
-		else if (varName.matches(HeaderNaming.OMIM_PHENOTYPES))
-			return omimPhenotypes;
-		else if (varName.matches(HeaderNaming.OMIM_PHENO_ID))
-			return omimPhenoId;
-		else if (varName.matches(HeaderNaming.REFSEQ_ID))
-			return String.valueOf(refSeqId);
-		else return "";
-
-
+		
+		}
 	}
 
 

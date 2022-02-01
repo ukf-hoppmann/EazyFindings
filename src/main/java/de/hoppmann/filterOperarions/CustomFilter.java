@@ -210,7 +210,6 @@ public class CustomFilter {
 
 	private void applyNuericFilter(String filterType, String colName, String filterValue) {
 
-
 		Double filterValueAsDouble = stringToDouble(filterValue);
 
 		if (filterValueAsDouble == null || colName == null) {
@@ -219,15 +218,15 @@ public class CustomFilter {
 
 		for (InputRepositoryData curRow : input.getRowDataList()) {
 
+			
 			String colEntry = "";
 			if (colName.contains("gtDepth") || colName.contains("gtType")) {
 				colEntry = getGtValue(curRow, colName);
 			} else {
-				colEntry = curRow.get(colName); 
+				colEntry = curRow.get(colName);
 			}
-
+			
 			Double colValueAsDouble = stringToDouble(colEntry);
-
 			if (colValueAsDouble == null) {
 				continue;
 			}

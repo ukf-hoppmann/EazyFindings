@@ -9,7 +9,6 @@ package de.hoppmann.dataReadIn;
 import java.util.Arrays;
 import java.util.List;
 import java.util.StringJoiner;
-import java.util.stream.Stream;
 
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
@@ -17,7 +16,7 @@ import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 /**
  *
  * @author hoppmann
- * 
+ *  
  * check thourgh different annotations and
  * 	1. Create mark in Evidence column if certain criteria are met
  * 		(ClinVar, Splicesite, ACMG)
