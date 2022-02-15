@@ -6,6 +6,8 @@ import java.io.FileWriter;
 import java.util.LinkedList;
 import java.util.List;
 
+import org.jfree.chart.renderer.Outlier;
+
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.User;
 import de.hoppmann.gui.modelsAndData.InputRepository;
@@ -21,12 +23,12 @@ public class FileOutWriter {
 
 
 
-	public void exportToFile(File fileOut, Boolean saveFullList) throws Exception {
+	public void exportToFile(File fileOut) throws Exception {
 
 
 		InputRepository findings = InputRepository.getInstance();
 		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
-
+		
 
 		if (fileOut != null ) {
 			BufferedWriter writer = new BufferedWriter(new FileWriter(fileOut));
@@ -34,20 +36,17 @@ public class FileOutWriter {
 			// add additional columns
 			List<String> outHeader = new LinkedList<String>();
 
-			writer.write(String.join(user.getInputFileDelimiter(), outHeader));
+			writer.write(String.join(user.getInputFileDelimiter(), user.getVisibleColumns()));
 			writer.newLine();
 
+			
 
 			for (InputRepositoryData curRow : findings.getRowDataList()) {
-				if (saveFullList) {
+				List<String> curOutLine = new LinkedList<>();
+				if (curRow.getKeep()) {
 					addToFile(curRow, writer, user);
-				} else {
-					if (curRow.getSelected()) {
-						addToFile(curRow, writer, user);
-					}
 				}
 			}
-
 			writer.close();
 
 
@@ -65,11 +64,11 @@ public class FileOutWriter {
 	private void addToFile (InputRepositoryData curRow, BufferedWriter writer, User user) throws Exception {
 
 		List<String> outLine = new LinkedList<String>();
-		outLine.add(curRow.getSelected().toString());
-		outLine.add(curRow.getAnnotation().getAnnotationNotes().getNotes());
-		outLine.add(curRow.getEvidences());
+//		outLine.add(curRow.getSelected().toString());
+//		outLine.add(curRow.getAnnotation().getAnnotationNotes().getNotes());
+//		outLine.add(curRow.getEvidences());
 
-		for (String curEntry : InputRepository.getInstance().getAllVarList()) {
+		for (String curEntry : user.getVisibleColumns()) {
 			outLine.add(curRow.get(curEntry));
 		}
 

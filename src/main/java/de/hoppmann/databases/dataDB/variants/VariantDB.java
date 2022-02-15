@@ -12,7 +12,6 @@ import javax.persistence.criteria.Root;
 import de.hoppmann.databases.MariaDbConfigurations;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
-import de.hoppmann.databases.dataDB.variants.Variant.VariantId;
 
 public class VariantDB extends MariaDbConfigurations {
 
@@ -52,23 +51,20 @@ public class VariantDB extends MariaDbConfigurations {
 	
 	
 	
-	
-	
-	
-	
-	public List<PatientInfo> getPatientByVariant(VariantId varId) {
-
+	public List<PatientInfo> getPatientByGeneList(List<String> geneList) {
+		
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<PatientInfo> query = builder.createQuery(PatientInfo.class);
 		Root<Variant> root = query.from(Variant.class);
-		query.select(root.get("variantId").get("patientInfo"));
-		List<PatientInfo> patInfoList = session.createQuery(query).getResultList();
-		return patInfoList;
 
+		
+		List<Predicate> predList = new ArrayList<>();
+		for (String curGene : geneList) {
+			predList.add(builder.equal(root.get("variantId").get("annotation").get("geneName"), curGene));
+		}
+		query.select(root.get("variantId").get("patientInfo")).where(builder.or(predList.toArray(new Predicate[] {}))).distinct(true);
+		return session.createQuery(query).getResultList();
 	}
-
-
-
 	
 	
 	

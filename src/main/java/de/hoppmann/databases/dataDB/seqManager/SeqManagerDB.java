@@ -31,8 +31,10 @@ import de.hoppmann.databases.dataDB.variants.VariantDB;
 
 public class SeqManagerDB extends MariaDbConfigurations {
 
-
-
+	
+	
+	
+	
 	public List<RunInfo> getRunsByRunNumber(String runNumber) {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<RunInfo> query = builder.createQuery(RunInfo.class);

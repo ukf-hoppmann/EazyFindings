@@ -265,6 +265,8 @@ public class InputRepositoryData {
 		case HeaderNaming.OMIM_PHENOTYPES: return omimPhenotypes;
 		case HeaderNaming.OMIM_PHENO_ID: return omimPhenoId;
 		case HeaderNaming.REFSEQ_ID: return String.valueOf(refSeqId);
+		case HeaderNaming.EVIDENCE_SCORE: return String.valueOf(evidenceScore);
+		case HeaderNaming.EVIDENCE: return evidences;
 		default: return "";
 
 		
