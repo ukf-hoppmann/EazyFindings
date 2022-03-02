@@ -34,6 +34,9 @@ public class ChooseUserViewController implements Initializable{
 	
 	@FXML 
 	private void okButtonAction () {
+		
+		
+		
 		Stage stage = (Stage) dbCBox.getScene().getWindow();
 		stage.close();
 	}

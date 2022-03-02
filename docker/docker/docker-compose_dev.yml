@@ -1,0 +1,19 @@
+version: "3.9"
+services:
+  mariadb:
+    image: mariadb:latest
+    restart: unless-stopped
+    #command: --init-file /home/Volume/setup_db.sql
+    environment:
+      #MYSQL_USER: root # For testing
+      MYSQL_ROOT_PASSWORD: 6enetiX # For testing
+    ports:
+      - 127.0.0.1:3306:3306 # For testing
+    volumes:
+      #- ../eazydata_sql:/home/Volume
+      - /etc/localtime:/etc/localtime:ro
+      - eazydb:/var/lib/mysql
+
+volumes:
+  eazydb:
+    external: true

@@ -14,6 +14,7 @@ import java.util.Date;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.gui.controller.mainView.ChooseUserViewController;
+import de.hoppmann.testing.TestClass;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -74,6 +75,7 @@ public class EazyFindings extends Application {
 //		config.getData(config.getNameList().get(0));
 //		System.out.println(config.getUser().getUserName());
 //
+		
 //		new TestClass();
 //		Platform.exit();
 		

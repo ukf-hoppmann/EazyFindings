@@ -14,6 +14,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.Set;
+import java.util.SortedSet;
+import java.util.TreeSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
@@ -373,6 +375,13 @@ public class PanelViewController implements Initializable {
 				} 
 			}
 		});
+		
+		geneTextArea.focusedProperty().addListener(changed -> {
+				SortedSet<String> splitText = new TreeSet<>(Arrays.asList(geneTextArea.getText().toUpperCase().split(",|;| |\n|\t")));
+				splitText.remove("");
+				geneTextArea.setText(String.join(System.lineSeparator(), splitText));
+		});
+		
 
 
 

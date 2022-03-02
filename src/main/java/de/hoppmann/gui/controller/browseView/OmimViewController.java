@@ -33,7 +33,7 @@ public class OmimViewController implements Initializable {
 	@FXML private TableColumn<OMIM, String> geneAliasCol;
 	@FXML private TableColumn<OMIM, String> longGeneNameCol;
 	@FXML private TableColumn<OMIM, String> phenotypesCol;
-	@FXML private TableColumn<OMIM, Integer> phenoMimIdCol;
+	@FXML private TableColumn<OMIM, String> phenoMimIdCol;
 	@FXML private TableColumn<OMIM, String> arCol;
 	@FXML private TableColumn<OMIM, String> adCol;
 	@FXML private TableColumn<OMIM, String> xlrCol;
@@ -81,7 +81,7 @@ public class OmimViewController implements Initializable {
     	geneAliasCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("geneAlias"));
     	longGeneNameCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("longGeneName"));
     	phenotypesCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(newLineOnSemicolon(param.getValue().getPhenotypes())));
-    	phenoMimIdCol.setCellValueFactory(new PropertyValueFactory<OMIM, Integer>("phenoMimId"));
+    	phenoMimIdCol.setCellValueFactory(param -> new ReadOnlyStringWrapper(newLineOnSemicolon(param.getValue().getPhenoMimId().toString())));
     	arCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("AR"));
     	adCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("AD"));
     	xlrCol.setCellValueFactory(new PropertyValueFactory<OMIM, String>("XLR"));

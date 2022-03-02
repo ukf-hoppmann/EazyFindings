@@ -72,6 +72,7 @@ public class BasicFilter {
 		if (!filterSettings.isTrio()) {
 			filterSingleMOI();
 		} else {
+			System.out.println("HERE");
 			checkDuoOrTrio();
 		}
 
@@ -426,10 +427,11 @@ public class BasicFilter {
 		if ((filterSettings.getPaternalIdCol() != null && input.getPatIds().contains(filterSettings.getPaternalIdCol())) 
 				&& (filterSettings.getMaternalIdCol() != null && input.getPatIds().contains(filterSettings.getMaternalIdCol())))
 			filterTrioMOI();
-		else if ((filterSettings.getPaternalIdCol() != null && input.getPatIds().contains(filterSettings.getPaternalIdCol())) && filterSettings.getMaternalIdCol() == null)
+		else if ((filterSettings.getPaternalIdCol() != null && input.getPatIds().contains(filterSettings.getPaternalIdCol())) 
+				&& filterSettings.getMaternalIdCol() == null)
 			filterDuoMOI(filterSettings.getPaternalIdCol());
-
-		else if (filterSettings.getPaternalIdCol() == null && (filterSettings.getMaternalIdCol() != null && input.getPatIds().contains(filterSettings.getMaternalIdCol())))
+		else if (filterSettings.getPaternalIdCol() == null 
+				&& (filterSettings.getMaternalIdCol() != null && input.getPatIds().contains(filterSettings.getMaternalIdCol())))
 			filterDuoMOI(filterSettings.getMaternalIdCol());
 	}
 
@@ -453,7 +455,6 @@ public class BasicFilter {
 
 		// prefilter index
 		filterSingleMOI();
-
 
 		Map<String, List<Integer>> compHetFilterMap = new HashMap<String, List<Integer>>();
 

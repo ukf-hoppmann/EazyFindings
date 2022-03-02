@@ -1,10 +1,17 @@
 package de.hoppmann.testing;
 
+import javafx.stage.Screen;
+
 public class TestClass {
 
 	
 	public TestClass() {
 
+		
+		
+		System.out.println(Screen.getScreens());
+		System.out.println(Screen.getPrimary());
+		System.out.println(Screen.getScreens().contains(Screen.getPrimary()));
 		
 //		String JDBC_DRIVER = "org.mariadb.jdbc.Driver";
 //		String DB_URL = "jdbc:mariadb://localhost:3306/";

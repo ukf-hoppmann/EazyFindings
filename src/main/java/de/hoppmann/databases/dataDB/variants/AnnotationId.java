@@ -2,6 +2,7 @@ package de.hoppmann.databases.dataDB.variants;
 
 import java.io.Serializable;
 
+import javax.persistence.Column;
 import javax.persistence.Embeddable;
 import javax.persistence.Index;
 import javax.persistence.Table;
@@ -17,10 +18,13 @@ public class AnnotationId implements Serializable {
 	 * 
 	 */
 	private static final long serialVersionUID = 2008040944073332990L;
+	@Column(columnDefinition = "varchar(10)")
 	private String chr;
 	private Integer start;
 	private Integer end;
+	@Column(columnDefinition = "varchar(100)")
 	private String ref;
+	@Column(columnDefinition = "varchar(100)")
 	private String alt;
 	
 	public AnnotationId() {}

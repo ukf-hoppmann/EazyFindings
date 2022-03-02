@@ -10,6 +10,7 @@ import de.hoppmann.gui.modelsAndData.InputRepositoryData;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -133,7 +134,7 @@ public class InputTableViewController  implements Initializable {
 
 	@FXML private TableColumn<InputRepositoryData, String> multiplyerCol;
 	
-	@FXML private TableColumn<InputRepositoryData, String> evidenceScoreCol; 
+	@FXML private TableColumn<InputRepositoryData, Integer> evidenceScoreCol; 
 
 
 
@@ -531,7 +532,15 @@ public class InputTableViewController  implements Initializable {
 		// Calculated
 		multiplyerCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getGeneMultiplyer())));
 		ownMafCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(doubleToString(cellData.getValue().getAnnotation().getOwnMaf())));
-		evidenceScoreCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getEvidenceScore().toString()));
+//		evidenceScoreCol.setCellValueFactory(new PropertyValueFactory<InputRepositoryData, Integer>("evidenceScore"));
+//		evidenceScoreCol.setCellValueFactory(cellData -> new ReadOnlyIntegerWrapper(cellData.getValue().getEvidenceScore()));
+		evidenceScoreCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<InputRepositoryData,Integer>, ObservableValue<Integer>>() {
+			@Override
+			public ObservableValue<Integer> call(CellDataFeatures<InputRepositoryData, Integer> param) {
+				return new SimpleObjectProperty<>(param.getValue().getEvidenceScore());
+			}
+		
+		});
 
 	}
 
