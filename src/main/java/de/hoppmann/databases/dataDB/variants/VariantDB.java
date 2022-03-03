@@ -2,6 +2,7 @@ package de.hoppmann.databases.dataDB.variants;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaDelete;
@@ -183,7 +184,7 @@ public class VariantDB extends MariaDbConfigurations {
 	}
 
 
-	public List<Variant> retrieveVariantsByPatientWithPrefilter (PatientInfo patInfo, RunInfo runInfo, Double mafFilter, String impact){
+	public List<Variant> retrieveVariantsByPatientWithPrefilter (PatientInfo patInfo, RunInfo runInfo, Double mafFilter, String impact, Set<String> geneSet){
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
 		Root<Variant> root = query.from(Variant.class);
@@ -217,6 +218,8 @@ public class VariantDB extends MariaDbConfigurations {
 		}
 		
 		
+		
+		
 		List<Predicate> predArray = new ArrayList<Predicate>();
 		switch (impact) {
 		case "LOW":
@@ -236,8 +239,27 @@ public class VariantDB extends MariaDbConfigurations {
 			predArray.add(builder.like(root.get("variantId").get("annotation").get("clinVarSignificance"), "%Pathogenic%"));
 			break;
 		}
+		
 		Predicate impactPred = builder.or(predArray.toArray(new Predicate[] {}));
 		finalPred = builder.and(finalPred, impactPred);
+		
+		
+		
+		
+		
+		List<Predicate> genePredList = new ArrayList<>();
+		if (geneSet != null) {
+			
+			for (String curGene : geneSet) {
+				genePredList.add(builder.like(root.get("variantId").get("annotation").get("geneName"), "%" + curGene + "%"));
+			}
+		}
+		Predicate genePred = builder.or(genePredList.toArray(new Predicate[] {}));
+		if (genePredList.size() > 0)
+			finalPred = builder.and(finalPred, genePred);
+		
+		
+		
 		
 		query.where(finalPred);
 		

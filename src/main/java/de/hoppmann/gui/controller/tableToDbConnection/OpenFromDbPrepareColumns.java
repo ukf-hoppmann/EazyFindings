@@ -5,10 +5,12 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.controlsfx.control.textfield.TextFields;
 
 import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.addRetrieveVariantDB.ILoadInformation;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.databases.dataDB.variants.VariantDB;
@@ -21,7 +23,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 
-public class OpenFromDbPrepareColumns {
+public class OpenFromDbPrepareColumns implements ILoadInformation {
 	
 	
 	
@@ -38,7 +40,7 @@ public class OpenFromDbPrepareColumns {
 	private Map<String, PatientInfo> patIdPatInfoMap = new HashMap<String, PatientInfo>();
 	private Map<String, RunInfo> runNumberRunInfoMap = new HashMap<String, RunInfo>();
 	private TableView<OpenFromDbPrepareColumns> tableView;
-	
+	private Set<String> geneSet = null;
 	
 	
 	public OpenFromDbPrepareColumns (TableView<OpenFromDbPrepareColumns> tableView) {
@@ -241,6 +243,9 @@ public class OpenFromDbPrepareColumns {
 
 	public void setImpact(String impact) {
 		this.impact = impact;
+	}
+	public Set<String> getGeneSet() {
+		return geneSet;
 	}
 
 	
