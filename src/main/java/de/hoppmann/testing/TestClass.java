@@ -1,6 +1,10 @@
 package de.hoppmann.testing;
 
-import javafx.stage.Screen;
+import java.util.LinkedList;
+import java.util.List;
+
+import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.dataDB.variants.VariantDB;
 
 public class TestClass {
 
@@ -9,9 +13,23 @@ public class TestClass {
 
 		
 		
-		System.out.println(Screen.getScreens());
-		System.out.println(Screen.getPrimary());
-		System.out.println(Screen.getScreens().contains(Screen.getPrimary()));
+//		System.out.println(Screen.getScreens());
+//		System.out.println(Screen.getPrimary());
+//		System.out.println(Screen.getScreens().contains(Screen.getPrimary()));
+
+		
+		
+		String gene = "HPS1%";
+		List<String> geneList = new LinkedList<>();
+		geneList.add(gene);
+		VariantDB varDB = DbConnectionHolder.getInstance().getVariantsDB();
+		
+		System.out.println(varDB.getPatientByGeneList(geneList));
+		
+		
+		
+		
+		
 		
 //		String JDBC_DRIVER = "org.mariadb.jdbc.Driver";
 //		String DB_URL = "jdbc:mariadb://localhost:3306/";
@@ -53,3 +71,4 @@ public class TestClass {
 	
 	
 }
+

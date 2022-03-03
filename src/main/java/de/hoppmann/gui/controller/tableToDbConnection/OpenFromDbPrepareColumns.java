@@ -21,7 +21,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 
-public class LoadFromDbPrepareColumns {
+public class OpenFromDbPrepareColumns {
 	
 	
 	
@@ -37,11 +37,11 @@ public class LoadFromDbPrepareColumns {
 	private List<String> runNumberList;
 	private Map<String, PatientInfo> patIdPatInfoMap = new HashMap<String, PatientInfo>();
 	private Map<String, RunInfo> runNumberRunInfoMap = new HashMap<String, RunInfo>();
-	private TableView<LoadFromDbPrepareColumns> tableView;
+	private TableView<OpenFromDbPrepareColumns> tableView;
 	
 	
 	
-	public LoadFromDbPrepareColumns (TableView<LoadFromDbPrepareColumns> tableView) {
+	public OpenFromDbPrepareColumns (TableView<OpenFromDbPrepareColumns> tableView) {
 		this.tableView = tableView;
 		addListener();
 		loadPatInfo();

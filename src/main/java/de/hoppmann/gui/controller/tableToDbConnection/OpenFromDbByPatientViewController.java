@@ -19,17 +19,17 @@ import javafx.stage.Stage;
 public class OpenFromDbByPatientViewController implements Initializable {
 
 
-	@FXML private TableView<LoadFromDbPrepareColumns> tableView;
-	@FXML private TableColumn<LoadFromDbPrepareColumns, String> patIdCol, runNumberCol, mafCol, impactCol;
+	@FXML private TableView<OpenFromDbPrepareColumns> tableView;
+	@FXML private TableColumn<OpenFromDbPrepareColumns, String> patIdCol, runNumberCol, mafCol, impactCol;
 	@FXML private Button addNextPatientButton;
 	
 	private OpenFromDbMainViewController openFromDbMainViewController;
-	private ObservableList<LoadFromDbPrepareColumns> tableColumnList = FXCollections.observableArrayList();
+	private ObservableList<OpenFromDbPrepareColumns> tableColumnList = FXCollections.observableArrayList();
 
 	@FXML
 	private void addNextPatientButtonAction () {
 
-		LoadFromDbPrepareColumns prepareCol = new LoadFromDbPrepareColumns(tableView);
+		OpenFromDbPrepareColumns prepareCol = new OpenFromDbPrepareColumns(tableView);
 
 		tableColumnList.add(prepareCol);
 		refreshTable();
@@ -40,7 +40,7 @@ public class OpenFromDbByPatientViewController implements Initializable {
 	
 	private boolean checkIfPatientsAreCorrect () {
 		boolean bool = true; 
-		for (LoadFromDbPrepareColumns curCol : tableColumnList) {
+		for (OpenFromDbPrepareColumns curCol : tableColumnList) {
 			if (curCol.getPatInfo() == null || curCol.getRunInfo() == null)
 				bool = false; 
 		}
@@ -97,10 +97,10 @@ public class OpenFromDbByPatientViewController implements Initializable {
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		addNextPatientButton.setStyle("-fx-background-color: #00ff00");
-		patIdCol.setCellValueFactory(new PropertyValueFactory<LoadFromDbPrepareColumns, String>("patIdBox"));
-		runNumberCol.setCellValueFactory(new PropertyValueFactory<LoadFromDbPrepareColumns, String>("runNumberBox"));
-		mafCol.setCellValueFactory(new PropertyValueFactory<LoadFromDbPrepareColumns, String>("mafField"));
-		impactCol.setCellValueFactory(new PropertyValueFactory<LoadFromDbPrepareColumns, String>("impactBox"));
+		patIdCol.setCellValueFactory(new PropertyValueFactory<OpenFromDbPrepareColumns, String>("patIdBox"));
+		runNumberCol.setCellValueFactory(new PropertyValueFactory<OpenFromDbPrepareColumns, String>("runNumberBox"));
+		mafCol.setCellValueFactory(new PropertyValueFactory<OpenFromDbPrepareColumns, String>("mafField"));
+		impactCol.setCellValueFactory(new PropertyValueFactory<OpenFromDbPrepareColumns, String>("impactBox"));
 		tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 	}
 

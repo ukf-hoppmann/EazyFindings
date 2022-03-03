@@ -15,7 +15,7 @@ import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.variants.Annotation;
 import de.hoppmann.databases.dataDB.variants.Variant;
 import de.hoppmann.gui.controller.tableToDbConnection.AddToDbTableData;
-import de.hoppmann.gui.controller.tableToDbConnection.LoadFromDbPrepareColumns;
+import de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
@@ -124,7 +124,7 @@ public class AddOrRetrivePatientVariants {
 	 * 
 	 */
 	
-	public void retriveVariants(List<LoadFromDbPrepareColumns> rowList) {
+	public void retriveVariants(List<OpenFromDbPrepareColumns> rowList) {
 		InputRepository.getInstance().clear();
 		InputRepository input = InputRepository.getInstance();
 		Set<String> allPatIds = new HashSet<String>();
@@ -135,7 +135,7 @@ public class AddOrRetrivePatientVariants {
 		input.getRowDataList().clear();
 
 		// retrieve all variants
-		for (LoadFromDbPrepareColumns curRow : rowList) {
+		for (OpenFromDbPrepareColumns curRow : rowList) {
 			fullVarList.addAll(DbConnectionHolder.getInstance().getVariantsDB().retrieveVariantsByPatientWithPrefilter(curRow.getPatInfo(), curRow.getRunInfo(), curRow.getMafFilter(), curRow.getImpact()));
 			allPatIds.add(curRow.getPatId());
 		}

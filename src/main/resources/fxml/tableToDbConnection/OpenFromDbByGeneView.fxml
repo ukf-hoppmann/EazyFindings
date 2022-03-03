@@ -8,15 +8,15 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController">
    <children>
       <Button layoutX="14.0" layoutY="361.0" mnemonicParsing="false" onAction="#okButtonAction" prefHeight="25.0" prefWidth="110.0" text="OK" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="10.0" />
       <Button layoutX="134.0" layoutY="361.0" mnemonicParsing="false" onAction="#cancelButtonAction" prefHeight="25.0" prefWidth="110.0" text="Cancel" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="130.0" />
-      <TableView layoutX="234.0" layoutY="8.0" prefHeight="320.0" prefWidth="366.0" AnchorPane.bottomAnchor="35.0" AnchorPane.leftAnchor="210.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="5.0">
+      <TableView fx:id="patTable" layoutX="234.0" layoutY="8.0" prefHeight="320.0" prefWidth="366.0" AnchorPane.bottomAnchor="35.0" AnchorPane.leftAnchor="210.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="5.0">
         <columns>
           <TableColumn fx:id="patIdCol" prefWidth="75.0" text="Patient ID" />
-          <TableColumn prefWidth="75.0" text="Run Number" />
-            <TableColumn prefWidth="75.0" text="Select" />
+          <TableColumn fx:id="runNumberCol" prefWidth="75.0" text="Run Number" />
+            <TableColumn fx:id="selectedCol" prefWidth="75.0" text="Select" />
         </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

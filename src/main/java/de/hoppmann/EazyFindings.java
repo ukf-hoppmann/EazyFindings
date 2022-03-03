@@ -13,6 +13,8 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.MariaDbConfigurations;
+import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.gui.controller.mainView.ChooseUserViewController;
 import de.hoppmann.testing.TestClass;
 import javafx.application.Application;
@@ -76,8 +78,11 @@ public class EazyFindings extends Application {
 //		System.out.println(config.getUser().getUserName());
 //
 		
+//		MariaDbConfigurations.prepareConfigurations("hibernate/hibernateConfigDBMariaDbDiagnostic.cfg.xml");
 //		new TestClass();
 //		Platform.exit();
+//		System.exit(0);
+		
 		
 //		new PrepareReport(new PatientInfo());
 //		Platform.exit();

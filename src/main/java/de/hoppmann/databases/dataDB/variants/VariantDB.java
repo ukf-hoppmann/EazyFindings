@@ -52,7 +52,6 @@ public class VariantDB extends MariaDbConfigurations {
 	
 	
 	public List<PatientInfo> getPatientByGeneList(List<String> geneList) {
-		
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<PatientInfo> query = builder.createQuery(PatientInfo.class);
 		Root<Variant> root = query.from(Variant.class);
@@ -60,7 +59,7 @@ public class VariantDB extends MariaDbConfigurations {
 		
 		List<Predicate> predList = new ArrayList<>();
 		for (String curGene : geneList) {
-			predList.add(builder.equal(root.get("variantId").get("annotation").get("geneName"), curGene));
+			predList.add(builder.like(root.get("variantId").get("annotation").get("geneName"), "%" + curGene + "%"));
 		}
 		query.select(root.get("variantId").get("patientInfo")).where(builder.or(predList.toArray(new Predicate[] {}))).distinct(true);
 		return session.createQuery(query).getResultList();
