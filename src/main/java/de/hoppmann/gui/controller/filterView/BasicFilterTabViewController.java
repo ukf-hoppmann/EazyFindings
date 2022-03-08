@@ -431,9 +431,9 @@ public class BasicFilterTabViewController implements Initializable {
 		paternalCBox.valueProperty().addListener(new ChangeListener<String>() {
 			@Override
 			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-				if (newValue != null) {
+				if (newValue != null && newValue.replaceAll("\\s+","") != "") {
 					settings.setPaternalIdCol(newValue);
-				}
+				} 
 			}
 		});
 		paternalCBox.setTooltip(new Tooltip(BasicFilterToolTipText.FATHER_CHOICEBOX_TIP));
@@ -445,9 +445,9 @@ public class BasicFilterTabViewController implements Initializable {
 		maternalCBox.valueProperty().addListener(new ChangeListener<String>() {
 			@Override
 			public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-				if (newValue != null) {
+				if (newValue != null && newValue.replaceAll("\\s+","") != "") {
 					settings.setMaternalIdCol(newValue);
-				}
+				} 
 			}
 		});
 		maternalCBox.setTooltip(new Tooltip(BasicFilterToolTipText.MOTHER_CHOICEBOX_TIP));

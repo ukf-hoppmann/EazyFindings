@@ -61,7 +61,30 @@ public class DataTableTabViewController implements Initializable {
 
 
 
-
+//	int getDockSide(MouseEvent mouseEvent) {
+//	    double minX = Double.POSITIVE_INFINITY;
+//	    double minY = Double.POSITIVE_INFINITY;
+//	    double maxX = 0;
+//	    double maxY = 0;
+//	    // Get "big" screen bounds
+//	    ObservableList<Screen> screens = Screen.getScreens();
+//	    for (Screen screen : screens) {
+//	        Rectangle2D visualBounds = screen.getVisualBounds();
+//	        minX = Math.min(minX, visualBounds.getMinX());
+//	        minY = Math.min(minY, visualBounds.getMinY());
+//	        maxX = Math.max(maxX, visualBounds.getMaxX());
+//	        maxY = Math.max(maxY, visualBounds.getMaxY());
+//	    }
+//	    // Dock Left
+//	    if (mouseEvent.getScreenX() == minX) {
+//	        return 1;
+//	    } else if (mouseEvent.getScreenX() >= maxX - 1) { // MaxX returns the width? Not width -1 ?!
+//	        return 2;
+//	    } else if (mouseEvent.getScreenY() <= minY) {   // Mac menu bar
+//	        return 3;
+//	    }
+//	    return 0;
+//	}
 
 
 
@@ -69,7 +92,12 @@ public class DataTableTabViewController implements Initializable {
 
 	@FXML
 	private void filterButtonAction (ActionEvent event) {
+		
+//		System.out.println(Screen.getScreens());
+//		System.out.println(Screen.getScreensForRectangle()));
 
+		
+		
 		if (filterStage == null) {
 			try {
 				FXMLLoader fXMLLoader = new FXMLLoader(getClass().getResource("/fxml/filterView/FilterMainView.fxml"));

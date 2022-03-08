@@ -134,10 +134,9 @@ public class MenuItemActions {
 
 	protected void fileExportItem() {
 		
-		
 		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
 		
-		String suffix = ".csv";
+		String suffix = ".tsv";
 		
 		FileChooser chooser = new FileChooser();
 		if (user.getLastSavedFilePath() != null && new File(user.getLastSavedFilePath()).exists()) {
@@ -153,8 +152,11 @@ public class MenuItemActions {
 		}
 		
 		try {
-			new FileOutWriter().exportToFile(fileOut);;
+			new FileOutWriter().exportToFile(fileOut, mainViewController.getDataTableTabViewController().getInputTableView());;
 		} catch (Exception e) {
+
+			e.printStackTrace();
+			
 			Alert errorAlert = new Alert(AlertType.ERROR);
 			errorAlert.setHeaderText(null);
 			errorAlert.setContentText("An error occured while saving the file!");

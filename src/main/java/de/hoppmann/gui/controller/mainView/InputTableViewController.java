@@ -555,6 +555,7 @@ public class InputTableViewController  implements Initializable {
 	public void setInputTableView(TableView<InputRepositoryData> inputTableView) {
 		this.inputTable = inputTableView;
 	}
+	
 
 	public List<TableColumn<InputRepositoryData, ?>> getGtColList() {
 		return gtColList;

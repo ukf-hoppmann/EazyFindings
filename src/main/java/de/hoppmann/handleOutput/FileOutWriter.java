@@ -6,57 +6,48 @@ import java.io.FileWriter;
 import java.util.LinkedList;
 import java.util.List;
 
-import org.jfree.chart.renderer.Outlier;
-
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.config.User;
-import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
+import javafx.collections.ObservableList;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 
 public class FileOutWriter {
 
+	
 
 
+	@SuppressWarnings({ "unchecked", "rawtypes" })
+	public void exportToFile(File fileOut, TableView<InputRepositoryData> tableView) throws Exception {
 
-
-
-
-
-
-	public void exportToFile(File fileOut) throws Exception {
-
-
-		InputRepository findings = InputRepository.getInstance();
 		User user = DbConnectionHolder.getInstance().getConfigDB().getUser();
 		
-
 		if (fileOut != null ) {
 			BufferedWriter writer = new BufferedWriter(new FileWriter(fileOut));
-
-			// add additional columns
-			List<String> outHeader = new LinkedList<String>();
-
-			writer.write(String.join(user.getInputFileDelimiter(), user.getVisibleColumns()));
+			ObservableList<TableColumn<InputRepositoryData, ?>> columns = tableView.getColumns();
+			List<String> headerList = new LinkedList<>();
+			for (TableColumn curCol : columns ) {
+				if (curCol.isVisible())
+					headerList.add(curCol.getText());
+			}
+			writer.write(String.join(user.getInputFileDelimiter(), headerList));
 			writer.newLine();
-
 			
-
-			for (InputRepositoryData curRow : findings.getRowDataList()) {
-				List<String> curOutLine = new LinkedList<>();
-				if (curRow.getKeep()) {
-					addToFile(curRow, writer, user);
+			
+			for (InputRepositoryData row : tableView.getItems()) {
+				if (!row.getKeep())
+					continue;
+				List<String> outLine = new LinkedList<>();
+				for (TableColumn curCol : columns) {
+					if (curCol.isVisible())
+					outLine.add(String.valueOf(curCol.getCellData(row)));
 				}
+				writer.write(String.join(user.getInputFileDelimiter(), outLine));
+				writer.newLine();
 			}
 			writer.close();
-
-
-			// remember folder
-			DbConnectionHolder.getInstance().getConfigDB().getUser().setLastSavedFilePath(fileOut.getAbsoluteFile().getParent());
-			DbConnectionHolder.getInstance().getConfigDB().persistFileOutPath();
-
 		}
-
-
 	}
 
 
@@ -71,6 +62,9 @@ public class FileOutWriter {
 		for (String curEntry : user.getVisibleColumns()) {
 			outLine.add(curRow.get(curEntry));
 		}
+		
+		
+		
 
 		writer.write(String.join(user.getInputFileDelimiter(), outLine));
 		writer.newLine();
@@ -118,14 +112,5 @@ public class FileOutWriter {
 //		
 //		
 //	}
-
-
-
-
-
-
-
-
-
 
 }
