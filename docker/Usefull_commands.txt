@@ -1,0 +1,22 @@
+###################
+## log in on docker
+docker exec -it sql-server-db /bin/bash
+
+###################
+## enter sql server
+
+/opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P paD9GOx9giTF4To1ojky
+
+#########################
+## ms sql server commands
+
+## show existing dbs
+select name from sys.databases
+go
+
+sp_databases
+
+
+CREATE DATABASE eazydata
+go
+USE eazydata
