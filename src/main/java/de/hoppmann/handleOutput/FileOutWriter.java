@@ -51,27 +51,23 @@ public class FileOutWriter {
 	}
 
 
-
-	private void addToFile (InputRepositoryData curRow, BufferedWriter writer, User user) throws Exception {
-
-		List<String> outLine = new LinkedList<String>();
+	
+//	private void addToFile (InputRepositoryData curRow, BufferedWriter writer, User user) throws Exception {
+//
+//		List<String> outLine = new LinkedList<String>();
 //		outLine.add(curRow.getSelected().toString());
 //		outLine.add(curRow.getAnnotation().getAnnotationNotes().getNotes());
 //		outLine.add(curRow.getEvidences());
-
-		for (String curEntry : user.getVisibleColumns()) {
-			outLine.add(curRow.get(curEntry));
-		}
-		
-		
-		
-
-		writer.write(String.join(user.getInputFileDelimiter(), outLine));
-		writer.newLine();
-
-	}
-	
-	
+//
+//		for (String curEntry : InputRepository.getInstance().getAllVarList()) {
+//			outLine.add(curRow.get(curEntry));
+//		}
+//
+//		writer.write(String.join(user.getInputFileDelimiter(), outLine));
+//		writer.newLine();
+//
+//	}
+//	
 	
 	
 	

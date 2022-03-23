@@ -1,10 +1,6 @@
 package de.hoppmann.testing;
 
-import java.util.LinkedList;
-import java.util.List;
-
-import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.dataDB.variants.VariantDB;
+import de.hoppmann.databases.MariaDbConfigurations;
 
 public class TestClass {
 
@@ -19,12 +15,16 @@ public class TestClass {
 
 		
 		
-		String gene = "HPS1%";
-		List<String> geneList = new LinkedList<>();
-		geneList.add(gene);
-		VariantDB varDB = DbConnectionHolder.getInstance().getVariantsDB();
+//		MariaDbConfigurations.prepareConfigurations("hibernate/hibernateConfigDBMariaDbDiagnostic.cfg.xml");
+		MariaDbConfigurations.prepareConfigurations("hibernate/hibernateConfigSqlServerDiagnostic.cfg.xml");
 		
-		System.out.println(varDB.getPatientByGeneList(geneList));
+		
+//		String gene = "HPS1%";
+//		List<String> geneList = new LinkedList<>();
+//		geneList.add(gene);
+//		VariantDB varDB = DbConnectionHolder.getInstance().getVariantsDB();
+//		
+//		System.out.println(varDB.getPatientByGeneList(geneList));
 		
 		
 		
@@ -71,4 +71,3 @@ public class TestClass {
 	
 	
 }
-

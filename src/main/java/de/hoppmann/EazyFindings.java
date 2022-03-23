@@ -34,7 +34,7 @@ public class EazyFindings extends Application {
 
 
 
-	private File redirectToLog() throws FileNotFoundException {
+	private void redirectToLog() throws FileNotFoundException {
 
 		String logDirName = "logs";
 
@@ -52,7 +52,7 @@ public class EazyFindings extends Application {
 		PrintStream errorStream = new PrintStream(errorOut);
 		System.setErr(errorStream);
 
-		return logDir;
+//		return logDir;
 	}
 
 

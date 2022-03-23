@@ -7,7 +7,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>de.hoppmann</groupId>
 	<artifactId>EazyFindings</artifactId>
-	<version>2.3.4</version>
+	<version>2.3.5</version>
 	<packaging>jar</packaging>
 
 	<name>EazyFindings</name>
@@ -161,6 +161,25 @@
 			<artifactId>hibernate-core</artifactId>
 			<version>5.4.27.Final</version>
 		</dependency>
+
+
+
+
+		<!-- MS SQL Server driver -->
+		<dependency>
+		    <groupId>com.microsoft.sqlserver</groupId>
+		    <artifactId>mssql-jdbc</artifactId>
+		    <version>10.2.0.jre11</version>
+		</dependency>
+		
+		<!-- https://mvnrepository.com/artifact/com.microsoft.sqlserver/mssql-jdbc_auth -->
+		<dependency>
+		  <groupId>com.microsoft.sqlserver</groupId>
+		  <artifactId>mssql-jdbc_auth</artifactId>
+		  <version>10.2.0.x64</version>
+		  <type>dll</type>
+		</dependency>
+
 
 
 

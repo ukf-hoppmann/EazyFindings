@@ -68,11 +68,14 @@ public class ChooseUserViewController implements Initializable{
 	
 	
 	private void fillUserBox (String dbName) {
-		if (dbName == "Diagnostic")
+		if (dbName == "Diagnostic") {
 			MariaDbConfigurations.prepareConfigurations("hibernate/hibernateConfigDBMariaDbDiagnostic.cfg.xml");
-		else if (dbName == "Scientific")
+//			MariaDbConfigurations.prepareConfigurations("hibernate/hibernateConfigSqlServerDiagnostic.cfg.xml");
+
+		} else if (dbName == "Scientific") {
 			MariaDbConfigurations.prepareConfigurations("hibernate/hibernateConfigDBMariaDbScientific.cfg.xml");
-		
+//			MariaDbConfigurations.prepareConfigurations("hibernate/hibernateConfigSqlServerDiagnostic.cfg.xml");
+		}
 		List<String> userList = DbConnectionHolder.getInstance().getConfigDB().getNameList();
 		userCBox.getItems().clear();
 		userCBox.getItems().addAll(userList);
