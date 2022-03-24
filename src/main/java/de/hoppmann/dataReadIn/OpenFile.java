@@ -226,7 +226,7 @@ public class OpenFile {
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_START))
 				annotations.getAnnotationId().setStart(Integer.valueOf(inputLine.get(index)));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_END))
-				annotations.getAnnotationId().setEnd(Integer.valueOf(inputLine.get(index)));
+				annotations.getAnnotationId().setStop(Integer.valueOf(inputLine.get(index)));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_REF))
 				annotations.getAnnotationId().setRef(inputLine.get(index));
 			else if (headerMap.get(index).matches(HeaderNaming.INPUT_ALT))

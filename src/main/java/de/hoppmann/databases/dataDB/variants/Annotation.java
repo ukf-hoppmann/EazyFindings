@@ -167,7 +167,7 @@ public class Annotation {
 	public String getAnnotationIdAsString () {
 
 		String annoIdString = annotationId.getChr() + "_" + annotationId.getStart() + "_" + 
-				annotationId.getEnd() + "_" + annotationId.getRef() + "_" + annotationId.getAlt();
+				annotationId.getStop() + "_" + annotationId.getRef() + "_" + annotationId.getAlt();
 
 		return annoIdString;
 	}

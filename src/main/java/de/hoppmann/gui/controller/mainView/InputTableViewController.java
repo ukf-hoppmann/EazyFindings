@@ -444,7 +444,7 @@ public class InputTableViewController  implements Initializable {
 
 		// Variant DB
 		startCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotation().getAnnotationId().getStart())));
-		endCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotation().getAnnotationId().getEnd())));
+		endCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(intToString(cellData.getValue().getAnnotation().getAnnotationId().getStop())));
 		chrCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getAnnotationId().getChr()));
 		refCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getAnnotationId().getRef()));
 		altCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(cellData.getValue().getAnnotation().getAnnotationId().getAlt()));

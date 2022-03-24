@@ -12,7 +12,7 @@ services:
     volumes:
       #- ../eazydata_sql:/home/Volume
       - /etc/localtime:/etc/localtime:ro
-      - eazydb:/var/lib/mysql
+      - /eazydb:/var/lib/mysql
 
 volumes:
   eazydb:

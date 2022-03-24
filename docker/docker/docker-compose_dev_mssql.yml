@@ -1,23 +1,19 @@
 version: "3.9"
 services:
-  sql-sever-db:
-    container_name: sql-server-db
+  mssql:
+    container_name: mssql
     image: mcr.microsoft.com/mssql/server:latest
-    #restart: unless-stopped
-    #command: --init-file /home/Volume/setup_db_MS_SQL.sql
     environment:
-        #MYSQL_USER: root # For testing
-        #MYSQL_ROOT_PASSWORD: 6enetiX # For testing
         - SA_PASSWORD=paD9GOx9giTF4To1ojky
         - ACCEPT_EULA=Y
     ports:
-        #- 127.0.0.1:3307:3307 # For testing
-        - "1433:1433"
+        - "127.0.0.1:1433:1433"
     volumes:
-        #- ../eazydata_sql:/home/Volume
+        - ../eazydata_sql:/scripts
         - /etc/localtime:/etc/localtime:ro
-        - eazydb_ms:/var/lib/mssql
-
+        - eazydb_ms:/var/opt/mssql
+    entrypoint: sh
+    command: -c '/opt/mssql/bin/sqlservr & /opt/mssql-tools/bin/sqlcmd -l 30 -S localhost -U sa -P paD9GOx9giTF4To1ojky -q "CREATE DATABASE eazydata"; wait'
 volumes:
     eazydb_ms:
         external: true

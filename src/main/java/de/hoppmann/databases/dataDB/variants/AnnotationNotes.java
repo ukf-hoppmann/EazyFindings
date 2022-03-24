@@ -27,7 +27,7 @@ public class AnnotationNotes {
 	@JoinColumns({
 		@JoinColumn(name = "chr", referencedColumnName = "chr"),
 		@JoinColumn(name = "start", referencedColumnName = "start"),
-		@JoinColumn(name = "end", referencedColumnName = "end"),
+		@JoinColumn(name = "stop", referencedColumnName = "stop"),
 		@JoinColumn(name = "ref", referencedColumnName = "ref"),
 		@JoinColumn(name = "alt", referencedColumnName = "alt")
 	})
