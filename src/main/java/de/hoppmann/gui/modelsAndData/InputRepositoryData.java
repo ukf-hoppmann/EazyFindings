@@ -243,7 +243,7 @@ public class InputRepositoryData {
 		case HeaderNaming.GNOMAD_HET_COUNT: return String.valueOf(annotations.getGnomadHetCount());
 		case HeaderNaming.GNOMAD_HOM_COUNT: return String.valueOf(annotations.getGnomadHomCount());
 		case HeaderNaming.START: return String.valueOf(annotations.getAnnotationId().getStart());
-		case HeaderNaming.END: return String.valueOf(annotations.getAnnotationId().getStop());
+		case HeaderNaming.END: return String.valueOf(annotations.getAnnotationId().getEnd());
 		case HeaderNaming.CHR: return annotations.getAnnotationId().getChr();
 		case HeaderNaming.REF: return annotations.getAnnotationId().getRef();
 		case HeaderNaming.ALT: return annotations.getAnnotationId().getAlt();
