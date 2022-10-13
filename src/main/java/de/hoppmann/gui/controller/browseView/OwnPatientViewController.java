@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 import de.hoppmann.databases.DbConnectionHolder;
+import de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo;
 import de.hoppmann.databases.dataDB.variants.Variant;
 import de.hoppmann.databases.dataDB.variants.VariantDB;
 import de.hoppmann.gui.modelsAndData.InputRepositoryData;
@@ -41,7 +42,10 @@ public class OwnPatientViewController implements Initializable {
 		for (Variant var : varList) {
 			TableData tableData = new TableData();
 			tableData.setPatId(var.getPatId());
-			tableData.setPhenotype(var.getVariantId().getPatientInfo().getPhenotype());
+			if (var.getVariantId().getPatientInfo().getClinicalInfo() == null) {
+				var.getVariantId().getPatientInfo().setClinicInfo(new ClinicalInfo());
+			}
+			tableData.setPhenotype(var.getVariantId().getPatientInfo().getClinicalInfo().getDisease());
 			tableData.setGtDepth(var.getGtDepth().toString());
 			tableData.setGtType(var.getGtType().toString());
 			tableDataList.add(tableData);

@@ -73,7 +73,7 @@ public class PatientInfo {
 	private List<Variant> variant;
 	
 	@OneToOne(mappedBy = "patientInfo", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
-	private ClinicalInfo nephroClinicInfo;
+	private ClinicalInfo clinicalInfo;
 	
 	
 	public PatientInfo() {}
@@ -264,12 +264,12 @@ public class PatientInfo {
 		this.refgDocCity = refgDocCity;
 	}
 
-	public ClinicalInfo getNephroClinicInfo() {
-		return nephroClinicInfo;
+	public ClinicalInfo getClinicalInfo() {
+		return clinicalInfo;
 	}
 
-	public void setNephroClinicInfo(ClinicalInfo nephroClinicInfo) {
-		this.nephroClinicInfo = nephroClinicInfo;
+	public void setClinicInfo(ClinicalInfo clinicalInfo) {
+		this.clinicalInfo = clinicalInfo;
 	}
 
 	public LocalDate getDob() {
