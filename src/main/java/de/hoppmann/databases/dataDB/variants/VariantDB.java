@@ -24,6 +24,30 @@ public class VariantDB extends MariaDbConfigurations {
 	
 	
 	
+	public List<Variant> getClinvarPathogenicVariantsByPatientAndRun(PatientInfo patInfo, RunInfo runInfo) {
+		
+		CriteriaBuilder builder = session.getCriteriaBuilder();
+		CriteriaQuery<Variant> query = builder.createQuery(Variant.class);
+		Root<Variant> root = query.from(Variant.class);
+		
+		Predicate finalPred = builder.conjunction();
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("patientInfo"), patInfo));
+		finalPred = builder.and(finalPred, builder.equal(root.get("variantId").get("runInfo"), runInfo));
+		
+		Predicate pathoSearch1 =  builder.like(root.get("variantId").get("annotation").get("clinVarSignificance"), "%|Pathogenic%");
+		Predicate pathoSearch2 =  builder.like(root.get("variantId").get("annotation").get("clinVarSignificance"), "Pathogenic%");
+		finalPred = builder.and(finalPred, builder.or(pathoSearch1, pathoSearch2));
+		
+		query.select(root).where(finalPred);
+		
+		return session.createQuery(query).getResultList();
+		
+	}
+	
+	
+	
+	
+	
 	public List<String> getAllGenesAsList() {
 		CriteriaBuilder builder = session.getCriteriaBuilder();
 		CriteriaQuery<String> query = builder.createQuery(String.class);

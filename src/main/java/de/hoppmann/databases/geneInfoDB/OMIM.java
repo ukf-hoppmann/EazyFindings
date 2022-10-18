@@ -3,6 +3,9 @@
  */
 package de.hoppmann.databases.geneInfoDB;
 
+import java.util.LinkedList;
+import java.util.List;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
@@ -220,7 +223,16 @@ public class OMIM {
 		XLD = xLD;
 	}
 	
-	
+	public String getFullMoi() {
+		List<String> fullMoiList = new LinkedList<>();
+		if (AD == 1) {fullMoiList.add("AD");}
+		if (AR == 1) {fullMoiList.add("AR");}
+		if (XLD == 1) {fullMoiList.add("XLD");}
+		if (XLR == 1) {fullMoiList.add("XLR");}
+		
+		return String.join(",", fullMoiList);
+		
+	}
 	
 	
 	

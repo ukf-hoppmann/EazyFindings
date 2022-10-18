@@ -58,6 +58,27 @@ public class RunInfoViewController implements Initializable{
 	
 	
 	@FXML
+	private void incidentalFindingsButtonAction() {
+		try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/seqManager/IncidentalFindingsTableView.fxml"));
+			Parent root = loader.load();
+			Stage stage = new Stage();
+			stage.setScene(new Scene(root));
+			
+			IncidentalFindingsTableViewController incidentalFindingsTableViewController = loader.getController();
+			incidentalFindingsTableViewController.init(runInfo);
+			stage.showAndWait();
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	
+	
+	
+	
+	@FXML
 	private void removeVariantsButtonAction () {
 		if (runInfo == null) {return;}
 		
