@@ -1,15 +1,16 @@
 package de.hoppmann.gui.controller.seqManager;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintStream;
+import java.io.UnsupportedEncodingException;
 import java.net.URL;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
 import java.util.ResourceBundle;
 import java.util.Set;
-
-import org.apache.commons.collections.map.HashedMap;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
@@ -17,16 +18,13 @@ import de.hoppmann.databases.dataDB.variants.Variant;
 import de.hoppmann.databases.dataDB.variants.VariantDB;
 import de.hoppmann.databases.geneInfoDB.OMIM;
 import javafx.beans.property.ReadOnlyStringWrapper;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableColumn;
-import javafx.scene.control.TablePosition;
 import javafx.scene.control.TableView;
-import javafx.scene.input.Clipboard;
-import javafx.scene.input.ClipboardContent;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 public class IncidentalFindingsTableViewController implements Initializable {
@@ -60,7 +58,7 @@ public class IncidentalFindingsTableViewController implements Initializable {
 
 
 	@FXML
-	private void copyButtonAction() {
+	private void exportButtonAction() {
 
 //		for (IncidentalFindingsData curData : findingsDataList) {
 //			
@@ -70,7 +68,18 @@ public class IncidentalFindingsTableViewController implements Initializable {
 //			
 //			
 //		}
-		copySelectionToClipboard();
+		
+		
+		toCsv();
+		
+//		try {
+//			export();
+//		} catch (Exception e) {
+//			// TODO Auto-generated catch block
+//			e.printStackTrace();
+//		}
+		
+//		copySelectionToClipboard();
 
 //		closeButtonAction();
 
@@ -84,61 +93,61 @@ public class IncidentalFindingsTableViewController implements Initializable {
 	}
 
 	
+
 	
-	@SuppressWarnings("rawtypes")
-	private void copySelectionToClipboard () {
+	
+	
+	
+	
+	private void toCsv () {
 		
-		Map<String, List<String>> outMap = new HashedMap();
+		List<String> listOfLines = new LinkedList<>();
+		
+		
+		List<String> line = new LinkedList<>();
+		line.add("\"Gen\"");
+		line.add("\"Position\"");
+		line.add("\"Sequenzveraenderung\"");
+		line.add("\"Auswirkung\"");
+		line.add("\"db-SNP ID\nMAF\"");
+		line.add("\"Phaenotyp\"");
+		line.add("\"Erbgang\"");
+		line.add("\"OMIM Referenz\"S");
+		
+		listOfLines.add(String.join(";", line));
+		
 		
 		for (IncidentalFindingsData curData : findingsDataList) {
-			 
-//			LinkedList<E>
+			line = new LinkedList<String>();
+			line.add("\"" + newLineOnSemicolon(curData.getGeneName()) + "\"");
+			line.add("\"" + newLineOnSemicolon(curData.getExon()) + "\"");
+			line.add("\"" + newLineOnSemicolon(curData.getcNomen()) + "\n" + curData.getGtType() + "\"");
+			line.add("\"" + newLineOnSemicolon(curData.getpNomen()) + "\"");
+			line.add("\"" + newLineOnSemicolon(curData.rsId) + "\n" + curData.getMaf() + "\"");
+			line.add("\"" + newLineOnSemicolon(curData.phenotype) + "\"");
+			line.add("\"" + newLineOnSemicolon(curData.moi) + "\"");
+			line.add("\"" + newLineOnSemicolon(curData.phenoMim) + "\"");
 			
+			listOfLines.add(String.join(";", line));
 		}
 		
-		ObservableList<TableColumn<IncidentalFindingsData, ?>> columns = incidentalFindingsTable.getColumns();
-		for (Object row : incidentalFindingsTable.getItems()) {
-			for (TableColumn column : columns) {
-				System.out.println(column.getCellObservableValue(row).getValue());
+		FileChooser chooser = new FileChooser();
+		chooser.setInitialFileName("incidentalFindings_Export.csv");
+		File fileOut = chooser.showSaveDialog(new Stage());
+		
+		if (fileOut != null) {
+
+			try {
+				PrintStream ps = new PrintStream(fileOut, "UTF-8");
+				ps.print(String.join("\n", listOfLines));
+				ps.close();
+			} catch (FileNotFoundException | UnsupportedEncodingException e) {
+				e.printStackTrace();
 			}
 		}
 		
 		
-//		ObservableList<TableColumn> columns = incidentalFindingsTable.getColumns();
 		
-		
-		
-		
-		
-		
-//		incidentalFindingsTable.getSelectionModel().selectAll();
-//		ObservableList<TablePosition> posList = incidentalFindingsTable.getSelectionModel().getSelectedCells();
-//		posList.stream().forEach(cell -> System.out.println(cell.getColumn()));
-//		posList.stream().forEach(cell -> System.out.println(cell.getRow()));
-//		
-//		int old_r = -1;
-//		
-//		StringBuilder clipboardString = new StringBuilder();
-//		
-//		for (TablePosition p : posList) {
-//			if (p.getRow() < 0 || p.getColumn() < 0)
-//				continue;
-//			int r = p.getRow();
-//			int c = p.getColumn();
-//			Object cell = incidentalFindingsTable.getColumns().get(c).getCellData(r);
-//			if (cell == null)
-//				cell = "";
-//			if (old_r == r)
-//				clipboardString.append("\t");
-//			else  if (old_r != -1)
-//				clipboardString.append("\n");
-//			clipboardString.append(cell);
-//			old_r = r;
-//		}
-//		final ClipboardContent content = new ClipboardContent();
-//		content.putString(clipboardString.toString());
-//		System.out.println(clipboardString);
-//		Clipboard.getSystemClipboard().setContent(content);
 	}
 	
 	
