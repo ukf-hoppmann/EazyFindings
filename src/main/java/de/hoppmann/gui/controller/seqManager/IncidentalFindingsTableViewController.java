@@ -1,9 +1,9 @@
 package de.hoppmann.gui.controller.seqManager;
 
+import java.io.BufferedWriter;
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.PrintStream;
-import java.io.UnsupportedEncodingException;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.net.URL;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -60,28 +60,7 @@ public class IncidentalFindingsTableViewController implements Initializable {
 	@FXML
 	private void exportButtonAction() {
 
-//		for (IncidentalFindingsData curData : findingsDataList) {
-//			
-//			
-//			
-//			
-//			
-//			
-//		}
-		
-		
 		toCsv();
-		
-//		try {
-//			export();
-//		} catch (Exception e) {
-//			// TODO Auto-generated catch block
-//			e.printStackTrace();
-//		}
-		
-//		copySelectionToClipboard();
-
-//		closeButtonAction();
 
 	}
 
@@ -107,10 +86,10 @@ public class IncidentalFindingsTableViewController implements Initializable {
 		List<String> line = new LinkedList<>();
 		line.add("\"Gen\"");
 		line.add("\"Position\"");
-		line.add("\"Sequenzveraenderung\"");
+		line.add("\"Sequenzveränderung\"");
 		line.add("\"Auswirkung\"");
 		line.add("\"db-SNP ID\nMAF\"");
-		line.add("\"Phaenotyp\"");
+		line.add("\"Phänotyp\"");
 		line.add("\"Erbgang\"");
 		line.add("\"OMIM Referenz\"S");
 		
@@ -137,13 +116,25 @@ public class IncidentalFindingsTableViewController implements Initializable {
 		
 		if (fileOut != null) {
 
+			
 			try {
-				PrintStream ps = new PrintStream(fileOut, "UTF-8");
-				ps.print(String.join("\n", listOfLines));
-				ps.close();
-			} catch (FileNotFoundException | UnsupportedEncodingException e) {
-				e.printStackTrace();
+				BufferedWriter writer = new BufferedWriter(new FileWriter(fileOut));
+				writer.write(String.join("\n", listOfLines));
+				writer.close();
+			} catch (IOException e1) {
+				e1.printStackTrace();
 			}
+			
+
+			
+			
+//			try {
+//				PrintStream ps = new PrintStream(fileOut, "UTF-8");
+//				ps.print(String.join("\n", listOfLines));
+//				ps.close();
+//			} catch (FileNotFoundException | UnsupportedEncodingException e) {
+//				e.printStackTrace();
+//			}
 		}
 		
 		
