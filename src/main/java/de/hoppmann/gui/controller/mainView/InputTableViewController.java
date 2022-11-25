@@ -30,7 +30,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.util.Callback;
 
-public class InputTableViewController  implements Initializable {
+public class InputTableViewController extends MainViewController implements Initializable{
 
 
 
@@ -384,8 +384,7 @@ public class InputTableViewController  implements Initializable {
 				copySelectionToClipboard();
 			}
 		});
-
-
+		
 
 
 

@@ -42,6 +42,7 @@ public class IncidentalFindingsTableViewController implements Initializable {
 	@FXML private TableColumn<IncidentalFindingsData, String> phenoCol;
 	@FXML private TableColumn<IncidentalFindingsData, String> moiCol;
 	@FXML private TableColumn<IncidentalFindingsData, String> omimIdCol;
+	@FXML private TableColumn<IncidentalFindingsData, String> clinvarCol;
 
 	VariantDB varDB = DbConnectionHolder.getInstance().getVariantsDB();
 	List<IncidentalFindingsData> findingsDataList = new LinkedList<>();
@@ -91,21 +92,23 @@ public class IncidentalFindingsTableViewController implements Initializable {
 		line.add("\"db-SNP ID\nMAF\"");
 		line.add("\"Phänotyp\"");
 		line.add("\"Erbgang\"");
-		line.add("\"OMIM Referenz\"S");
+		line.add("\"OMIM Referenz\"");
+		line.add("\"ClinVar\"");
 		
 		listOfLines.add(String.join(";", line));
 		
 		
 		for (IncidentalFindingsData curData : findingsDataList) {
 			line = new LinkedList<String>();
-			line.add("\"" + newLineOnSemicolon(curData.getGeneName()) + "\"");
-			line.add("\"" + newLineOnSemicolon(curData.getExon()) + "\"");
-			line.add("\"" + newLineOnSemicolon(curData.getcNomen()) + "\n" + curData.getGtType() + "\"");
-			line.add("\"" + newLineOnSemicolon(curData.getpNomen()) + "\"");
-			line.add("\"" + newLineOnSemicolon(curData.rsId) + "\n" + curData.getMaf() + "\"");
-			line.add("\"" + newLineOnSemicolon(curData.phenotype) + "\"");
-			line.add("\"" + newLineOnSemicolon(curData.moi) + "\"");
-			line.add("\"" + newLineOnSemicolon(curData.phenoMim) + "\"");
+			line.add("\"" + newLineOnSeperator(curData.getGeneName()) + "\"");
+			line.add("\"" + newLineOnSeperator(curData.getExon()) + "\"");
+			line.add("\"" + newLineOnSeperator(curData.getcNomen()) + "\n" + curData.getGtType() + "\"");
+			line.add("\"" + newLineOnSeperator(curData.getpNomen()) + "\"");
+			line.add("\"" + newLineOnSeperator(curData.rsId) + "\n" + curData.getMaf() + "\"");
+			line.add("\"" + newLineOnSeperator(curData.phenotype) + "\"");
+			line.add("\"" + newLineOnSeperator(curData.moi) + "\"");
+			line.add("\"" + newLineOnSeperator(curData.phenoMim) + "\"");
+			line.add("\"" + newLineOnSeperator(curData.clinVar) + "\"");
 			
 			listOfLines.add(String.join(";", line));
 		}
@@ -125,16 +128,6 @@ public class IncidentalFindingsTableViewController implements Initializable {
 				e1.printStackTrace();
 			}
 			
-
-			
-			
-//			try {
-//				PrintStream ps = new PrintStream(fileOut, "UTF-8");
-//				ps.print(String.join("\n", listOfLines));
-//				ps.close();
-//			} catch (FileNotFoundException | UnsupportedEncodingException e) {
-//				e.printStackTrace();
-//			}
 		}
 		
 		
@@ -142,7 +135,15 @@ public class IncidentalFindingsTableViewController implements Initializable {
 	}
 	
 	
-	
+	private String doubleToString(Double doubleToCheck) {
+		
+		if (doubleToCheck != null) {
+			return doubleToCheck.toString();
+		} else {
+			return "";
+		}
+		
+	}
 
 	private void retrieveVariants(RunInfo runInfo) {
 		List<Variant> varList = DbConnectionHolder.getInstance().getVariantsDB().getClinvarPathogenicVariantsByPatientAndRun(runInfo.getPatientInfo(), runInfo);
@@ -160,8 +161,8 @@ public class IncidentalFindingsTableViewController implements Initializable {
 				curData.setExon(curVar.getVariantId().getAnnotation().getExon());
 				curData.setpNomen(curVar.getVariantId().getAnnotation().getpNomen());
 				curData.setRsId(curVar.getVariantId().getAnnotation().getRsId());
-				curData.setMaf(curVar.getVariantId().getAnnotation().getGnomadAltFreqAll().toString());
-
+				curData.setMaf(doubleToString(curVar.getVariantId().getAnnotation().getGnomadAltFreqAll()));
+				curData.setClinVar(curVar.getVariantId().getAnnotation().getClinVarSignificance());
 
 				List<OMIM> omimList = DbConnectionHolder.getInstance().getGeneInfoDB().getOmimInfoByGene(curGene);
 
@@ -179,6 +180,7 @@ public class IncidentalFindingsTableViewController implements Initializable {
 
 
 	public void init(RunInfo runInfo) {
+		System.out.println(runInfo);
 		retrieveVariants(runInfo);
 		fillTable();
 	}
@@ -201,11 +203,11 @@ public class IncidentalFindingsTableViewController implements Initializable {
 	}
 	
 	
-	private String newLineOnSemicolon (String string) {
+	private String newLineOnSeperator (String string) {
 		if (string == null)
 			return "";
 		
-		List<String> splitString = Arrays.asList(Arrays.stream(string.split(";")).filter(e -> e.trim().length() > 0).toArray(String[]::new));
+		List<String> splitString = Arrays.asList(Arrays.stream(string.split("[;|]")).filter(e -> e.trim().length() > 0).toArray(String[]::new));
 		
 		return String.join("\n", splitString);
 	}
@@ -218,17 +220,17 @@ public class IncidentalFindingsTableViewController implements Initializable {
 	public void initialize(URL location, ResourceBundle resources) {
 		incidentalFindingsTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 		incidentalFindingsTable.getSelectionModel().setCellSelectionEnabled(false);
-		geneCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSemicolon(cellData.getValue().getGeneName()))));
-		posCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSemicolon(cellData.getValue().getExon()))));
-		cNomenCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSemicolon(cellData.getValue().getcNomen()))));
-		cygoCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSemicolon(cellData.getValue().getGtType()))));
-		impactCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSemicolon(cellData.getValue().getpNomen()))));
-		rsIdCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSemicolon(cellData.getValue().getRsId()))));
-		mafCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSemicolon(cellData.getValue().getMaf()))));
-		phenoCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSemicolon(cellData.getValue().getPhenotype()))));
-		moiCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSemicolon(cellData.getValue().getMoi()))));
-		omimIdCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSemicolon(cellData.getValue().getPhenoMim()))));
-
+		geneCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSeperator(cellData.getValue().getGeneName()))));
+		posCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSeperator(cellData.getValue().getExon()))));
+		cNomenCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSeperator(cellData.getValue().getcNomen()))));
+		cygoCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSeperator(cellData.getValue().getGtType()))));
+		impactCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSeperator(cellData.getValue().getpNomen()))));
+		rsIdCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSeperator(cellData.getValue().getRsId()))));
+		mafCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSeperator(cellData.getValue().getMaf()))));
+		phenoCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSeperator(cellData.getValue().getPhenotype()))));
+		moiCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSeperator(cellData.getValue().getMoi()))));
+		omimIdCol.setCellValueFactory((cellData -> new ReadOnlyStringWrapper(newLineOnSeperator(cellData.getValue().getPhenoMim()))));
+		clinvarCol.setCellValueFactory(cellData -> new ReadOnlyStringWrapper(newLineOnSeperator(cellData.getValue().getClinVar())));
 	}	
 
 	public class IncidentalFindingsData  {
@@ -243,6 +245,7 @@ public class IncidentalFindingsTableViewController implements Initializable {
 		String phenotype = "";
 		String moi = "";
 		String phenoMim = "";
+		String clinVar = "";
 
 		
 
@@ -305,6 +308,12 @@ public class IncidentalFindingsTableViewController implements Initializable {
 		}
 		public void setMaf(String maf) {
 			this.maf = maf;
+		}
+		public String getClinVar() {
+			return clinVar;
+		}
+		public void setClinVar(String clinVar) {
+			this.clinVar = clinVar;
 		}
 		
 	}

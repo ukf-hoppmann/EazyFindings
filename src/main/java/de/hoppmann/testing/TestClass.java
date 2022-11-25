@@ -1,13 +1,68 @@
 package de.hoppmann.testing;
 
-import de.hoppmann.databases.MariaDbConfigurations;
+import java.net.http.HttpClient;
 
 public class TestClass {
 
 	
 	public TestClass() {
 
+		apiTest();
 		
+		
+		
+	
+	}
+	
+	
+	
+	
+	
+	private void apiTest() {
+		
+		String apiKey = "nfNEOscLNWWXdSmUoMLPPA";
+		String apiUrl = "https://api.omim.org/api/entry";
+		
+		HttpClient client = HttpClient.newHttpClient();
+		
+		
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	private void someTest() {
+		
+	
 		
 //		System.out.println(Screen.getScreens());
 //		System.out.println(Screen.getPrimary());
@@ -16,7 +71,7 @@ public class TestClass {
 		
 		
 //		MariaDbConfigurations.prepareConfigurations("hibernate/hibernateConfigDBMariaDbDiagnostic.cfg.xml");
-		MariaDbConfigurations.prepareConfigurations("hibernate/hibernateConfigSqlServerDiagnostic.cfg.xml");
+//		MariaDbConfigurations.prepareConfigurations("hibernate/hibernateConfigSqlServerDiagnostic.cfg.xml");
 		
 		
 //		String gene = "HPS1%";
@@ -56,12 +111,7 @@ public class TestClass {
 //		}
 //		
 //		
-		
-		
-		
-	
 	}
-	
 	
 	
 	

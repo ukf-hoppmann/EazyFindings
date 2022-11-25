@@ -13,9 +13,8 @@
 
 	<session-factory>
 		<!-- Database connection settings -->
-		<property name="hibernate.connection.url">jdbc:mariadb://localhost:3306/eazyscience?createDatabaseIfNotExist=true</property>
-<!-- 		<property name="hibernate.connection.url">jdbc:mariadb://localhost:27135/eazyscience?createDatabaseIfNotExist=true</property> -->
-<!-- 		<property name="hibernate.connection.url">jdbc:mariadb://10.192.0.91:3306/eazyscience?createDatabaseIfNotExist=true</property> -->
+<!-- 		<property name="hibernate.connection.url">jdbc:mariadb://localhost:3306/eazyscience?createDatabaseIfNotExist=true</property> -->
+		<property name="hibernate.connection.url">jdbc:mariadb://10.192.0.91:3306/eazyscience?createDatabaseIfNotExist=true</property>
 		<property name="hibernate.connection.username">root</property>
 		<property name="hibernate.connection.password">pass</property>
 <!-- 		<property name="hibernate.connection.password">6enetiX</property> -->
