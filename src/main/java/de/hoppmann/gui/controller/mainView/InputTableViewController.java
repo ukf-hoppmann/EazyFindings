@@ -15,8 +15,11 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.ObservableList;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -285,6 +288,7 @@ public class InputTableViewController extends MainViewController implements Init
 
 	@SuppressWarnings("rawtypes")
 	private void copySelectionToClipboard () {
+//		System.out.println("I'm Here");
 
 		ObservableList<TablePosition> posList = inputTable.getSelectionModel().getSelectedCells();
 		int old_r = -1;
@@ -307,6 +311,7 @@ public class InputTableViewController extends MainViewController implements Init
 		final ClipboardContent content = new ClipboardContent();
 		content.putString(clipboardString.toString());
 		Clipboard.getSystemClipboard().setContent(content);
+//		System.out.println(content.getString());
 	}
 
 
@@ -379,11 +384,24 @@ public class InputTableViewController extends MainViewController implements Init
 		inputTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 
 		final KeyCodeCombination keyCodeCopy = new KeyCodeCombination(KeyCode.C, KeyCodeCombination.CONTROL_ANY);
+		
+
 		inputTable.setOnKeyPressed(event -> {
 			if (keyCodeCopy.match(event)) {
 				copySelectionToClipboard();
 			}
 		});
+		
+		
+		
+		
+		MenuItem item = new MenuItem("Copy");
+		item.setOnAction(event -> copySelectionToClipboard());
+		ContextMenu menu = new ContextMenu();
+		menu.getItems().add(item);
+		inputTable.setContextMenu(menu);
+		
+		
 		
 
 

@@ -1,0 +1,1950 @@
+@startuml
+annotation com.sun.istack.NotNull
+annotation java.lang.Override
+annotation java.lang.SuppressWarnings
+annotation javafx.fxml.FXML
+annotation javax.persistence.Basic
+annotation javax.persistence.Column
+annotation javax.persistence.Embeddable
+annotation javax.persistence.EmbeddedId
+annotation javax.persistence.Entity
+annotation javax.persistence.ForeignKey
+annotation javax.persistence.GeneratedValue
+annotation javax.persistence.Id
+annotation javax.persistence.Index
+annotation javax.persistence.JoinColumn
+annotation javax.persistence.JoinColumns
+annotation javax.persistence.Lob
+annotation javax.persistence.ManyToOne
+annotation javax.persistence.MapsId
+annotation javax.persistence.OneToMany
+annotation javax.persistence.OneToOne
+annotation javax.persistence.Table
+annotation javax.persistence.Transient
+annotation javax.persistence.UniqueConstraint
+class com.google.common.collect.HashMultimap
+class com.google.common.collect.Lists
+class com.google.common.collect.Multimap
+class com.google.common.io.Files
+class de.hoppmann.EazyFindings
+class de.hoppmann.SuperMain
+class de.hoppmann.dataReadIn.CalculateOwnMaf
+class de.hoppmann.dataReadIn.CheckForEvidences
+class de.hoppmann.dataReadIn.CheckSpliceSites
+class de.hoppmann.dataReadIn.HeaderNaming
+class de.hoppmann.dataReadIn.OpenFile
+class de.hoppmann.databases.DbConnectionHolder
+class de.hoppmann.databases.MariaDbConfigurations
+class de.hoppmann.databases.SQLiteConfigurations
+class de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants
+class de.hoppmann.databases.dataDB.clinicalInformation.ClinicInfoDB
+class de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo
+class de.hoppmann.databases.dataDB.config.ConfigDB
+class de.hoppmann.databases.dataDB.config.User
+class de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation
+class de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB
+class de.hoppmann.databases.dataDB.laboratory.primer.PrimerGene
+class de.hoppmann.databases.dataDB.panels.Disease
+class de.hoppmann.databases.dataDB.panels.Panel
+class de.hoppmann.databases.dataDB.panels.PanelDB
+class de.hoppmann.databases.dataDB.reportSniplets.GeneSniplet
+class de.hoppmann.databases.dataDB.reportSniplets.PhenotypeSniplet
+class de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB
+class de.hoppmann.databases.dataDB.seqManager.FilterInfo
+class de.hoppmann.databases.dataDB.seqManager.PatientInfo
+class de.hoppmann.databases.dataDB.seqManager.RunInfo
+class de.hoppmann.databases.dataDB.seqManager.SeqManagerDB
+class de.hoppmann.databases.dataDB.variants.Annotation
+class de.hoppmann.databases.dataDB.variants.AnnotationId
+class de.hoppmann.databases.dataDB.variants.AnnotationNotes
+class de.hoppmann.databases.dataDB.variants.Variant
+class de.hoppmann.databases.dataDB.variants.VariantDB
+class de.hoppmann.databases.geneInfoDB.DbNSFP
+class de.hoppmann.databases.geneInfoDB.GeneInfoDB
+class de.hoppmann.databases.geneInfoDB.HGMD
+class de.hoppmann.databases.geneInfoDB.HPO
+class de.hoppmann.databases.geneInfoDB.OMIM
+class de.hoppmann.databases.geneInfoDB.RefSeqCCDS
+class de.hoppmann.databases.propertyFile.ConfigFile
+class de.hoppmann.filterOperarions.BasicFilter
+class de.hoppmann.filterOperarions.CustomFilter
+class de.hoppmann.filterOperarions.Filter
+class de.hoppmann.generalOprations.CheckValues
+class de.hoppmann.generalOprations.NewSceneOperations
+class de.hoppmann.generalOprations.PrepareFieldChecks
+class de.hoppmann.gui.controller.browseView.BrowseMainViewController
+class de.hoppmann.gui.controller.browseView.DbnsfpViewController
+class de.hoppmann.gui.controller.browseView.HgmdViewController
+class de.hoppmann.gui.controller.browseView.InternetViewController
+class de.hoppmann.gui.controller.browseView.NotesViewController
+class de.hoppmann.gui.controller.browseView.OmimViewController
+class de.hoppmann.gui.controller.browseView.OpenInIGV
+class de.hoppmann.gui.controller.browseView.OwnPatientViewController
+class de.hoppmann.gui.controller.clinicalInformation.ClinicalInformationMainViewController
+class de.hoppmann.gui.controller.clinicalInformation.ContactInfoViewController
+class de.hoppmann.gui.controller.clinicalInformation.GeneralClinicsInfoViewController
+class de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController
+class de.hoppmann.gui.controller.filterView.BasicFilterTabViewController
+class de.hoppmann.gui.controller.filterView.BasicFilterToolTipText
+class de.hoppmann.gui.controller.filterView.CustomFilterTabViewController
+class de.hoppmann.gui.controller.filterView.FilterMainViewController
+class de.hoppmann.gui.controller.laboratory.LaboratoryTabViewController
+class de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController
+class de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController
+class de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController
+class de.hoppmann.gui.controller.mainView.ChooseUserViewController
+class de.hoppmann.gui.controller.mainView.DataTableTabViewController
+class de.hoppmann.gui.controller.mainView.InputTableViewController
+class de.hoppmann.gui.controller.mainView.MainViewController
+class de.hoppmann.gui.controller.mainView.MenuItemActions
+class de.hoppmann.gui.controller.mainView.RemoveVariantsViewController
+class de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController
+class de.hoppmann.gui.controller.panel.BillingTableViewController
+class de.hoppmann.gui.controller.panel.CreateBestPanel
+class de.hoppmann.gui.controller.panel.HpoPanelViewController
+class de.hoppmann.gui.controller.panel.NewPanelMainViewController
+class de.hoppmann.gui.controller.panel.NewPanelViewController
+class de.hoppmann.gui.controller.panel.PanelTabViewController
+class de.hoppmann.gui.controller.panel.PanelViewController
+class de.hoppmann.gui.controller.panel.PrepareBillingTableViewController
+class de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController
+class de.hoppmann.gui.controller.seqManager.FilterInfoViewController
+class de.hoppmann.gui.controller.seqManager.GeneInfoEntryMaskViewController
+class de.hoppmann.gui.controller.seqManager.GeneInfoViewController
+class de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController
+class de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskMainViewController
+class de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController
+class de.hoppmann.gui.controller.seqManager.PatInfoViewController
+class de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController
+class de.hoppmann.gui.controller.seqManager.RunInfoViewController
+class de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController
+class de.hoppmann.gui.controller.seqManager.SnipletOutputController
+class de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController
+class de.hoppmann.gui.controller.settingsView.ConfigViewController
+class de.hoppmann.gui.controller.settingsView.ExternalProgramsViewController
+class de.hoppmann.gui.controller.settingsView.FilemakerColumnsViewController
+class de.hoppmann.gui.controller.settingsView.SettingMainViewController
+class de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController
+class de.hoppmann.gui.controller.tableToDbConnection.AddToDbController
+class de.hoppmann.gui.controller.tableToDbConnection.AddToDbPrepareColumns
+class de.hoppmann.gui.controller.tableToDbConnection.AddToDbTableData
+class de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController
+class de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController
+class de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbMainViewController
+class de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns
+class de.hoppmann.gui.modelsAndData.FilterSettings
+class de.hoppmann.gui.modelsAndData.FilterSettings.CustomFilterData
+class de.hoppmann.gui.modelsAndData.InputRepository
+class de.hoppmann.gui.modelsAndData.InputRepositoryData
+class de.hoppmann.handleOutput.CreateBillingTables
+class de.hoppmann.handleOutput.FileOutWriter
+class de.hoppmann.handleOutput.SaveSampleSheet
+class de.hoppmann.prepareReport.PrepareReport
+class de.hoppmann.prepareReport.ReportDataBean
+class de.hoppmann.prepareReport.ReportDataItemBean
+class de.hoppmann.testing.TestClass
+class java.awt.Desktop
+class java.io.BufferedReader
+class java.io.BufferedWriter
+class java.io.File
+class java.io.FileInputStream
+class java.io.FileNotFoundException
+class java.io.FileOutputStream
+class java.io.FileReader
+class java.io.FileWriter
+class java.io.IOException
+class java.io.InputStream
+class java.io.InputStreamReader
+class java.io.OutputStream
+class java.io.PrintStream
+class java.io.PrintWriter
+class java.net.Socket
+class java.net.URI
+class java.net.URISyntaxException
+class java.net.URL
+class java.net.http.HttpClient
+class java.text.DateFormat
+class java.text.SimpleDateFormat
+class java.time.LocalDate
+class java.time.format.DateTimeFormatter
+class java.util.ArrayList
+class java.util.Arrays
+class java.util.Collections
+class java.util.Date
+class java.util.HashMap
+class java.util.HashSet
+class java.util.Iterator
+class java.util.LinkedList
+class java.util.List
+class java.util.Locale
+class java.util.Map
+class java.util.Map.Entry
+class java.util.Optional
+class java.util.Properties
+class java.util.ResourceBundle
+class java.util.Set
+class java.util.SortedMap
+class java.util.SortedSet
+class java.util.StringJoiner
+class java.util.TreeMap
+class java.util.TreeSet
+class java.util.function.UnaryOperator
+class java.util.logging.Level
+class java.util.logging.Logger
+class java.util.regex.Pattern
+class java.util.stream.Collectors
+class java.util.stream.Stream
+class javafx.application.Application
+class javafx.application.Platform
+class javafx.beans.binding.Bindings
+class javafx.beans.property.ReadOnlyBooleanWrapper
+class javafx.beans.property.ReadOnlyIntegerWrapper
+class javafx.beans.property.ReadOnlyObjectWrapper
+class javafx.beans.property.ReadOnlyStringWrapper
+class javafx.beans.property.SimpleBooleanProperty
+class javafx.beans.property.SimpleIntegerProperty
+class javafx.beans.property.SimpleObjectProperty
+class javafx.beans.property.SimpleStringProperty
+class javafx.beans.value.ChangeListener
+class javafx.beans.value.ObservableValue
+class javafx.collections.FXCollections
+class javafx.collections.ListChangeListener
+class javafx.collections.ObservableList
+class javafx.event.ActionEvent
+class javafx.event.EventHandler
+class javafx.fxml.FXMLLoader
+class javafx.scene.Node
+class javafx.scene.Parent
+class javafx.scene.Scene
+class javafx.scene.control.Accordion
+class javafx.scene.control.Alert
+class javafx.scene.control.Alert.AlertType
+class javafx.scene.control.Button
+class javafx.scene.control.ButtonType
+class javafx.scene.control.CheckBox
+class javafx.scene.control.ChoiceBox
+class javafx.scene.control.ChoiceDialog
+class javafx.scene.control.ComboBox
+class javafx.scene.control.ContextMenu
+class javafx.scene.control.DatePicker
+class javafx.scene.control.Label
+class javafx.scene.control.ListCell
+class javafx.scene.control.ListView
+class javafx.scene.control.MenuItem
+class javafx.scene.control.RadioButton
+class javafx.scene.control.SelectionMode
+class javafx.scene.control.Slider
+class javafx.scene.control.Tab
+class javafx.scene.control.TabPane
+class javafx.scene.control.TableCell
+class javafx.scene.control.TableColumn
+class javafx.scene.control.TableColumn.CellDataFeatures
+class javafx.scene.control.TablePosition
+class javafx.scene.control.TableRow
+class javafx.scene.control.TableView
+class javafx.scene.control.TextArea
+class javafx.scene.control.TextField
+class javafx.scene.control.TextFormatter
+class javafx.scene.control.TextInputDialog
+class javafx.scene.control.TitledPane
+class javafx.scene.control.Tooltip
+class javafx.scene.control.TreeItem
+class javafx.scene.control.TreeTableCell
+class javafx.scene.control.TreeTableColumn
+class javafx.scene.control.TreeTableView
+class javafx.scene.control.cell.CheckBoxTableCell
+class javafx.scene.control.cell.PropertyValueFactory
+class javafx.scene.control.cell.TreeItemPropertyValueFactory
+class javafx.scene.input.Clipboard
+class javafx.scene.input.ClipboardContent
+class javafx.scene.input.KeyCode
+class javafx.scene.input.KeyCodeCombination
+class javafx.scene.input.KeyEvent
+class javafx.scene.input.MouseButton
+class javafx.scene.input.MouseEvent
+class javafx.scene.layout.AnchorPane
+class javafx.scene.layout.GridPane
+class javafx.stage.DirectoryChooser
+class javafx.stage.FileChooser
+class javafx.stage.FileChooser.ExtensionFilter
+class javafx.stage.Screen
+class javafx.stage.Stage
+class javafx.stage.Window
+class javafx.util.Callback
+class javax.persistence.CascadeType
+class javax.persistence.FetchType
+class javax.persistence.GenerationType
+class javax.persistence.criteria.CriteriaBuilder
+class javax.persistence.criteria.CriteriaDelete
+class javax.persistence.criteria.CriteriaQuery
+class javax.persistence.criteria.Predicate
+class javax.persistence.criteria.Root
+class net.sf.jasperreports.engine.JasperCompileManager
+class net.sf.jasperreports.engine.JasperExportManager
+class net.sf.jasperreports.engine.JasperFillManager
+class net.sf.jasperreports.engine.JasperPrint
+class net.sf.jasperreports.engine.JasperReport
+class net.sf.jasperreports.engine.data.JRBeanCollectionDataSource
+class net.sf.jasperreports.engine.design.JasperDesign
+class net.sf.jasperreports.engine.export.ooxml.JRDocxExporter
+class net.sf.jasperreports.engine.xml.JRXmlLoader
+class net.sf.jasperreports.export.SimpleExporterInput
+class net.sf.jasperreports.export.SimpleOutputStreamExporterOutput
+class net.sf.jasperreports.view.JasperViewer
+class org.apache.tools.ant.DirectoryScanner
+class org.controlsfx.control.textfield.TextFields
+class org.hibernate.Session
+class org.hibernate.SessionFactory
+class org.hibernate.boot.registry.StandardServiceRegistryBuilder
+class org.hibernate.cfg.Configuration
+class org.hibernate.query.Query
+class org.hibernate.service.ServiceRegistry
+interface de.hoppmann.databases.addRetrieveVariantDB.ILoadInformation
+interface de.hoppmann.gui.controller.seqManager.IChosenView
+interface java.io.Serializable
+interface javafx.fxml.Initializable
+de.hoppmann.EazyFindings ..> java.lang.Override
+de.hoppmann.EazyFindings ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.EazyFindings ..> de.hoppmann.databases.MariaDbConfigurations
+de.hoppmann.EazyFindings ..> de.hoppmann.databases.dataDB.config.ConfigDB
+de.hoppmann.EazyFindings ..> de.hoppmann.gui.controller.mainView.ChooseUserViewController
+de.hoppmann.EazyFindings ..> de.hoppmann.testing.TestClass
+de.hoppmann.EazyFindings ..> java.io.File
+de.hoppmann.EazyFindings ..> java.io.FileNotFoundException
+de.hoppmann.EazyFindings ..> java.io.PrintStream
+de.hoppmann.EazyFindings ..> java.text.DateFormat
+de.hoppmann.EazyFindings ..> java.text.SimpleDateFormat
+de.hoppmann.EazyFindings ..> java.util.Date
+de.hoppmann.EazyFindings --|> javafx.application.Application
+de.hoppmann.EazyFindings ..> javafx.application.Platform
+de.hoppmann.EazyFindings ..> javafx.fxml.FXMLLoader
+de.hoppmann.EazyFindings ..> javafx.scene.Parent
+de.hoppmann.EazyFindings ..> javafx.scene.Scene
+de.hoppmann.EazyFindings ..> javafx.stage.Stage
+de.hoppmann.dataReadIn.CalculateOwnMaf ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.dataReadIn.CalculateOwnMaf ..> de.hoppmann.databases.dataDB.variants.Annotation
+de.hoppmann.dataReadIn.CalculateOwnMaf ..> de.hoppmann.databases.dataDB.variants.VariantDB
+de.hoppmann.dataReadIn.CheckForEvidences ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.dataReadIn.CheckForEvidences ..> de.hoppmann.gui.modelsAndData.InputRepositoryData
+de.hoppmann.dataReadIn.CheckForEvidences ..> java.util.Arrays
+de.hoppmann.dataReadIn.CheckForEvidences ..> java.util.List
+de.hoppmann.dataReadIn.CheckForEvidences ..> java.util.StringJoiner
+de.hoppmann.dataReadIn.CheckSpliceSites ..> de.hoppmann.databases.dataDB.variants.Annotation
+de.hoppmann.dataReadIn.CheckSpliceSites ..> java.util.Collections
+de.hoppmann.dataReadIn.CheckSpliceSites ..> java.util.HashSet
+de.hoppmann.dataReadIn.CheckSpliceSites ..> java.util.LinkedList
+de.hoppmann.dataReadIn.CheckSpliceSites ..> java.util.List
+de.hoppmann.dataReadIn.CheckSpliceSites ..> java.util.Set
+de.hoppmann.dataReadIn.HeaderNaming ..> java.util.HashMap
+de.hoppmann.dataReadIn.HeaderNaming ..> java.util.LinkedList
+de.hoppmann.dataReadIn.HeaderNaming ..> java.util.List
+de.hoppmann.dataReadIn.HeaderNaming ..> java.util.Map
+de.hoppmann.dataReadIn.OpenFile ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.dataReadIn.OpenFile ..> de.hoppmann.databases.dataDB.variants.Annotation
+de.hoppmann.dataReadIn.OpenFile ..> de.hoppmann.databases.dataDB.variants.Variant
+de.hoppmann.dataReadIn.OpenFile ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.dataReadIn.OpenFile ..> java.io.BufferedReader
+de.hoppmann.dataReadIn.OpenFile ..> java.io.File
+de.hoppmann.dataReadIn.OpenFile ..> java.io.FileNotFoundException
+de.hoppmann.dataReadIn.OpenFile ..> java.io.FileReader
+de.hoppmann.dataReadIn.OpenFile ..> java.io.IOException
+de.hoppmann.dataReadIn.OpenFile ..> java.util.Arrays
+de.hoppmann.dataReadIn.OpenFile ..> java.util.Collections
+de.hoppmann.dataReadIn.OpenFile ..> java.util.HashMap
+de.hoppmann.dataReadIn.OpenFile ..> java.util.LinkedList
+de.hoppmann.dataReadIn.OpenFile ..> java.util.List
+de.hoppmann.dataReadIn.OpenFile ..> java.util.Map
+de.hoppmann.dataReadIn.OpenFile ..> javafx.scene.control.Alert
+de.hoppmann.dataReadIn.OpenFile ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.databases.DbConnectionHolder --|> de.hoppmann.databases.MariaDbConfigurations
+de.hoppmann.databases.DbConnectionHolder ..> de.hoppmann.databases.dataDB.clinicalInformation.ClinicInfoDB
+de.hoppmann.databases.DbConnectionHolder ..> de.hoppmann.databases.dataDB.config.ConfigDB
+de.hoppmann.databases.DbConnectionHolder ..> de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB
+de.hoppmann.databases.DbConnectionHolder ..> de.hoppmann.databases.dataDB.panels.PanelDB
+de.hoppmann.databases.DbConnectionHolder ..> de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB
+de.hoppmann.databases.DbConnectionHolder ..> de.hoppmann.databases.dataDB.seqManager.SeqManagerDB
+de.hoppmann.databases.DbConnectionHolder ..> de.hoppmann.databases.dataDB.variants.VariantDB
+de.hoppmann.databases.DbConnectionHolder ..> de.hoppmann.databases.geneInfoDB.GeneInfoDB
+de.hoppmann.databases.MariaDbConfigurations ..> de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo
+de.hoppmann.databases.MariaDbConfigurations ..> de.hoppmann.databases.dataDB.config.User
+de.hoppmann.databases.MariaDbConfigurations ..> de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation
+de.hoppmann.databases.MariaDbConfigurations ..> de.hoppmann.databases.dataDB.laboratory.primer.PrimerGene
+de.hoppmann.databases.MariaDbConfigurations ..> de.hoppmann.databases.dataDB.panels.Disease
+de.hoppmann.databases.MariaDbConfigurations ..> de.hoppmann.databases.dataDB.panels.Panel
+de.hoppmann.databases.MariaDbConfigurations ..> de.hoppmann.databases.dataDB.reportSniplets.GeneSniplet
+de.hoppmann.databases.MariaDbConfigurations ..> de.hoppmann.databases.dataDB.reportSniplets.PhenotypeSniplet
+de.hoppmann.databases.MariaDbConfigurations ..> de.hoppmann.databases.dataDB.seqManager.FilterInfo
+de.hoppmann.databases.MariaDbConfigurations ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.databases.MariaDbConfigurations ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.databases.MariaDbConfigurations ..> de.hoppmann.databases.dataDB.variants.Annotation
+de.hoppmann.databases.MariaDbConfigurations ..> de.hoppmann.databases.dataDB.variants.AnnotationNotes
+de.hoppmann.databases.MariaDbConfigurations ..> de.hoppmann.databases.dataDB.variants.Variant
+de.hoppmann.databases.MariaDbConfigurations ..> org.hibernate.Session
+de.hoppmann.databases.MariaDbConfigurations ..> org.hibernate.SessionFactory
+de.hoppmann.databases.MariaDbConfigurations ..> org.hibernate.boot.registry.StandardServiceRegistryBuilder
+de.hoppmann.databases.MariaDbConfigurations ..> org.hibernate.cfg.Configuration
+de.hoppmann.databases.MariaDbConfigurations ..> org.hibernate.service.ServiceRegistry
+de.hoppmann.databases.SQLiteConfigurations ..> de.hoppmann.databases.dataDB.config.User
+de.hoppmann.databases.SQLiteConfigurations ..> de.hoppmann.databases.dataDB.seqManager.FilterInfo
+de.hoppmann.databases.SQLiteConfigurations ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.databases.SQLiteConfigurations ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.databases.SQLiteConfigurations ..> org.hibernate.SessionFactory
+de.hoppmann.databases.SQLiteConfigurations ..> org.hibernate.boot.registry.StandardServiceRegistryBuilder
+de.hoppmann.databases.SQLiteConfigurations ..> org.hibernate.cfg.Configuration
+de.hoppmann.databases.SQLiteConfigurations ..> org.hibernate.service.ServiceRegistry
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> de.hoppmann.dataReadIn.CheckForEvidences
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> de.hoppmann.databases.dataDB.variants.Annotation
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> de.hoppmann.databases.dataDB.variants.Variant
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> de.hoppmann.gui.controller.tableToDbConnection.AddToDbTableData
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> de.hoppmann.gui.modelsAndData.FilterSettings
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> de.hoppmann.gui.modelsAndData.InputRepositoryData
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> java.util.HashMap
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> java.util.HashSet
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> java.util.LinkedList
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> java.util.List
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> java.util.Map
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> java.util.Optional
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> java.util.Set
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> java.util.SortedMap
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> java.util.TreeMap
+de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants ..> javafx.scene.control.ChoiceDialog
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicInfoDB --|> de.hoppmann.databases.MariaDbConfigurations
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicInfoDB ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicInfoDB ..> java.util.List
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicInfoDB ..> javax.persistence.criteria.CriteriaBuilder
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicInfoDB ..> javax.persistence.criteria.CriteriaQuery
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicInfoDB ..> javax.persistence.criteria.Root
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo ..> javax.persistence.Basic
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo ..> javax.persistence.Column
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo ..> javax.persistence.Entity
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo ..> javax.persistence.ForeignKey
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo ..> javax.persistence.Id
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo ..> javax.persistence.JoinColumn
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo ..> javax.persistence.Lob
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo ..> javax.persistence.MapsId
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo ..> javax.persistence.OneToOne
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo ..> javax.persistence.Table
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo ..> de.hoppmann.generalOprations.CheckValues
+de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo ..> java.time.LocalDate
+de.hoppmann.databases.dataDB.config.ConfigDB ..> java.lang.SuppressWarnings
+de.hoppmann.databases.dataDB.config.ConfigDB --|> de.hoppmann.databases.MariaDbConfigurations
+de.hoppmann.databases.dataDB.config.ConfigDB ..> java.util.LinkedList
+de.hoppmann.databases.dataDB.config.ConfigDB ..> java.util.List
+de.hoppmann.databases.dataDB.config.ConfigDB ..> javax.persistence.criteria.CriteriaBuilder
+de.hoppmann.databases.dataDB.config.ConfigDB ..> javax.persistence.criteria.CriteriaQuery
+de.hoppmann.databases.dataDB.config.ConfigDB ..> javax.persistence.criteria.Root
+de.hoppmann.databases.dataDB.config.ConfigDB ..> org.hibernate.query.Query
+de.hoppmann.databases.dataDB.config.User ..> com.sun.istack.NotNull
+de.hoppmann.databases.dataDB.config.User ..> javax.persistence.Basic
+de.hoppmann.databases.dataDB.config.User ..> javax.persistence.Column
+de.hoppmann.databases.dataDB.config.User ..> javax.persistence.Entity
+de.hoppmann.databases.dataDB.config.User ..> javax.persistence.GeneratedValue
+de.hoppmann.databases.dataDB.config.User ..> javax.persistence.Id
+de.hoppmann.databases.dataDB.config.User ..> javax.persistence.Lob
+de.hoppmann.databases.dataDB.config.User ..> javax.persistence.Table
+de.hoppmann.databases.dataDB.config.User ..> java.time.LocalDate
+de.hoppmann.databases.dataDB.config.User ..> java.util.ArrayList
+de.hoppmann.databases.dataDB.config.User ..> java.util.Arrays
+de.hoppmann.databases.dataDB.config.User ..> java.util.Collections
+de.hoppmann.databases.dataDB.config.User ..> java.util.LinkedList
+de.hoppmann.databases.dataDB.config.User ..> java.util.List
+de.hoppmann.databases.dataDB.config.User ..> javax.persistence.GenerationType
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation ..> com.sun.istack.NotNull
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation ..> javax.persistence.Basic
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation ..> javax.persistence.Entity
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation ..> javax.persistence.ForeignKey
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation ..> javax.persistence.GeneratedValue
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation ..> javax.persistence.Id
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation ..> javax.persistence.Index
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation ..> javax.persistence.JoinColumn
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation ..> javax.persistence.Lob
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation ..> javax.persistence.ManyToOne
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation ..> javax.persistence.Table
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation ..> java.time.LocalDate
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation ..> javax.persistence.FetchType
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation ..> javax.persistence.GenerationType
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB --|> de.hoppmann.databases.MariaDbConfigurations
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB ..> java.time.LocalDate
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB ..> java.util.LinkedList
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB ..> java.util.List
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB ..> javax.persistence.criteria.CriteriaBuilder
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB ..> javax.persistence.criteria.CriteriaQuery
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB ..> javax.persistence.criteria.Predicate
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB ..> javax.persistence.criteria.Root
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerGene ..> javax.persistence.Entity
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerGene ..> javax.persistence.Id
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerGene ..> javax.persistence.OneToMany
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerGene ..> java.util.ArrayList
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerGene ..> java.util.List
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerGene ..> javax.persistence.CascadeType
+de.hoppmann.databases.dataDB.laboratory.primer.PrimerGene ..> javax.persistence.FetchType
+de.hoppmann.databases.dataDB.panels.Disease ..> com.sun.istack.NotNull
+de.hoppmann.databases.dataDB.panels.Disease ..> javax.persistence.Column
+de.hoppmann.databases.dataDB.panels.Disease ..> javax.persistence.Entity
+de.hoppmann.databases.dataDB.panels.Disease ..> javax.persistence.GeneratedValue
+de.hoppmann.databases.dataDB.panels.Disease ..> javax.persistence.Id
+de.hoppmann.databases.dataDB.panels.Disease ..> javax.persistence.Lob
+de.hoppmann.databases.dataDB.panels.Disease ..> javax.persistence.OneToMany
+de.hoppmann.databases.dataDB.panels.Disease ..> javax.persistence.Table
+de.hoppmann.databases.dataDB.panels.Disease ..> java.util.ArrayList
+de.hoppmann.databases.dataDB.panels.Disease ..> java.util.List
+de.hoppmann.databases.dataDB.panels.Disease ..> javax.persistence.GenerationType
+de.hoppmann.databases.dataDB.panels.Panel ..> com.sun.istack.NotNull
+de.hoppmann.databases.dataDB.panels.Panel ..> javax.persistence.Basic
+de.hoppmann.databases.dataDB.panels.Panel ..> javax.persistence.Entity
+de.hoppmann.databases.dataDB.panels.Panel ..> javax.persistence.ForeignKey
+de.hoppmann.databases.dataDB.panels.Panel ..> javax.persistence.GeneratedValue
+de.hoppmann.databases.dataDB.panels.Panel ..> javax.persistence.Id
+de.hoppmann.databases.dataDB.panels.Panel ..> javax.persistence.JoinColumn
+de.hoppmann.databases.dataDB.panels.Panel ..> javax.persistence.Lob
+de.hoppmann.databases.dataDB.panels.Panel ..> javax.persistence.ManyToOne
+de.hoppmann.databases.dataDB.panels.Panel ..> javax.persistence.Table
+de.hoppmann.databases.dataDB.panels.Panel ..> javax.persistence.UniqueConstraint
+de.hoppmann.databases.dataDB.panels.Panel ..> java.time.LocalDate
+de.hoppmann.databases.dataDB.panels.Panel ..> java.util.Arrays
+de.hoppmann.databases.dataDB.panels.Panel ..> java.util.HashSet
+de.hoppmann.databases.dataDB.panels.Panel ..> java.util.LinkedList
+de.hoppmann.databases.dataDB.panels.Panel ..> java.util.List
+de.hoppmann.databases.dataDB.panels.Panel ..> java.util.Set
+de.hoppmann.databases.dataDB.panels.Panel ..> javax.persistence.FetchType
+de.hoppmann.databases.dataDB.panels.Panel ..> javax.persistence.GenerationType
+de.hoppmann.databases.dataDB.panels.PanelDB --|> de.hoppmann.databases.MariaDbConfigurations
+de.hoppmann.databases.dataDB.panels.PanelDB ..> java.time.LocalDate
+de.hoppmann.databases.dataDB.panels.PanelDB ..> java.util.ArrayList
+de.hoppmann.databases.dataDB.panels.PanelDB ..> java.util.HashMap
+de.hoppmann.databases.dataDB.panels.PanelDB ..> java.util.HashSet
+de.hoppmann.databases.dataDB.panels.PanelDB ..> java.util.List
+de.hoppmann.databases.dataDB.panels.PanelDB ..> java.util.Map
+de.hoppmann.databases.dataDB.panels.PanelDB ..> java.util.Set
+de.hoppmann.databases.dataDB.panels.PanelDB ..> javax.persistence.criteria.CriteriaBuilder
+de.hoppmann.databases.dataDB.panels.PanelDB ..> javax.persistence.criteria.CriteriaQuery
+de.hoppmann.databases.dataDB.panels.PanelDB ..> javax.persistence.criteria.Predicate
+de.hoppmann.databases.dataDB.panels.PanelDB ..> javax.persistence.criteria.Root
+de.hoppmann.databases.dataDB.reportSniplets.GeneSniplet ..> javax.persistence.Basic
+de.hoppmann.databases.dataDB.reportSniplets.GeneSniplet ..> javax.persistence.Entity
+de.hoppmann.databases.dataDB.reportSniplets.GeneSniplet ..> javax.persistence.Id
+de.hoppmann.databases.dataDB.reportSniplets.GeneSniplet ..> javax.persistence.Lob
+de.hoppmann.databases.dataDB.reportSniplets.GeneSniplet ..> javax.persistence.Table
+de.hoppmann.databases.dataDB.reportSniplets.GeneSniplet ..> java.time.LocalDate
+de.hoppmann.databases.dataDB.reportSniplets.PhenotypeSniplet ..> javax.persistence.Basic
+de.hoppmann.databases.dataDB.reportSniplets.PhenotypeSniplet ..> javax.persistence.Entity
+de.hoppmann.databases.dataDB.reportSniplets.PhenotypeSniplet ..> javax.persistence.Id
+de.hoppmann.databases.dataDB.reportSniplets.PhenotypeSniplet ..> javax.persistence.Lob
+de.hoppmann.databases.dataDB.reportSniplets.PhenotypeSniplet ..> javax.persistence.Table
+de.hoppmann.databases.dataDB.reportSniplets.PhenotypeSniplet ..> java.time.LocalDate
+de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB --|> de.hoppmann.databases.MariaDbConfigurations
+de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB ..> java.time.LocalDate
+de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB ..> java.util.LinkedList
+de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB ..> java.util.List
+de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB ..> javax.persistence.criteria.CriteriaBuilder
+de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB ..> javax.persistence.criteria.CriteriaQuery
+de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB ..> javax.persistence.criteria.Root
+de.hoppmann.databases.dataDB.seqManager.FilterInfo ..> javax.persistence.Basic
+de.hoppmann.databases.dataDB.seqManager.FilterInfo ..> javax.persistence.Entity
+de.hoppmann.databases.dataDB.seqManager.FilterInfo ..> javax.persistence.ForeignKey
+de.hoppmann.databases.dataDB.seqManager.FilterInfo ..> javax.persistence.GeneratedValue
+de.hoppmann.databases.dataDB.seqManager.FilterInfo ..> javax.persistence.Id
+de.hoppmann.databases.dataDB.seqManager.FilterInfo ..> javax.persistence.JoinColumn
+de.hoppmann.databases.dataDB.seqManager.FilterInfo ..> javax.persistence.Lob
+de.hoppmann.databases.dataDB.seqManager.FilterInfo ..> javax.persistence.ManyToOne
+de.hoppmann.databases.dataDB.seqManager.FilterInfo ..> javax.persistence.Table
+de.hoppmann.databases.dataDB.seqManager.FilterInfo ..> java.time.LocalDate
+de.hoppmann.databases.dataDB.seqManager.FilterInfo ..> javax.persistence.FetchType
+de.hoppmann.databases.dataDB.seqManager.FilterInfo ..> javax.persistence.GenerationType
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> javax.persistence.Basic
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> javax.persistence.Entity
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> javax.persistence.GeneratedValue
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> javax.persistence.Id
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> javax.persistence.Lob
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> javax.persistence.OneToMany
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> javax.persistence.OneToOne
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> javax.persistence.Table
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> de.hoppmann.databases.dataDB.variants.Variant
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> de.hoppmann.generalOprations.CheckValues
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> java.time.LocalDate
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> java.util.ArrayList
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> java.util.List
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> javax.persistence.CascadeType
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> javax.persistence.FetchType
+de.hoppmann.databases.dataDB.seqManager.PatientInfo ..> javax.persistence.GenerationType
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> javax.persistence.Basic
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> javax.persistence.Entity
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> javax.persistence.ForeignKey
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> javax.persistence.GeneratedValue
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> javax.persistence.Id
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> javax.persistence.Index
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> javax.persistence.JoinColumn
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> javax.persistence.Lob
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> javax.persistence.ManyToOne
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> javax.persistence.OneToMany
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> javax.persistence.Table
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> de.hoppmann.databases.dataDB.variants.Variant
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> java.time.LocalDate
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> java.util.ArrayList
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> java.util.List
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> javax.persistence.CascadeType
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> javax.persistence.FetchType
+de.hoppmann.databases.dataDB.seqManager.RunInfo ..> javax.persistence.GenerationType
+de.hoppmann.databases.dataDB.seqManager.SeqManagerDB ..> java.lang.SuppressWarnings
+de.hoppmann.databases.dataDB.seqManager.SeqManagerDB ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.databases.dataDB.seqManager.SeqManagerDB --|> de.hoppmann.databases.MariaDbConfigurations
+de.hoppmann.databases.dataDB.seqManager.SeqManagerDB ..> de.hoppmann.databases.dataDB.variants.VariantDB
+de.hoppmann.databases.dataDB.seqManager.SeqManagerDB ..> java.util.Collections
+de.hoppmann.databases.dataDB.seqManager.SeqManagerDB ..> java.util.List
+de.hoppmann.databases.dataDB.seqManager.SeqManagerDB ..> javax.persistence.criteria.CriteriaBuilder
+de.hoppmann.databases.dataDB.seqManager.SeqManagerDB ..> javax.persistence.criteria.CriteriaQuery
+de.hoppmann.databases.dataDB.seqManager.SeqManagerDB ..> javax.persistence.criteria.Predicate
+de.hoppmann.databases.dataDB.seqManager.SeqManagerDB ..> javax.persistence.criteria.Root
+de.hoppmann.databases.dataDB.variants.Annotation ..> javax.persistence.EmbeddedId
+de.hoppmann.databases.dataDB.variants.Annotation ..> javax.persistence.Entity
+de.hoppmann.databases.dataDB.variants.Annotation ..> javax.persistence.Index
+de.hoppmann.databases.dataDB.variants.Annotation ..> javax.persistence.Lob
+de.hoppmann.databases.dataDB.variants.Annotation ..> javax.persistence.OneToMany
+de.hoppmann.databases.dataDB.variants.Annotation ..> javax.persistence.OneToOne
+de.hoppmann.databases.dataDB.variants.Annotation ..> javax.persistence.Table
+de.hoppmann.databases.dataDB.variants.Annotation ..> javax.persistence.Transient
+de.hoppmann.databases.dataDB.variants.Annotation ..> de.hoppmann.dataReadIn.CalculateOwnMaf
+de.hoppmann.databases.dataDB.variants.Annotation ..> java.util.List
+de.hoppmann.databases.dataDB.variants.Annotation ..> javax.persistence.CascadeType
+de.hoppmann.databases.dataDB.variants.Annotation ..> javax.persistence.FetchType
+de.hoppmann.databases.dataDB.variants.AnnotationId ..> javax.persistence.Column
+de.hoppmann.databases.dataDB.variants.AnnotationId ..> javax.persistence.Embeddable
+de.hoppmann.databases.dataDB.variants.AnnotationId ..> javax.persistence.Index
+de.hoppmann.databases.dataDB.variants.AnnotationId ..> javax.persistence.Table
+de.hoppmann.databases.dataDB.variants.AnnotationId --|> java.io.Serializable
+de.hoppmann.databases.dataDB.variants.AnnotationNotes ..> javax.persistence.EmbeddedId
+de.hoppmann.databases.dataDB.variants.AnnotationNotes ..> javax.persistence.Entity
+de.hoppmann.databases.dataDB.variants.AnnotationNotes ..> javax.persistence.JoinColumn
+de.hoppmann.databases.dataDB.variants.AnnotationNotes ..> javax.persistence.JoinColumns
+de.hoppmann.databases.dataDB.variants.AnnotationNotes ..> javax.persistence.Lob
+de.hoppmann.databases.dataDB.variants.AnnotationNotes ..> javax.persistence.MapsId
+de.hoppmann.databases.dataDB.variants.AnnotationNotes ..> javax.persistence.OneToOne
+de.hoppmann.databases.dataDB.variants.AnnotationNotes ..> javax.persistence.Table
+de.hoppmann.databases.dataDB.variants.AnnotationNotes ..> javax.persistence.FetchType
+de.hoppmann.databases.dataDB.variants.Variant ..> javax.persistence.Embeddable
+de.hoppmann.databases.dataDB.variants.Variant ..> javax.persistence.EmbeddedId
+de.hoppmann.databases.dataDB.variants.Variant ..> javax.persistence.Entity
+de.hoppmann.databases.dataDB.variants.Variant ..> javax.persistence.ForeignKey
+de.hoppmann.databases.dataDB.variants.Variant ..> javax.persistence.Index
+de.hoppmann.databases.dataDB.variants.Variant ..> javax.persistence.JoinColumn
+de.hoppmann.databases.dataDB.variants.Variant ..> javax.persistence.JoinColumns
+de.hoppmann.databases.dataDB.variants.Variant ..> javax.persistence.ManyToOne
+de.hoppmann.databases.dataDB.variants.Variant ..> javax.persistence.Table
+de.hoppmann.databases.dataDB.variants.Variant ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.databases.dataDB.variants.Variant ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.databases.dataDB.variants.Variant ..> javax.persistence.FetchType
+de.hoppmann.databases.dataDB.variants.Variant ..> java.io.Serializable
+de.hoppmann.databases.dataDB.variants.VariantDB --|> de.hoppmann.databases.MariaDbConfigurations
+de.hoppmann.databases.dataDB.variants.VariantDB ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.databases.dataDB.variants.VariantDB ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.databases.dataDB.variants.VariantDB ..> java.util.ArrayList
+de.hoppmann.databases.dataDB.variants.VariantDB ..> java.util.List
+de.hoppmann.databases.dataDB.variants.VariantDB ..> java.util.Set
+de.hoppmann.databases.dataDB.variants.VariantDB ..> javax.persistence.criteria.CriteriaBuilder
+de.hoppmann.databases.dataDB.variants.VariantDB ..> javax.persistence.criteria.CriteriaDelete
+de.hoppmann.databases.dataDB.variants.VariantDB ..> javax.persistence.criteria.CriteriaQuery
+de.hoppmann.databases.dataDB.variants.VariantDB ..> javax.persistence.criteria.Predicate
+de.hoppmann.databases.dataDB.variants.VariantDB ..> javax.persistence.criteria.Root
+de.hoppmann.databases.geneInfoDB.DbNSFP ..> javax.persistence.Column
+de.hoppmann.databases.geneInfoDB.DbNSFP ..> javax.persistence.Entity
+de.hoppmann.databases.geneInfoDB.DbNSFP ..> javax.persistence.Id
+de.hoppmann.databases.geneInfoDB.GeneInfoDB ..> java.lang.SuppressWarnings
+de.hoppmann.databases.geneInfoDB.GeneInfoDB ..> java.util.List
+de.hoppmann.databases.geneInfoDB.GeneInfoDB ..> javax.persistence.criteria.CriteriaBuilder
+de.hoppmann.databases.geneInfoDB.GeneInfoDB ..> javax.persistence.criteria.CriteriaQuery
+de.hoppmann.databases.geneInfoDB.GeneInfoDB ..> javax.persistence.criteria.Root
+de.hoppmann.databases.geneInfoDB.GeneInfoDB ..> org.hibernate.Session
+de.hoppmann.databases.geneInfoDB.GeneInfoDB ..> org.hibernate.SessionFactory
+de.hoppmann.databases.geneInfoDB.GeneInfoDB ..> org.hibernate.boot.registry.StandardServiceRegistryBuilder
+de.hoppmann.databases.geneInfoDB.GeneInfoDB ..> org.hibernate.cfg.Configuration
+de.hoppmann.databases.geneInfoDB.GeneInfoDB ..> org.hibernate.query.Query
+de.hoppmann.databases.geneInfoDB.GeneInfoDB ..> org.hibernate.service.ServiceRegistry
+de.hoppmann.databases.geneInfoDB.HGMD ..> javax.persistence.Column
+de.hoppmann.databases.geneInfoDB.HGMD ..> javax.persistence.Entity
+de.hoppmann.databases.geneInfoDB.HGMD ..> javax.persistence.Id
+de.hoppmann.databases.geneInfoDB.HPO ..> javax.persistence.Column
+de.hoppmann.databases.geneInfoDB.HPO ..> javax.persistence.Entity
+de.hoppmann.databases.geneInfoDB.HPO ..> javax.persistence.Id
+de.hoppmann.databases.geneInfoDB.OMIM ..> javax.persistence.Column
+de.hoppmann.databases.geneInfoDB.OMIM ..> javax.persistence.Entity
+de.hoppmann.databases.geneInfoDB.OMIM ..> javax.persistence.Id
+de.hoppmann.databases.geneInfoDB.OMIM ..> java.util.LinkedList
+de.hoppmann.databases.geneInfoDB.OMIM ..> java.util.List
+de.hoppmann.databases.geneInfoDB.RefSeqCCDS ..> javax.persistence.Column
+de.hoppmann.databases.geneInfoDB.RefSeqCCDS ..> javax.persistence.Entity
+de.hoppmann.databases.geneInfoDB.RefSeqCCDS ..> javax.persistence.Id
+de.hoppmann.databases.geneInfoDB.RefSeqCCDS ..> javax.persistence.Table
+de.hoppmann.databases.propertyFile.ConfigFile ..> java.io.File
+de.hoppmann.databases.propertyFile.ConfigFile ..> java.io.FileInputStream
+de.hoppmann.databases.propertyFile.ConfigFile ..> java.io.FileOutputStream
+de.hoppmann.databases.propertyFile.ConfigFile ..> java.io.IOException
+de.hoppmann.databases.propertyFile.ConfigFile ..> java.io.OutputStream
+de.hoppmann.databases.propertyFile.ConfigFile ..> java.util.Arrays
+de.hoppmann.databases.propertyFile.ConfigFile ..> java.util.List
+de.hoppmann.databases.propertyFile.ConfigFile ..> java.util.Properties
+de.hoppmann.filterOperarions.BasicFilter ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.filterOperarions.BasicFilter ..> de.hoppmann.databases.dataDB.panels.Panel
+de.hoppmann.filterOperarions.BasicFilter ..> de.hoppmann.databases.dataDB.panels.PanelDB
+de.hoppmann.filterOperarions.BasicFilter ..> de.hoppmann.gui.modelsAndData.FilterSettings
+de.hoppmann.filterOperarions.BasicFilter ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.filterOperarions.BasicFilter ..> de.hoppmann.gui.modelsAndData.InputRepositoryData
+de.hoppmann.filterOperarions.BasicFilter ..> java.util.Arrays
+de.hoppmann.filterOperarions.BasicFilter ..> java.util.Collections
+de.hoppmann.filterOperarions.BasicFilter ..> java.util.HashMap
+de.hoppmann.filterOperarions.BasicFilter ..> java.util.HashSet
+de.hoppmann.filterOperarions.BasicFilter ..> java.util.LinkedList
+de.hoppmann.filterOperarions.BasicFilter ..> java.util.List
+de.hoppmann.filterOperarions.BasicFilter ..> java.util.Map
+de.hoppmann.filterOperarions.BasicFilter ..> java.util.Set
+de.hoppmann.filterOperarions.BasicFilter ..> javafx.scene.control.Alert
+de.hoppmann.filterOperarions.BasicFilter ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.filterOperarions.CustomFilter ..> de.hoppmann.gui.modelsAndData.FilterSettings
+de.hoppmann.filterOperarions.CustomFilter ..> de.hoppmann.gui.modelsAndData.FilterSettings.CustomFilterData
+de.hoppmann.filterOperarions.CustomFilter ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.filterOperarions.CustomFilter ..> de.hoppmann.gui.modelsAndData.InputRepositoryData
+de.hoppmann.filterOperarions.Filter ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.filterOperarions.Filter ..> de.hoppmann.gui.modelsAndData.InputRepositoryData
+de.hoppmann.generalOprations.CheckValues ..> java.time.LocalDate
+de.hoppmann.generalOprations.CheckValues ..> java.time.format.DateTimeFormatter
+de.hoppmann.generalOprations.CheckValues ..> java.util.Locale
+de.hoppmann.generalOprations.NewSceneOperations ..> java.util.List
+de.hoppmann.generalOprations.NewSceneOperations ..> javafx.stage.Screen
+de.hoppmann.generalOprations.NewSceneOperations ..> javafx.stage.Stage
+de.hoppmann.generalOprations.NewSceneOperations ..> javafx.stage.Window
+de.hoppmann.generalOprations.PrepareFieldChecks ..> java.util.function.UnaryOperator
+de.hoppmann.generalOprations.PrepareFieldChecks ..> java.util.regex.Pattern
+de.hoppmann.generalOprations.PrepareFieldChecks ..> javafx.scene.control.TextFormatter
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> java.lang.Override
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> de.hoppmann.gui.modelsAndData.FilterSettings
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> de.hoppmann.gui.modelsAndData.InputRepositoryData
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> java.net.URL
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> java.util.Arrays
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> java.util.HashMap
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> java.util.HashSet
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> java.util.Map
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> java.util.Optional
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> java.util.Set
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> javafx.scene.control.Accordion
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> javafx.scene.control.Button
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> javafx.scene.control.ChoiceDialog
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> javafx.scene.control.TitledPane
+de.hoppmann.gui.controller.browseView.BrowseMainViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.browseView.BrowseMainViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.browseView.DbnsfpViewController ..> java.lang.Override
+de.hoppmann.gui.controller.browseView.DbnsfpViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.browseView.DbnsfpViewController ..> de.hoppmann.databases.geneInfoDB.DbNSFP
+de.hoppmann.gui.controller.browseView.DbnsfpViewController ..> de.hoppmann.databases.geneInfoDB.GeneInfoDB
+de.hoppmann.gui.controller.browseView.DbnsfpViewController ..> java.net.URL
+de.hoppmann.gui.controller.browseView.DbnsfpViewController ..> java.util.List
+de.hoppmann.gui.controller.browseView.DbnsfpViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.browseView.DbnsfpViewController ..> java.util.Set
+de.hoppmann.gui.controller.browseView.DbnsfpViewController ..> javafx.beans.property.ReadOnlyStringWrapper
+de.hoppmann.gui.controller.browseView.DbnsfpViewController ..> javafx.collections.FXCollections
+de.hoppmann.gui.controller.browseView.DbnsfpViewController ..> javafx.collections.ObservableList
+de.hoppmann.gui.controller.browseView.DbnsfpViewController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.browseView.DbnsfpViewController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.browseView.DbnsfpViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.browseView.HgmdViewController ..> java.lang.Override
+de.hoppmann.gui.controller.browseView.HgmdViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.browseView.HgmdViewController ..> de.hoppmann.databases.geneInfoDB.GeneInfoDB
+de.hoppmann.gui.controller.browseView.HgmdViewController ..> de.hoppmann.databases.geneInfoDB.HGMD
+de.hoppmann.gui.controller.browseView.HgmdViewController ..> java.net.URL
+de.hoppmann.gui.controller.browseView.HgmdViewController ..> java.util.List
+de.hoppmann.gui.controller.browseView.HgmdViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.browseView.HgmdViewController ..> java.util.Set
+de.hoppmann.gui.controller.browseView.HgmdViewController ..> javafx.beans.property.ReadOnlyStringWrapper
+de.hoppmann.gui.controller.browseView.HgmdViewController ..> javafx.collections.FXCollections
+de.hoppmann.gui.controller.browseView.HgmdViewController ..> javafx.collections.ObservableList
+de.hoppmann.gui.controller.browseView.HgmdViewController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.browseView.HgmdViewController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.browseView.HgmdViewController ..> javafx.scene.control.cell.PropertyValueFactory
+de.hoppmann.gui.controller.browseView.HgmdViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.browseView.InternetViewController ..> java.lang.Override
+de.hoppmann.gui.controller.browseView.InternetViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.browseView.InternetViewController ..> de.hoppmann.databases.geneInfoDB.DbNSFP
+de.hoppmann.gui.controller.browseView.InternetViewController ..> de.hoppmann.databases.geneInfoDB.GeneInfoDB
+de.hoppmann.gui.controller.browseView.InternetViewController ..> de.hoppmann.databases.geneInfoDB.OMIM
+de.hoppmann.gui.controller.browseView.InternetViewController ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.gui.controller.browseView.InternetViewController ..> de.hoppmann.gui.modelsAndData.InputRepositoryData
+de.hoppmann.gui.controller.browseView.InternetViewController ..> java.awt.Desktop
+de.hoppmann.gui.controller.browseView.InternetViewController ..> java.io.IOException
+de.hoppmann.gui.controller.browseView.InternetViewController ..> java.net.URI
+de.hoppmann.gui.controller.browseView.InternetViewController ..> java.net.URISyntaxException
+de.hoppmann.gui.controller.browseView.InternetViewController ..> java.net.URL
+de.hoppmann.gui.controller.browseView.InternetViewController ..> java.util.ArrayList
+de.hoppmann.gui.controller.browseView.InternetViewController ..> java.util.Arrays
+de.hoppmann.gui.controller.browseView.InternetViewController ..> java.util.HashMap
+de.hoppmann.gui.controller.browseView.InternetViewController ..> java.util.HashSet
+de.hoppmann.gui.controller.browseView.InternetViewController ..> java.util.List
+de.hoppmann.gui.controller.browseView.InternetViewController ..> java.util.Map
+de.hoppmann.gui.controller.browseView.InternetViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.browseView.InternetViewController ..> java.util.Set
+de.hoppmann.gui.controller.browseView.InternetViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.browseView.InternetViewController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.browseView.InternetViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.browseView.NotesViewController ..> java.lang.Override
+de.hoppmann.gui.controller.browseView.NotesViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.browseView.NotesViewController ..> de.hoppmann.gui.modelsAndData.FilterSettings
+de.hoppmann.gui.controller.browseView.NotesViewController ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.gui.controller.browseView.NotesViewController ..> de.hoppmann.gui.modelsAndData.InputRepositoryData
+de.hoppmann.gui.controller.browseView.NotesViewController ..> java.net.URL
+de.hoppmann.gui.controller.browseView.NotesViewController ..> java.util.Collections
+de.hoppmann.gui.controller.browseView.NotesViewController ..> java.util.LinkedList
+de.hoppmann.gui.controller.browseView.NotesViewController ..> java.util.List
+de.hoppmann.gui.controller.browseView.NotesViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.browseView.NotesViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.browseView.NotesViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.browseView.NotesViewController ..> javafx.scene.control.CheckBox
+de.hoppmann.gui.controller.browseView.NotesViewController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.browseView.NotesViewController ..> javafx.scene.control.TextArea
+de.hoppmann.gui.controller.browseView.NotesViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.browseView.OmimViewController ..> java.lang.Override
+de.hoppmann.gui.controller.browseView.OmimViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.browseView.OmimViewController ..> de.hoppmann.databases.geneInfoDB.GeneInfoDB
+de.hoppmann.gui.controller.browseView.OmimViewController ..> de.hoppmann.databases.geneInfoDB.OMIM
+de.hoppmann.gui.controller.browseView.OmimViewController ..> java.net.URL
+de.hoppmann.gui.controller.browseView.OmimViewController ..> java.util.List
+de.hoppmann.gui.controller.browseView.OmimViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.browseView.OmimViewController ..> java.util.Set
+de.hoppmann.gui.controller.browseView.OmimViewController ..> javafx.beans.property.ReadOnlyStringWrapper
+de.hoppmann.gui.controller.browseView.OmimViewController ..> javafx.collections.FXCollections
+de.hoppmann.gui.controller.browseView.OmimViewController ..> javafx.collections.ObservableList
+de.hoppmann.gui.controller.browseView.OmimViewController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.browseView.OmimViewController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.browseView.OmimViewController ..> javafx.scene.control.cell.PropertyValueFactory
+de.hoppmann.gui.controller.browseView.OmimViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.browseView.OpenInIGV ..> java.lang.SuppressWarnings
+de.hoppmann.gui.controller.browseView.OpenInIGV ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.browseView.OpenInIGV ..> de.hoppmann.databases.dataDB.config.User
+de.hoppmann.gui.controller.browseView.OpenInIGV ..> java.io.BufferedReader
+de.hoppmann.gui.controller.browseView.OpenInIGV ..> java.io.File
+de.hoppmann.gui.controller.browseView.OpenInIGV ..> java.io.IOException
+de.hoppmann.gui.controller.browseView.OpenInIGV ..> java.io.InputStreamReader
+de.hoppmann.gui.controller.browseView.OpenInIGV ..> java.io.PrintWriter
+de.hoppmann.gui.controller.browseView.OpenInIGV ..> java.net.Socket
+de.hoppmann.gui.controller.browseView.OpenInIGV ..> java.util.Arrays
+de.hoppmann.gui.controller.browseView.OpenInIGV ..> java.util.List
+de.hoppmann.gui.controller.browseView.OpenInIGV ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.browseView.OpenInIGV ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.controller.browseView.OpenInIGV ..> org.apache.tools.ant.DirectoryScanner
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> java.lang.Override
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> de.hoppmann.databases.dataDB.variants.Variant
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> de.hoppmann.databases.dataDB.variants.VariantDB
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> de.hoppmann.gui.modelsAndData.InputRepositoryData
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> java.net.URL
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> java.util.List
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> javafx.beans.property.ReadOnlyStringWrapper
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> javafx.collections.FXCollections
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> javafx.collections.ObservableList
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> javafx.scene.control.Label
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.browseView.OwnPatientViewController ..> javafx.scene.control.cell.PropertyValueFactory
+de.hoppmann.gui.controller.browseView.OwnPatientViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.clinicalInformation.ClinicalInformationMainViewController ..> java.lang.Override
+de.hoppmann.gui.controller.clinicalInformation.ClinicalInformationMainViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.clinicalInformation.ClinicalInformationMainViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.clinicalInformation.ClinicalInformationMainViewController ..> de.hoppmann.databases.dataDB.clinicalInformation.ClinicInfoDB
+de.hoppmann.gui.controller.clinicalInformation.ClinicalInformationMainViewController ..> de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo
+de.hoppmann.gui.controller.clinicalInformation.ClinicalInformationMainViewController ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.gui.controller.clinicalInformation.ClinicalInformationMainViewController ..> java.net.URL
+de.hoppmann.gui.controller.clinicalInformation.ClinicalInformationMainViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.clinicalInformation.ClinicalInformationMainViewController ..> javafx.scene.control.Button
+de.hoppmann.gui.controller.clinicalInformation.ClinicalInformationMainViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.clinicalInformation.ClinicalInformationMainViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.clinicalInformation.ContactInfoViewController ..> java.lang.Override
+de.hoppmann.gui.controller.clinicalInformation.ContactInfoViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.clinicalInformation.ContactInfoViewController ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.gui.controller.clinicalInformation.ContactInfoViewController ..> de.hoppmann.generalOprations.CheckValues
+de.hoppmann.gui.controller.clinicalInformation.ContactInfoViewController ..> java.net.URL
+de.hoppmann.gui.controller.clinicalInformation.ContactInfoViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.clinicalInformation.ContactInfoViewController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.clinicalInformation.ContactInfoViewController ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.clinicalInformation.ContactInfoViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.clinicalInformation.GeneralClinicsInfoViewController ..> java.lang.Override
+de.hoppmann.gui.controller.clinicalInformation.GeneralClinicsInfoViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.clinicalInformation.GeneralClinicsInfoViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.clinicalInformation.GeneralClinicsInfoViewController ..> de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo
+de.hoppmann.gui.controller.clinicalInformation.GeneralClinicsInfoViewController ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.gui.controller.clinicalInformation.GeneralClinicsInfoViewController ..> de.hoppmann.generalOprations.CheckValues
+de.hoppmann.gui.controller.clinicalInformation.GeneralClinicsInfoViewController ..> java.net.URL
+de.hoppmann.gui.controller.clinicalInformation.GeneralClinicsInfoViewController ..> java.util.Arrays
+de.hoppmann.gui.controller.clinicalInformation.GeneralClinicsInfoViewController ..> java.util.List
+de.hoppmann.gui.controller.clinicalInformation.GeneralClinicsInfoViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.clinicalInformation.GeneralClinicsInfoViewController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.clinicalInformation.GeneralClinicsInfoViewController ..> javafx.scene.control.DatePicker
+de.hoppmann.gui.controller.clinicalInformation.GeneralClinicsInfoViewController ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.clinicalInformation.GeneralClinicsInfoViewController ..> org.controlsfx.control.textfield.TextFields
+de.hoppmann.gui.controller.clinicalInformation.GeneralClinicsInfoViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> java.lang.Override
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> de.hoppmann.generalOprations.CheckValues
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> de.hoppmann.generalOprations.PrepareFieldChecks
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> java.net.URL
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> java.util.SortedSet
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> java.util.TreeSet
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> java.util.stream.Stream
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> javafx.scene.control.CheckBox
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> javafx.scene.control.RadioButton
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> javafx.scene.control.TextArea
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> javafx.scene.layout.AnchorPane
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController ..> org.controlsfx.control.textfield.TextFields
+de.hoppmann.gui.controller.clinicalInformation.NephroClinicInfosViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> java.lang.Override
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> de.hoppmann.databases.dataDB.panels.Disease
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> de.hoppmann.databases.dataDB.panels.PanelDB
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> de.hoppmann.generalOprations.CheckValues
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> de.hoppmann.generalOprations.PrepareFieldChecks
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> de.hoppmann.gui.modelsAndData.FilterSettings
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> java.net.URL
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> java.util.ArrayList
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> java.util.Arrays
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> java.util.Collections
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> java.util.List
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> javafx.scene.control.CheckBox
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> javafx.scene.control.Tooltip
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController ..> org.controlsfx.control.textfield.TextFields
+de.hoppmann.gui.controller.filterView.BasicFilterTabViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> java.lang.Override
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> de.hoppmann.gui.modelsAndData.FilterSettings
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> de.hoppmann.gui.modelsAndData.FilterSettings.CustomFilterData
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> java.net.URL
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> java.util.Collections
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> java.util.List
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> javafx.collections.FXCollections
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> javafx.scene.control.ChoiceBox
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> javafx.scene.control.cell.PropertyValueFactory
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController ..> org.controlsfx.control.textfield.TextFields
+de.hoppmann.gui.controller.filterView.CustomFilterTabViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.filterView.FilterMainViewController ..> java.lang.Override
+de.hoppmann.gui.controller.filterView.FilterMainViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.filterView.FilterMainViewController ..> de.hoppmann.filterOperarions.Filter
+de.hoppmann.gui.controller.filterView.FilterMainViewController ..> de.hoppmann.gui.controller.mainView.DataTableTabViewController
+de.hoppmann.gui.controller.filterView.FilterMainViewController ..> java.net.URL
+de.hoppmann.gui.controller.filterView.FilterMainViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.filterView.FilterMainViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.filterView.FilterMainViewController ..> javafx.scene.control.Button
+de.hoppmann.gui.controller.filterView.FilterMainViewController ..> javafx.scene.control.Tab
+de.hoppmann.gui.controller.filterView.FilterMainViewController ..> javafx.scene.control.TabPane
+de.hoppmann.gui.controller.filterView.FilterMainViewController ..> javafx.scene.layout.AnchorPane
+de.hoppmann.gui.controller.filterView.FilterMainViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.filterView.FilterMainViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.laboratory.LaboratoryTabViewController ..> java.lang.Override
+de.hoppmann.gui.controller.laboratory.LaboratoryTabViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.laboratory.LaboratoryTabViewController ..> de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController
+de.hoppmann.gui.controller.laboratory.LaboratoryTabViewController ..> java.net.URL
+de.hoppmann.gui.controller.laboratory.LaboratoryTabViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.laboratory.LaboratoryTabViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> java.lang.Override
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> java.net.URL
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> java.util.List
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> javafx.beans.property.ReadOnlyStringWrapper
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> javafx.beans.property.SimpleBooleanProperty
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> javafx.scene.control.Button
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> javafx.scene.control.TableColumn.CellDataFeatures
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> javafx.scene.control.cell.CheckBoxTableCell
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController ..> javafx.util.Callback
+de.hoppmann.gui.controller.laboratory.primer.ExpiredPrimersWarningViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> java.lang.Override
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> de.hoppmann.databases.dataDB.laboratory.primer.PrimerGene
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> java.net.URL
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> java.util.Collections
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> java.util.List
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> javafx.scene.control.DatePicker
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> javafx.scene.control.TextArea
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController ..> org.controlsfx.control.textfield.TextFields
+de.hoppmann.gui.controller.laboratory.primer.PrimerEntryMaskController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> java.lang.Override
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> com.google.common.collect.HashMultimap
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> com.google.common.collect.Multimap
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> de.hoppmann.databases.dataDB.config.ConfigDB
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> de.hoppmann.databases.dataDB.laboratory.primer.PrimerAnnotation
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> de.hoppmann.databases.dataDB.laboratory.primer.PrimerDB
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> java.io.IOException
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> java.net.URL
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> java.time.LocalDate
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> java.util.Collections
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> java.util.LinkedList
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> java.util.List
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.beans.binding.Bindings
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.beans.property.SimpleIntegerProperty
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.fxml.FXMLLoader
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.scene.Node
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.scene.Parent
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.scene.Scene
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.scene.control.Button
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.scene.control.TreeItem
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.scene.control.TreeTableCell
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.scene.control.TreeTableColumn
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.scene.control.TreeTableView
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.scene.control.cell.TreeItemPropertyValueFactory
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.scene.layout.GridPane
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController ..> org.controlsfx.control.textfield.TextFields
+de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.mainView.ChooseUserViewController ..> java.lang.Override
+de.hoppmann.gui.controller.mainView.ChooseUserViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.mainView.ChooseUserViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.mainView.ChooseUserViewController ..> de.hoppmann.databases.MariaDbConfigurations
+de.hoppmann.gui.controller.mainView.ChooseUserViewController ..> de.hoppmann.databases.dataDB.config.User
+de.hoppmann.gui.controller.mainView.ChooseUserViewController ..> java.net.URL
+de.hoppmann.gui.controller.mainView.ChooseUserViewController ..> java.util.Arrays
+de.hoppmann.gui.controller.mainView.ChooseUserViewController ..> java.util.List
+de.hoppmann.gui.controller.mainView.ChooseUserViewController ..> java.util.Optional
+de.hoppmann.gui.controller.mainView.ChooseUserViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.mainView.ChooseUserViewController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.mainView.ChooseUserViewController ..> javafx.scene.control.TextInputDialog
+de.hoppmann.gui.controller.mainView.ChooseUserViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.mainView.ChooseUserViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> java.lang.Override
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> com.google.common.collect.Lists
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> de.hoppmann.gui.controller.browseView.BrowseMainViewController
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> de.hoppmann.gui.controller.filterView.FilterMainViewController
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> de.hoppmann.gui.modelsAndData.FilterSettings
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> de.hoppmann.gui.modelsAndData.InputRepositoryData
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> java.io.IOException
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> java.net.URL
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> java.util.List
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> java.util.logging.Level
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> java.util.logging.Logger
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> javafx.event.EventHandler
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> javafx.fxml.FXMLLoader
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> javafx.scene.Parent
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> javafx.scene.Scene
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> javafx.scene.control.Label
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> javafx.scene.input.KeyCode
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> javafx.scene.input.KeyCodeCombination
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> javafx.scene.input.MouseButton
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> javafx.scene.input.MouseEvent
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> javafx.scene.layout.AnchorPane
+de.hoppmann.gui.controller.mainView.DataTableTabViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.mainView.DataTableTabViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> java.lang.Override
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> java.lang.SuppressWarnings
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.mainView.InputTableViewController --|> de.hoppmann.gui.controller.mainView.MainViewController
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> de.hoppmann.gui.modelsAndData.InputRepositoryData
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> java.net.URL
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> java.util.LinkedList
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> java.util.List
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.beans.property.ReadOnlyIntegerWrapper
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.beans.property.ReadOnlyStringWrapper
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.beans.property.SimpleBooleanProperty
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.beans.property.SimpleObjectProperty
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.beans.property.SimpleStringProperty
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.collections.ObservableList
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.event.EventHandler
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.scene.control.ContextMenu
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.scene.control.MenuItem
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.scene.control.SelectionMode
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.scene.control.TableCell
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.scene.control.TableColumn.CellDataFeatures
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.scene.control.TablePosition
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.scene.control.cell.CheckBoxTableCell
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.scene.input.Clipboard
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.scene.input.ClipboardContent
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.scene.input.KeyCode
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.scene.input.KeyCodeCombination
+de.hoppmann.gui.controller.mainView.InputTableViewController ..> javafx.util.Callback
+de.hoppmann.gui.controller.mainView.InputTableViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.mainView.MainViewController ..> java.lang.Override
+de.hoppmann.gui.controller.mainView.MainViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.mainView.MainViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.mainView.MainViewController ..> de.hoppmann.gui.controller.laboratory.LaboratoryTabViewController
+de.hoppmann.gui.controller.mainView.MainViewController ..> de.hoppmann.gui.controller.panel.PanelTabViewController
+de.hoppmann.gui.controller.mainView.MainViewController ..> de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController
+de.hoppmann.gui.controller.mainView.MainViewController ..> java.net.URL
+de.hoppmann.gui.controller.mainView.MainViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.mainView.MainViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.mainView.MainViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.mainView.MainViewController ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.mainView.MainViewController ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.controller.mainView.MainViewController ..> javafx.scene.control.Label
+de.hoppmann.gui.controller.mainView.MainViewController ..> javafx.scene.control.Tab
+de.hoppmann.gui.controller.mainView.MainViewController ..> javafx.scene.control.TabPane
+de.hoppmann.gui.controller.mainView.MainViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> de.hoppmann.dataReadIn.CalculateOwnMaf
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> de.hoppmann.dataReadIn.CheckForEvidences
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> de.hoppmann.dataReadIn.OpenFile
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> de.hoppmann.databases.dataDB.config.User
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> de.hoppmann.gui.controller.laboratory.primer.PrimerTabViewController
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> de.hoppmann.gui.controller.settingsView.SettingMainViewController
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> de.hoppmann.gui.controller.tableToDbConnection.AddToDbController
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbMainViewController
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> de.hoppmann.gui.modelsAndData.FilterSettings
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> de.hoppmann.handleOutput.FileOutWriter
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> de.hoppmann.handleOutput.SaveSampleSheet
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> java.io.File
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> java.io.IOException
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> java.util.List
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> java.util.Optional
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> java.util.logging.Level
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> java.util.logging.Logger
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> javafx.application.Platform
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> javafx.fxml.FXMLLoader
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> javafx.scene.Parent
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> javafx.scene.Scene
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> javafx.scene.control.ChoiceDialog
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> javafx.stage.FileChooser
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> javafx.stage.FileChooser.ExtensionFilter
+de.hoppmann.gui.controller.mainView.MenuItemActions ..> javafx.stage.Stage
+de.hoppmann.gui.controller.mainView.RemoveVariantsViewController ..> java.lang.Override
+de.hoppmann.gui.controller.mainView.RemoveVariantsViewController ..> java.net.URL
+de.hoppmann.gui.controller.mainView.RemoveVariantsViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.mainView.RemoveVariantsViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> java.lang.Override
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> de.hoppmann.databases.dataDB.reportSniplets.GeneSniplet
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> de.hoppmann.databases.dataDB.reportSniplets.PhenotypeSniplet
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> de.hoppmann.gui.controller.seqManager.SnipletOutputController
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> java.io.IOException
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> java.net.URL
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> java.util.Collections
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> java.util.HashSet
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> java.util.List
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> java.util.Optional
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> java.util.Set
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> javafx.fxml.FXMLLoader
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> javafx.scene.Scene
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> javafx.scene.control.ButtonType
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> javafx.scene.control.TextArea
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController ..> org.controlsfx.control.textfield.TextFields
+de.hoppmann.gui.controller.mainView.ReportSnipletsMainViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.panel.BillingTableViewController ..> java.lang.Override
+de.hoppmann.gui.controller.panel.BillingTableViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.panel.BillingTableViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.panel.BillingTableViewController ..> de.hoppmann.gui.controller.mainView.InputTableViewController
+de.hoppmann.gui.controller.panel.BillingTableViewController ..> de.hoppmann.handleOutput.CreateBillingTables
+de.hoppmann.gui.controller.panel.BillingTableViewController ..> java.net.URL
+de.hoppmann.gui.controller.panel.BillingTableViewController ..> java.util.List
+de.hoppmann.gui.controller.panel.BillingTableViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.panel.BillingTableViewController ..> java.util.Set
+de.hoppmann.gui.controller.panel.BillingTableViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.panel.BillingTableViewController ..> javafx.scene.control.Button
+de.hoppmann.gui.controller.panel.BillingTableViewController ..> javafx.scene.control.Label
+de.hoppmann.gui.controller.panel.BillingTableViewController ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.panel.BillingTableViewController ..> javafx.scene.layout.AnchorPane
+de.hoppmann.gui.controller.panel.BillingTableViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.panel.BillingTableViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.panel.CreateBestPanel ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.panel.CreateBestPanel ..> de.hoppmann.databases.dataDB.panels.Panel
+de.hoppmann.gui.controller.panel.CreateBestPanel ..> de.hoppmann.databases.geneInfoDB.GeneInfoDB
+de.hoppmann.gui.controller.panel.CreateBestPanel ..> de.hoppmann.databases.geneInfoDB.RefSeqCCDS
+de.hoppmann.gui.controller.panel.CreateBestPanel ..> java.util.Collections
+de.hoppmann.gui.controller.panel.CreateBestPanel ..> java.util.HashMap
+de.hoppmann.gui.controller.panel.CreateBestPanel ..> java.util.HashSet
+de.hoppmann.gui.controller.panel.CreateBestPanel ..> java.util.LinkedList
+de.hoppmann.gui.controller.panel.CreateBestPanel ..> java.util.List
+de.hoppmann.gui.controller.panel.CreateBestPanel ..> java.util.Map
+de.hoppmann.gui.controller.panel.CreateBestPanel ..> java.util.Set
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> java.lang.Override
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> de.hoppmann.databases.geneInfoDB.GeneInfoDB
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> de.hoppmann.databases.geneInfoDB.HPO
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> java.net.URL
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> java.util.Arrays
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> java.util.Collections
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> java.util.HashMap
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> java.util.LinkedList
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> java.util.List
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> java.util.Map
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> java.util.stream.Collectors
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> javafx.scene.control.ListView
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> javafx.scene.control.Slider
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> javafx.scene.control.TextArea
+de.hoppmann.gui.controller.panel.HpoPanelViewController ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.panel.HpoPanelViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.panel.NewPanelMainViewController ..> java.lang.Override
+de.hoppmann.gui.controller.panel.NewPanelMainViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.panel.NewPanelMainViewController ..> java.net.URL
+de.hoppmann.gui.controller.panel.NewPanelMainViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.panel.NewPanelMainViewController ..> javafx.scene.layout.AnchorPane
+de.hoppmann.gui.controller.panel.NewPanelMainViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> java.lang.Override
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> de.hoppmann.databases.dataDB.panels.Disease
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> de.hoppmann.databases.dataDB.panels.Panel
+de.hoppmann.gui.controller.panel.NewPanelViewController --|> de.hoppmann.gui.controller.panel.PanelViewController
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> java.net.URL
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> java.util.ArrayList
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> java.util.Arrays
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> java.util.Collections
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> java.util.HashSet
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> java.util.Iterator
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> java.util.List
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> java.util.Set
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> javafx.scene.control.TextArea
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.panel.NewPanelViewController ..> org.controlsfx.control.textfield.TextFields
+de.hoppmann.gui.controller.panel.NewPanelViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.panel.PanelTabViewController ..> java.lang.Override
+de.hoppmann.gui.controller.panel.PanelTabViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.panel.PanelTabViewController ..> java.net.URL
+de.hoppmann.gui.controller.panel.PanelTabViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.panel.PanelTabViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.panel.PanelViewController ..> java.lang.Override
+de.hoppmann.gui.controller.panel.PanelViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.panel.PanelViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.panel.PanelViewController ..> de.hoppmann.databases.dataDB.panels.Disease
+de.hoppmann.gui.controller.panel.PanelViewController ..> de.hoppmann.databases.dataDB.panels.Panel
+de.hoppmann.gui.controller.panel.PanelViewController ..> de.hoppmann.databases.dataDB.panels.PanelDB
+de.hoppmann.gui.controller.panel.PanelViewController ..> java.io.IOException
+de.hoppmann.gui.controller.panel.PanelViewController ..> java.net.URL
+de.hoppmann.gui.controller.panel.PanelViewController ..> java.util.Arrays
+de.hoppmann.gui.controller.panel.PanelViewController ..> java.util.Collections
+de.hoppmann.gui.controller.panel.PanelViewController ..> java.util.HashSet
+de.hoppmann.gui.controller.panel.PanelViewController ..> java.util.Iterator
+de.hoppmann.gui.controller.panel.PanelViewController ..> java.util.List
+de.hoppmann.gui.controller.panel.PanelViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.panel.PanelViewController ..> java.util.Set
+de.hoppmann.gui.controller.panel.PanelViewController ..> java.util.SortedSet
+de.hoppmann.gui.controller.panel.PanelViewController ..> java.util.TreeSet
+de.hoppmann.gui.controller.panel.PanelViewController ..> java.util.logging.Level
+de.hoppmann.gui.controller.panel.PanelViewController ..> java.util.logging.Logger
+de.hoppmann.gui.controller.panel.PanelViewController ..> java.util.stream.Collectors
+de.hoppmann.gui.controller.panel.PanelViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.panel.PanelViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.panel.PanelViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.panel.PanelViewController ..> javafx.fxml.FXMLLoader
+de.hoppmann.gui.controller.panel.PanelViewController ..> javafx.scene.Parent
+de.hoppmann.gui.controller.panel.PanelViewController ..> javafx.scene.Scene
+de.hoppmann.gui.controller.panel.PanelViewController ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.panel.PanelViewController ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.controller.panel.PanelViewController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.panel.PanelViewController ..> javafx.scene.control.Label
+de.hoppmann.gui.controller.panel.PanelViewController ..> javafx.scene.control.TextArea
+de.hoppmann.gui.controller.panel.PanelViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.panel.PanelViewController ..> org.controlsfx.control.textfield.TextFields
+de.hoppmann.gui.controller.panel.PanelViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> java.lang.Override
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> de.hoppmann.databases.dataDB.panels.Panel
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> de.hoppmann.databases.dataDB.panels.PanelDB
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> java.io.IOException
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> java.net.URL
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> java.util.Arrays
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> java.util.Collections
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> java.util.HashSet
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> java.util.LinkedList
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> java.util.List
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> java.util.Set
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> java.util.regex.Pattern
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> java.util.stream.Collectors
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.collections.ListChangeListener
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.fxml.FXMLLoader
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.scene.Parent
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.scene.Scene
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.scene.control.CheckBox
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.scene.control.ChoiceBox
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.scene.control.Label
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.scene.control.ListCell
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.scene.control.ListView
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.scene.control.RadioButton
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController ..> javafx.util.Callback
+de.hoppmann.gui.controller.panel.PrepareBillingTableViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> java.lang.Override
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> de.hoppmann.databases.dataDB.seqManager.FilterInfo
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> de.hoppmann.generalOprations.CheckValues
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> java.net.URL
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> java.util.Collections
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> java.util.LinkedList
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> java.util.List
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> javafx.collections.FXCollections
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> javafx.collections.ObservableList
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> javafx.scene.control.CheckBox
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> javafx.scene.control.DatePicker
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> javafx.scene.control.TextArea
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> javafx.scene.input.KeyCode
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> javafx.scene.layout.AnchorPane
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController ..> org.controlsfx.control.textfield.TextFields
+de.hoppmann.gui.controller.seqManager.FilterInfoEntryMaskViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> java.lang.Override
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> java.lang.SuppressWarnings
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> de.hoppmann.databases.dataDB.seqManager.FilterInfo
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> de.hoppmann.generalOprations.CheckValues
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> java.net.URL
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> java.util.Optional
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.beans.property.ReadOnlyBooleanWrapper
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.beans.property.ReadOnlyStringWrapper
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.event.EventHandler
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.fxml.FXMLLoader
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.scene.Parent
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.scene.Scene
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.scene.control.ButtonType
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.scene.control.cell.CheckBoxTableCell
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.scene.control.cell.PropertyValueFactory
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.scene.input.MouseButton
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.scene.input.MouseEvent
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.seqManager.FilterInfoViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.seqManager.GeneInfoEntryMaskViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> java.lang.Override
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> de.hoppmann.databases.dataDB.variants.Variant
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> de.hoppmann.databases.dataDB.variants.VariantDB
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> de.hoppmann.prepareReport.PrepareReport
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> java.io.IOException
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> java.net.URL
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> java.util.LinkedList
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> java.util.List
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> javafx.beans.property.ReadOnlyBooleanWrapper
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> javafx.beans.property.ReadOnlyStringWrapper
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> javafx.fxml.FXMLLoader
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> javafx.scene.Scene
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> javafx.scene.control.cell.CheckBoxTableCell
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.seqManager.GeneInfoViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> java.lang.Override
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> de.hoppmann.databases.dataDB.variants.Variant
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> de.hoppmann.databases.dataDB.variants.VariantDB
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> de.hoppmann.databases.geneInfoDB.OMIM
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> java.io.BufferedWriter
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> java.io.File
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> java.io.FileWriter
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> java.io.IOException
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> java.net.URL
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> java.util.Arrays
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> java.util.HashSet
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> java.util.LinkedList
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> java.util.List
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> java.util.Set
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> javafx.beans.property.ReadOnlyStringWrapper
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> javafx.scene.control.Button
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> javafx.scene.control.SelectionMode
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> javafx.stage.FileChooser
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.seqManager.IncidentalFindingsTableViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskMainViewController ..> java.lang.Override
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskMainViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskMainViewController ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskMainViewController ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskMainViewController ..> java.net.URL
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskMainViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskMainViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskMainViewController ..> javafx.scene.control.Button
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskMainViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskMainViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> java.lang.Override
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> de.hoppmann.generalOprations.CheckValues
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> java.net.URL
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> javafx.scene.control.Button
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> javafx.scene.control.CheckBox
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> javafx.scene.control.TextArea
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> javafx.scene.input.KeyCode
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> javafx.scene.layout.AnchorPane
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.seqManager.PatInfoEntryMaskViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> java.lang.Override
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> java.lang.SuppressWarnings
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> de.hoppmann.dataReadIn.CalculateOwnMaf
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> de.hoppmann.databases.dataDB.seqManager.SeqManagerDB
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> de.hoppmann.generalOprations.CheckValues
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> de.hoppmann.gui.controller.clinicalInformation.ClinicalInformationMainViewController
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> de.hoppmann.prepareReport.PrepareReport
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> java.io.IOException
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> java.net.URL
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> java.util.LinkedList
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> java.util.List
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> java.util.Optional
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.beans.binding.Bindings
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.beans.property.ReadOnlyBooleanWrapper
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.beans.property.ReadOnlyStringWrapper
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.collections.FXCollections
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.collections.ObservableList
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.event.EventHandler
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.fxml.FXMLLoader
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.scene.Parent
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.scene.Scene
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.scene.control.ButtonType
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.scene.control.ContextMenu
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.scene.control.MenuItem
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.scene.control.TableRow
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.scene.control.cell.CheckBoxTableCell
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.scene.control.cell.PropertyValueFactory
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.scene.input.MouseButton
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.scene.input.MouseEvent
+de.hoppmann.gui.controller.seqManager.PatInfoViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.seqManager.PatInfoViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> java.lang.Override
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> de.hoppmann.generalOprations.CheckValues
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> java.net.URL
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> java.util.Arrays
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> java.util.Collections
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> java.util.HashMap
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> java.util.LinkedList
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> java.util.List
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> java.util.Map
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> javafx.collections.FXCollections
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> javafx.collections.ObservableList
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> javafx.scene.control.Button
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> javafx.scene.control.DatePicker
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> javafx.scene.control.TextArea
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> javafx.scene.input.KeyCode
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> javafx.scene.layout.AnchorPane
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController ..> org.controlsfx.control.textfield.TextFields
+de.hoppmann.gui.controller.seqManager.RunInfoEntryMaskController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> java.lang.Override
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> java.lang.SuppressWarnings
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> de.hoppmann.databases.dataDB.variants.VariantDB
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> de.hoppmann.generalOprations.CheckValues
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> java.net.URL
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> java.time.LocalDate
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> java.util.Optional
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.beans.property.ReadOnlyObjectWrapper
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.beans.property.ReadOnlyStringWrapper
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.event.EventHandler
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.fxml.FXMLLoader
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.scene.Parent
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.scene.Scene
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.scene.control.Button
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.scene.control.ButtonType
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.scene.input.MouseButton
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.scene.input.MouseEvent
+de.hoppmann.gui.controller.seqManager.RunInfoViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.seqManager.RunInfoViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController ..> java.lang.Override
+de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController ..> java.net.URL
+de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController ..> javafx.event.EventHandler
+de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController ..> javafx.scene.control.CheckBox
+de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController ..> javafx.scene.input.KeyCode
+de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController ..> javafx.scene.input.KeyEvent
+de.hoppmann.gui.controller.seqManager.SeqManagerMainViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> java.lang.Override
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> de.hoppmann.databases.dataDB.reportSniplets.SnipletsDB
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> de.hoppmann.databases.dataDB.variants.Variant
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> java.net.URL
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> java.util.Arrays
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> java.util.HashMap
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> java.util.HashSet
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> java.util.List
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> java.util.Map
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> java.util.Set
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> javafx.collections.FXCollections
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> javafx.collections.ObservableList
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> javafx.scene.control.Button
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> javafx.scene.control.Tab
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> javafx.scene.control.TabPane
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> javafx.scene.control.TextArea
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> javafx.scene.control.cell.PropertyValueFactory
+de.hoppmann.gui.controller.seqManager.SnipletOutputController ..> org.controlsfx.control.textfield.TextFields
+de.hoppmann.gui.controller.seqManager.SnipletOutputController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController ..> java.lang.Override
+de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController ..> de.hoppmann.databases.dataDB.config.User
+de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController ..> java.net.URL
+de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController ..> java.util.Collections
+de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController ..> java.util.LinkedList
+de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController ..> java.util.List
+de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController ..> javafx.collections.FXCollections
+de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController ..> javafx.collections.ObservableList
+de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController ..> javafx.scene.control.ListView
+de.hoppmann.gui.controller.settingsView.ColumnSelectionViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.settingsView.ConfigViewController ..> java.lang.Override
+de.hoppmann.gui.controller.settingsView.ConfigViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.settingsView.ConfigViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.settingsView.ConfigViewController ..> de.hoppmann.databases.dataDB.config.User
+de.hoppmann.gui.controller.settingsView.ConfigViewController ..> java.net.URL
+de.hoppmann.gui.controller.settingsView.ConfigViewController ..> java.util.List
+de.hoppmann.gui.controller.settingsView.ConfigViewController ..> java.util.Map
+de.hoppmann.gui.controller.settingsView.ConfigViewController ..> java.util.Map.Entry
+de.hoppmann.gui.controller.settingsView.ConfigViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.settingsView.ConfigViewController ..> java.util.TreeMap
+de.hoppmann.gui.controller.settingsView.ConfigViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.settingsView.ConfigViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.settingsView.ConfigViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.settingsView.ConfigViewController ..> javafx.scene.control.CheckBox
+de.hoppmann.gui.controller.settingsView.ConfigViewController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.settingsView.ConfigViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.settingsView.ExternalProgramsViewController ..> java.lang.Override
+de.hoppmann.gui.controller.settingsView.ExternalProgramsViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.settingsView.ExternalProgramsViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.settingsView.ExternalProgramsViewController ..> de.hoppmann.databases.dataDB.config.User
+de.hoppmann.gui.controller.settingsView.ExternalProgramsViewController ..> java.io.File
+de.hoppmann.gui.controller.settingsView.ExternalProgramsViewController ..> java.net.URL
+de.hoppmann.gui.controller.settingsView.ExternalProgramsViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.settingsView.ExternalProgramsViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.settingsView.ExternalProgramsViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.settingsView.ExternalProgramsViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.settingsView.ExternalProgramsViewController ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.settingsView.ExternalProgramsViewController ..> javafx.stage.DirectoryChooser
+de.hoppmann.gui.controller.settingsView.ExternalProgramsViewController ..> javafx.stage.FileChooser
+de.hoppmann.gui.controller.settingsView.ExternalProgramsViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.settingsView.ExternalProgramsViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.settingsView.FilemakerColumnsViewController ..> java.lang.Override
+de.hoppmann.gui.controller.settingsView.FilemakerColumnsViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.settingsView.FilemakerColumnsViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.settingsView.FilemakerColumnsViewController ..> de.hoppmann.databases.dataDB.config.User
+de.hoppmann.gui.controller.settingsView.FilemakerColumnsViewController ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.gui.controller.settingsView.FilemakerColumnsViewController ..> java.net.URL
+de.hoppmann.gui.controller.settingsView.FilemakerColumnsViewController ..> java.util.Collections
+de.hoppmann.gui.controller.settingsView.FilemakerColumnsViewController ..> java.util.LinkedList
+de.hoppmann.gui.controller.settingsView.FilemakerColumnsViewController ..> java.util.List
+de.hoppmann.gui.controller.settingsView.FilemakerColumnsViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.settingsView.FilemakerColumnsViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.settingsView.FilemakerColumnsViewController ..> javafx.scene.control.ListView
+de.hoppmann.gui.controller.settingsView.FilemakerColumnsViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.settingsView.SettingMainViewController ..> java.lang.Override
+de.hoppmann.gui.controller.settingsView.SettingMainViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.settingsView.SettingMainViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.settingsView.SettingMainViewController ..> de.hoppmann.gui.controller.mainView.MainViewController
+de.hoppmann.gui.controller.settingsView.SettingMainViewController ..> java.net.URL
+de.hoppmann.gui.controller.settingsView.SettingMainViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.settingsView.SettingMainViewController ..> javafx.event.ActionEvent
+de.hoppmann.gui.controller.settingsView.SettingMainViewController ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.settingsView.SettingMainViewController ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.controller.settingsView.SettingMainViewController ..> javafx.scene.control.Button
+de.hoppmann.gui.controller.settingsView.SettingMainViewController ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.settingsView.SettingMainViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.settingsView.SettingMainViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> java.lang.Override
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> de.hoppmann.databases.dataDB.seqManager.SeqManagerDB
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> java.net.URL
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> java.util.Arrays
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> java.util.LinkedList
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> java.util.List
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> javafx.beans.property.ReadOnlyStringWrapper
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> javafx.beans.property.SimpleBooleanProperty
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> javafx.collections.FXCollections
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> javafx.collections.ObservableList
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> javafx.scene.control.TableColumn.CellDataFeatures
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> javafx.scene.control.cell.CheckBoxTableCell
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> javafx.scene.control.cell.PropertyValueFactory
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController ..> javafx.util.Callback
+de.hoppmann.gui.controller.tableToDbConnection.AddMissingPatientsViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> java.lang.Override
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> de.hoppmann.gui.modelsAndData.InputRepository
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> java.io.IOException
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> java.net.URL
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> java.util.HashMap
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> java.util.LinkedList
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> java.util.List
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> java.util.Map
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> javafx.collections.FXCollections
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> javafx.collections.ObservableList
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> javafx.fxml.FXMLLoader
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> javafx.scene.Parent
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> javafx.scene.Scene
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> javafx.scene.control.Button
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> javafx.scene.control.cell.PropertyValueFactory
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbPrepareColumns ..> java.lang.Override
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbPrepareColumns ..> java.lang.SuppressWarnings
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbPrepareColumns ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbPrepareColumns ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbPrepareColumns ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbPrepareColumns ..> javafx.scene.control.CheckBox
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbPrepareColumns ..> javafx.scene.control.ChoiceBox
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbPrepareColumns ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbPrepareColumns ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbTableData ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbTableData ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbTableData ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbTableData ..> java.util.Collections
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbTableData ..> java.util.HashMap
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbTableData ..> java.util.LinkedList
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbTableData ..> java.util.List
+de.hoppmann.gui.controller.tableToDbConnection.AddToDbTableData ..> java.util.Map
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> java.lang.Override
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> de.hoppmann.databases.dataDB.variants.VariantDB
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> java.net.URL
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> java.util.Arrays
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> java.util.LinkedList
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> java.util.List
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> java.util.Set
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> java.util.TreeSet
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> javafx.beans.property.SimpleBooleanProperty
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> javafx.collections.FXCollections
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> javafx.collections.ObservableList
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> javafx.scene.control.TableColumn.CellDataFeatures
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> javafx.scene.control.TextArea
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> javafx.scene.control.cell.CheckBoxTableCell
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> javafx.scene.control.cell.PropertyValueFactory
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> javafx.util.Callback
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController ..> de.hoppmann.databases.addRetrieveVariantDB.ILoadInformation
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByGeneViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController ..> java.lang.Override
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController ..> de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController ..> java.net.URL
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController ..> java.util.LinkedList
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController ..> java.util.ResourceBundle
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController ..> javafx.collections.FXCollections
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController ..> javafx.collections.ObservableList
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController ..> javafx.scene.control.Button
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController ..> javafx.scene.control.TableColumn
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController ..> javafx.scene.control.cell.PropertyValueFactory
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController ..> javafx.stage.Stage
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController ..> de.hoppmann.databases.addRetrieveVariantDB.ILoadInformation
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbByPatientViewController --|> javafx.fxml.Initializable
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbMainViewController ..> javafx.fxml.FXML
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> java.lang.Override
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> de.hoppmann.databases.dataDB.variants.VariantDB
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> java.util.Collections
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> java.util.HashMap
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> java.util.LinkedList
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> java.util.List
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> java.util.Map
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> java.util.Set
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> javafx.beans.value.ChangeListener
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> javafx.beans.value.ObservableValue
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> javafx.scene.control.Alert
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> javafx.scene.control.ChoiceBox
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> javafx.scene.control.ComboBox
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> javafx.scene.control.TableView
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> javafx.scene.control.TextField
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns ..> org.controlsfx.control.textfield.TextFields
+de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbPrepareColumns --|> de.hoppmann.databases.addRetrieveVariantDB.ILoadInformation
+de.hoppmann.gui.modelsAndData.FilterSettings ..> java.util.LinkedList
+de.hoppmann.gui.modelsAndData.FilterSettings ..> java.util.List
+de.hoppmann.gui.modelsAndData.FilterSettings ..> javafx.collections.FXCollections
+de.hoppmann.gui.modelsAndData.FilterSettings ..> javafx.collections.ObservableList
+de.hoppmann.gui.modelsAndData.FilterSettings ..> javafx.scene.control.Alert
+de.hoppmann.gui.modelsAndData.FilterSettings ..> javafx.scene.control.Alert.AlertType
+de.hoppmann.gui.modelsAndData.InputRepository ..> de.hoppmann.dataReadIn.HeaderNaming
+de.hoppmann.gui.modelsAndData.InputRepository ..> de.hoppmann.databases.dataDB.variants.Annotation
+de.hoppmann.gui.modelsAndData.InputRepository ..> de.hoppmann.databases.dataDB.variants.Variant
+de.hoppmann.gui.modelsAndData.InputRepository ..> java.util.ArrayList
+de.hoppmann.gui.modelsAndData.InputRepository ..> java.util.HashSet
+de.hoppmann.gui.modelsAndData.InputRepository ..> java.util.LinkedList
+de.hoppmann.gui.modelsAndData.InputRepository ..> java.util.List
+de.hoppmann.gui.modelsAndData.InputRepository ..> java.util.Map
+de.hoppmann.gui.modelsAndData.InputRepository ..> java.util.Set
+de.hoppmann.gui.modelsAndData.InputRepositoryData ..> de.hoppmann.dataReadIn.HeaderNaming
+de.hoppmann.gui.modelsAndData.InputRepositoryData ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.gui.modelsAndData.InputRepositoryData ..> de.hoppmann.databases.dataDB.variants.Annotation
+de.hoppmann.gui.modelsAndData.InputRepositoryData ..> de.hoppmann.databases.dataDB.variants.Variant
+de.hoppmann.gui.modelsAndData.InputRepositoryData ..> de.hoppmann.databases.geneInfoDB.GeneInfoDB
+de.hoppmann.gui.modelsAndData.InputRepositoryData ..> de.hoppmann.databases.geneInfoDB.OMIM
+de.hoppmann.gui.modelsAndData.InputRepositoryData ..> de.hoppmann.databases.geneInfoDB.RefSeqCCDS
+de.hoppmann.gui.modelsAndData.InputRepositoryData ..> java.util.Arrays
+de.hoppmann.gui.modelsAndData.InputRepositoryData ..> java.util.Collections
+de.hoppmann.gui.modelsAndData.InputRepositoryData ..> java.util.HashMap
+de.hoppmann.gui.modelsAndData.InputRepositoryData ..> java.util.HashSet
+de.hoppmann.gui.modelsAndData.InputRepositoryData ..> java.util.LinkedList
+de.hoppmann.gui.modelsAndData.InputRepositoryData ..> java.util.List
+de.hoppmann.gui.modelsAndData.InputRepositoryData ..> java.util.Map
+de.hoppmann.gui.modelsAndData.InputRepositoryData ..> java.util.Set
+de.hoppmann.handleOutput.CreateBillingTables ..> java.lang.SuppressWarnings
+de.hoppmann.handleOutput.CreateBillingTables ..> de.hoppmann.dataReadIn.HeaderNaming
+de.hoppmann.handleOutput.CreateBillingTables ..> de.hoppmann.gui.controller.mainView.InputTableViewController
+de.hoppmann.handleOutput.CreateBillingTables ..> de.hoppmann.gui.modelsAndData.InputRepositoryData
+de.hoppmann.handleOutput.CreateBillingTables ..> java.io.BufferedWriter
+de.hoppmann.handleOutput.CreateBillingTables ..> java.io.File
+de.hoppmann.handleOutput.CreateBillingTables ..> java.io.FileWriter
+de.hoppmann.handleOutput.CreateBillingTables ..> java.io.IOException
+de.hoppmann.handleOutput.CreateBillingTables ..> java.util.Arrays
+de.hoppmann.handleOutput.CreateBillingTables ..> java.util.LinkedList
+de.hoppmann.handleOutput.CreateBillingTables ..> java.util.List
+de.hoppmann.handleOutput.CreateBillingTables ..> java.util.Set
+de.hoppmann.handleOutput.CreateBillingTables ..> javafx.collections.ObservableList
+de.hoppmann.handleOutput.CreateBillingTables ..> javafx.scene.control.SelectionMode
+de.hoppmann.handleOutput.CreateBillingTables ..> javafx.scene.control.TablePosition
+de.hoppmann.handleOutput.CreateBillingTables ..> javafx.scene.control.TableView
+de.hoppmann.handleOutput.CreateBillingTables ..> javafx.scene.control.TextField
+de.hoppmann.handleOutput.CreateBillingTables ..> javafx.scene.input.Clipboard
+de.hoppmann.handleOutput.CreateBillingTables ..> javafx.scene.input.ClipboardContent
+de.hoppmann.handleOutput.CreateBillingTables ..> javafx.scene.input.KeyCode
+de.hoppmann.handleOutput.CreateBillingTables ..> javafx.scene.input.KeyCodeCombination
+de.hoppmann.handleOutput.CreateBillingTables ..> javafx.stage.FileChooser
+de.hoppmann.handleOutput.CreateBillingTables ..> javafx.stage.Stage
+de.hoppmann.handleOutput.FileOutWriter ..> java.lang.SuppressWarnings
+de.hoppmann.handleOutput.FileOutWriter ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.handleOutput.FileOutWriter ..> de.hoppmann.databases.dataDB.config.User
+de.hoppmann.handleOutput.FileOutWriter ..> de.hoppmann.gui.modelsAndData.InputRepositoryData
+de.hoppmann.handleOutput.FileOutWriter ..> java.io.BufferedWriter
+de.hoppmann.handleOutput.FileOutWriter ..> java.io.File
+de.hoppmann.handleOutput.FileOutWriter ..> java.io.FileWriter
+de.hoppmann.handleOutput.FileOutWriter ..> java.util.LinkedList
+de.hoppmann.handleOutput.FileOutWriter ..> java.util.List
+de.hoppmann.handleOutput.FileOutWriter ..> javafx.collections.ObservableList
+de.hoppmann.handleOutput.FileOutWriter ..> javafx.scene.control.TableColumn
+de.hoppmann.handleOutput.FileOutWriter ..> javafx.scene.control.TableView
+de.hoppmann.handleOutput.SaveSampleSheet ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.handleOutput.SaveSampleSheet ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.handleOutput.SaveSampleSheet ..> java.io.BufferedWriter
+de.hoppmann.handleOutput.SaveSampleSheet ..> java.io.File
+de.hoppmann.handleOutput.SaveSampleSheet ..> java.io.FileWriter
+de.hoppmann.handleOutput.SaveSampleSheet ..> java.io.IOException
+de.hoppmann.handleOutput.SaveSampleSheet ..> java.util.List
+de.hoppmann.handleOutput.SaveSampleSheet ..> javafx.stage.FileChooser
+de.hoppmann.handleOutput.SaveSampleSheet ..> javafx.stage.Stage
+de.hoppmann.prepareReport.PrepareReport ..> com.google.common.io.Files
+de.hoppmann.prepareReport.PrepareReport ..> de.hoppmann.databases.DbConnectionHolder
+de.hoppmann.prepareReport.PrepareReport ..> de.hoppmann.databases.dataDB.clinicalInformation.ClinicalInfo
+de.hoppmann.prepareReport.PrepareReport ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.prepareReport.PrepareReport ..> java.io.File
+de.hoppmann.prepareReport.PrepareReport ..> java.io.FileInputStream
+de.hoppmann.prepareReport.PrepareReport ..> java.io.FileOutputStream
+de.hoppmann.prepareReport.PrepareReport ..> java.io.InputStream
+de.hoppmann.prepareReport.PrepareReport ..> java.io.OutputStream
+de.hoppmann.prepareReport.PrepareReport ..> java.time.format.DateTimeFormatter
+de.hoppmann.prepareReport.PrepareReport ..> java.util.HashMap
+de.hoppmann.prepareReport.PrepareReport ..> java.util.LinkedList
+de.hoppmann.prepareReport.PrepareReport ..> java.util.List
+de.hoppmann.prepareReport.PrepareReport ..> java.util.Map
+de.hoppmann.prepareReport.PrepareReport ..> javafx.stage.FileChooser
+de.hoppmann.prepareReport.PrepareReport ..> javafx.stage.Stage
+de.hoppmann.prepareReport.PrepareReport ..> net.sf.jasperreports.engine.JasperCompileManager
+de.hoppmann.prepareReport.PrepareReport ..> net.sf.jasperreports.engine.JasperExportManager
+de.hoppmann.prepareReport.PrepareReport ..> net.sf.jasperreports.engine.JasperFillManager
+de.hoppmann.prepareReport.PrepareReport ..> net.sf.jasperreports.engine.JasperPrint
+de.hoppmann.prepareReport.PrepareReport ..> net.sf.jasperreports.engine.JasperReport
+de.hoppmann.prepareReport.PrepareReport ..> net.sf.jasperreports.engine.data.JRBeanCollectionDataSource
+de.hoppmann.prepareReport.PrepareReport ..> net.sf.jasperreports.engine.design.JasperDesign
+de.hoppmann.prepareReport.PrepareReport ..> net.sf.jasperreports.engine.export.ooxml.JRDocxExporter
+de.hoppmann.prepareReport.PrepareReport ..> net.sf.jasperreports.engine.xml.JRXmlLoader
+de.hoppmann.prepareReport.PrepareReport ..> net.sf.jasperreports.export.SimpleExporterInput
+de.hoppmann.prepareReport.PrepareReport ..> net.sf.jasperreports.export.SimpleOutputStreamExporterOutput
+de.hoppmann.prepareReport.PrepareReport ..> net.sf.jasperreports.view.JasperViewer
+de.hoppmann.testing.TestClass ..> java.net.http.HttpClient
+de.hoppmann.databases.addRetrieveVariantDB.ILoadInformation ..> de.hoppmann.databases.dataDB.seqManager.PatientInfo
+de.hoppmann.databases.addRetrieveVariantDB.ILoadInformation ..> de.hoppmann.databases.dataDB.seqManager.RunInfo
+de.hoppmann.databases.addRetrieveVariantDB.ILoadInformation ..> java.util.Set
+@enduml

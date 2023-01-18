@@ -70,7 +70,7 @@ public class EazyFindings extends Application {
 		
 
 		
-		redirectToLog();
+//		redirectToLog();
 		
 
 //		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
@@ -96,7 +96,6 @@ public class EazyFindings extends Application {
 
 
 		stage.setOnCloseRequest(event -> {
-
 			DbConnectionHolder.getInstance().closeSession();
 			Platform.exit();
 		});
