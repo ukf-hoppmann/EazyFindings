@@ -17,7 +17,7 @@ import de.hoppmann.gui.modelsAndData.InputRepositoryData;
  *
  * @author hoppmann
  *  
- * check thourgh different annotations and
+ * check through different annotations and
  * 	1. Create mark in Evidence column if certain criteria are met
  * 		(ClinVar, Splicesite, ACMG)
  * 

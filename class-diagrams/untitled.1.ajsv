@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--AgileJ Ltd. (http://www.agilej.com)--><ajsv>
+    <diagram creationDate="2023-Feb.-07 09:07" licenseGrade="single" licenseeName="AgileJ community member" licenseeOrganization="agilej-community" populationMethod="manual" version="1.9.2.v20190518-1152">
+        <filterScript>
+
+// no filter script yet defined for this class diagram
+// use CTRL+SPACE for completion suggestions
+
+</filterScript>
+        <class className="de.hoppmann.databases.geneInfoDB.DbNSFP" modelMemberId="de.hoppmann.databases.geneInfoDB.DbNSFP" project="EazyFindings" xLocation="100" yLocation="1288"/>
+        <class className="de.hoppmann.databases.geneInfoDB.OMIM" modelMemberId="de.hoppmann.databases.geneInfoDB.OMIM" project="EazyFindings" xLocation="950" yLocation="1033"/>
+        <class className="de.hoppmann.databases.geneInfoDB.HGMD" modelMemberId="de.hoppmann.databases.geneInfoDB.HGMD" project="EazyFindings" xLocation="1639" yLocation="685"/>
+        <class className="de.hoppmann.databases.DbConnectionHolder" modelMemberId="de.hoppmann.databases.DbConnectionHolder" project="EazyFindings" xLocation="648" yLocation="849"/>
+        <class className="de.hoppmann.databases.geneInfoDB.RefSeqCCDS" modelMemberId="de.hoppmann.databases.geneInfoDB.RefSeqCCDS" project="EazyFindings" xLocation="1272" yLocation="100"/>
+        <class className="de.hoppmann.databases.geneInfoDB.GeneInfoDB" modelMemberId="de.hoppmann.databases.geneInfoDB.GeneInfoDB" project="EazyFindings" xLocation="272" yLocation="440"/>
+        <class className="de.hoppmann.databases.MariaDbConfigurations" modelMemberId="de.hoppmann.databases.MariaDbConfigurations" project="EazyFindings" xLocation="1074" yLocation="850"/>
+        <class className="de.hoppmann.databases.SQLiteConfigurations" modelMemberId="de.hoppmann.databases.SQLiteConfigurations" project="EazyFindings" xLocation="828" yLocation="565"/>
+        <class className="de.hoppmann.databases.geneInfoDB.HPO" modelMemberId="de.hoppmann.databases.geneInfoDB.HPO" project="EazyFindings" xLocation="222" yLocation="881"/>
+    </diagram>
+</ajsv>

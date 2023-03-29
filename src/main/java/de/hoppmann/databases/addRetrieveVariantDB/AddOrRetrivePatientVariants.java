@@ -28,11 +28,11 @@ import javafx.scene.control.ChoiceDialog;
  *	Connection between database Bean and InputRepository (Patient Level Data) and InputRepositoryData (Variant Level Data)
  *	
  *	Retrieve Data	
- *	Patient variants need to be collected and sorted to partients patients with missing Data need to be filled with proxys
+ *	Patient variants need to be collected and sorted to patients patients with missing Data need to be filled with proxys
  *	
  *
  * 	Add Data
- * 	Data added to the Database has to be devided so only data available to that patient will be stored. Else tons of uninformativ data will flood the database
+ * 	Data added to the Database has to be divided so only data available to that patient will be stored. Else tons of uninformativ data will flood the database
  *
  */
 

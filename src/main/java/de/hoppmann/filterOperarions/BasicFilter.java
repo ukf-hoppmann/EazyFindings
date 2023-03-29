@@ -448,8 +448,6 @@ public class BasicFilter {
 
 
 
-
-
 	/*
 	 * Takes parental ID as input
 	 * extracts gt_type of parental column and compares it with index GT_type

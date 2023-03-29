@@ -29,13 +29,13 @@ public class RunInfo {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long runInfoId;
 	
-	@Lob private String sequencer = "";
+	@Lob private String sequencer = "NextSeq";
 	@Lob private String runNumber = "";
 	@Lob private String barcode1 = "";
 	@Lob private String barcode1Index = "";
 	@Lob private String barcode2 = "";
 	@Lob private String barcode2Index = "";
-	@Lob private String runChemistry = "";
+	@Lob private String runChemistry = "TWIST_UDI";
 	@Basic
 	private LocalDate runDate;
 	@Lob private String runNotes = "";

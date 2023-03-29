@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--AgileJ Ltd. (http://www.agilej.com)--><ajsv>
+    <diagram creationDate="2023-März-10 07:49" licenseGrade="single" licenseeName="AgileJ community member" licenseeOrganization="agilej-community" populationMethod="manual" version="1.9.2.v20190518-1152">
+        <filterScript>
+
+// no filter script yet defined for this class diagram
+// use CTRL+SPACE for completion suggestions
+
+</filterScript>
+        <class className="de.hoppmann.dataReadIn.HeaderNaming" modelMemberId="de.hoppmann.dataReadIn.HeaderNaming" project="EazyFindings" xLocation="256" yLocation="708"/>
+        <class className="de.hoppmann.dataReadIn.OpenFile" modelMemberId="de.hoppmann.dataReadIn.OpenFile" project="EazyFindings" xLocation="841" yLocation="1222"/>
+        <class className="de.hoppmann.dataReadIn.CheckSpliceSites" modelMemberId="de.hoppmann.dataReadIn.CheckSpliceSites" project="EazyFindings" xLocation="817" yLocation="771"/>
+        <class className="de.hoppmann.dataReadIn.CheckForEvidences" modelMemberId="de.hoppmann.dataReadIn.CheckForEvidences" project="EazyFindings" xLocation="100" yLocation="318"/>
+        <class className="de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants" modelMemberId="de.hoppmann.databases.addRetrieveVariantDB.AddOrRetrivePatientVariants" project="EazyFindings" xLocation="694" yLocation="188"/>
+        <class className="de.hoppmann.databases.addRetrieveVariantDB.ILoadInformation" modelMemberId="de.hoppmann.databases.addRetrieveVariantDB.ILoadInformation" project="EazyFindings" xLocation="822" yLocation="447"/>
+        <class className="de.hoppmann.dataReadIn.CalculateOwnMaf" modelMemberId="de.hoppmann.dataReadIn.CalculateOwnMaf" project="EazyFindings" xLocation="305" yLocation="100"/>
+    </diagram>
+</ajsv>
