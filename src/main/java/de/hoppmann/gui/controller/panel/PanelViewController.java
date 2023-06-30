@@ -36,6 +36,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
@@ -52,6 +53,7 @@ public class PanelViewController implements Initializable {
 	@FXML private ComboBox<String> panelCBox;
 	@FXML protected TextArea geneTextArea;
 	@FXML private Label lastModLable;
+	@FXML private CheckBox approvedCheckBox;
 
 	protected PanelDB panelDB = DbConnectionHolder.getInstance().getPanelDB();
 	protected Panel panel = new Panel();
@@ -146,7 +148,7 @@ public class PanelViewController implements Initializable {
 			panel.setGeneNamesAsSet(getGeneSetFromField());
 			panel.setDisease(disease);
 		}
-
+		panel.setApproved(approvedCheckBox.isSelected());
 		panelDB.persist(disease, panel);
 
 		fillDiseaseBox();
@@ -256,6 +258,8 @@ public class PanelViewController implements Initializable {
 		} 
 
 		TextFields.bindAutoCompletion(panelCBox.getEditor(), panelNameList);
+		approvedCheckBox.setSelected(panel.isApproved());
+
 
 	}
 
@@ -330,6 +334,12 @@ public class PanelViewController implements Initializable {
 
 	}
 
+	
+//	private void loadData() {
+//		approvedCheckBox.setSelected(panel.isApproved());
+//	}
+	
+	
 
 	public void init(HpoPanelViewController hpoPanelViewController) {
 		hpoPanelViewController.init(geneTextArea);
@@ -342,9 +352,6 @@ public class PanelViewController implements Initializable {
 	 */
 	@Override
 	public void initialize(URL url, ResourceBundle rb) {
-
-
-
 
 
 		diseaseCBox.valueProperty().addListener(new ChangeListener<String>() {

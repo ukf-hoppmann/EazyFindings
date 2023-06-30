@@ -49,6 +49,10 @@ public class Panel {
 	private LocalDate lastUpdate;
 	@Lob
 	private String hpoTerms;
+	
+	@Basic
+	private Boolean approved;
+	
 
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "diseaseId", foreignKey = @ForeignKey(name = "Fk_panel_disease"))
@@ -130,7 +134,17 @@ public class Panel {
 		this.hpoTerms = String.join(";", hpoTermsList);
 	}
 	
+	public Boolean isApproved() {
+		if (approved == null) {
+			return false;
+		} else {
+			return approved;
+		}
+	}
 	
+	public void setApproved(Boolean approved) {
+		this.approved = approved;
+	}
 
 
 
