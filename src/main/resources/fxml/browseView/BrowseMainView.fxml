@@ -5,7 +5,7 @@
 <?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.browseView.BrowseMainViewController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.browseView.BrowseMainViewController">
    <children>
       <Accordion fx:id="accordion" prefHeight="400.0" prefWidth="600.0" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <panes>
@@ -24,6 +24,11 @@
                   <fx:include fx:id="internetView" source="InternetView.fxml" />
                </content>
           </TitledPane>
+            <TitledPane fx:id="clinvarPane" prefHeight="200.0" prefWidth="200.0" text="Clinvar">
+               <content>
+                  <fx:include fx:id="clinvarView" source="Clinvar.fxml" />
+               </content>
+            </TitledPane>
           <TitledPane fx:id="omimPane" animated="false" text="OMIM">
                <content>
                   <fx:include fx:id="omimView" source="OmimView.fxml" />

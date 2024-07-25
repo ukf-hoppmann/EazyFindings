@@ -102,7 +102,7 @@ public class MenuItemActions {
 
 
 
-	protected void fileOpenFromDbItem() {
+	public void fileOpenFromDbItem() {
 
 		FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/tableToDbConnection/OpenFromDbMainView.fxml"));
 

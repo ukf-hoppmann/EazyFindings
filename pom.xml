@@ -269,7 +269,7 @@
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-graphics</artifactId>
             <version>21</version>
-            <classifier>mac</classifier>
+            <classifier>${javafx.platform}</classifier>
         </dependency>
         
         <dependency>
@@ -310,8 +310,18 @@
 		    <artifactId>ant</artifactId>
 		    <version>1.10.11</version>
 		</dependency>
+		
+		
+		
 
+		<!-- https://mvnrepository.com/artifact/com.google.code.gson/gson -->
+		<dependency>
+		    <groupId>com.google.code.gson</groupId>
+		    <artifactId>gson</artifactId>
+		    <version>2.11.0</version>
+		</dependency>
 
+		
 
 		
 
