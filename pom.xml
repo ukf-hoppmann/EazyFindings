@@ -236,46 +236,46 @@
 		<dependency>
 		    <groupId>org.openjfx</groupId>
 		    <artifactId>javafx-base</artifactId>
-		    <version>21</version>
+		    <version>23-ea+20</version>
 		</dependency>
 		
 		<dependency>
 		    <groupId>org.openjfx</groupId>
 		    <artifactId>javafx-controls</artifactId>
-		    <version>21</version>
+		    <version>23-ea+20</version>
 		</dependency>
 		
 		<dependency>
 		    <groupId>org.openjfx</groupId>
 		    <artifactId>javafx-fxml</artifactId>
-		    <version>21</version>
+		    <version>23-ea+20</version>
 		</dependency>
 		
 		<dependency>
 		    <groupId>org.openjfx</groupId>
 		    <artifactId>javafx-graphics</artifactId>
-		    <version>21</version>
+		    <version>23-ea+20</version>
 		</dependency>
 		
 		<!-- adding all the platform libs only adds a couple more MB -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-graphics</artifactId>
-            <version>21</version>
+            <version>23-ea+20</version>
             <classifier>win</classifier>
         </dependency>
         
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-graphics</artifactId>
-            <version>21</version>
-            <classifier>${javafx.platform}</classifier>
+            <version>23-ea+20</version>
+            <classifier>mac</classifier>
         </dependency>
         
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-graphics</artifactId>
-            <version>21</version>
+            <version>23-ea+20</version>
             <classifier>linux</classifier>
         </dependency>
 
