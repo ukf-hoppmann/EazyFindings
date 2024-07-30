@@ -7,16 +7,14 @@ package de.hoppmann;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.io.PrintStream;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import de.hoppmann.databases.DbConnectionHolder;
-import de.hoppmann.databases.MariaDbConfigurations;
-import de.hoppmann.databases.dataDB.config.ConfigDB;
 import de.hoppmann.gui.controller.mainView.ChooseUserViewController;
-import de.hoppmann.testing.TestClass;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -58,36 +56,8 @@ public class EazyFindings extends Application {
 
 
 
-
 	
-
-
-	
-
-	@Override
-	public void start(Stage stage) throws Exception {
-
-		
-
-		
-//		redirectToLog();
-		
-
-//		ConfigDB config = DbConnectionHolder.getInstance().getConfigDB();
-//		config.getData(config.getNameList().get(0));
-//		System.out.println(config.getUser().getUserName());
-//
-		
-//		MariaDbConfigurations.prepareConfigurations("hibernate/hibernateConfigDBMariaDbDiagnostic.cfg.xml");
-//		new TestClass();
-//		Platform.exit();
-//		System.exit(0);
-		
-		
-//		new PrepareReport(new PatientInfo());
-//		Platform.exit();
-
-
+	private void preparation(Stage stage) {
 		String databaseDir = "databases";
 		File file = new File(databaseDir);
 		if (!file.exists()) {
@@ -99,9 +69,12 @@ public class EazyFindings extends Application {
 			DbConnectionHolder.getInstance().closeSession();
 			Platform.exit();
 		});
-		
-		
-		
+	}
+	
+
+	
+	
+	private String chooseUser() throws IOException {
 		FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/mainView/ChooseUserView.fxml"));
 		Parent root = loader.load();
 		Stage choiceStage = new Stage ();
@@ -111,17 +84,38 @@ public class EazyFindings extends Application {
 		ChooseUserViewController chooseUserViewController = loader.getController();
 		chooseUserViewController.init();
 		choiceStage.showAndWait();
-		
-		
-
+		return chooseUserViewController.getChosenDB();
+	}
+	
+	
+	
+	
+	private void startMainView(String chosenDbName) throws IOException {
 		FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/mainView/MainView.fxml")); 
-		root = fxmlLoader.load();
-
+		Parent root = fxmlLoader.load();
 		Scene scene = new Scene(root);
-		stage.setTitle("EazyFindings - " + chooseUserViewController.getChosenDB());
+		Stage stage = new Stage();
+		stage.setTitle("EazyFindings - " + chosenDbName);
 		stage.setScene(scene);
 
 		stage.show();
+	}
+	
+	
+	
+	
+	
+
+	@Override
+	public void start(Stage stage) throws Exception {
+		preparation(stage);
+		
+		if (!getParameters().getRaw().contains("testing")) {
+			redirectToLog();
+		}
+		
+		String chosenDb = chooseUser();
+		startMainView(chosenDb);
 
 	}
 

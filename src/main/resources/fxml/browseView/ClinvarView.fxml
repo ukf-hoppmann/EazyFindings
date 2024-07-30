@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.hoppmann.gui.controller.browseView.ClinvarViewController">
+   <children>
+      <TableView fx:id="clinvarTable" layoutX="215.0" layoutY="76.0" prefHeight="400.0" prefWidth="600.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <columns>
+          <TableColumn fx:id="variantCol" prefWidth="75.0" text="Variant" />
+          <TableColumn fx:id="clinvarSignificanceCol" prefWidth="75.0" text="Clinvar Significance" />
+            <TableColumn fx:id="lastEvalCol" prefWidth="75.0" text="Last Evaluated" />
+            <TableColumn fx:id="assTraitsCol" prefWidth="75.0" text="Ass. Traits" />
+            <TableColumn fx:id="molConsequenceCol" prefWidth="75.0" text="Mol. Consequence" />
+        </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TableView>
+   </children>
+</AnchorPane>
+

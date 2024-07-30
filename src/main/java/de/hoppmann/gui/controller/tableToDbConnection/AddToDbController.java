@@ -184,7 +184,7 @@ public class AddToDbController implements Initializable {
 		patIdDbCol.setEditable(false);
 		runNumberCol.setCellValueFactory(new PropertyValueFactory<AddToDbPrepareColumns, String>("runNumberBox"));
 		addToDbCol.setCellValueFactory(new PropertyValueFactory<AddToDbPrepareColumns, Boolean>("addToDbBox"));
-		tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+		tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
 	}
 	
 	

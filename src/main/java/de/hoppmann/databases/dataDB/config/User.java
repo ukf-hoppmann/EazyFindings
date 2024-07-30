@@ -62,6 +62,9 @@ public class User {
 	@Basic
 	private LocalDate lastCheckedPrimer; 
 	
+	private String clinvarApiKey;
+	
+	
 	public User() {
 	}
 
@@ -199,6 +202,15 @@ public class User {
 	public void setLastCheckedPrimer(LocalDate lastCheckedPrimer) {
 		this.lastCheckedPrimer = lastCheckedPrimer;
 	}
+
+	public String getClinvarApiKey() {
+		return clinvarApiKey;
+	}
+
+	public void setClinvarApiKey(String clinvarApiKey) {
+		this.clinvarApiKey = clinvarApiKey;
+	}
+	
 	
 	
 	

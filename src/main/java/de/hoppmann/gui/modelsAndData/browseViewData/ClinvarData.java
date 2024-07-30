@@ -45,7 +45,7 @@ public class ClinvarData {
 	}
 
 	public void addToMolecularConsequence(String molecularConsequence) {
-		this.molecularConsequence.add(clinvarSignificance);
+		this.molecularConsequence.add(molecularConsequence);
 	}
 
 	public String getLastEvaluated() {

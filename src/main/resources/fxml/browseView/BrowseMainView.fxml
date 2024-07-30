@@ -26,7 +26,7 @@
           </TitledPane>
             <TitledPane fx:id="clinvarPane" prefHeight="200.0" prefWidth="200.0" text="Clinvar">
                <content>
-                  <fx:include fx:id="clinvarView" source="Clinvar.fxml" />
+                  <fx:include fx:id="clinvarView" source="ClinvarView.fxml" />
                </content>
             </TitledPane>
           <TitledPane fx:id="omimPane" animated="false" text="OMIM">

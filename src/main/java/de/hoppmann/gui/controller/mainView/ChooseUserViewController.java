@@ -46,7 +46,6 @@ public class ChooseUserViewController implements Initializable{
 	@FXML 
 	private void newUserButton () {
 		TextInputDialog dialog = new TextInputDialog();
-//		dialog.setTitle("New User");
 		dialog.setHeaderText("New user name");
 		dialog.setContentText("Name:");
 		Optional<String> result = dialog.showAndWait();

@@ -1,7 +1,5 @@
 package de.hoppmann.testing;
 
-import java.io.IOException;
-import java.net.URISyntaxException;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -15,54 +13,46 @@ class TestClassTest {
 	void test() {
 		
 		
-//		TestClass tester = new TestClass();
-//		tester.printMethod();
-		
-//		MenuItemActions actions = new MenuItemActions(null);
-//		actions.fileOpenFromDbItem();
-		
-		
+//		String chr = "1";
+//		String start = "94463488";
+//		String end = "94463488";
 		
 		String chr = "1";
-		String start = "94463488";
-		String end = "94463488";
+		String start = "94473806";
+		String end = "94473807";
 
 		
 		try {
 			
 			
-			ExtractClinvarDataFromApi clinvarData = new ExtractClinvarDataFromApi(chr, start, end);
-			List<ClinvarData> data = clinvarData.fetch();
+			ExtractClinvarDataFromApi clinvarDataApi = new ExtractClinvarDataFromApi(chr, start, end);
+			Boolean success= clinvarDataApi.fetch();
 			
-			data.stream().forEach(e -> {
-				System.out.println(e.getVariant());
-				System.out.println(e.getClinvarSignificance());
-				System.out.println(e.getTraitNames());
-				System.out.println(e.getMolecularConsequence());
-				System.out.println(e.getLastEvaluated());
-				System.out.println("###########");
-			});
+			if (success) {
+				List<ClinvarData> data = clinvarDataApi.getClinvarDataList(); 
+				data.stream().forEach(e -> {
+					System.out.println(e.getVariant());
+					System.out.println(e.getClinvarSignificance());
+					System.out.println(e.getTraitNames());
+					System.out.println(e.getMolecularConsequence());
+					System.out.println(e.getLastEvaluated());
+					System.out.println("###########");
+				});
+			} else {
+				System.out.println(clinvarDataApi.getError());
+			}
 			
-		} catch (IOException | InterruptedException | URISyntaxException e) {
+			
+			
+		} catch ( Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		
-		
-		
-		
 	}
-
-
-//
-//	@Test
-//	void misc() {
-//		ClinVarData data = new ClinVarData();
-//		data.setVariant("HOHOHOOOHO");
-//		data.append("HI", "variant");
-//		System.out.println(data.getVariant());
-//	}
-//
+	
+	
+	
 
 
 

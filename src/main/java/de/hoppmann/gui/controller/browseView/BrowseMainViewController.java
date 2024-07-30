@@ -41,6 +41,7 @@ public class BrowseMainViewController implements Initializable {
 	@FXML private OmimViewController omimViewController;
 	@FXML private HgmdViewController hgmdViewController;
 	@FXML private DbnsfpViewController dbnsfpViewController;
+	@FXML private ClinvarViewController clinvarViewController;
 	@FXML private Accordion accordion;
 	@FXML private TitledPane notesPane, ownPatientsPane, internetPane, omimPane, hgmdPane, dbnsfpPane;
 	
@@ -112,6 +113,10 @@ public class BrowseMainViewController implements Initializable {
 	
 	public void init(InputRepository input, InputRepositoryData selectedRow) {
 		this.selectedRow = selectedRow;
+		String chr = selectedRow.getAnnotation().getAnnotationId().getChr();
+		String start = selectedRow.getAnnotation().getAnnotationId().getStart().toString();
+		String stop = selectedRow.getAnnotation().getAnnotationId().getEnd().toString();
+		
 		
 		Set<String> geneNameSet = new HashSet<String>(Arrays.asList(selectedRow.getAnnotation().getGeneName().split(",")));
 		Map<String, String> genePnomenMap = prepareGenePnomenMap(selectedRow);
@@ -121,6 +126,7 @@ public class BrowseMainViewController implements Initializable {
 		hgmdViewController.fillTable(geneNameSet);
 		omimViewController.fillTable(geneNameSet);
 		ownPatientViewController.init(selectedRow);
+		clinvarViewController.init(chr, start, stop);
 		
 		accordion.setExpandedPane(notesPane);
 		

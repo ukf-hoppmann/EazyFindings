@@ -14,6 +14,8 @@ import java.util.stream.Collectors;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 
+import de.hoppmann.databases.DbConnectionHolder;
+
 public class ExtractClinvarDataFromApi {
 	
 	
@@ -23,27 +25,33 @@ public class ExtractClinvarDataFromApi {
 	private String start;
 	private String end;
 	
-	private String apiKey = "e95251b0811ba6443344bf4b46680cc21207";
+//	private String apiKey = "e95251b0811ba6443344bf4b46680cc21207";
+	private String apiKey;
 	private String baseUrl = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/";
 	private String database = "clinvar";
 	private String returnMode = "json";
 	
 	private List<ClinvarData> clinvarDataList = new LinkedList<>();
-	
+	private List<String> idList = new LinkedList<String>();
+	private String error;
 	
 	
 	public ExtractClinvarDataFromApi(String chr, String start, String end) {
 		this.chr = chr;
 		this.start = start;
 		this.end = end;
+//		System.out.println(apiKey);
 	}
 	
 	
-	public List<ClinvarData> fetch() throws IOException, InterruptedException, URISyntaxException {
-		List<String> idList = loadIds();
-		JsonObject clinvarData = loadClinvarSummary(idList);
-		parseData(clinvarData);
-		return clinvarDataList;
+	public Boolean fetch() throws IOException, InterruptedException, URISyntaxException {
+		apiKey = DbConnectionHolder.getInstance().getConfigDB().getUser().getClinvarApiKey();
+		Boolean success = loadIds();
+		if (success) {
+			JsonObject clinvarData = loadClinvarSummary(idList);
+			parseData(clinvarData);
+		}
+		return success;
 	}
 	
 	
@@ -51,14 +59,13 @@ public class ExtractClinvarDataFromApi {
 	
 	
 	
-	private void parseData (JsonObject clinvarData) {
+	private Boolean parseData (JsonObject clinvarData) {
 		
-		List<ClinvarData> clinVarDataList = new LinkedList<ClinvarData>();
+		if (!clinvarData.has("result")) {return false;}
+		
 		for (var entry : clinvarData.get("result").getAsJsonObject().entrySet()) {
 			if (entry.getKey().startsWith("uids")) {continue;}
 			ClinvarData parsedData = new ClinvarData();
-			
-			System.out.println();
 			
 			var curData = entry.getValue().getAsJsonObject();
 			
@@ -82,13 +89,8 @@ public class ExtractClinvarDataFromApi {
 			}
 			
 			clinvarDataList.add(parsedData);
-			
 		}
-		
-		
-		
-		
-		
+		return true;
 		
 	}
 	
@@ -122,7 +124,7 @@ public class ExtractClinvarDataFromApi {
 
 
 
-	private List<String> loadIds() throws IOException, InterruptedException, URISyntaxException {
+	private Boolean loadIds() throws IOException, InterruptedException, URISyntaxException {
 		String searchAddition = "esearch.fcgi";
 		String searchTerm = chr + "[chr]" + "+AND+"	+ start + ":" + end + "[chrpos37]";
 		
@@ -137,15 +139,21 @@ public class ExtractClinvarDataFromApi {
 				.GET()
 				.build();
 		
+//		System.out.println(url);
 		HttpClient client = HttpClient.newBuilder().build();
 		HttpResponse<String> response = client.send(request, BodyHandlers.ofString());
 		
 		JsonObject resJson = new Gson().fromJson(response.body(), JsonObject.class);
+		if (resJson.has("error")) {
+			
+			error = resJson.get("error").getAsString();
+			return false;
+		}
 		
-		var idList = resJson.get("esearchresult").getAsJsonObject().get("idlist").getAsJsonArray().asList();
-		List<String> idStringList = idList.stream().map(e -> e.getAsString()).collect(Collectors.toList());
+		var idListResult = resJson.get("esearchresult").getAsJsonObject().get("idlist").getAsJsonArray().asList();
+		idList = idListResult.stream().map(e -> e.getAsString()).collect(Collectors.toList());
 		
-		return idStringList;
+		return true;
 	}
 
 
@@ -158,6 +166,12 @@ public class ExtractClinvarDataFromApi {
 		return clinvarDataList;
 	}
 
+
+	public String getError() {
+		return error;
+	}
+
+	
 	
 	
 	
