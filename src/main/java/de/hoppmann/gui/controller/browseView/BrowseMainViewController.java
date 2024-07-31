@@ -39,11 +39,10 @@ public class BrowseMainViewController implements Initializable {
 	@FXML private OwnPatientViewController ownPatientViewController;
 	@FXML private InternetViewController internetViewController;
 	@FXML private OmimViewController omimViewController;
-	@FXML private HgmdViewController hgmdViewController;
 	@FXML private DbnsfpViewController dbnsfpViewController;
 	@FXML private ClinvarViewController clinvarViewController;
 	@FXML private Accordion accordion;
-	@FXML private TitledPane notesPane, ownPatientsPane, internetPane, omimPane, hgmdPane, dbnsfpPane;
+	@FXML private TitledPane notesPane, ownPatientsPane, internetPane, omimPane, dbnsfpPane, ownPatientPane, clinvarPane;
 	
 	private InputRepositoryData selectedRow; 
 	
@@ -123,12 +122,11 @@ public class BrowseMainViewController implements Initializable {
 		notesViewController.init(selectedRow);
 		internetViewController.init(genePnomenMap, input, selectedRow);
 		dbnsfpViewController.fillTable(geneNameSet);
-		hgmdViewController.fillTable(geneNameSet);
 		omimViewController.fillTable(geneNameSet);
 		ownPatientViewController.init(selectedRow);
 		clinvarViewController.init(chr, start, stop);
 		
-		accordion.setExpandedPane(notesPane);
+		accordion.setExpandedPane(clinvarPane);
 		
 	}
 	

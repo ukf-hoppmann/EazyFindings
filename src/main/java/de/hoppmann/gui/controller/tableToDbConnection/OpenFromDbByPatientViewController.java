@@ -103,7 +103,7 @@ public class OpenFromDbByPatientViewController implements Initializable {
 		runNumberCol.setCellValueFactory(new PropertyValueFactory<OpenFromDbPrepareColumns, String>("runNumberBox"));
 		mafCol.setCellValueFactory(new PropertyValueFactory<OpenFromDbPrepareColumns, String>("mafField"));
 		impactCol.setCellValueFactory(new PropertyValueFactory<OpenFromDbPrepareColumns, String>("impactBox"));
-		tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+		tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
 	}
 
 

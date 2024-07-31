@@ -14,7 +14,7 @@
                   <fx:include fx:id="notesView" source="NotesView.fxml" />
                </content>
             </TitledPane>
-            <TitledPane fx:id="ownPatinetPane" text="Own Patients">
+            <TitledPane fx:id="ownPatientPane" text="Own Patients">
                <content>
                   <fx:include fx:id="ownPatientView" source="OwnPatientView.fxml" />
                </content>
@@ -32,11 +32,6 @@
           <TitledPane fx:id="omimPane" animated="false" text="OMIM">
                <content>
                   <fx:include fx:id="omimView" source="OmimView.fxml" />
-               </content>
-          </TitledPane>
-          <TitledPane fx:id="hgmdPane" animated="false" text="HGMD">
-               <content>
-                  <fx:include fx:id="hgmdView" source="HgmdView.fxml" />
                </content>
           </TitledPane>
             <TitledPane fx:id="dbnsfpPane" animated="false" text="dbNSFP">

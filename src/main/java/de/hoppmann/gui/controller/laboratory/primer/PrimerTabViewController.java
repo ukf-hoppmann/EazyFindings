@@ -244,12 +244,10 @@ public class PrimerTabViewController implements Initializable {
 		aliquoteCol.setCellFactory(col -> {
 			TreeTableCell<PrimerAnnotation, Integer> cell = new TreeTableCell<>();
 			cell.itemProperty().addListener((observableValue, oldValue, newValue) -> {
-				Node grid = createAlequoteField(cell.getTreeTableRow().getItem());
+				Node grid = createAlequoteField(cell.getTableRow().getItem());
 				cell.graphicProperty().bind(Bindings.when(cell.emptyProperty()).then((Node) null).otherwise(grid));
 			});
 			return cell;
 		});
-		
-		
 	}
 }
