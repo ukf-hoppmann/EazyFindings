@@ -34,7 +34,6 @@ public class GeneInfoDB {
 
 	public GeneInfoDB() {
 		configuration = new Configuration().configure("hibernate/hibernateGeneInfoDBSqlite.cfg.xml")
-				.addAnnotatedClass(HGMD.class)
 				.addAnnotatedClass(OMIM.class)
 				.addAnnotatedClass(RefSeqCCDS.class)
 				.addAnnotatedClass(HPO.class)
@@ -84,23 +83,6 @@ public class GeneInfoDB {
 		session.close();
 		return ccdsList;
 	}
-
-
-
-
-
-
-	public List<HGMD> getHGMDInfoByGene (String geneName) {
-		Session session = sf.openSession();
-		Query<HGMD> q = session.createQuery("from HGMD where geneName = :geneName");
-		q.setParameter("geneName", geneName);
-		List<HGMD> hgmdResultList = q.getResultList();
-		session.close();
-		return hgmdResultList;
-	}
-
-
-
 
 
 
