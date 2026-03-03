@@ -63,7 +63,7 @@ public class CheckForEvidences {
 			
 			checkForImpactSeverity(curRow);
 			checkForProteinPredictions(curRow);
-			checkOwnMaf(curRow);
+			// checkOwnMaf(curRow);
 			checkPublicMaf(curRow);
 			
 			
@@ -88,10 +88,10 @@ public class CheckForEvidences {
 			curRow.addEvidenceScore(1);
 	}
 	
-	private void checkOwnMaf (InputRepositoryData curRow) {
-		if (curRow.getAnnotation().getOwnMaf() < 0.01)
-			curRow.addEvidenceScore(2);
-	}
+	// private void checkOwnMaf (InputRepositoryData curRow) {
+	// 	if (curRow.getAnnotation().getOwnMaf() < 0.01)
+	// 		curRow.addEvidenceScore(2);
+	// }
 	
 	
 	

@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-import de.hoppmann.dataReadIn.CalculateOwnMaf;
+// import de.hoppmann.dataReadIn.CalculateOwnMaf;
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.seqManager.PatientInfo;
 import de.hoppmann.databases.dataDB.seqManager.RunInfo;
@@ -183,7 +183,7 @@ public class PatInfoViewController implements Initializable{
 
 		if (result.get() == ButtonType.OK) {
 			seqManagerDB.remove(patInfo);
-			new CalculateOwnMaf();
+			// new CalculateOwnMaf();
 			refreshTable();
 		}
 	}

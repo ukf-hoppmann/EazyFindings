@@ -110,12 +110,12 @@ public class BasicFilter {
 
 
 	private void filterOwnMaf () {
-		for (InputRepositoryData curRow : InputRepository.getInstance().getRowDataList()) {
-			if (!curRow.getKeep())
-				continue;
-			Double ownMafThresh = filterSettings.getOwnMafThreshold();
-			curRow.setKeep(filterCurMafCol(curRow.getAnnotation().getOwnMaf(), ownMafThresh));
-		}
+		// for (InputRepositoryData curRow : InputRepository.getInstance().getRowDataList()) {
+		// 	if (!curRow.getKeep())
+		// 		continue;
+		// 	Double ownMafThresh = filterSettings.getOwnMafThreshold();
+		// 	curRow.setKeep(filterCurMafCol(curRow.getAnnotation().getOwnMaf(), ownMafThresh));
+		// }
 	}
 
 

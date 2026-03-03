@@ -78,8 +78,10 @@
     </plugins>
   </build>
   <properties>
+    <javafx.platform>mac-aarch64</javafx.platform>
     <mainClass>de.hoppmann.EazyFindings</mainClass>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <javafx.version>21</javafx.version>
   </properties>
 </project>
 
