@@ -8,7 +8,6 @@ import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.function.UnaryOperator;
 import java.util.regex.Pattern;
-import java.util.stream.Stream;
 
 import org.controlsfx.control.textfield.TextFields;
 
@@ -133,7 +132,7 @@ public class NephroClinicInfosViewController implements Initializable{
 		Double k = null;
 		Double alpha = null;
 		
-		if (Stream.of(serumCrea, age, sex, isBlack).anyMatch(x -> x == null))
+		if (serumCrea == null || age == null || sex == null || isBlack == null)
 			return;
 		
 		if (sex.equals("F")) {
@@ -144,12 +143,16 @@ public class NephroClinicInfosViewController implements Initializable{
 			alpha = -0.411;
 		}
 		
+		if (k == null || alpha == null) {
+			return;
+		}
+		
 		double egfr = 141 
-				* Math.pow(Math.min(serumCrea/k, 1), alpha) 
-				* Math.pow(Math.max(serumCrea/k, 1), -1.209)
+				* Math.pow(Math.min(serumCrea / k, 1), alpha) 
+				* Math.pow(Math.max(serumCrea / k, 1), -1.209)
 				* Math.pow(0.993, age);
 		
-		if (sex == "F")
+		if ("F".equals(sex))
 			egfr = egfr * 1.018;
 		if (isBlack)
 			egfr = egfr * 1.159;
