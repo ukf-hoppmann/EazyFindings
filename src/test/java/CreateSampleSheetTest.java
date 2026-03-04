@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Test;
 
 import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.MariaDbConfigurations;
-import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 import de.hoppmann.handleOutput.SampleSheet.PrepareDragonSampleSheet;
 
 public class CreateSampleSheetTest {
