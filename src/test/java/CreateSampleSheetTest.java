@@ -21,7 +21,7 @@ public class CreateSampleSheetTest {
     @Test
     public void testCreateSampleSheet() {
 
-        String path = "/Users/hoppmann/Documents/data/tmp/SampleSheet.template";
+        String path = "/Users/hoppmann/Documents/data/tmp/SampleSheet_template.csv";
         File templateFile = new File(path);
         assert(templateFile.exists());
 

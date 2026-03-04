@@ -108,6 +108,7 @@ public class PrepareDragonSampleSheet {
             String row = curRunData.patId;
             row += ",<ADD_PROJECT_HERE>";
             row += "," + curRunData.patId + "_" + curRunData.index1 + "_" + curRunData.index2;
+            row += ",,";
             cloudDataString += row + "\n";
         }
         modifiedContent = replacePlaceholder(modifiedContent, "<CLOUD_DATA_PLACEHOLDER>", cloudDataString);
