@@ -140,8 +140,7 @@
 <!-- 	</repositories> -->
 
 
-
-	
+d
 
 	<!-- Hibernate -->
 
@@ -174,6 +173,27 @@
 			<groupId>com.google.guava</groupId>
 			<artifactId>guava</artifactId>
 			<version>24.1.1-jre</version>
+		</dependency>
+
+		<!-- Jackson Core (fix CVEs) -->
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-core</artifactId>
+			<version>2.15.3</version>
+		</dependency>
+
+		<!-- Jackson Databind (fix CVEs) -->
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+			<version>2.15.3</version>
+		</dependency>
+
+		<!-- Commons Beanutils (fix CVEs) -->
+		<dependency>
+			<groupId>commons-beanutils</groupId>
+			<artifactId>commons-beanutils</artifactId>
+			<version>1.11.0</version>
 		</dependency>
 
 

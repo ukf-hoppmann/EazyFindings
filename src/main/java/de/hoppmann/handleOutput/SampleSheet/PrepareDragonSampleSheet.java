@@ -15,6 +15,21 @@ import de.hoppmann.databases.dataDB.seqManager.RunInfo;
 public class PrepareDragonSampleSheet {
     
   
+    
+
+    
+
+    private class RunData {
+        private String patId;
+        private String index1;
+        private String index2;
+
+        public RunData(String patId, String index1, String index2) {
+            this.patId = patId;
+            this.index1 = index1;
+            this.index2 = index2;
+        }
+    }
 
 
     // Function to prepare the sample sheet by reading the template, modifying it with actual data, and returning the final content
@@ -29,8 +44,22 @@ public class PrepareDragonSampleSheet {
 
 
 
+    public void saveSampleSheet(String sampleSheetContent, File outFilePath) {
+        // Save the sampleSheet to a file
+       // Save the sampleSheet to a file
+        try {
+            File outputFile =outFilePath;
+            java.nio.file.Files.write(outputFile.toPath(), sampleSheetContent.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
+
+
     // Function to read the template file and return its content as a string
-    public String readTemplate(File fileIn)  {
+    private String readTemplate(File fileIn)  {
         System.out.println("Reading template from: " + fileIn.getAbsolutePath());
         String fileContent = "";
         try {
@@ -47,31 +76,66 @@ public class PrepareDragonSampleSheet {
 
 
     // Function to modify the template content by replacing placeholders with actual data
-    public String modifyTemplate (String templateContent, String runNumber) {
+    private String modifyTemplate (String templateContent, String runNumber) {
         
-        // Replace the placeholder in the template with the actual BCL converter data
-        String modifiedContent = replacePlaceholder(templateContent, "<BCL_CONVERTER_DATA_PLACEHOLDER>", getBCLConverterData(runNumber));
+
+        String modifiedContent = templateContent;
+        List<RunData> runDataList = getRunData(runNumber);
+
+        // Replace RunName placeholder
+        modifiedContent = replacePlaceholder(modifiedContent, "<RUN_NAME_PLACEHOLDER>", runNumber);
+
+        // replace BCL converter data placeholder
+        String bclConverterDataString = "";
+        for (RunData curRunData : runDataList){
+            bclConverterDataString += curRunData.patId + "," + curRunData.index1 + "," + curRunData.index2 + "\n";
+        }
+        modifiedContent = replacePlaceholder(modifiedContent, "<BCL_CONVERTER_DATA_PLACEHOLDER>", bclConverterDataString);
+
+
+        // replace <CLOUD_DRAGEN_ENRICHMENT_DATA_PLACEHOLDER>
+        String cloudDragenEnrichmentDataString = "";
+        for (RunData curRunData : runDataList){
+            cloudDragenEnrichmentDataString += curRunData.patId + "\n";
+        }
+        modifiedContent = replacePlaceholder(modifiedContent, "<CLOUD_DRAGEN_ENRICHMENT_DATA_PLACEHOLDER>", cloudDragenEnrichmentDataString);
+
+
+
+        // reoace <CLOUD_DATA_PLACEHOLDER>
+        String cloudDataString = "";
+        for (RunData curRunData : runDataList){
+            String row = curRunData.patId;
+            row += ",<ADD_PROJECT_HERE>";
+            row += "," + curRunData.patId + "_" + curRunData.index1 + "_" + curRunData.index2;
+            cloudDataString += row + "\n";
+        }
+        modifiedContent = replacePlaceholder(modifiedContent, "<CLOUD_DATA_PLACEHOLDER>", cloudDataString);
+
+
 
         return modifiedContent;
     }
 
 
 
+
+
     // Function to retrieve BCL converter data from the database and format it as a string for insertion into the sample sheet
-    public String getBCLConverterData(String runNumber) {
-        String outString = "";
+    private List<RunData> getRunData(String runNumber) {
         List<RunInfo> runInfoList = DbConnectionHolder.getInstance().getSeqManagerDB().getRunsByRunNumber(runNumber);
-        String sep = ",";
+        List<RunData> outInfo = new LinkedList<RunData>();
 
         for (RunInfo curRun : runInfoList) {
-            LinkedList<String> curPatInfos = new LinkedList<String>();
-            curPatInfos.add(curRun.getPatientInfo().getFid() + "_" + curRun.getPatientInfo().getIid());
-            curPatInfos.add(curRun.getBarcode1());
-            curPatInfos.add(curRun.getBarcode2());
-            outString = String.join(sep, curPatInfos);
+            RunData runData = new RunData(
+                curRun.getPatientInfo().getFid() + "_" + curRun.getPatientInfo().getIid(),
+                curRun.getBarcode1(),
+                curRun.getBarcode2()
+            );
+            outInfo.add(runData);
         }
 
-        return outString;
+        return outInfo;
     }
 
 

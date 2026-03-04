@@ -18,6 +18,7 @@ import de.hoppmann.gui.controller.tableToDbConnection.AddToDbController;
 import de.hoppmann.gui.controller.tableToDbConnection.LoadFromDbViewController;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
+import de.hoppmann.handleOutput.SampleSheet.PrepareDragonSampleSheet;
 import de.hoppmann.handleOutput.SampleSheet.SaveSampleSheet;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -57,10 +58,56 @@ public class MenuItemActions {
 		if (result.isPresent()) {
 			new SaveSampleSheet(result.get());
 		}
+	}
+
+
+
+
+	protected void fileCreateDragonSampleSheet() {
+
+		String runNumber = null;
+		String templatePath = null;
+
+		List<String> runNumberLsit = DbConnectionHolder.getInstance().getSeqManagerDB().getRunNumberList();
+
+		// choose run to export to sample sheet
+		ChoiceDialog<String> dialog = new ChoiceDialog<String>();
+		dialog.getItems().addAll(runNumberLsit);
+		dialog.setTitle("Create SampleSheet for Dragen");
+		dialog.setHeaderText(null);
+		dialog.setContentText("Choose run: ");
 		
-		
-		
-		
+		Optional<String> result = dialog.showAndWait();
+		if (result.isPresent()) {
+			runNumber = result.get();
+		} else {
+			return;
+		}
+
+		// choose template file
+		FileChooser chooser = new FileChooser();
+		chooser.setTitle("Choose template file");
+		File templateFile = chooser.showOpenDialog(new Stage());
+		if (templateFile != null) {
+			templatePath = templateFile.getAbsolutePath();
+		} else {
+			return;
+		}
+
+		// choose save location and save file
+		PrepareDragonSampleSheet prep = new PrepareDragonSampleSheet();
+		String sampleSheet = prep.prepareSampleSheet(new File(templatePath), runNumber);
+
+		// Save the sampleSheet to a file
+		FileChooser saveChooser = new FileChooser();
+		saveChooser.setInitialFileName("SampleSheet_" + runNumber + ".csv");
+		File outFilePath = saveChooser.showSaveDialog(new Stage());
+
+		if (outFilePath != null) {
+			prep.saveSampleSheet(sampleSheet, outFilePath);
+		}
+
+
 	}
 	
 	
