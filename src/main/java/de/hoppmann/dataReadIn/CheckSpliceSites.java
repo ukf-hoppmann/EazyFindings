@@ -80,7 +80,6 @@ public class CheckSpliceSites  {
 				try {
 					doubleList.add(Double.parseDouble(curSplit));
 				} catch (Exception e) {
-					// TODO: handle exception
 				}
 			}
 		}

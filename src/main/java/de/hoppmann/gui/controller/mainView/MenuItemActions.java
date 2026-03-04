@@ -18,7 +18,7 @@ import de.hoppmann.gui.controller.tableToDbConnection.AddToDbController;
 import de.hoppmann.gui.controller.tableToDbConnection.LoadFromDbViewController;
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
-import de.hoppmann.handleOutput.SaveSampleSheet;
+import de.hoppmann.handleOutput.SampleSheet.SaveSampleSheet;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;

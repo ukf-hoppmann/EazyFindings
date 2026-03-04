@@ -26,19 +26,24 @@ public class DbConnectionHolder extends MariaDbConfigurations {
 	
 	
 	
-	private DbConnectionHolder() {}
+	private DbConnectionHolder(String configurationXmlPath) {}
 	
 	
 	
 	
 	
-	public static synchronized DbConnectionHolder getInstance() {
+	public static synchronized DbConnectionHolder getInstance(String configurationXmlPath) {
 		
 		if (DbConnectionHolder.instance == null) {
-			DbConnectionHolder.instance = new DbConnectionHolder();
+			DbConnectionHolder.instance = new DbConnectionHolder(configurationXmlPath);
 		}
 		return DbConnectionHolder.instance;
 	}
+	public static synchronized DbConnectionHolder getInstance() {
+		return getInstance(null);
+	}
+
+
 
 	public void clearSession() {
 		session.clear();

@@ -12,10 +12,7 @@ import de.hoppmann.databases.propertyFile.ConfigFile;
 
 public class TestClass {
 
-	
 	public TestClass() {
-
-		
 		String JDBC_DRIVER = "org.mariadb.jdbc.Driver";
 		String DB_URL = "jdbc:mariadb://localhost:3306/";
 		String USER = "root";
@@ -40,18 +37,10 @@ public class TestClass {
 			e.printStackTrace();
 		}
 		
-		
-		
-		
-		
-	
 	}
 	
-	
-	
-	
-	
-	
+
+
 	
 	
 	
