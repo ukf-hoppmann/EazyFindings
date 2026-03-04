@@ -2,6 +2,7 @@ package de.hoppmann.gui.controller.mainView;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.logging.Level;
@@ -47,6 +48,7 @@ public class MenuItemActions {
 	protected void fileCreateSampleSheetItem() {
 		
 		List<String> runNumberList = DbConnectionHolder.getInstance().getSeqManagerDB().getRunNumberList();
+		runNumberList.sort(Comparator.comparingInt(MenuItemActions::extractNumber).reversed());
 		
 		ChoiceDialog<String> dialog = new ChoiceDialog<String>();
 		dialog.getItems().addAll(runNumberList);
@@ -61,6 +63,10 @@ public class MenuItemActions {
 	}
 
 
+	private static int extractNumber(String s) {
+		java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\d+").matcher(s);
+		return m.find() ? Integer.parseInt(m.group()) : 0;
+	}
 
 
 	protected void fileCreateDragonSampleSheet() {
@@ -68,11 +74,14 @@ public class MenuItemActions {
 		String runNumber = null;
 		String templatePath = null;
 
-		List<String> runNumberLsit = DbConnectionHolder.getInstance().getSeqManagerDB().getRunNumberList();
+		List<String> runNumberList = DbConnectionHolder.getInstance().getSeqManagerDB().getRunNumberList();
+		runNumberList.sort(Comparator.comparingInt(MenuItemActions::extractNumber).reversed());
+
+
 
 		// choose run to export to sample sheet
 		ChoiceDialog<String> dialog = new ChoiceDialog<String>();
-		dialog.getItems().addAll(runNumberLsit);
+		dialog.getItems().addAll(runNumberList);
 		dialog.setTitle("Create SampleSheet for Dragen");
 		dialog.setHeaderText(null);
 		dialog.setContentText("Choose run: ");

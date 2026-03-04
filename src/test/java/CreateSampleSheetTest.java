@@ -1,4 +1,5 @@
 import java.io.File;
+import java.util.Comparator;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -46,11 +47,12 @@ public class CreateSampleSheetTest {
     @Test
     public void misc() {
         
-        List<RunInfo> runInfos = DbConnectionHolder.getInstance().getSeqManagerDB().getRunsByRunNumber("Run1");
-
-        System.out.println(runInfos.toString());
-
-
+        List<String> runNumberList = DbConnectionHolder.getInstance().getSeqManagerDB().getRunNumberList();
+        System.out.println("Run number list:");
+        System.out.println(runNumberList);
+        runNumberList.sort(Comparator.naturalOrder());
+        System.out.println("Sorted number list:");
+        System.out.println(runNumberList);
     }
 
 

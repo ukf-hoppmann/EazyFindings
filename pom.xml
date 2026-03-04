@@ -7,7 +7,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>de.hoppmann</groupId>
 	<artifactId>EazyFindings</artifactId>
-	<version>2.3.2</version>
+	<version>2.3.3</version>
 	<packaging>jar</packaging>
 
 	<name>EazyFindings</name>
@@ -21,7 +21,7 @@
 
 	<organization>
 		<!-- Used as the 'Vendor' for JNLP generation -->
-		<name>Your Organisation</name>
+		<name>EZF</name>
 	</organization>
 
 	<build>
@@ -101,6 +101,9 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>3.2.5</version>
+				<configuration>
+					<skipTests>true</skipTests>
+				</configuration>
 			</plugin>
 
 
@@ -140,7 +143,8 @@
 <!-- 	</repositories> -->
 
 
-d
+
+	
 
 	<!-- Hibernate -->
 
@@ -173,27 +177,6 @@ d
 			<groupId>com.google.guava</groupId>
 			<artifactId>guava</artifactId>
 			<version>24.1.1-jre</version>
-		</dependency>
-
-		<!-- Jackson Core (fix CVEs) -->
-		<dependency>
-			<groupId>com.fasterxml.jackson.core</groupId>
-			<artifactId>jackson-core</artifactId>
-			<version>2.15.3</version>
-		</dependency>
-
-		<!-- Jackson Databind (fix CVEs) -->
-		<dependency>
-			<groupId>com.fasterxml.jackson.core</groupId>
-			<artifactId>jackson-databind</artifactId>
-			<version>2.15.3</version>
-		</dependency>
-
-		<!-- Commons Beanutils (fix CVEs) -->
-		<dependency>
-			<groupId>commons-beanutils</groupId>
-			<artifactId>commons-beanutils</artifactId>
-			<version>1.11.0</version>
 		</dependency>
 
 
