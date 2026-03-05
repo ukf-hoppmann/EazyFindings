@@ -39,6 +39,10 @@ import javafx.scene.layout.AnchorPane;
 
 public class NephroClinicInfosViewController implements Initializable{
 
+	public NephroClinicInfosViewController() {
+		super();
+	}
+
 	private ClinicalInfo clinInfo;
 	
 	@FXML private AnchorPane rootPane;
@@ -132,12 +136,16 @@ public class NephroClinicInfosViewController implements Initializable{
 			alpha = -0.411;
 		}
 		
+		if (k == null || alpha == null) {
+			return;
+		}
+		
 		double egfr = 141 
-				* Math.pow(Math.min(serumCrea/k, 1), alpha) 
-				* Math.pow(Math.max(serumCrea/k, 1), -1.209)
+				* Math.pow(Math.min(serumCrea / k, 1), alpha) 
+				* Math.pow(Math.max(serumCrea / k, 1), -1.209)
 				* Math.pow(0.993, age);
 		
-		if (sex == "F")
+		if ("F".equals(sex))
 			egfr = egfr * 1.018;
 		if (isBlack)
 			egfr = egfr * 1.159;

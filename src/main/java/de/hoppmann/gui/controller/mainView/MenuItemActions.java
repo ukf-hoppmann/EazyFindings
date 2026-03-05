@@ -2,6 +2,7 @@ package de.hoppmann.gui.controller.mainView;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.logging.Level;
@@ -21,6 +22,8 @@ import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.handleOutput.FileOutWriter;
 import de.hoppmann.handleOutput.SaveSampleSheet;
+import de.hoppmann.handleOutput.SampleSheet.PrepareDragonSampleSheet;
+import de.hoppmann.handleOutput.SampleSheet.SaveSampleSheet;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -40,6 +43,7 @@ public class MenuItemActions {
 
 
 	public MenuItemActions(MainViewController mainViewController) {
+		super();
 		this.mainViewController = mainViewController;
 	}
 
@@ -49,6 +53,7 @@ public class MenuItemActions {
 	protected void fileCreateSampleSheetItem() {
 		
 		List<String> runNumberList = DbConnectionHolder.getInstance().getSeqManagerDB().getRunNumberList();
+		runNumberList.sort(Comparator.comparingInt(MenuItemActions::extractNumber).reversed());
 		
 		ChoiceDialog<String> dialog = new ChoiceDialog<String>();
 		dialog.getItems().addAll(runNumberList);
@@ -60,10 +65,63 @@ public class MenuItemActions {
 		if (result.isPresent()) {
 			new SaveSampleSheet(result.get());
 		}
+	}
+
+
+	private static int extractNumber(String s) {
+		java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\d+").matcher(s);
+		return m.find() ? Integer.parseInt(m.group()) : 0;
+	}
+
+
+	protected void fileCreateDragonSampleSheet() {
+
+		String runNumber = null;
+		String templatePath = null;
+
+		List<String> runNumberList = DbConnectionHolder.getInstance().getSeqManagerDB().getRunNumberList();
+		runNumberList.sort(Comparator.comparingInt(MenuItemActions::extractNumber).reversed());
+
+
+
+		// choose run to export to sample sheet
+		ChoiceDialog<String> dialog = new ChoiceDialog<String>();
+		dialog.getItems().addAll(runNumberList);
+		dialog.setTitle("Create SampleSheet for Dragen");
+		dialog.setHeaderText(null);
+		dialog.setContentText("Choose run: ");
 		
-		
-		
-		
+		Optional<String> result = dialog.showAndWait();
+		if (result.isPresent()) {
+			runNumber = result.get();
+		} else {
+			return;
+		}
+
+		// choose template file
+		FileChooser chooser = new FileChooser();
+		chooser.setTitle("Choose template file");
+		File templateFile = chooser.showOpenDialog(new Stage());
+		if (templateFile != null) {
+			templatePath = templateFile.getAbsolutePath();
+		} else {
+			return;
+		}
+
+		// choose save location and save file
+		PrepareDragonSampleSheet prep = new PrepareDragonSampleSheet();
+		String sampleSheet = prep.prepareSampleSheet(new File(templatePath), runNumber);
+
+		// Save the sampleSheet to a file
+		FileChooser saveChooser = new FileChooser();
+		saveChooser.setInitialFileName("SampleSheet_" + runNumber + ".csv");
+		File outFilePath = saveChooser.showSaveDialog(new Stage());
+
+		if (outFilePath != null) {
+			prep.saveSampleSheet(sampleSheet, outFilePath);
+		}
+
+
 	}
 	
 	
@@ -221,7 +279,7 @@ public class MenuItemActions {
 
 				if (addToDbController.isOkButtonPressed()) {
 					InputRepository.getInstance().clear();
-					new CalculateOwnMaf();
+					// new CalculateOwnMaf();
 					mainViewController.dataTableTabViewController.refreshTable();
 				}
 

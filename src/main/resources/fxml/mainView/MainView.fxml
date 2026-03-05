@@ -16,6 +16,7 @@
 					<items>
 						<MenuItem mnemonicParsing="false" onAction="#openFileItemAction" text="Open File" />
 						<MenuItem mnemonicParsing="false" onAction="#sampleSheetItemAction" text="Create SampleSheet" />
+						<MenuItem mnemonicParsing="false" onAction="#sampleSheetDragonItemAction" text="Create Dragon SamplSheet" />
 						<MenuItem mnemonicParsing="false" onAction="#clearInputItemAction" text="Clear Input" />
 						<MenuItem mnemonicParsing="false" onAction="#closeItemAction" text="Close" />
 					</items>

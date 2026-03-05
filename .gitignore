@@ -4,3 +4,5 @@ target/
 IGV
 *.db
 databases/geneInfo.db
+databases/geneInfo.db
+IGV

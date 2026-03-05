@@ -4,7 +4,7 @@ import de.hoppmann.databases.DbConnectionHolder;
 import de.hoppmann.databases.dataDB.variants.Annotation;
 import de.hoppmann.databases.dataDB.variants.VariantDB;
 
-public class CalculateOwnMaf {
+public class CalculateOwnMafs {
 	
 	
 	

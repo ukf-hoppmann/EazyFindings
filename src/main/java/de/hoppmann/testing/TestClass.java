@@ -33,18 +33,12 @@ public class TestClass {
 	
 	
 	
-	public TestClass() throws IOException, InterruptedException, URISyntaxException {
-		
-		
-		
-	
+	public TestClass() {
+		super();
 	}
 	
-	
-	
-	
-	
-	
+
+
 	
 	
 }

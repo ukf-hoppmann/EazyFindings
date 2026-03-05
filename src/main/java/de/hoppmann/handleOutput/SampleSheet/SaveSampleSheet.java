@@ -1,4 +1,4 @@
-package de.hoppmann.handleOutput;
+package de.hoppmann.handleOutput.SampleSheet;
 
 import java.io.BufferedWriter;
 import java.io.File;
