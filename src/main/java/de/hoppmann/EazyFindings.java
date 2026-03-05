@@ -110,25 +110,25 @@ public class EazyFindings extends Application {
 	@Override
 	public void start(Stage stage) throws Exception {
 		
+		// preparation(stage);
+
+		// ChooseUserViewController chosenDb = chooseUser();
+
+		// startMainView(chosenDb.getChosenDB());
+		
+		
+		
+		
+		
+		
 		preparation(stage);
-
+		
+		if (!getParameters().getRaw().contains("testing")) {
+			redirectToLog();
+		}
+		
 		ChooseUserViewController chosenDb = chooseUser();
-
 		startMainView(chosenDb.getChosenDB());
-		
-		
-		
-		
-		
-		
-//		preparation(stage);
-//		
-//		if (!getParameters().getRaw().contains("testing")) {
-//			redirectToLog();
-//		}
-//		
-//		String chosenDb = chooseUser();
-//		startMainView(chosenDb);
 
 	}
 

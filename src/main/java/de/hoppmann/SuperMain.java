@@ -6,8 +6,6 @@ public class SuperMain {
 
 		EazyFindings.main(args);
 		
-//		new TestClass();
-		
 	}
 
 }
