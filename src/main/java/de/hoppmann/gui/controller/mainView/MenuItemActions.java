@@ -8,7 +8,6 @@ import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import de.hoppmann.dataReadIn.CalculateOwnMaf;
 import de.hoppmann.dataReadIn.CheckForEvidences;
 import de.hoppmann.dataReadIn.OpenFile;
 import de.hoppmann.databases.DbConnectionHolder;
@@ -21,7 +20,6 @@ import de.hoppmann.gui.controller.tableToDbConnection.OpenFromDbMainViewControll
 import de.hoppmann.gui.modelsAndData.FilterSettings;
 import de.hoppmann.gui.modelsAndData.InputRepository;
 import de.hoppmann.handleOutput.FileOutWriter;
-import de.hoppmann.handleOutput.SaveSampleSheet;
 import de.hoppmann.handleOutput.SampleSheet.PrepareDragonSampleSheet;
 import de.hoppmann.handleOutput.SampleSheet.SaveSampleSheet;
 import javafx.application.Platform;

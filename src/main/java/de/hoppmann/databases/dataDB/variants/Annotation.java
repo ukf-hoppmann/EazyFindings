@@ -13,6 +13,8 @@ import javax.persistence.OneToOne;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 
+import de.hoppmann.dataReadIn.CalculateOwnMafs;
+
 // import de.hoppmann.dataReadIn.CalculateOwnMaf;
 
 @Entity
@@ -583,12 +585,12 @@ public class Annotation {
 	public void setExacSas(Double exacSas) {
 		this.exacSas = exacSas;
 	}
-	// public Double getOwnMaf() {
-	// 	if (ownMaf == null) {
-	// 		this.ownMaf = CalculateOwnMaf.run(this); 
-	// 		return ownMaf;
-	// 	} else { 
-	// 		return ownMaf;
-	// 	}
-	// }
+	public Double getOwnMaf() {
+		if (ownMaf == null) {
+			this.ownMaf = CalculateOwnMafs.run(this); 
+			return ownMaf;
+		} else { 
+			return ownMaf;
+		}
+	}
 }
