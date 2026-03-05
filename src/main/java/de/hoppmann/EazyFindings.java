@@ -74,7 +74,7 @@ public class EazyFindings extends Application {
 
 	
 	
-	private String chooseUser() throws IOException {
+	private ChooseUserViewController chooseUser() throws IOException {
 		FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/mainView/ChooseUserView.fxml"));
 		Parent root = loader.load();
 		Stage choiceStage = new Stage ();
@@ -84,7 +84,7 @@ public class EazyFindings extends Application {
 		ChooseUserViewController chooseUserViewController = loader.getController();
 		chooseUserViewController.init();
 		choiceStage.showAndWait();
-		return chooseUserViewController.getChosenDB();
+		return chooseUserViewController;
 	}
 	
 	
@@ -109,7 +109,12 @@ public class EazyFindings extends Application {
 
 	@Override
 	public void start(Stage stage) throws Exception {
+		
+		preparation(stage);
 
+		ChooseUserViewController chosenDb = chooseUser();
+
+		startMainView(chosenDb.getChosenDB());
 		
 		
 		
