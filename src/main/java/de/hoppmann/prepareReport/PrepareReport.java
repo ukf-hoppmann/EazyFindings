@@ -215,11 +215,12 @@ public class PrepareReport {
 		if (outFile != null) {
 			DbConnectionHolder.getInstance().getConfigDB().getUser().setLastSavedReportPath(outFile.getParent());
 			DbConnectionHolder.getInstance().getConfigDB().persistReportOutPath();
-			if (Files.getFileExtension(outFile.getAbsolutePath()).equalsIgnoreCase("pdf")) {
+			String outFilePath = outFile.getAbsolutePath();
+			if (outFilePath != null && Files.getFileExtension(outFilePath).equalsIgnoreCase("pdf")) {
 				OutputStream outputStream = new FileOutputStream(outFile);
 				JasperExportManager.exportReportToPdfStream(jPrint, new FileOutputStream(outFile));
 				outputStream.close();
-			} else if (Files.getFileExtension(outFile.getAbsolutePath()).equalsIgnoreCase("docx")) {
+			} else if (outFilePath != null && Files.getFileExtension(outFilePath).equalsIgnoreCase("docx")) {
 				JRDocxExporter exporter = new JRDocxExporter();
 				exporter.setExporterInput(new SimpleExporterInput(jPrint));
 				exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outFile));
